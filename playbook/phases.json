@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "unitPhase": "05-build",
+  "phases": [
+    {
+      "id": "00-brief",
+      "title": "Nhận yêu cầu (brief)",
+      "doc": "playbook/phases/00-brief.md",
+      "reads": ["playbook/ORCHESTRATOR.md", "playbook/DELIVERY.md", "guides/core-features.md"],
+      "steps": [
+        { "id": "00.1", "title": "Hỏi đủ thông tin brief" },
+        { "id": "00.2", "title": "Ghi brief.md theo template" }
+      ],
+      "gate": "User duyệt brief"
+    },
+    {
+      "id": "01-brand",
+      "title": "Thương hiệu & logo",
+      "doc": "playbook/phases/01-brand.md",
+      "reads": ["guides/brand-logo-guide.md"],
+      "steps": [
+        { "id": "01.1", "title": "Tra nhãn hiệu, ghi rủi ro vào brief" },
+        { "id": "01.2", "title": "Dựng 5 hướng biểu tượng" },
+        { "id": "01.3", "title": "User chọn hướng", "approval": true },
+        { "id": "01.4", "title": "Dựng 3–5 biến thể" },
+        { "id": "01.5", "title": "User chốt biến thể", "approval": true },
+        { "id": "01.6", "title": "Dựng bộ logo chuẩn 8 thư mục" },
+        { "id": "01.7", "title": "Chốt token màu ink / accent vào brief" }
+      ],
+      "gate": "User duyệt bộ logo và token màu"
+    },
+    {
+      "id": "02-design",
+      "title": "Hướng thiết kế",
+      "doc": "playbook/phases/02-design.md",
+      "reads": ["guides/pattern-discovery.md", "guides/image-guide.md", "guides/core-features.md"],
+      "steps": [
+        { "id": "02.1", "title": "Lập danh sách trang / khối cần mẫu" },
+        { "id": "02.2", "title": "Dựng 3 mẫu A / B / C cho mỗi trang / khối" },
+        { "id": "02.3", "title": "Dựng bộ mẫu bắt buộc: popup, sales pop" },
+        { "id": "02.4", "title": "User chọn mẫu cho từng trang / khối", "approval": true },
+        { "id": "02.5", "title": "Chốt danh sách section trang chủ / landing (design/sections.md)" }
+      ],
+      "gate": "User duyệt bộ mẫu đã chọn và danh sách section"
+    },
+    {
+      "id": "03-init",
+      "title": "Khởi tạo theme từ base",
+      "doc": "playbook/phases/03-init.md",
+      "reads": ["guides/architecture.md", "guides/haravan-guidelines.md", "guides/coding-standard.md", "guides/settings-v2-guide.md"],
+      "steps": [
+        { "id": "03.1", "title": "Kiểm tra theme vừa sao chép từ base đều sạch" },
+        { "id": "03.2", "title": "Gỡ trang / section của base không dùng" },
+        { "id": "03.3", "title": "Áp token thương hiệu (font, màu, bo góc, nền)" },
+        { "id": "03.4", "title": "Logo, favicon, ảnh chia sẻ" },
+        { "id": "03.5", "title": "Build critical CSS (hoặc ghi lý do hoãn)" },
+        { "id": "03.6", "title": "Báo cáo khác biệt so với base" }
+      ],
+      "gate": "User duyệt theme nền sau khi áp thương hiệu"
+    },
+    {
+      "id": "04-settings",
+      "title": "Khung settings v2",
+      "doc": "playbook/phases/04-settings.md",
+      "reads": ["guides/settings-v2-guide.md", "guides/core-features.md"],
+      "steps": [
+        { "id": "04.1", "title": "Dựng thứ tự group cố định và group trang nhiều section" },
+        { "id": "04.2", "title": "Cụm Thiết lập chung và công tắc bán hàng đúng core-features" },
+        { "id": "04.3", "title": "settings-validate sạch" },
+        { "id": "04.4", "title": "Danh sách ảnh demo đặt tên theo id setting" }
+      ],
+      "gate": "User duyệt khung settings trên editor"
+    },
+    {
+      "id": "05-build",
+      "title": "Dựng trang và section",
+      "doc": "playbook/phases/05-build.md",
+      "reads": [
+        "guides/lessons-learned.md",
+        "guides/performance.md",
+        "guides/component-library.md",
+        "guides/pattern-discovery.md",
+        "guides/scroll-viewport.md",
+        "guides/image-guide.md",
+        "guides/icon-guide.md",
+        "guides/settings-v2-guide.md"
+      ],
+      "steps": [
+        { "id": "05.1", "title": "Lập danh sách unit theo thứ tự dựng" },
+        { "id": "05.2", "title": "Hoàn tất mọi unit" }
+      ],
+      "unitSteps": [
+        { "id": "U.1", "title": "Pattern discovery + reference map" },
+        { "id": "U.2", "title": "Code theo mẫu đã duyệt" },
+        { "id": "U.3", "title": "Settings của unit + giá trị mặc định" },
+        { "id": "U.4", "title": "Gắn setting-id (annotate + gắn tay)" },
+        { "id": "U.5", "title": "Kiểm tra tự động" },
+        { "id": "U.6", "title": "Kiểm tra trên trình duyệt" },
+        { "id": "U.7", "title": "Ghi bài học mới" }
+      ],
+      "gate": "User duyệt toàn bộ trang đã dựng"
+    },
+    {
+      "id": "06-demo",
+      "title": "Nội dung demo",
+      "doc": "playbook/phases/06-demo.md",
+      "reads": ["guides/image-guide.md", "tools/content-manager/skills/IMAGE-ART-DIRECTION.md"],
+      "steps": [
+        { "id": "06.1", "title": "Xác nhận store đích và token (user tự nhập)", "approval": true },
+        { "id": "06.2", "title": "Sản phẩm demo" },
+        { "id": "06.3", "title": "Bài viết và trang nội dung" },
+        { "id": "06.4", "title": "Menu" },
+        { "id": "06.5", "title": "Mã khuyến mãi cho trang giỏ" },
+        { "id": "06.6", "title": "Upload ảnh setting và gán template trang" },
+        { "id": "06.7", "title": "Xuất content corpus, build lại critical CSS" }
+      ],
+      "gate": "User duyệt storefront có nội dung demo"
+    },
+    {
+      "id": "07-qa",
+      "title": "QA toàn theme",
+      "doc": "playbook/phases/07-qa.md",
+      "reads": ["guides/performance.md", "guides/lessons-learned.md", "guides/settings-v2-guide.md"],
+      "steps": [
+        { "id": "07.1", "title": "Kiểm tra tĩnh: settings, Liquid, quy tắc theme" },
+        { "id": "07.2", "title": "Kiểm tra hành vi trên store" },
+        { "id": "07.3", "title": "Lighthouse hiệu năng và accessibility" },
+        { "id": "07.4", "title": "Rà checklist settings và hiệu năng" },
+        { "id": "07.5", "title": "Báo cáo QA và lỗi còn tồn" }
+      ],
+      "gate": "User duyệt báo cáo QA"
+    },
+    {
+      "id": "08-release",
+      "title": "Đóng gói và bàn giao",
+      "doc": "playbook/phases/08-release.md",
+      "reads": ["guides/lessons-learned.md", "guides/performance.md"],
+      "steps": [
+        { "id": "08.1", "title": "Dọn file thừa và comment" },
+        { "id": "08.2", "title": "Critical CSS không lệch nguồn" },
+        { "id": "08.3", "title": "Đóng gói zip theme" },
+        { "id": "08.4", "title": "Viết handover.md" },
+        { "id": "08.5", "title": "Cập nhật lessons-learned và playbook" }
+      ],
+      "gate": "User nghiệm thu"
+    }
+  ]
+}
