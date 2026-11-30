@@ -1,0 +1,100 @@
+<script>
+	(() => {
+		const RECAPTCHA_SOURCE = 'noscript[src*="recaptcha/api.js"]';
+		let recaptchaLoading = null;
+		const recaptchaSource = (form) => (form instanceof HTMLFormElement ? form.querySelector(RECAPTCHA_SOURCE)?.getAttribute('src') : null);
+		const loadRecaptcha = (src) => {
+			recaptchaLoading ??= new Promise((resolve, reject) => {
+				if (window.grecaptcha?.execute) { resolve(); return; }
+				const script = document.createElement('script');
+				script.src = src;
+				script.async = true;
+				script.onload = () => (window.grecaptcha?.ready ? window.grecaptcha.ready(resolve) : resolve());
+				script.onerror = () => { recaptchaLoading = null; reject(new Error('recaptcha-unavailable')); };
+				document.head.appendChild(script);
+			});
+			return recaptchaLoading;
+		};
+		const warmRecaptcha = (event) => {
+			const src = recaptchaSource(event.target.closest?.('form'));
+			if (src) loadRecaptcha(src).catch(() => {});
+		};
+		document.addEventListener('focusin', warmRecaptcha, true);
+		document.addEventListener('pointerdown', warmRecaptcha, true);
+		document.addEventListener('submit', (event) => {
+			const form = event.target;
+			const src = recaptchaSource(form);
+			if (!src || window.grecaptcha?.execute) return;
+			event.preventDefault();
+			event.stopImmediatePropagation();
+			const submitter = event.submitter && form.contains(event.submitter) ? event.submitter : undefined;
+			loadRecaptcha(src)
+				.then(() => form.requestSubmit(submitter))
+				.catch(() => HTMLFormElement.prototype.submit.call(form));
+		}, true);
+	})();
+	let loadThirtyParty = () => {
+		// Load tiktok, zalo, facebook, google, etc.
+	};
+	document.addEventListener('DOMContentLoaded', function() {
+		setTimeout(function() {
+			loadThirtyParty();
+		}, 3000);
+		function loadStyles(stylesheetUrls) {
+			stylesheetUrls.forEach(url => {
+				const link = document.createElement('link');
+				link.rel = 'preload';
+				link.as = 'style';
+				link.href = url;
+				link.onload = function() {
+					this.onload = null;
+					this.rel = 'stylesheet';
+				};
+				document.head.appendChild(link);
+			});
+		}
+		function loadScripts(scriptUrls) {
+			var index = 0;
+			function loadNext() {
+				if (!scriptUrls || index >= scriptUrls.length) return;
+				var script = document.createElement('script');
+				script.src = scriptUrls[index];
+				script.onload = function() {
+					index += 1;
+					loadNext();
+				};
+				script.onerror = function() {
+					index += 1;
+					loadNext();
+				};
+				document.head.appendChild(script);
+			}
+			loadNext();
+		}
+		function loadIdleScripts(scriptUrls) {
+			if (!scriptUrls || !scriptUrls.length) return;
+			const appendScripts = () => {
+				scriptUrls.forEach((url) => {
+					const script = document.createElement('script');
+					script.src = url;
+					script.async = true;
+					script.onerror = () => console.warn('[FOX Performance] Unable to load idle script:', url);
+					document.head.appendChild(script);
+				});
+			};
+			const scheduleIdleLoad = () => {
+				if ('requestIdleCallback' in window) {
+					window.requestIdleCallback(appendScripts, { timeout: 1500 });
+				} else {
+					appendScripts();
+				}
+			};
+			window.setTimeout(scheduleIdleLoad, 1500);
+		}
+		if (window.main) {
+			loadStyles(window.main.csscallafter);
+			loadScripts(window.main.scriptcallafter);
+			loadIdleScripts(window.main.scriptcallidle);
+		}
+	});
+</script>

@@ -1,0 +1,127 @@
+{%- assign fox_collection_limit = settings.pagination_limit | default: 12 | plus: 0 -%}
+{%- if fox_collection_limit < 1 -%}{%- assign fox_collection_limit = 12 -%}{%- endif -%}
+{%- assign pagination_show_progress = false -%}
+{%- assign fox_collection_base_query = '(collectionid:product>0)' -%}
+{%- if collection.handle != 'all' -%}
+  {%- capture fox_collection_base_query -%}(collectionid:product={{ collection.id }}){%- endcapture -%}
+{%- endif -%}
+{%- assign fox_collection_url = collection.url | default: '/collections/all' -%}
+{%- assign fox_collection_filter_enabled = settings.show_collection_filter -%}
+{%- assign fox_collection_banner = blank -%}
+
+{%- if settings.collection_image_show -%}
+  {%- if collection.image != blank -%}
+    {%- assign fox_collection_banner = collection.image.src -%}
+  {%- else -%}
+    {%- assign fox_collection_banner = settings.collection_banner -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign fox_collection_description_position = settings.collection_description_position | default: 'above' -%}
+{%- capture fox_collection_description -%}
+  {%- if collection.description != blank -%}
+  <section class="fox-collection__about fox-collection__about--{{ fox_collection_description_position }}" aria-label="Giới thiệu {{ collection.title | escape }}">
+    {%- assign expand_html = collection.description -%}
+    {%- assign expand_id = 'fox-collection-description' -%}
+    {%- assign expand_class = 'fox-collection__description rte' -%}
+    {%- assign expand_max_height = 160 -%}
+    {%- include 'component-expand-content' -%}
+  </section>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="fox-collection" data-collection-root data-state="ready"
+  data-collection-url="{{ fox_collection_url | escape }}"
+  data-collection-id="{{ collection.id | default: 0 }}"
+  data-collection-handle="{{ collection.handle | escape }}"
+  data-base-query="{{ fox_collection_base_query | escape }}"
+  data-products-template="{{ fox_collection_url | escape }}?view=data"
+  data-search-template="/search?view=data"
+  data-query-param="q"
+  data-push-filter-params="true"
+  data-pagination-mode="links"
+  data-has-filter="{% if fox_collection_filter_enabled %}true{% else %}false{% endif %}"
+  data-sort-count="4"
+  data-page-size="{{ fox_collection_limit }}">
+  <header class="fox-collection__hero{% if fox_collection_banner != blank %} fox-collection__hero--image{% endif %}">
+    {%- include 'collection-header' -%}
+    {%- include 'collection-navigate' -%}
+  </header>
+
+
+<div class="fox-collection__content container">
+<section class="fox-collection__shop" aria-label="Danh sách sản phẩm">
+  {%- paginate collection.products by fox_collection_limit -%}
+    {%- assign fox_collection_result_start = paginate.current_page | minus: 1 | times: fox_collection_limit | plus: 1 -%}
+    {%- assign fox_collection_result_end = paginate.current_page | times: fox_collection_limit -%}
+    {%- if fox_collection_result_end > paginate.items -%}
+      {%- assign fox_collection_result_end = paginate.items -%}
+    {%- endif -%}
+    {%- if paginate.items == 0 -%}{%- assign fox_collection_result_start = 0 -%}{%- endif -%}
+    <div class="fox-collection__toolbar">
+        {%- if settings.fox_collection_show_count != false and pagination_show_progress-%}
+          <div class="fox-collection__toolbar-summary">
+            <p class="fox-collection__count">
+              Hiển thị
+              <strong data-role="result-range">
+                {{- fox_collection_result_start }}–{{ fox_collection_result_end -}}
+              </strong>
+              trong <strong data-role="result-count">{{ paginate.items }}</strong> sản phẩm
+            </p>
+          </div>
+        {%- endif -%}
+      <div class="fox-collection__toolbar-controls">
+          {%- if fox_collection_filter_enabled -%}
+            <button
+              type="button"
+              class="fox-collection__filter-toggle"
+              data-filter-toggle
+              aria-expanded="true"
+              aria-controls="fox-collection-filters"
+              hidden
+            >
+              <svg aria-hidden="true"><use xlink:href="#ic-filter"></use></svg>
+              <span>Bộ lọc</span>
+            </button>
+          {%- endif -%}
+        <div class="fox-collection__toolbar-active" data-role="active-filter-row" hidden>
+          <div class="fox-collection__active" data-role="active-filters" aria-live="polite"></div>
+          <button type="button" class="fox-collection__clear fox-collection__toolbar-clear" data-filter-reset hidden>
+            Xóa tất cả
+          </button>
+        </div>
+        <div class="fox-collection__toolbar-actions">
+          {%- include 'collection-sortby' -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="fox-collection__layout">
+      {%- if fox_collection_filter_enabled -%}
+      <div class="fox-collection__sidebar">
+        <div id="fox-collection-filters" class="core-offcanvas fox-collection__filter-column" data-position="left" data-state="ready" style="--fox-menu-color: {{ settings.theme_color | default: '#1B2631' | escape }};">
+          <button type="button" class="core-offcanvas__overlay fox-collection__filter-overlay" data-filter-overlay data-filter-close aria-label="Đóng bộ lọc" hidden></button>
+          {%-include 'collection-filter'-%}
+        </div>
+      </div>
+      {%- endif -%}
+      <div class="fox-collection__results" data-role="results" aria-busy="false">
+        <h2 class="fox-collection__results-heading">Danh sách sản phẩm</h2>
+        {%- if fox_collection_description_position != 'below' -%}{{ fox_collection_description }}{%- endif -%}
+        {%- include 'collection-results' -%}
+        <div class="fox-collection__loading" data-role="loading" hidden>
+          {%- include 'component-skeleton' with type: 'default', item: 3, row: 2 -%}
+        </div>
+        {%- if pagination_show_progress -%}
+          <p class="fox-collection__status" data-role="status" aria-live="polite"></p>
+        {%- endif -%}
+        {%- if fox_collection_description_position == 'below' -%}{{ fox_collection_description }}{%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</section>
+{%- include 'recently-viewed' -%} 
+{%- include 'collection-policy' -%}
+</div>
+
+</div>

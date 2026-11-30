@@ -1,0 +1,10 @@
+node_modules/
+.haravan-cli_local.json
+**/.haravan-cli_local.json
+*.zip
+*.log
+tmp/
+output/
+themes/*/output/
+themes/*/tmp/
+.env*
