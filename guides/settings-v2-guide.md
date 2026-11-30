@@ -9,7 +9,7 @@ Ví dụ trong tài liệu lấy từ theme FOX (`settings_v2/`).
 
 | # | Nguyên tắc | Hệ quả |
 |---|---|---|
-| 1 | `config/settings_schema.json` là **nguồn duy nhất** của giao diện cài đặt | Thêm/sửa setting = sửa schema trực tiếp. Không có `settings.html` |
+| 1 | `config/settings_schema.json` là **nguồn duy nhất** của giao diện cài đặt | Thêm/sửa setting = sửa schema trực tiếp. `settings.html` (nếu có, như trong `base-theme`) giữ nguyên bản phát hành, không chỉnh, không làm nguồn |
 | 2 | `config/settings_data.json` chứa giá trị hiện tại (`current`) | Mỗi `id` trong schema phải có key trong `current`; không giữ key chết |
 | 3 | Liquid chỉ đọc setting qua `settings.<id>` / `settings[key]` | Ảnh setting **không** dùng `asset_url`; tên file có đuôi (`.png`, `.jpg`) không còn ý nghĩa |
 | 4 | Mọi chữ, ảnh merchant chỉnh được phải bấm được trên preview | Gắn `setting-id` + `setting-type` cho phần tử hiển thị (mục 6) |

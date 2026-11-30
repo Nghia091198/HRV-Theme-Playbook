@@ -1,5 +1,18 @@
 # Component Library Contract
 
+> **Trạng thái đối chiếu với `base-theme/` (FOX ActiveWear v2.000)** — đọc trước khi dùng contract nào:
+>
+> | Mục | Trạng thái |
+> |---|---|
+> | 19. FOX Home Policies | **Không còn trong base**: không có snippet / CSS, key `home_policy_*` đã gỡ. Không dùng làm mẫu; cần thì dựng lại theo `pattern-discovery.md` |
+> | 17. FOX Latest Stories | `article-card-overlay.liquid` không tồn tại; thẻ bài viết hiện là `blog-article-card.liquid` |
+> | 7. Modal Component | đoạn nhắc `TYT.Component.Modal` là lịch sử; base chỉ dùng `modal-component` (`cpn-modal.js`) |
+> | 10. Cart Drawer | base dùng `<mini-cart>` + `<cart-root>` (`cart-root.js`), không có `cart-drawer`; hợp đồng giỏ hàng xem `lessons-learned.md` mục 4 |
+> | 11. Responsive Image Snippet | helper thực tế là `render-img.liquid`, hợp đồng v2 ở `image-guide.md` mục 6 |
+>
+> Các mục còn lại chưa rà từng dòng; khi một contract không khớp code trong `base-theme`, **code là nguồn đúng** — sửa
+> tài liệu trong cùng task.
+
 ## 1. Contract chung
 
 Mỗi component phải xác định:

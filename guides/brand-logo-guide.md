@@ -3,8 +3,8 @@
 Quy trình tạo **bộ nhận diện (logo kit)** cho mỗi theme. Rút ra từ bộ **FOX Activewear** (phương án 5A "Cân đối"), dùng lại
 cho theme mới: **giữ nguyên quy trình, cấu trúc bộ file và tiêu chí**, chỉ đổi **hình tượng, tên và màu** theo chủ đề theme.
 
-Được gọi từ `docs/THEME-BUILD-PLAYBOOK.md` (giai đoạn 1). Ảnh mẫu tham chiếu FOX: `FOX-Activewear-logo-tong-quan.png`,
-`FOX-Activewear-logo-dang-tron.png` (bộ zip FOX lưu tại `brand/fox/` nếu đã tải về máy).
+Được gọi từ `playbook/phases/` (giai đoạn thương hiệu & logo). Ảnh mẫu tham chiếu FOX: `FOX-Activewear-logo-tong-quan.png`,
+`FOX-Activewear-logo-dang-tron.png` (bộ zip FOX lưu tại `themes/fox-activewear/brand/` nếu đã đưa vào repo).
 
 ## 1. Đầu vào (hỏi user nếu chưa có)
 
@@ -32,7 +32,8 @@ cho theme mới: **giữ nguyên quy trình, cấu trúc bộ file và tiêu ch�
 3. **User chọn 1–2 hướng → 3–5 biến thể** (`{THEME}-logo-{n}{A..E}_{ten}.png`), khác nhau ở tỉ lệ, nét, cách tách khối.
 4. **User chốt 1 biến thể** → dựng **bộ logo chuẩn** (mục 3).
 5. Xuất **ảnh tổng quan** cả bộ (`{THEME}-logo-tong-quan.png`) + ảnh **dạng tròn** (`{THEME}-logo-dang-tron.png`) và zip.
-6. Lưu bộ zip vào `brand/{theme}/` trong repo (thư mục kết quả của phiên làm việc không lưu lâu dài).
+6. Lưu bộ zip vào `themes/{theme}/brand/` trong repo (thư mục kết quả của phiên làm việc không lưu lâu dài; zip bị
+   `.gitignore` loại, nên giữ thêm bản giải nén các file cần dùng: `02-lockup-ngang`, `05-favicon`, `06-mang-xa-hoi`).
 
 ## 3. Bộ logo chuẩn (bắt buộc đủ 8 thư mục)
 

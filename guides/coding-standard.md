@@ -13,14 +13,17 @@ fox
 
 Áp dụng `fox` cho:
 
-- File project-specific dùng tên tính năng không prefix; các identifier dưới đây dùng `fox`.
 - CSS class và modifier.
 - ID.
 - Data attribute.
-- Setting key.
 - Local storage key.
 - Custom event namespace riêng của theme nếu không thuộc component domain chung.
 - Object key hoặc constant namespace không phải function.
+
+**Không** áp dụng cho:
+
+- Tên file riêng của theme: dùng tên tính năng không prefix (`scroll-viewport.js`).
+- **Key settings**: theo `settings-v2-guide.md` mục 3.2 (`snake_case` theo domain, không prefix `fox_`).
 
 Ví dụ:
 
@@ -50,25 +53,8 @@ class CartDrawer {
 }
 ```
 
-Không tạo identifier mới dùng prefix cũ:
-
-```text
-tyt
-TYT
-Tyt
-```
-
-Quy tắc migration:
-
-```text
-tyt-home-slider.liquid → home-slider.liquid (tên file)
-tyt-*        → fox-* (selector/identifier)
-tyt_*       → (remove prefix, use contextual names)
-TYT_*       → FOX_*
-tytFunction → FOXFunction
-```
-
-Không đổi nội dung text thương hiệu do merchant nhập chỉ vì nó có chữ `TYT`.
+Không tạo identifier mới dùng prefix cũ `tyt`, `TYT`, `Tyt`. Không đổi nội dung text thương hiệu do merchant nhập chỉ vì
+nó có chữ `TYT`.
 
 ### JavaScript
 
@@ -116,9 +102,9 @@ Feature behavior hoặc skin riêng của FOX dùng tên ngắn:
 {feature}.css
 ```
 
-`core-*` chỉ dành cho module brand-agnostic có mục tiêu tái sử dụng giữa nhiều
+`cpn-*` chỉ dành cho module brand-agnostic có mục tiêu tái sử dụng giữa nhiều
 theme. Không tạo tên dài như `cpn-media-progress.css` cho feature
-thuộc FOX. Snippet reusable tiếp tục dùng prefix `component-*`; snippet riêng
+thuộc theme. Snippet reusable dùng prefix `component-*`; snippet riêng
 của theme, kể cả markup commerce, dùng tên tính năng không prefix.
 Alternate template dùng tên view không prefix, ví dụ `product.quick-view.liquid`
 cho `?view=quick-view`.
@@ -580,4 +566,4 @@ Component mới cần tài liệu ngắn gồm:
 - Dependencies.
 - Ví dụ usage.
 
-Tài liệu có thể đặt trong `docs/component-library.md` nếu component nhỏ.
+Tài liệu đặt trong `guides/component-library.md`.

@@ -32,7 +32,7 @@ Mỗi theme là một thư mục phẳng (`base-theme/` hoặc `themes/<tên>/th
 ```text
 <theme>/
 ├── assets/       JS, CSS, asset Liquid (.js.liquid, .scss.liquid), vendor, ảnh tĩnh của theme
-├── config/       settings_schema.json, settings_data.json
+├── config/       settings_schema.json, settings_data.json (+ settings.html đi kèm bản phát hành, xem dưới)
 ├── layout/       theme.liquid
 ├── locales/      translation JSON (nếu dùng)
 ├── snippets/     mảnh giao diện, component markup, helper render
@@ -40,7 +40,9 @@ Mỗi theme là một thư mục phẳng (`base-theme/` hoặc `themes/<tên>/th
 ```
 
 - Không tạo `sections/`; không giả định cơ chế Online Store 2.0 của Shopify.
-- Không có `settings.html`: settings v2 chỉ gồm schema + data.
+- Settings v2: **`settings_schema.json` + `settings_data.json` là nguồn duy nhất** để chỉnh settings. `base-theme` giữ
+  `config/settings.html` y như bản phát hành FOX ActiveWear v2.000 (quyết định của chủ repo); không chỉnh sửa file này,
+  không dùng làm nguồn, không thêm key mới vào đó.
 - Mọi thứ ngoài thư mục theme (nguồn critical CSS, báo cáo, group definition, công cụ) không đồng bộ lên Haravan.
 
 ## 3. Đặt tên và namespace

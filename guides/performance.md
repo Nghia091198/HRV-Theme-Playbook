@@ -148,12 +148,13 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 |---|---|
 | `tools/content-manager/scripts/lighthouse-perf.mjs` | Lighthouse mobile một trang, tóm tắt tài nguyên nặng, chặn hiển thị, ảnh, JS |
 | `…/lighthouse-oversized-images.mjs` | Thẻ `<img>` nào tải ảnh quá cỡ (selector + HTML) |
-| `…/debug-plugins-cleanup.mjs` ⚠ chưa mang sang | Lỗi JS + header trên 7 trang chính |
-| `…/debug-swiper-state.mjs`, `debug-swiper-init.mjs` ⚠ chưa mang sang | Slider đã khởi tạo chưa, `Swiper` có tồn tại không |
-| `…/debug-deferred-video.mjs` ⚠ chưa mang sang | Video có tải trước khi trang xong không, skeleton |
-| `…/test-recaptcha-defer.mjs`, `test-recaptcha-contact.mjs` ⚠ chưa mang sang | reCAPTCHA tải trễ, token khi gửi (không gửi thật) |
+| `…/debug-plugins-cleanup.mjs` | Lỗi JS + header trên 7 trang chính |
+| `…/debug-swiper-state.mjs`, `debug-swiper-init.mjs` | Slider đã khởi tạo chưa, `Swiper` có tồn tại không |
+| `…/debug-deferred-video.mjs` | Video có tải trước khi trang xong không, skeleton |
+| `…/test-recaptcha-defer.mjs`, `test-recaptcha-contact.mjs` | reCAPTCHA tải trễ, token khi gửi (không gửi thật) |
 | `…/export-content-corpus.mjs` | Xuất nội dung store cho bước purge (`--theme=` để ghi vào thư mục tạm của theme) |
 | `scripts/build-critical-css.mjs` | Gói + kiểm tra cascade + purge `critical.css`, phát hiện `drift`, sinh CSS nội tuyến trang chủ |
 | `scripts/strip-liquid-comments.mjs` | Liệt kê / gỡ comment Liquid (vùng thư viện JS đã bọc comment) trước khi release |
+| `scripts/inspect-commented-libs.mjs` | Liệt kê thư viện (banner + phiên bản) trong vùng JS đã bọc comment của `plugins-js.liquid` |
 
-Script đánh dấu ⚠ còn ở `D:\Theme by claude\haravan-content-manager\scripts\`; mang sang khi dựng giai đoạn QA.
+Script trong `tools/content-manager/scripts/` cần `npm install` trong thư mục đó và (với script đo store) Chrome máy user.

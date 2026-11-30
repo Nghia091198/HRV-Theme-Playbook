@@ -1,11 +1,12 @@
 # Haravan Guidelines
 
+Đặc thù nền tảng Haravan áp cho mọi theme dựng từ `base-theme/`. Kiến trúc chung ở `architecture.md`, settings ở
+`settings-v2-guide.md`.
+
 ## 1. Cấu trúc bắt buộc
 
-Theme deploy:
-
 ```text
-Theme/
+<theme>/
 ├── assets/
 ├── config/
 ├── layout/
@@ -14,315 +15,118 @@ Theme/
 └── templates/
 ```
 
-Không dùng `sections/`.
-
-Các module trang chủ trong source hiện tại được compose qua `templates/index.liquid` và snippets như:
-
-```text
-home-slider.liquid
-home-category.liquid
-topbar.liquid
-header.liquid
-footer.liquid
-```
-
----
+- Không dùng `sections/`. Module trang chủ được compose trong `templates/index.liquid` bằng `include` các snippet
+  `home-*.liquid` (thứ tự = thứ tự group `6.x` trong settings).
+- Header / footer / topbar là snippet (`header.liquid`, `footer.liquid`, `topbar.liquid`) gắn trong `layout/theme.liquid`.
 
 ## 2. File có Liquid trong assets
 
-Repository hiện có dạng:
-
-```text
-header-script.js.liquid
-script-global.js.liquid
-script-index.js.liquid
-style-global.scss.liquid
-```
-
-Chỉ dùng `.js.liquid` hoặc `.scss.liquid` khi asset thật sự cần Liquid data.
-
-Ưu tiên truyền config bằng HTML hoặc JSON payload để JavaScript core vẫn là file `.js` thuần và tái sử dụng được.
+`.js.liquid` / `.scss.liquid` chỉ dùng khi asset thật sự cần dữ liệu Liquid (base hiện có `toast-theme.js.liquid`).
+Ưu tiên truyền config qua HTML / JSON payload để JS lõi là `.js` thuần, tái sử dụng được. CSS sinh từ settings in nội
+tuyến bằng snippet (`swatch-colors-style.liquid`, `head_styles.liquid` → biến CSS), không tạo `.css.liquid` chặn hiển thị.
 
 ### 2.1. Dialect Liquid được hỗ trợ
 
-Theme này dùng cú pháp Liquid Haravan hiện có trong repository, không dùng dialect Shopify Online Store 2.0.
-
-Các tag được phép gồm:
+Dùng cú pháp Liquid Haravan, không dùng dialect Shopify Online Store 2.0.
 
 ```text
-assign
-capture / endcapture
-if / elsif / else / endif
-case / when / endcase
-for / endfor
-unless / endunless
-include
-comment / endcomment
-paginate / endpaginate
-form / endform
-cycle
-layout
+Được dùng: assign · capture / endcapture · if / elsif / else / endif · case / when / endcase · for / endfor
+           unless / endunless · include · comment / endcomment · paginate / endpaginate · form / endform · cycle · layout
+Không dùng: {% liquid %} · {% echo %} · {% render %} · {% schema %}
 ```
 
-Không dùng:
-
-```text
-{% liquid %}
-{% echo %}
-{% render %}
-{% schema %}
-```
-
-Khi cần tạo key setting động, dùng `capture`:
+Key setting động ghép bằng `capture`:
 
 ```liquid
-{%- capture setting_key -%}slide_{{ index }}_title{%- endcapture -%}
-{%- assign title = settings[setting_key] -%}
+{%- capture title_key -%}slide_{{ index }}_title{%- endcapture -%}
+{%- if settings[title_key] != blank -%}…{%- endif -%}
 ```
 
-Không dùng `echo` để nối key. Không dùng `render` thay cho `include`. Không đặt `schema` trong snippet.
-
----
+Các bẫy Liquid riêng của Haravan (comment vẫn bị phân tích, `replace` chạy regex, `search.terms` đã mã hoá,
+`product` toàn cục…): `lessons-learned.md` mục 3.
 
 ## 3. Settings
 
-Settings nằm trong:
-
-```text
-Theme/config/settings.html
-Theme/config/settings_schema.json
-Theme/config/settings_data.json
-```
-
-Khi thêm setting:
-
-1. Giữ naming convention.
-2. Kiểm tra default.
-3. Kiểm tra setting rỗng.
-4. Không đổi ID setting hiện có nếu sẽ làm mất dữ liệu merchant.
-5. Migration tên setting cần backward compatibility khi có thể.
-
-Naming mới:
-
-```text
-feature_context_property
-```
-
-Ví dụ:
-
-```text
-hero_slide_01_enabled
-hero_slide_01_media_type
-hero_slide_01_image_desktop
-hero_slide_01_image_mobile
-hero_slide_01_video_url
-hero_slide_01_heading
-hero_slide_01_description
-hero_slide_01_button_label
-hero_slide_01_button_url
-```
-
-Không tạo thêm tên kiểu không thống nhất:
-
-```text
-btnlink
-btnurl
-d_image
-m_image
-```
-
----
-
-
-## 3.1. FOX Prefix
-
-Các identifier riêng của theme dùng prefix `fox`.
-
-```text
-fox_* cho setting hoặc key
-data-fox-* cho data attribute
-fox-* cho class/ID riêng của FOX
-tên tính năng không prefix cho file riêng của theme
-FOX* cho function public
-```
-
-Không tạo key hoặc selector mới dùng `tyt`/`TYT`.
+- Nguồn: `config/settings_schema.json` + `config/settings_data.json`. Toàn bộ quy ước (cấu trúc group, header, type, id,
+  label, `setting-id`, công cụ kiểm tra) ở **`settings-v2-guide.md`**.
+- Không đổi id setting đang có trên store khi chưa có kế hoạch chuyển dữ liệu (mất giá trị merchant đã nhập).
+- Key settings **không** prefix `fox_` (`settings-v2-guide.md` mục 3.2).
 
 ## 4. Templates
 
-Haravan alternate template trong source có naming như:
+Alternate template theo dạng `<loại>.<view>.liquid`; tên sau dấu chấm là giá trị `view` trong URL
+(`product.quick-view.liquid` phục vụ `?view=quick-view`). View riêng của theme dùng tên tính năng không prefix.
 
-```text
-collection.data.liquid
-collection.home-collection-tab.liquid
-collection.product-tab.liquid
-product.quick-view.liquid
-product.lookbook-card.liquid
-search.article-json.liquid
-customers[login].liquid
-```
+Base hiện có:
 
-Không đổi naming template theo giả định Shopify nếu chưa kiểm tra Haravan routing.
+| Loại | Dùng cho |
+|---|---|
+| `*.data.liquid` (`cart`, `collection`, `search`), `search.datacombo` | trả mảnh HTML / dữ liệu cho JS |
+| `collection.product-tab`, `collection.search-rail` | tab sản phẩm trang chủ, rail sản phẩm trong bảng tìm kiếm |
+| `product.quick-view`, `product.product-loop-data`, `product.featured-product` | quick view, mảnh thẻ sản phẩm (lookbook, story, menu…), sản phẩm nổi bật |
+| `index.header-mega`, `index.menu-mobile` | mega menu / menu mobile tải trễ |
+| `search.smart-product`, `search.smart-article` | trang kết quả tìm kiếm |
+| `page.<view>` (`about-us`, `contact`, `faq`, `stores`, `size-guide`, `wishlist`, `fabric-lab`…) | trang template riêng; merchant gán template cho trang trên admin |
 
-Khi tạo alternate template, bám pattern repository hiện tại.
-Tên sau dấu chấm là giá trị `view` trong URL, ví dụ
-`product.quick-view.liquid` phục vụ `?view=quick-view`. View riêng của theme
-dùng tên tính năng không prefix.
-
----
+Không đổi naming template theo giả định Shopify khi chưa kiểm tra routing Haravan. Trang gán template không tồn tại sẽ
+rơi về `page.liquid`.
 
 ## 5. Snippets
 
-Snippet là đơn vị composition chính.
+Snippet là đơn vị composition chính: mục đích rõ, input nhỏ, không mutate global, không đăng ký JS component, không gọi
+API, không lặp markup lớn. Prefix theo `architecture.md` mục 3 (`component-*` dùng chung, tên tính năng cho riêng theme).
 
-Snippet nên:
+## 6. Nạp script
 
-- Có mục đích rõ.
-- Nhận input nhỏ.
-- Không mutate global.
-- Không đăng ký JavaScript component.
-- Không chứa API request.
-- Không duplicate markup lớn.
-
-Ví dụ phân nhóm bằng prefix:
+Điểm nạp hiện tại:
 
 ```text
-core-responsive-image.liquid
-component-slider-controls.liquid
-product-card.liquid
-home-slider.liquid
-icon-arrow-right.liquid
+layout/theme.liquid
+snippets/footer-scripts.liquid
+snippets/plugins-js.liquid          (thư viện; vùng đã bọc comment phải rà trước khi gỡ — performance.md mục 5)
+snippets/shop-optimize.liquid
+snippets/shop-config.liquid         (scriptcallafter: script nạp sau khi trang tải xong, vd 3 file giỏ hàng)
+snippets/head_styles.liquid / link-css-preload.liquid  (CSS, luôn ghi rõ blocking: true/false)
 ```
 
----
+Trước khi thêm script: xác định dependency, có cần mọi trang không, `defer`, thứ tự, có nạp trùng không. Không dùng
+`async` cho script phụ thuộc thứ tự.
 
-## 6. Script Loading
+## 7. Global object
 
-Kiểm tra các điểm load hiện tại:
-
-```text
-Theme/layout/theme.liquid
-Theme/snippets/footer-scripts.liquid
-Theme/snippets/plugins-js.liquid
-Theme/snippets/shop-optimize.liquid
-Theme/assets/header-script.js.liquid
-```
-
-Không thêm script mới trước khi xác định:
-
-- Dependency.
-- Có cần mọi page không.
-- Có cần `defer` không.
-- Có phụ thuộc thứ tự không.
-- Có bị load trùng không.
-
-Không kết hợp `async` với script phụ thuộc thứ tự.
-
----
-
-## 7. Haravan Global Objects
-
-Global object có thể tồn tại:
-
-```text
-Haravan
-window.main
-```
-
-Không mở rộng global tùy ý.
-
-Nếu cần config mới, gom vào namespace rõ ràng thay vì nhiều global rời rạc.
-
-Không overwrite property hiện có nếu không thuộc phạm vi task.
-
----
+`Haravan`, `window.main` có thể tồn tại. Không mở rộng global tuỳ ý; config mới gom vào `window.FOX`. Không ghi đè
+property sẵn có ngoài phạm vi task.
 
 ## 8. Commerce API
 
-Mọi request cart/product/search cần bám endpoint và response thực tế đang dùng trong source.
+Mọi request giỏ / sản phẩm / tìm kiếm bám endpoint và response thật đang dùng; không đoán endpoint Haravan.
 
-Trước khi refactor API:
+| Việc | Nơi |
+|---|---|
+| Giỏ hàng | `cart.js` (`FOX.cart`, lõi duy nhất gọi API giỏ), `cart-add.js`, `cart-root.js` — `lessons-learned.md` mục 4 |
+| Fetch dùng chung | `http.js` |
+| Mảnh thẻ sản phẩm theo handle | `FOX.loadProductFragment(handle, view)` → `product.product-loop-data` |
+| Tìm kiếm | `search-panel.js`, `search-page.js` → `search.data`, `search.smart-*` |
 
-1. Tìm implementation hiện tại.
-2. Tìm caller.
-3. Xác định response shape.
-4. Xác định error behavior.
-5. Giữ compatibility.
+Trước khi refactor API: tìm implementation và caller, xác định response shape và cách báo lỗi, giữ tương thích.
 
-Các file hiện tại cần audit:
+## 9. Ảnh
 
-```text
-Theme/assets/cart-api.js
-Theme/assets/add-to-cart.js
-Theme/assets/cart-drawer.js
-Theme/assets/search-drawer.js
-Theme/assets/scroll-viewport.js
-Theme/assets/script-global.js.liquid
-```
+| Nguồn ảnh | Cách render |
+|---|---|
+| Setting (`image_picker`) | `{% include 'render-img' with src: '<id setting>' … %}` — hợp đồng trong `image-guide.md` mục 6 |
+| Object Haravan (sản phẩm, bài viết, collection) | `img_url` với cỡ phù hợp, `srcset` theo `performance.md` mục 3 |
+| Ảnh tĩnh của theme | `'tên-file' \| asset_url` |
 
-Không đoán endpoint hoặc response Haravan.
-
----
-
-## 9. Images
-
-Helper ảnh Liquid dùng chung:
-
-```text
-Theme/snippets/render-img.liquid
-```
-
-Khi tạo hoặc sửa markup ảnh, dùng `{% include 'render-img' %}` thay vì
-viết trực tiếp `<img>` trong caller. Truyền tên file asset gốc; helper tự
-áp `asset_url`. Chỉ include khi `src != blank`. Với URL ảnh từ object
-Haravan, kiểm tra contract của helper trước khi truyền vì helper hiện áp
-`asset_url` lên `src`. Xem `docs/image-guide.md` cho alt, kích thước
-và lazy loading.
-
-Image rule:
-
-- Có width/height khi có thể.
-- Alt text có nghĩa.
-- Hero đầu eager.
-- Ảnh sau lazy.
-- Mobile source khi thiết kế cần.
-- Không dùng background image cho content image nếu làm mất semantics/SEO.
-
----
+Width / height đúng tỷ lệ, alt có nghĩa, hero đầu `eager` + `fetchpriority="high"`, ảnh sau `lazy`, source mobile khi
+crop khác. Không dùng ảnh nền CSS cho ảnh nội dung nếu làm mất ngữ nghĩa / SEO.
 
 ## 10. Locales
 
-Text UI tái sử dụng nên dùng locale khi phù hợp.
+Text UI lặp lại giữa nhiều component / theme (Đóng, Tạm dừng, Phát, Thêm vào giỏ…) nên đưa vào locale. Thêm key: cập
+nhật locale mặc định, namespace rõ ràng, không xoá key cũ còn caller.
 
-Không hard-code text lặp lại như:
+## 11. Haravan CLI
 
-```text
-Đóng
-Tạm dừng
-Phát
-Thêm vào giỏ
-```
-
-nếu component được dùng nhiều theme/ngôn ngữ.
-
-Khi thêm key:
-
-- Cập nhật locale mặc định.
-- Dùng key namespace rõ ràng.
-- Không xóa key cũ nếu còn caller.
-
----
-
-## 11. Haravan CLI Local File
-
-File:
-
-```text
-Theme/.haravan-cli_local.json
-```
-
-có thể chứa cấu hình môi trường local.
-
-Không commit secret.
-
-Không chỉnh file này nếu task không yêu cầu.
+`<theme>/.haravan-cli_local.json` chứa cấu hình môi trường local: không commit (đã có trong `.gitignore`), không chỉnh
+nếu task không yêu cầu.
