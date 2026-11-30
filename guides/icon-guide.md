@@ -5,7 +5,7 @@ và người phát triển. Tài liệu này là nguồn chuẩn; skill/agent ch
 
 ## 1. Nguyên tắc
 
-- Icon theme dùng **SVG sprite** trong `FOX Fashion/snippets/svg-cache.liquid`
+- Icon theme dùng **SVG sprite** trong `base-theme/snippets/svg-cache.liquid`
   (`<defs><symbol id="ic-…">`) và gọi lại bằng `<use xlink:href="#ic-…">`.
 - **Không tự vẽ SVG, không bịa slug.** Icon mới lấy từ thư viện **lib-icons**
   (MCP `lib-icons`, xem mục 3).
@@ -19,7 +19,7 @@ và người phát triển. Tài liệu này là nguồn chuẩn; skill/agent ch
 ## 2. Tìm icon có sẵn
 
 ```bash
-grep -o 'id="ic-[^"]*"' "FOX Fashion/snippets/svg-cache.liquid"
+grep -o 'id="ic-[^"]*"' "base-theme/snippets/svg-cache.liquid"
 ```
 
 Một icon "có sẵn" chỉ dùng lại được khi đúng ý nghĩa **và** đúng phong cách

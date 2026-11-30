@@ -122,9 +122,9 @@ Swiper chỉ được khởi tạo bên trong slider component.
 Implementation hiện tại của FOX Fashion:
 
 ```text
-FOX Fashion/assets/cpn-slider.js
-FOX Fashion/assets/cpn-slider.css
-FOX Fashion/assets/cpn-slider-media.js
+base-theme/assets/cpn-slider.js
+base-theme/assets/cpn-slider.css
+base-theme/assets/cpn-slider-media.js
 ```
 
 Thứ tự load:
@@ -398,10 +398,10 @@ single/multiple item do markup caller quản lý.
 Dependencies:
 
 ```text
-FOX Fashion/assets/cpn-overlay.js
-FOX Fashion/assets/cpn-overlay.css
-FOX Fashion/assets/cpn-modal.js
-FOX Fashion/assets/cpn-modal.css
+base-theme/assets/cpn-overlay.js
+base-theme/assets/cpn-overlay.css
+base-theme/assets/cpn-modal.js
+base-theme/assets/cpn-modal.css
 ```
 
 ---
@@ -566,8 +566,8 @@ docs/fox-scroll-viewport.md
 Implementation:
 
 ```text
-FOX Fashion/assets/scroll-viewport.js
-FOX Fashion/assets/scroll-style.css
+base-theme/assets/scroll-viewport.js
+base-theme/assets/scroll-style.css
 ```
 
 Caller production:
@@ -601,7 +601,7 @@ Control dùng `data-fox-media-progress-bar` để nhận progress thực từ MP
 YouTube. Stylesheet dùng chung:
 
 ```text
-FOX Fashion/assets/media-progress.css
+base-theme/assets/media-progress.css
 ```
 
 MP4 ưu tiên `currentTime / duration`; YouTube ưu tiên
@@ -664,13 +664,13 @@ và cuộn ngang native trên mobile/tablet.
 Implementation:
 
 ```text
-FOX Fashion/snippets/home-images-overlay.liquid
-FOX Fashion/assets/home-images-overlay.css
+base-theme/snippets/home-images-overlay.liquid
+base-theme/assets/home-images-overlay.css
 ```
 
-Configuration dùng các key `fox_iwto_*` trong `settings.html`. Label tiêu đề chính
+Configuration dùng các key `iwto_*` trong `settings_schema.json`. Label tiêu đề chính
 của section dùng `Tiêu đề`, không dùng `Tiêu đề khu vực` hoặc `Tiêu đề section`.
-Mỗi item sở hữu file upload `fox_iwto_N_image.jpg`, alt, tiêu đề, mô tả, CTA và
+Mỗi item sở hữu ảnh `iwto_N_image` (`image_picker`), alt, tiêu đề, mô tả, CTA và
 URL riêng.
 
 Section không có state, event hoặc public API JavaScript. Mobile/tablet dùng
@@ -718,9 +718,9 @@ chỉ tăng cường chuyển động trên thiết bị có chuột chính xác
 Implementation:
 
 ```text
-FOX Fashion/snippets/home-scroll-media-text.liquid
-FOX Fashion/assets/scroll-media-text.css
-FOX Fashion/assets/fox_scroll_media_text_image.jpg
+base-theme/snippets/home-scroll-media-text.liquid
+base-theme/assets/scroll-media-text.css
+base-theme/assets/fox_scroll_media_text_image.jpg
 ```
 
 Settings contract:
@@ -869,9 +869,9 @@ hai lần.
 Dependencies:
 
 ```text
-FOX Fashion/snippets/home-image-compare.liquid
-FOX Fashion/assets/image-compare.css
-FOX Fashion/assets/image-compare.js
+base-theme/snippets/home-image-compare.liquid
+base-theme/assets/image-compare.css
+base-theme/assets/image-compare.js
 ```
 
 ---
@@ -964,12 +964,12 @@ focus-visible riêng. Màu section và CTA lấy từ token global `--color-bg-t
 Dependencies:
 
 ```text
-FOX Fashion/snippets/home-latest-stories.liquid
-FOX Fashion/snippets/article-card-overlay.liquid
-FOX Fashion/assets/latest-stories.css
-FOX Fashion/assets/link-effect.css
-FOX Fashion/assets/cpn-slider.js
-FOX Fashion/assets/cpn-slider.css
+base-theme/snippets/home-latest-stories.liquid
+base-theme/snippets/article-card-overlay.liquid
+base-theme/assets/latest-stories.css
+base-theme/assets/link-effect.css
+base-theme/assets/cpn-slider.js
+base-theme/assets/cpn-slider.css
 ```
 
 ---
@@ -1027,7 +1027,7 @@ underline rơi vào fragment bị ẩn và phá behavior của theme tham chiế
 Dependency:
 
 ```text
-FOX Fashion/assets/link-effect.css
+base-theme/assets/link-effect.css
 ```
 
 ---
@@ -1077,11 +1077,11 @@ Phần chính sách hiện chỉ là contract tài liệu; snippet và CSS riên
 theme. Các dependency dự kiến khi triển khai:
 
 ```text
-FOX Fashion/snippets/home-policies.liquid
-FOX Fashion/assets/home-policies.css
-FOX Fashion/assets/cpn-slider.js
-FOX Fashion/assets/cpn-slider.css
-FOX Fashion/snippets/svg-cache.liquid
+base-theme/snippets/home-policies.liquid
+base-theme/assets/home-policies.css
+base-theme/assets/cpn-slider.js
+base-theme/assets/cpn-slider.css
+base-theme/snippets/svg-cache.liquid
 ```
 
 ---
@@ -1165,17 +1165,17 @@ Quick view state is `idle|loading|ready|error`. Events are `quickview:opened` an
 Dependencies:
 
 ```text
-FOX Fashion/snippets/product-main.liquid
-FOX Fashion/snippets/product-gallery.liquid
-FOX Fashion/snippets/product-form.liquid
-FOX Fashion/snippets/product-swatch.liquid       (variant picker; card swatches: product-loop-swatch.liquid)
-FOX Fashion/snippets/quick-view-modal.liquid
-FOX Fashion/templates/product.quick-view.liquid
-FOX Fashion/assets/product.js
-FOX Fashion/assets/product.css
-FOX Fashion/assets/quick-view.js
-FOX Fashion/assets/quick-view.css
-FOX Fashion/assets/cpn-modal.js
+base-theme/snippets/product-main.liquid
+base-theme/snippets/product-gallery.liquid
+base-theme/snippets/product-form.liquid
+base-theme/snippets/product-swatch.liquid       (variant picker; card swatches: product-loop-swatch.liquid)
+base-theme/snippets/quick-view-modal.liquid
+base-theme/templates/product.quick-view.liquid
+base-theme/assets/product.js
+base-theme/assets/product.css
+base-theme/assets/quick-view.js
+base-theme/assets/quick-view.css
+base-theme/assets/cpn-modal.js
 ```
 
 ---
@@ -1237,11 +1237,11 @@ animation accordion tôn trọng `prefers-reduced-motion`.
 Dependencies:
 
 ```text
-FOX Fashion/snippets/footer.liquid
-FOX Fashion/assets/footer.css
-FOX Fashion/assets/footer.js
-FOX Fashion/assets/link-effect.css
-FOX Fashion/snippets/svg-cache.liquid
+base-theme/snippets/footer.liquid
+base-theme/assets/footer.css
+base-theme/assets/footer.js
+base-theme/assets/link-effect.css
+base-theme/snippets/svg-cache.liquid
 ```
 
 ---
@@ -1323,14 +1323,14 @@ không mở rộng hay sửa custom element gốc.
 Dependencies:
 
 ```text
-FOX Fashion/snippets/home-product-tabs.liquid
-FOX Fashion/templates/collection.product-tab.liquid
-FOX Fashion/assets/product-tabs.css
-FOX Fashion/assets/product-tabs.js
-FOX Fashion/assets/tabs.js
-FOX Fashion/snippets/product-loop.liquid
-FOX Fashion/snippets/product-loop-no.liquid
-FOX Fashion/snippets/svg-cache.liquid
+base-theme/snippets/home-product-tabs.liquid
+base-theme/templates/collection.product-tab.liquid
+base-theme/assets/product-tabs.css
+base-theme/assets/product-tabs.js
+base-theme/assets/tabs.js
+base-theme/snippets/product-loop.liquid
+base-theme/snippets/product-loop-no.liquid
+base-theme/snippets/svg-cache.liquid
 ```
 ---
 
@@ -1364,12 +1364,12 @@ are hydrated from the existing `product-loop-data` fragment and receive the
 Dependencies:
 
 ```text
-FOX Fashion/snippets/home-product-story.liquid
-FOX Fashion/snippets/product-story-item.liquid
-FOX Fashion/assets/product-story.css
-FOX Fashion/assets/product-story.js
-FOX Fashion/assets/cpn-modal.js
-FOX Fashion/assets/cpn-slider.js
+base-theme/snippets/home-product-story.liquid
+base-theme/snippets/product-story-item.liquid
+base-theme/assets/product-story.css
+base-theme/assets/product-story.js
+base-theme/assets/cpn-modal.js
+base-theme/assets/cpn-slider.js
 ```
 
 ---
@@ -1461,18 +1461,18 @@ them by 100 only when formatting their labels with `money`.
 Files:
 
 ```text
-FOX Fashion/config/settings.html
-FOX Fashion/config/settings_data.json
-FOX Fashion/templates/collection.liquid
-FOX Fashion/snippets/collection-filter.liquid
-FOX Fashion/snippets/collection-policy.liquid
-FOX Fashion/snippets/collection-results.liquid
-FOX Fashion/snippets/pagination.liquid
-FOX Fashion/templates/collection.data.liquid
-FOX Fashion/templates/search.data.liquid
-FOX Fashion/assets/collection.js
-FOX Fashion/assets/collection.css
-FOX Fashion/assets/style-global.scss.liquid
+base-theme/config/settings_schema.json
+base-theme/config/settings_data.json
+base-theme/templates/collection.liquid
+base-theme/snippets/collection-filter.liquid
+base-theme/snippets/collection-policy.liquid
+base-theme/snippets/collection-results.liquid
+base-theme/snippets/pagination.liquid
+base-theme/templates/collection.data.liquid
+base-theme/templates/search.data.liquid
+base-theme/assets/collection.js
+base-theme/assets/collection.css
+base-theme/assets/style-global.scss.liquid
 ```
 
 ---
@@ -1578,14 +1578,14 @@ Settings: `size_guide_show`, `size_guide_title`, `size_guide_subtitle`,
 Dependencies:
 
 ```text
-FOX Fashion/snippets/size-guide-modal.liquid
-FOX Fashion/templates/page.size-guide-data.liquid
-FOX Fashion/assets/size-guide.js
-FOX Fashion/assets/size-guide.css
-FOX Fashion/snippets/product-swatch.liquid
-FOX Fashion/snippets/product-info-tabs.liquid
-FOX Fashion/assets/cpn-modal.js
-FOX Fashion/assets/tabs.js
-FOX Fashion/assets/quick-view.css
-FOX Fashion/snippets/svg-cache.liquid   (ic-fox-support-size, ic-fox-size-guide-table, ic-fox-size-guide-finder)
+base-theme/snippets/size-guide-modal.liquid
+base-theme/templates/page.size-guide-data.liquid
+base-theme/assets/size-guide.js
+base-theme/assets/size-guide.css
+base-theme/snippets/product-swatch.liquid
+base-theme/snippets/product-info-tabs.liquid
+base-theme/assets/cpn-modal.js
+base-theme/assets/tabs.js
+base-theme/assets/quick-view.css
+base-theme/snippets/svg-cache.liquid   (ic-fox-support-size, ic-fox-size-guide-table, ic-fox-size-guide-finder)
 ```

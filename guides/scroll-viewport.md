@@ -9,8 +9,8 @@ Haravan. Liquid vẫn render toàn bộ nội dung; JavaScript chỉ tăng cư�
 Assets:
 
 ```text
-FOX Fashion/assets/scroll-viewport.js
-FOX Fashion/assets/scroll-style.css
+base-theme/assets/scroll-viewport.js
+base-theme/assets/scroll-style.css
 ```
 
 Hai asset được load toàn theme. Khi trang không có
@@ -374,7 +374,7 @@ Listener, observer, animation và timer được cleanup khi section bị remove
 FOX Home Media Banner dùng preset `shrink` đảo chiều:
 
 ```text
-FOX Fashion/snippets/home-media-banner.liquid
+base-theme/snippets/home-media-banner.liquid
 ```
 
 Section bắt đầu full viewport, sau đó clip ngang về đúng mép `.container` và tăng
@@ -398,7 +398,7 @@ assets/fox_hmb_m_image.png (576x864)
 Caller production:
 
 ```text
-FOX Fashion/snippets/home-scroll-media-text.liquid
+base-theme/snippets/home-scroll-media-text.liquid
 ```
 
 Caller dùng preset `media-text-reveal` với `data-fox-scroll-breakpoint="767"` và chiều

@@ -1,0 +1,114 @@
+# Lessons Learned — lỗi đã gặp, đừng lặp lại
+
+Rút từ FOX Fashion và FOX ActiveWear. Đọc trước khi code một trang / section mới; **ghi thêm bài học mới vào đây** ngay
+trong lượt phát hiện (giai đoạn bàn giao của playbook bắt buộc rà file này).
+
+Bài học riêng về settings v2 (cấu trúc group, header, `setting-id`, ảnh) nằm ở `settings-v2-guide.md` mục 10; bài học
+hiệu năng ở `performance.md`.
+
+---
+
+## 1. Dữ liệu
+
+- **Không dựng dữ liệu mẫu trong Liquid.** Không viết cứng link video / ảnh mẫu (nhất là từ shop / CDN khác), handle
+  sản phẩm / collection / bài viết mẫu, nội dung giả (tên, giá, đánh giá). Thiếu dữ liệu thì **ẩn phần tử** (`!= blank`).
+  `default` trong schema không trỏ tới link bên ngoài; chữ mặc định (tiêu đề, nhãn nút) thì được.
+- **Ô nhập sản phẩm là "Đường dẫn sản phẩm"** (dễ copy từ trình duyệt); Liquid tự cắt handle, nhập handle trần vẫn chạy:
+  ```liquid
+  {%- assign product_handle = settings[product_key] | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
+  ```
+  Đổi nhãn ô cũ ("Handle sản phẩm") thì giữ nguyên key để không mất dữ liệu shop.
+- **Dữ liệu hiển thị cho khách** (đơn gần đây, số người mua, thời gian) phải từ dữ liệu thật; không sinh ngẫu nhiên.
+- **Dữ liệu tải từ asset của theme / shop khác** (`//theme.hstatic.net/<shop khác>/…`): file bị xoá là trang hỏng (từng
+  làm trống ô Quận / Phường ở trang Địa chỉ). Dữ liệu tĩnh đặt trong `assets/` của theme; tải lỗi thì ẩn phần phụ thuộc,
+  không chặn người dùng.
+- **Danh sách chữ gọi theo chỉ số** (`'A;B;C' | split: ';'` rồi `{{ list[13] }}`): thêm / bớt một câu lệch mọi chỉ số.
+  Viết thẳng chữ tại chỗ dùng (chữ merchant cần đổi thì đưa vào settings).
+
+## 2. Settings trong Liquid
+
+- **Checkbox đọc trực tiếp**, không so với `false` / `true`:
+  ```liquid
+  {%- if settings.about_hero_show -%}            ✅
+  {%- if settings.about_hero_show != false -%}   ❌
+  {%- unless settings.about_hero_show -%}        ✅ (phủ định)
+  ```
+  Muốn mặc định bật thì `"default": true` trong schema; không dùng `!= false` để giả mặc định bật.
+- **Select phải so sánh giá trị** (`== 'group'`): chuỗi bất kỳ (kể cả `"full"`) là "đúng" trong `{% if %}`. Đổi checkbox
+  sang select thì vẫn nhận giá trị `true` cũ để không đổi hành vi shop đang dùng.
+- **Setting mới chỉ có giá trị** sau khi đồng bộ `settings_data.json` **hoặc** merchant bấm Lưu một lần. Tính năng "không
+  thấy trên store" thì kiểm tra điều này trước khi nghi code.
+
+## 3. Liquid trên Haravan
+
+- **Thẻ Liquid trong `{% comment %}` vẫn bị phân tích**: viết `{% paginate … %}` trong comment làm cả file lỗi
+  (`ThemeSyntaxError`). Comment chỉ ghi chữ thường.
+- **`search.terms` đã mã hoá HTML** (`á` → `&#225;`): in thẳng, không `| escape` / `| url_encode` thêm. Cần chuỗi đã giải mã
+  thì đọc từ `data-*` phía trình duyệt.
+- **Phân trang hiện chữ `&hellip;`**: với phần không phải link trong `paginate.parts`, `part.title` là thực thể HTML;
+  `| escape` in nguyên văn. Phân biệt trang hiện tại (`part.title == paginate.current_page`), còn lại in ký tự `…`.
+- `replace`, `replace_first`, `remove_first` chạy theo **regex** (DotLiquid): với nội dung tuỳ ý dễ khớp sai, hỏng markup.
+  Dùng `split` + ghép lại.
+- Trên trang sản phẩm, `product` là biến toàn cục: `assign product = item` không thay được; vòng lặp phải là
+  `for product in items`.
+- Nhánh CSS / logic theo template so khớp **chính xác** tên template (trang gán template không tồn tại sẽ rơi về
+  `page.liquid`).
+
+## 4. Giỏ hàng
+
+- **3 file JS, mỗi file một vai trò** (nạp sau khi trang tải xong qua `scriptcallafter` trong `shop-config.liquid`):
+
+  | File | Vai trò |
+  |---|---|
+  | `cart.js` | Lõi `FOX.cart`: gọi API, thêm / sửa / xoá / ghi chú, render từ `/cart?view=data`, event `cart:changed`; lớp tương thích `FOX.cartAction`. Không thao tác DOM component |
+  | `cart-add.js` | `<add-to-cart>`: nút thêm giỏ / mua ngay |
+  | `cart-root.js` | `<cart-root>` (danh sách, số lượng, đổi phân loại) + `<mini-cart>` |
+
+  Logic giỏ hàng mới đặt vào đúng 1 trong 3 file; không tạo file giỏ hàng mới.
+- **Thuộc tính giỏ hàng**: muốn xoá thì gửi rỗng (`attributes[Key]=`); không ghi chuỗi "mặc định" (vd "Giao khi có hàng")
+  vào đơn.
+
+## 5. CSS và layout
+
+- **Custom element mặc định `display: inline`**: thẻ tự đặt mang nền / viền / padding / bo góc chỉ được vẽ thành mảnh rời
+  theo dòng chữ. Mọi custom element làm khung phải khai báo `display`. Rà: `node scripts/audit-custom-element-display.mjs`.
+- **Grid chứa slider làm tràn trang (≈33 triệu px)**: cột `auto` co theo Swiper. Grid / cột chứa slider dùng
+  `grid-template-columns: minmax(0, 1fr)` và `min-width: 0`.
+- **`!important` trên bộ chọn toàn cục** (`*`, `html`…) đè mọi component (từng làm mất toàn bộ `box-shadow`). Chỉ dùng khi
+  bắt buộc, ghi lý do tại chỗ.
+- **Icon `<use>` lệch góc trái trên**: symbol trong `svg-cache.liquid` có sẵn width / height; `<svg>` ngoài **phải có đúng
+  `viewBox` của symbol** (`<svg class="icon-svg" viewBox="0 0 14 14"><use xlink:href="#ic-times"></use></svg>`). Đo
+  `getBoundingClientRect()` của `<use>`, không đo `<svg>`.
+- **Ô nhập văn bản ≥ 16px trên thiết bị cảm ứng** (tránh iOS tự zoom); autofill giữ nền theme. Rà:
+  `node scripts/audit-form-controls.mjs`.
+- **Nút trong khối mới dùng hệ nút của theme** (`btn btn-primary|btn-secondary` + `button-effect`), không tự đặt màu.
+- **Tên shop dài khi chưa có logo** đẩy lệch header: logo chữ có `max-width`, một dòng, `…`, thu nhỏ trên mobile.
+
+## 6. Hành vi và tương tác
+
+- **Phần tử bám theo chuột**: di chuyển bằng `transform`, ghi một lần mỗi khung hình (`requestAnimationFrame`),
+  `pointer-events: none` khi đang bám.
+- **Popup / thông báo nổi**: ghi mốc `localStorage` khi **hiện** (không đợi đóng), hoãn khi có `dialog[open]`, không chồng
+  lên nhau, chỉ mở sau tương tác đầu tiên.
+- **Cookie do thư viện ngoài cũng ghi** (vd `googtrans`): không dùng làm nguồn lựa chọn của khách; lưu lựa chọn trong
+  cookie riêng (`fox_lang`).
+- **JS điền ảnh vào `<img>` có sẵn** (vd lookbook lấy ảnh sản phẩm): luôn render thẻ `<img>` dù setting rỗng; JS chỉ ghi vào
+  thẻ được đánh dấu, không ghi đè ảnh merchant upload (`settings-v2-guide.md` mục 5.1).
+
+## 7. Ảnh
+
+- **Ảnh trang trí qua `render-img`**: dùng `decorative: true`; `alt: ''` **không** cho alt rỗng (helper đổi rỗng thành tên
+  shop). Ảnh là nội dung duy nhất của link thì phải có alt thật.
+- Không dùng biến trung gian dùng chung (`media_class`, `media_sizes`…) giữa nhiều ảnh: giá trị ảnh trước dính sang ảnh
+  sau. Truyền trực tiếp vào `render-img` tại từng chỗ.
+- Ảnh nền CSS từ setting: chỉ gán biến khi có giá trị; CSS luôn có dự phòng `var(--bien, none)` (biến thiếu làm hỏng cả
+  khai báo `background`, mất cả gradient đi kèm).
+
+## 8. Quy trình
+
+- **Kiểm thử bằng bản dựng lại phải nạp đủ CSS nền** (`utilities.min.css`, `style-global`); thiếu thì kết quả khác store.
+- **File JS trên CDN Haravan có thể giữ bản cũ** sau khi đồng bộ: kiểm tra file thật trên store (`cache: "no-store"`)
+  trước khi kết luận code mới không chạy.
+- **Sửa file build trực tiếp mà quên nguồn** (từng sửa `critical.css` không sửa `src/critical-css/`): lần build sau mất
+  thay đổi. `build-critical-css` chế độ kiểm tra báo `drift` khi nguồn và file build lệch nhau.
+- **Không tuyên bố "đã kiểm tra trên store"** khi chưa đo; ghi rõ phần chưa kiểm tra.

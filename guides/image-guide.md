@@ -1,8 +1,13 @@
 # Image Creation Guide
 
-Tài liệu này chuẩn hóa việc chọn, tạo, xử lý và bàn giao hình ảnh cho theme.
-Mọi ảnh mặc định được thêm vào `Theme/assets/` phải vượt qua các kiểm tra trong
-guide này trước khi hoàn tất task.
+Tài liệu này chuẩn hoá việc chọn, tạo, xử lý và bàn giao hình ảnh cho theme. Có hai loại ảnh:
+
+| Loại | Nơi lưu | Cách vào storefront |
+|---|---|---|
+| **Ảnh setting** (banner, slide, ảnh section…) | bộ ảnh demo của theme: `themes/<tên>/design/images/` | merchant / người dựng demo upload qua editor (`image_picker`); Liquid đọc `settings.<id>` |
+| **Ảnh tĩnh của theme** (`no_image.jpg`, ảnh chia sẻ mặc định…) | `<theme>/assets/` | `'tên-file' \| asset_url` |
+
+Mọi ảnh, loại nào cũng vậy, phải vượt qua các kiểm tra trong guide này trước khi hoàn tất task.
 
 ## 1. Nguyên Tắc Bắt Buộc
 
@@ -42,19 +47,17 @@ Quy tắc áp dụng:
 
 ## 3. Định Dạng Và Nén
 
-- Không dùng hoặc upload `WebP` cho ảnh thuộc `settings.html`; Haravan settings
-  không hỗ trợ định dạng này.
-- Không dùng đuôi `.webp` cho input file, setting key hoặc fallback asset của
-  ảnh merchant có thể upload.
+- Không upload `WebP` qua ô ảnh settings (`image_picker`): bản settings cũ của Haravan không nhận WebP; với v2 chưa xác
+  minh, giữ nguyên quy tắc cho tới khi kiểm tra trên editor.
 - Dùng `JPEG` cho ảnh chụp; chất lượng tham khảo `76–85`.
 - Chỉ dùng `PNG` khi ảnh cần nền trong suốt, đồ họa phẳng hoặc text/logo cần giữ
   nét. Không xuất ảnh chụp lớn sang PNG nếu làm dung lượng tăng mạnh.
-- `WebP` chỉ được cân nhắc cho static asset không đi qua settings sau khi đã xác
-  nhận load point hỗ trợ; mặc định vẫn ưu tiên `JPEG` hoặc `PNG`.
+- `WebP` chỉ được cân nhắc cho ảnh tĩnh trong `assets/` sau khi đã xác nhận load point hỗ trợ; mặc định vẫn ưu tiên
+  `JPEG` hoặc `PNG`.
 - Đuôi file phải khớp dữ liệu thật của file. Không dùng dữ liệu JPEG nhưng đặt
   tên `.png`, hoặc ngược lại.
-- Tên file upload trong `settings.html`, key trong `settings_data.json`, fallback
-  asset và định dạng thật phải đồng bộ.
+- Tên file trong bộ ảnh demo đặt theo **id setting** sẽ nhận nó (`slide_1_d_image.jpg` cho `slide_1_d_image`) để người
+  upload biết ảnh nào vào ô nào.
 - Xóa metadata không cần thiết nếu công cụ tối ưu hỗ trợ.
 - Không giảm chất lượng đến mức xuất hiện banding, vỡ khối, viền răng cưa hoặc
   mất chi tiết sản phẩm.
@@ -88,22 +91,21 @@ Trước khi tạo ảnh, xác định tối thiểu:
 5. Chọn đúng định dạng và nén tới ngưỡng dung lượng.
 6. Kiểm tra trực quan Desktop/Mobile và vùng phủ nội dung.
 7. Kiểm tra kích thước pixel, dung lượng byte, định dạng thật và tên file.
-8. Chỉ sau khi vượt qua các bước trên mới thêm ảnh vào `Theme/assets/`.
+8. Chỉ sau khi vượt qua các bước trên mới đưa ảnh vào bộ ảnh demo (`themes/<tên>/design/images/`, ảnh setting) hoặc
+   `<theme>/assets/` (ảnh tĩnh).
 
 Nếu công cụ tạo ảnh trả về file lớn hơn giới hạn, bắt buộc resize và encode lại.
 Không đưa file gốc dung lượng lớn vào theme rồi để browser tự thu nhỏ.
 
 ## 6. Markup Và Hiệu Năng
 
-- Trong Liquid mới hoặc khi sửa markup ảnh, gọi `{% include 'render-img' %}` thay vì viết
-  trực tiếp thẻ `<img>` ở caller. Đọc `FOX Fashion/snippets/render-img.liquid`
-  trước khi truyền tham số; snippet này nhận `src`, `alt`, `w`, `h`,
-  `loading`, `decoding` và `type: 'tiny'` cho ảnh nhỏ.
-- Với ảnh theme asset, truyền tên file gốc vào `src`; `render-img` tự gọi
-  `asset_url`. Chỉ kiểm tra `src != blank` trước khi include, không lặp lại
-  bước đổi URL hoặc tự dựng thẻ `<img>` tại mỗi caller.
-- `render-img` hiện áp `asset_url` lên `src`, nên không truyền thẳng URL ảnh
-  từ object Haravan hoặc URL bên ngoài khi chưa xác nhận helper hỗ trợ nguồn đó.
+- Ảnh setting gọi `{% include 'render-img' %}` thay vì viết thẳng `<img>` ở caller. Đọc
+  `<theme>/snippets/render-img.liquid` trước khi truyền tham số; hợp đồng: `src` / `src_mobile` là **id setting**
+  (không đuôi file), `alt`, `w`, `h`, `w_mobile`, `h_mobile`, `class`, `loading`, `decoding`, `fetchpriority`,
+  `decorative`, `type: 'tiny'` cho ảnh nhỏ. Helper đọc `settings[src]`, rỗng thì không render, tự gắn `setting-id`.
+- Ảnh tĩnh của theme dùng `'tên-file' | asset_url`; không truyền tên file tĩnh vào `render-img`.
+- Ảnh từ object Haravan (sản phẩm, bài viết, collection) dùng `img_url` với cỡ phù hợp; không đi qua `render-img`.
+- Chi tiết và ngoại lệ (JS điền ảnh vào thẻ có sẵn, ảnh nền CSS): `settings-v2-guide.md` mục 5.1.
 - Với collection chip, chỉ truyền ảnh upload từ setting. Nếu chưa upload, chỉ
   hiển thị tên bộ sưu tập; không dùng `collection.image.src` làm ảnh dự phòng.
 - Truyền alt rõ ràng. Khi ảnh nằm trong link đã có nhãn chữ, giữ accessible name

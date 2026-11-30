@@ -418,7 +418,7 @@ Không dùng class styling làm API behavior nếu có thể tránh.
 
 ### Đơn vị kích thước
 
-`FOX Fashion/assets/style-global.scss.liquid` đặt `html { font-size: 62.5%; }`.
+`src/critical-css/style-global.scss.liquid` (nguồn của `critical.css`) đặt `html { font-size: 62.5%; }`.
 Với root mặc định của browser là 16px, `1rem` trong theme bằng 10px
 (`1.6rem = 16px`, `2.4rem = 24px`). Không sao chép giá trị `rem` từ
 design system giả định `1rem = 16px` mà không quy đổi.

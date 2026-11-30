@@ -284,7 +284,7 @@ Sau khi viết hoặc sửa một section, **luôn** chạy `settings-annotate-t
 
 ### 7.3. Viết lại / đổi tên một group
 
-1. Tạo `migration/groups/<slug>.json` chứa `{ "name": "...", "settings": [...] }`.
+1. Tạo `themes/<tên>/groups/<slug>.json` (theme mới) hoặc `reports/base-theme/groups/<slug>.json` (base) chứa `{ "name": "...", "settings": [...] }`.
 2. `node scripts/settings-replace-group.mjs --group=<slug>` (xem trước: id thêm/bớt, lỗi schema).
 3. Thêm `--write`, sau đó `settings-validate --prune --write` để dọn data.
 
@@ -292,7 +292,8 @@ Slug = tên group bỏ số, bỏ dấu, nối `-`: `6.12. Trang chủ - Nội d
 
 ### 7.4. Tách group lớn thành nhiều group theo section
 
-`node scripts/settings-split-group.mjs --group=<slug>` (xem trước) → thêm `--write`. Script chỉ ghi khi mọi section khớp.
+Theme mới dựng thẳng theo mục 2.2: mỗi section một group `N.x` ngay từ đầu. Muốn tách một group đã lớn thì tạo các group
+con bằng `settings-replace-group` (mỗi group một file định nghĩa) rồi chạy `settings-validate --write`.
 
 ### 7.5. Gắn setting-id hàng loạt sau khi viết section mới
 
@@ -310,15 +311,17 @@ Slug = tên group bỏ số, bỏ dấu, nối `-`: `6.12. Trang chủ - Nội d
 | `node scripts/settings-validate.mjs` | Kiểm tra schema (id trùng, type lạ, thiếu label, select thiếu option), header, data, Liquid. Exit ≠ 0 nếu có lỗi |
 | `… settings-validate.mjs --write` | Chuẩn hoá header, bổ sung key thiếu trong data, format JSON |
 | `… settings-validate.mjs --prune --write` | Như trên + xoá key data không còn dùng |
-| `node scripts/settings-audit-liquid.mjs` | Báo cáo chi tiết → `migration/audit-liquid.json`: key Liquid gọi mà schema thiếu, ảnh còn gọi kiểu cũ, key mồ côi |
+| `node scripts/settings-audit-liquid.mjs` | Báo cáo chi tiết → `<reports>/audit-liquid.json`: key Liquid gọi mà schema thiếu, ảnh còn gọi kiểu cũ, key mồ côi |
 | `node scripts/settings-annotate-text.mjs [--write]` | Gắn `setting-id` cho chữ text/textarea (trực tiếp + qua biến alias) |
-| `node scripts/settings-split-group.mjs --group=<slug> [--write]` | Tách group theo section |
-| `node scripts/settings-replace-group.mjs --group=<slug> [--write]` | Viết lại một group từ `migration/groups/<slug>.json` |
-| `node scripts/settings-header-levels.mjs [--write]` | **Chỉ dùng khi chuyển từ `settings.html`:** khôi phục cấp cha/con của header từ `migration/settings.html` |
+| `node scripts/settings-replace-group.mjs --group=<slug> [--write]` | Viết lại một group từ `<groups>/<slug>.json` |
+
+Mọi lệnh nhận `--theme=<thư mục theme>`, mặc định `base-theme`. Theme mới: `--theme=themes/<tên>/theme`; khi đó
+`<reports>` = `themes/<tên>/reports/`, `<groups>` = `themes/<tên>/groups/`. Với base: `reports/base-theme/` (không commit).
 
 Lib dùng chung (hàm thuần, có test): `scripts/lib/settings-v2.mjs`, `liquid-settings-refs.mjs`, `text-setting-annotations.mjs`, `theme-io.mjs`.
 
-`scripts/settings-migrate.mjs` chỉ dùng **một lần** để chuyển `settings.html` → v2. Không chạy lại trên theme đã chỉnh schema (sẽ ghi đè).
+Chuyển một theme cũ dùng `settings.html` sang v2 không nằm trong playbook này; công cụ chuyển đổi (migrate, khôi phục cấp
+header) ở repo `D:\Theme_v2` nếu cần làm lại.
 
 ---
 

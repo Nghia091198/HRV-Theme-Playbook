@@ -3,19 +3,20 @@
 Danh mục tính năng **bắt buộc có** trong mọi theme dựng trên core này. Theme mới thay **giao diện** (màu, bo góc, bố cục
 chi tiết theo mẫu đã duyệt) nhưng giữ **vị trí settings, key, tên file và hợp đồng hành vi** dưới đây.
 
-Được gọi từ `docs/THEME-BUILD-PLAYBOOK.md` (giai đoạn 2, 4.0, 6). Theme tham chiếu: **FOX Fashion**. Vị trí settings theo
-bản đồ khoá trong `docs/settings-structure.md`.
+Được gọi từ `playbook/phases/` (thiết kế, khung settings, dựng toàn site, QA). Theme tham chiếu: **FOX ActiveWear v2.000**
+(`base-theme/`). Cấu trúc group và quy ước settings theo `guides/settings-v2-guide.md`.
 
 ---
 
 ## 0. Cụm "1. Thiết lập chung" (nền tảng của mọi theme)
 
-Nhóm cấp 1 đầu tiên, vị trí và **6 nhóm con cố định** (khoá cấu trúc giữ thứ tự). Mọi theme đều có đủ 6 nhóm; theme mới chỉ
-đổi **giá trị mặc định** (logo, font, màu) theo bộ nhận diện (`docs/brand-logo-guide.md`).
+Nhóm cấp 1 đầu tiên với **6 khối header cố định** theo thứ tự dưới đây. Mọi theme đều có đủ 6 khối; theme mới chỉ đổi
+**giá trị mặc định** (`default` trong schema: font, màu) theo bộ nhận diện (`guides/brand-logo-guide.md`). Logo / favicon
+merchant tự upload (`image_picker` không có `default`).
 
-| # | Nhóm con | Key | Nơi theme đọc |
+| # | Khối | Key | Nơi theme đọc |
 |---|---|---|---|
-| 1 | Logo và Favicon | `use_logo`, `logo.png`, `favicon.png`, `ico_favicon` | `header.liquid`, `menu-mobile.liquid`, `head_preload.liquid` (logo); `head_meta.liquid` (favicon) |
+| 1 | Logo và Favicon | `use_logo`, `logo`, `favicon`, `ico_favicon` | `header.liquid`, `menu-mobile.liquid`, `head_preload.liquid` (logo); `head_meta.liquid` (favicon) |
 | 2 | Kiểu chữ | `base_font`, `base_font_title` | `head_styles.liquid` → biến CSS font nội dung / tiêu đề |
 | 3 | Màu sắc | `theme_bg_color`, `theme_text_color`; nút 1: `theme_btn_bgcolor`, `_textcolor`, `_bgcolor_hover`, `_textcolor_hover`; nút 2: cùng bộ hậu tố `_2` | `head_styles.liquid` → `--color-btn-bg-primary(-hover)`, `--color-btn-bg-secondary(-hover)`… |
 | 4 | Mạng xã hội | `footer_facebook_url`, `_zalo_url`, `_instagram_url`, `_youtube_url`, `_tiktok_url`, `_x_url`, `_linkedin_url`, `_shopee_url`, `_lazada_url` | `list-socials.liquid` (footer), `floating-contact-channels.liquid` (nút liên hệ nổi dùng lại link) |
@@ -24,14 +25,14 @@ Nhóm cấp 1 đầu tiên, vị trí và **6 nhóm con cố định** (khoá c�
 
 **Hợp đồng nhóm 1–4**
 
-- **Logo**: `use_logo` tắt thì hiện tên shop dạng chữ; ảnh gọi theo **tên asset** `'logo.png' | asset_url` (không đọc
-  `settings['logo.png']`), có width/height cố định để không nhảy bố cục, và được preload khi bật. File lấy từ bộ logo
-  (`02-lockup-ngang/*-header@2x.png`, tải bản **@2x** để không mờ trên màn hình mật độ cao).
-- **Favicon**: thẻ `<link rel="icon">` phải dùng **`'favicon.png' | asset_url`** (bản `.ico` từ bộ logo nếu dùng
-  `ico_favicon`). **Lỗi đang có ở FOX:** `head_meta.liquid` đọc `settings.favicon` (key không tồn tại) và `ico_favicon`
-  không được dùng, nên favicon merchant upload không lên site; theme mới phải nối đúng ngay từ đầu.
-- **Kiểu chữ**: chỉ 2 lựa chọn (nội dung, tiêu đề); tiêu đề mặc định theo font nội dung. Danh sách font trong `<select>`
-  giữ chung giữa các theme; theme mới đổi **giá trị mặc định** (`selected`), không đổi key.
+- **Logo**: `use_logo` tắt **hoặc** `settings.logo` rỗng thì hiện tên shop dạng chữ (`.fox-header__logo-text`: một dòng,
+  `max-width`, cắt `…`, gắn `setting-id="logo"` để bấm vào mở ô upload). Ảnh đọc `settings.logo`, có width/height cố định
+  để không nhảy bố cục, và được preload khi có. File lấy từ bộ logo (`02-lockup-ngang/*-header@2x.png`, tải bản **@2x**
+  để không mờ trên màn hình mật độ cao).
+- **Favicon**: `<link rel="icon">` đọc `settings.favicon` (PNG) và `settings.ico_favicon` (đường dẫn `.ico`), mỗi thẻ chỉ
+  in khi có giá trị.
+- **Kiểu chữ**: chỉ 2 lựa chọn (nội dung, tiêu đề); tiêu đề mặc định theo font nội dung. Danh sách `options` của
+  `select` giữ chung giữa các theme; theme mới đổi **`default`**, không đổi key.
 - **Màu sắc**: 2 bộ màu nút là nguồn của hệ nút `btn btn-primary` / `btn btn-secondary`; mọi khối mới dùng hệ nút này,
   không tự đặt màu nút (xem §1). Màu theme phải trùng token của bộ logo (`ink`, `accent`).
 - **Mạng xã hội**: ô bỏ trống thì **không tạo icon**; một nguồn link duy nhất dùng chung cho footer và nút liên hệ nổi
@@ -85,8 +86,9 @@ Giỏ hàng (dòng sản phẩm, tổng tiền) **luôn giữ giá**.
 - Khối mới có nút mua hàng phải dùng `add-to-cart` (hoặc thêm selector vào danh sách ẩn) và gọi `FOX.cart`.
 
 **Cảnh báo bắt buộc**: checkbox kiểm tra trực tiếp, nên key **chưa có giá trị** trên store = **tắt**. Thiếu `shop_buying`
-thì mất nút mua; thiếu `shop_price_show` thì **ẩn giá toàn site**. Phải đồng bộ `settings_data.json` (cả 2 key `true`)
-**cùng lúc** với code, hoặc vào settings bấm Lưu ngay sau khi đồng bộ.
+thì mất nút mua; thiếu `shop_price_show` thì **ẩn giá toàn site**. Hai key phải có `"default": true` trong schema và giá
+trị `true` trong `settings_data.json` (`settings-validate --write` tự bổ sung key thiếu theo `default`), đồng bộ **cùng
+lúc** với code, hoặc vào settings bấm Lưu ngay sau khi đồng bộ.
 
 ---
 
@@ -95,8 +97,8 @@ thì mất nút mua; thiếu `shop_price_show` thì **ẩn giá toàn site**. Ph
 | Mục | Quy định |
 |---|---|
 | Settings | **Thiết lập chung → 5. Popup đăng ký nhận tin** |
-| Key | `newsletter_popup_show`, `_mode` (`form` / `banner`), `_delay` (giây), `_days` (ngày, ≥ 1); Banner: `newsletter_popup_banner.jpg`, `_banner_mobile.jpg`, `_banner_alt`, `_banner_url`; Form: `newsletter_popup_form_image.jpg`, `_badge`, `_eyebrow`, `_title`, `_desc`, `_placeholder`, `_button`; Sau khi đăng ký: `_success_title`, `_success_desc` |
-| File | `snippets/newsletter-popup.liquid`, `assets/newsletter-popup.js`, `assets/newsletter-popup.css`, 3 ảnh mặc định `assets/newsletter_popup_*.jpg` |
+| Key | `newsletter_popup_show`, `_mode` (`form` / `banner`), `_delay` (giây), `_days` (ngày, ≥ 1); Banner: `newsletter_popup_banner`, `_banner_mobile` (ảnh), `_banner_alt`, `_banner_url`; Form: `newsletter_popup_form_image` (ảnh), `_badge`, `_eyebrow`, `_title`, `_desc`, `_placeholder`, `_button`; Sau khi đăng ký: `_success_title`, `_success_desc` |
+| File | `snippets/newsletter-popup.liquid`, `assets/newsletter-popup.js`, `assets/newsletter-popup.css` |
 | Gắn vào | `layout/theme.liquid` (sau `floating-contact`); CSS / JS nạp **chỉ khi** `newsletter_popup_show` và `template == 'index'` |
 
 **Hành vi bắt buộc**
@@ -110,12 +112,12 @@ thì mất nút mua; thiếu `shop_price_show` thì **ẩn giá toàn site**. Ph
 - Dùng `modal-component` chung (Esc, bấm nền, khoá focus) và nút đóng tròn chung (`fox-quick-view__close`).
 - Nút **dùng hệ nút của theme**: `btn btn-secondary btn-effect--out` + `button-effect` (`btn__label` +
   `data-btn-effect-span`). CSS popup chỉ đặt kích thước / vị trí nút, không đặt màu.
-- Ảnh gọi `render-img` với **tên asset** (có ảnh mặc định), không kiểm tra settings ảnh theo tên file.
+- Ảnh gọi `render-img` với **id setting** (`src: 'newsletter_popup_form_image'`); ảnh rỗng thì không render khối ảnh.
 - Thiết kế đã chốt: **Form mẫu A** (ảnh trái + nội dung phải; mobile xếp dọc, ảnh 180px).
 
 **Không làm**: ghi chú đồng ý, nút "Không, cảm ơn", mã ưu đãi trong popup (đã gỡ theo yêu cầu); hiện ở trang khác trang chủ.
 
-**Kiểm tra**: `haravan-content-manager/scripts/debug-newsletter-popup.mjs` (không gửi form: sẽ tạo khách hàng thật).
+**Kiểm tra**: `tools/content-manager/scripts/debug-newsletter-popup.mjs` (không gửi form: sẽ tạo khách hàng thật).
 Sau khi đồng bộ phải **Lưu settings một lần** để checkbox có giá trị.
 
 ---
@@ -149,7 +151,7 @@ Sau khi đồng bộ phải **Lưu settings một lần** để checkbox có gi�
 **Không làm**: tự sinh **thời gian / số người mua ngẫu nhiên** để giả như thật (thông tin gây hiểu lầm cho người tiêu dùng;
 rủi ro theo Luật Bảo vệ quyền lợi người tiêu dùng 2023). Không hiện ở trang giỏ / tài khoản.
 
-**Kiểm tra**: `haravan-content-manager/scripts/test-recent-orders.mjs` (hành vi, đồng hồ cố định, `--now=`),
+**Kiểm tra**: `tools/content-manager/scripts/test-recent-orders.mjs` (hành vi, đồng hồ cố định, `--now=`),
 `debug-recent-orders.mjs` (vị trí so với nút ngôn ngữ trên store), `list-product-handles.mjs` (lấy handle mẫu).
 
 ---
@@ -190,4 +192,4 @@ rủi ro theo Luật Bảo vệ quyền lợi người tiêu dùng 2023). Không
 | Nút liên hệ nổi, chọn ngôn ngữ | Thiết lập tổng quát | `floating-contact.*`, `translate-switcher.*` |
 
 Thêm tính năng chuẩn mới: ghi vào file này (vị trí settings, key, file, hành vi bắt buộc, không làm, kiểm tra) và cập nhật
-bản đồ trong `settings-structure.md`.
+thứ tự group trong `guides/settings-v2-guide.md` mục 2.1.

@@ -7,7 +7,7 @@ Mục tiêu: theme mới làm đúng ngay từ đầu, không phải sửa ngư�
 
 ## 1. Đo cho đúng
 
-- Đo bằng `haravan-content-manager/scripts/lighthouse-perf.mjs --page=/…` (mobile, ghi JSON vào `output/`),
+- Đo bằng `tools/content-manager/scripts/lighthouse-perf.mjs --page=/…` (mobile, ghi JSON vào `output/`),
   đối chiếu PageSpeed Insights. Hai bên lệch nhau là bình thường; xem xu hướng, không xem một con số.
 - **Trang có video hero: điểm dao động ±10 giữa các lần đo** (video tải nhanh / chậm). Gỡ yếu tố video
   (poster) trước rồi mới đánh giá tác dụng của từng thay đổi khác.
@@ -36,6 +36,10 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 
 ## 3. Ảnh
 
+> **Ảnh setting v2** (merchant upload qua `image_picker`, URL dạng `file.hstatic.net`) hiện render **không `srcset`** —
+> chưa xác minh CDN file hỗ trợ hậu tố cỡ (`settings-v2-guide.md` mục 11). Các quy tắc dưới đây áp cho **ảnh sản phẩm /
+> bài viết** (Haravan sinh cỡ qua `img_url`) và cho ảnh setting khi đã xác minh.
+
 - `srcset` đúng nhưng **`src` dự phòng là ảnh gốc** → mọi JS đọc `img.src` / `getAttribute('src')`
   (thumbnail story, đánh giá, lookbook…) tải **ảnh gốc** cho ô 44 px. Làm đúng: `src` dự phòng dùng cỡ vừa
   (`grande`), JS lấy cỡ qua hàm dùng chung `FOX.sizedImageUrl(url, size)`.
@@ -53,8 +57,9 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
    - CSS chính của trang khác (vd `product.css`) → chặn **chỉ ở template đó**.
 2. **Luôn ghi rõ `blocking: true/false`** ở mọi `include 'link-css-preload'` — biến của lần include
    trước có thể "dính" sang lần sau.
-3. **Gói CSS chặn dùng chung thành 1 file** (`critical.css`) bằng build script, nguồn ở ngoài thư mục theme
-   (`src/<theme>/critical-css/`). Build phải kiểm tra trước khi ghi:
+3. **Gói CSS chặn dùng chung thành 1 file** (`critical.css`) bằng `scripts/build-critical-css.mjs`, nguồn ngoài thư mục
+   theme (`src/critical-css/` cho base, `themes/<tên>/src/critical-css/` cho theme mới). Chạy không `--write` trước:
+   báo `drift` nếu nguồn và `critical.css` lệch. Build phải kiểm tra trước khi ghi:
    - không có cú pháp SCSS / Liquid (chỉ nhận CSS thuần);
    - **xung đột cascade**: cùng media + selector + thuộc tính với file không chặn nạp xen giữa (gộp làm đổi thứ tự);
    - tách selector theo dấu phẩy **cấp ngoài cùng** (không tách trong `:is(…)`), nếu không sẽ báo nhầm.
@@ -141,12 +146,14 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 
 | Script | Việc |
 |---|---|
-| `haravan-content-manager/scripts/lighthouse-perf.mjs` | Lighthouse mobile một trang, tóm tắt tài nguyên nặng, chặn hiển thị, ảnh, JS |
+| `tools/content-manager/scripts/lighthouse-perf.mjs` | Lighthouse mobile một trang, tóm tắt tài nguyên nặng, chặn hiển thị, ảnh, JS |
 | `…/lighthouse-oversized-images.mjs` | Thẻ `<img>` nào tải ảnh quá cỡ (selector + HTML) |
-| `…/debug-plugins-cleanup.mjs` | Lỗi JS + header trên 7 trang chính |
-| `…/debug-swiper-state.mjs`, `debug-swiper-init.mjs` | Slider đã khởi tạo chưa, `Swiper` có tồn tại không |
-| `…/debug-deferred-video.mjs` | Video có tải trước khi trang xong không, skeleton |
-| `…/test-recaptcha-defer.mjs`, `test-recaptcha-contact.mjs` | reCAPTCHA tải trễ, token khi gửi (không gửi thật) |
-| `…/export-content-corpus.mjs` | Xuất nội dung store cho bước purge |
-| `scripts/build-critical-css.mjs` | Gói + kiểm tra cascade + purge `critical.css`, sinh CSS nội tuyến trang chủ |
-| `scripts/inspect-commented-libs.mjs` | Liệt kê thư viện trong vùng JS đã bọc comment |
+| `…/debug-plugins-cleanup.mjs` ⚠ chưa mang sang | Lỗi JS + header trên 7 trang chính |
+| `…/debug-swiper-state.mjs`, `debug-swiper-init.mjs` ⚠ chưa mang sang | Slider đã khởi tạo chưa, `Swiper` có tồn tại không |
+| `…/debug-deferred-video.mjs` ⚠ chưa mang sang | Video có tải trước khi trang xong không, skeleton |
+| `…/test-recaptcha-defer.mjs`, `test-recaptcha-contact.mjs` ⚠ chưa mang sang | reCAPTCHA tải trễ, token khi gửi (không gửi thật) |
+| `…/export-content-corpus.mjs` | Xuất nội dung store cho bước purge (`--theme=` để ghi vào thư mục tạm của theme) |
+| `scripts/build-critical-css.mjs` | Gói + kiểm tra cascade + purge `critical.css`, phát hiện `drift`, sinh CSS nội tuyến trang chủ |
+| `scripts/strip-liquid-comments.mjs` | Liệt kê / gỡ comment Liquid (vùng thư viện JS đã bọc comment) trước khi release |
+
+Script đánh dấu ⚠ còn ở `D:\Theme by claude\haravan-content-manager\scripts\`; mang sang khi dựng giai đoạn QA.
