@@ -7,7 +7,7 @@ description: Builds or changes reusable Web Components and shared frontend behav
 
 ## Source of truth
 
-Read `docs/coding-standard.md` plus the relevant component contract in `docs/component-library.md`. Use `docs/architecture.md` when ownership/layering is unclear.
+Read `guides/coding-standard.md` plus the relevant component contract in `guides/component-library.md`. Use `guides/architecture.md` when ownership/layering is unclear.
 
 ## Related workflow skills
 

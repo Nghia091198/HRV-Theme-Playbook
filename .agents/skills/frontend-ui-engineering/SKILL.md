@@ -13,15 +13,16 @@ It intentionally removes React/Tailwind/state-library assumptions and maps the s
 
 Load only what the task needs:
 
-- `docs/coding-standard.md` for naming, Liquid/HTML/CSS/JS conventions;
-- `docs/haravan-guidelines.md` for Haravan structure and dialect;
-- `docs/component-library.md` for existing UI/component contracts;
-- `docs/architecture.md` when layer/ownership is unclear;
-- `docs/settings-guide.md` for merchant settings;
-- `docs/image-guide.md` for image/media creation or replacement;
-- `docs/fox-scroll-viewport.md` for scroll-driven sections.
+- `guides/coding-standard.md` for naming, Liquid/HTML/CSS/JS conventions;
+- `guides/haravan-guidelines.md` for Haravan structure and dialect;
+- `guides/component-library.md` for existing UI/component contracts;
+- `guides/architecture.md` when layer/ownership is unclear;
+- `guides/settings-v2-guide.md` for merchant settings;
+- `guides/image-guide.md` for image/media creation or replacement;
+- `guides/scroll-viewport.md` for scroll-driven sections;
+- `guides/lessons-learned.md` before writing a new page or section.
 
-If a focused guide conflicts with a broad historical plan, prefer the focused current guide and consult `docs/GUIDANCE-CONFLICTS.md`.
+If guides conflict, follow the precedence in `playbook/ORCHESTRATOR.md` §1 (AGENTS.md invariants → focused guide → playbook); code in the theme wins over a guide that describes it differently — fix the guide in the same task.
 
 ## Architecture model
 
@@ -30,7 +31,7 @@ Do not introduce a React-style `src/components/...` layout for deploy code.
 The real Haravan deploy surface is:
 
 ```text
-FOX Fashion/
+<theme>/          base-theme/ or themes/<slug>/theme/
 ├── assets/
 ├── config/
 ├── layout/
@@ -39,7 +40,7 @@ FOX Fashion/
 └── templates/
 ```
 
-Use the actual theme folder name in the repository; do not rename it just to match examples.
+When building a new theme, all changes go into `themes/<slug>/theme/`; never edit `base-theme/` during a theme build.
 
 Haravan has no project `sections/` deployment contract here. Large storefront modules are composed with snippets and templates.
 
@@ -68,8 +69,7 @@ Use `frontend-component` when the task changes reusable component lifecycle/stat
    - theme composition/skin;
    - reusable UI component behavior;
    - commerce behavior;
-   - settings/media;
-   - legacy migration.
+   - settings/media.
 5. Preserve current public contracts unless the task explicitly changes them.
 6. For multi-file work, use `incremental-implementation`.
 7. For an existing bug/error, use `debugging-and-error-recovery` before speculative edits.
@@ -83,7 +83,7 @@ This is a hard pre-implementation gate for UI work. Do not jump directly from th
 Before asking the user design questions, inspect the repository for the nearest existing production patterns. Search relevant:
 
 - snippets/templates and their callers;
-- component contracts in `docs/component-library.md`;
+- component contracts in `guides/component-library.md`;
 - existing CSS/JS assets;
 - shared buttons, links, typography, containers and media helpers;
 - modal/drawer/tabs/slider/accordion patterns;
@@ -184,7 +184,7 @@ Is intent fully resolved?
    └─ no  → ask user with concrete existing options
 ```
 
-Read `docs/PATTERN-DISCOVERY.md` when the task creates a new section, modal, drawer, card family, interactive UI, or substantially changes a visual pattern.
+Read `guides/pattern-discovery.md` when the task creates a new section, modal, drawer, card family, interactive UI, or substantially changes a visual pattern.
 
 ## File placement
 
@@ -202,25 +202,28 @@ Do not create large UI HTML strings in JavaScript when Liquid can render the con
 
 ### JavaScript
 
-Use the existing asset naming/ownership convention:
+Use the existing asset naming/ownership convention (`guides/architecture.md` §3):
 
 ```text
-core-foundation-*.js     shared foundation
-core-component-*.js      reusable brand-agnostic UI component
-core-commerce-*.js       reusable commerce behavior
-{feature}.js             FOX-specific feature behavior and theme/page orchestration
+cpn-*.js        reusable brand-agnostic foundation / UI component (slider, modal, popover, overlay…)
+{feature}.js    feature and commerce behavior, theme/page orchestration (product.js, cart.js, lookbook.js…)
+http.js         shared fetch helper
+vendor-*.js     third-party bundles
 ```
 
-Do not add new behavior to a legacy monolith when it can live in the correct owned asset.
+Do not add new behavior to a legacy monolith (`components.js`) when it can live in the correct owned asset.
 
 ### CSS
 
 Use project conventions and shared tokens/classes before inventing new values.
 
 ```text
-core-*.css    structural reusable behavior/state
-{feature}.css FOX-specific feature/skin and broader theme/page styling
+cpn-*.css     structural reusable behavior/state
+{feature}.css feature / skin / page styling
 ```
+
+Render-blocking CSS shared by every page is built into `assets/critical.css` from `src/critical-css/` (theme build:
+`themes/<slug>/src/critical-css/`); edit the source, then `node scripts/build-critical-css.mjs --theme=… --write`.
 
 Do not create a new per-section max-width wrapper when the project container convention already applies.
 
@@ -376,7 +379,7 @@ Skeleton/loading UI is appropriate only when content is genuinely async. Server-
 
 When adding/changing media:
 
-- follow `docs/image-guide.md` byte/dimension/format rules;
+- follow `guides/image-guide.md` byte/dimension/format rules;
 - use width/height where possible;
 - first meaningful hero image may be eager/high-priority when project rules allow;
 - offscreen media should be lazy where appropriate;

@@ -9,5 +9,5 @@ Canonical instructions live in `.agents/skills/frontend-component/SKILL.md`
 (shared with Codex). Read that file and follow it fully. Do not duplicate or diverge from it here.
 
 Claude-specific notes:
-- Update the matching contract in `docs/component-library.md` when a component's markup,
+- Update the matching contract in `guides/component-library.md` when a component's markup,
   state, events or public API changes.

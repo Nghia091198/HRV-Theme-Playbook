@@ -12,4 +12,4 @@ gate and the completion checklist. Do not duplicate or diverge from it here.
 Claude-specific notes:
 - Mockup-only requests (images/JPG) do not touch theme files.
 - Buttons/controls reuse `button-effect` + `span[data-btn-effect-span]`.
-- Icons: follow `docs/icon-guide.md` (skill `haravan-icons`).
+- Icons: follow `guides/icon-guide.md` (skill `haravan-icons`).

@@ -9,13 +9,14 @@ description: Use for Haravan theme architecture, Liquid/templates/snippets, asse
 Make changes that are valid for this repository's Haravan runtime and deployment model.
 
 ## Read first, selectively
-- Liquid/templates/snippets/assets: `docs/haravan-guidelines.md`
-- Architecture decisions: `docs/architecture.md`
-- Settings: `docs/settings-guide.md`
-- Images: `docs/image-guide.md`
-- Migration: `docs/migration-guide.md`
+- Liquid/templates/snippets/assets: `guides/haravan-guidelines.md`
+- Architecture decisions: `guides/architecture.md`
+- Settings: `guides/settings-v2-guide.md` (skill `haravan-theme-settings`)
+- Images: `guides/image-guide.md`
+- Known pitfalls: `guides/lessons-learned.md`
 
-Do not load all documents unless the task spans all of them.
+Do not load all documents unless the task spans all of them. When building a whole new theme, follow
+`playbook/ORCHESTRATOR.md` instead of picking documents ad hoc.
 
 ## Workflow
 1. Identify the actual template/snippet/asset/config caller.
@@ -27,7 +28,7 @@ Do not load all documents unless the task spans all of them.
 7. For commerce/API changes, inspect current endpoint, caller, response shape, and error behavior before modifying.
 
 ## Hard constraints
-- No `Theme/sections/`.
+- No `sections/` folder in a theme.
 - No `{% liquid %}`, `{% echo %}`, `{% render %}`, `{% schema %}` unless repository guidance is explicitly changed by the user.
 - Do not guess Haravan API behavior.
 - Do not edit `.haravan-cli_local.json` unless explicitly requested.

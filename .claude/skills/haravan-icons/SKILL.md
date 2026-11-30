@@ -5,11 +5,11 @@ description: Use whenever a task adds, replaces, or styles an icon or inline SVG
 
 # Haravan Icons
 
-Source of truth: `docs/icon-guide.md`. Read it before adding or changing any icon.
+Source of truth: `guides/icon-guide.md`. Read it before adding or changing any icon.
 
 ## Workflow
 
-1. **Search existing sprite**: `grep -o 'id="ic-[^"]*"' "FOX Fashion/snippets/svg-cache.liquid"`.
+1. **Search existing sprite**: `grep -o 'id="ic-[^"]*"' "<theme>/snippets/svg-cache.liquid"`.
    Reuse only when meaning **and** style (set) match the request.
 2. **Fetch from lib-icons MCP** (`.mcp.json` → `lib-icons`):
    - `list_icon_sets` → pick one set for the whole area (`outline` default UI, `solid` for
@@ -17,9 +17,9 @@ Source of truth: `docs/icon-guide.md`. Read it before adding or changing any ico
    - `search_icons { query: "<english keyword>", set, limit }`.
    - `get_icons { set, slugs: [...] }` (max 30, same set). Use `missing[].suggestions`,
      never guess slugs.
-   - MCP unreachable → fallbacks in `docs/icon-guide.md` §3 (temporary read-only script in the
+   - MCP unreachable → fallbacks in `guides/icon-guide.md` §3 (temporary read-only script in the
      lib-icons repo, deleted afterwards; or ask the user to paste the SVG).
-3. **Add a symbol** to `FOX Fashion/snippets/svg-cache.liquid`, next to related `ic-fox-*` icons:
+3. **Add a symbol** to `<theme>/snippets/svg-cache.liquid`, next to related `ic-fox-*` icons:
 
    ```html
    <defs>

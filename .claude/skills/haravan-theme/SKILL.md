@@ -9,6 +9,7 @@ Canonical instructions live in `.agents/skills/haravan-theme/SKILL.md` (shared w
 Read that file and follow it fully. Do not duplicate or diverge from it here.
 
 Claude-specific notes:
-- Asset load points to check first: `FOX Fashion/snippets/head_styles.liquid` (CSS per template)
-  and `FOX Fashion/snippets/footer-scripts.liquid` (JS).
-- Icons: follow `docs/icon-guide.md` (skill `haravan-icons`).
+- Asset load points to check first: `<theme>/snippets/head_styles.liquid` (CSS per template)
+  and `<theme>/snippets/footer-scripts.liquid` (JS); `<theme>` is `base-theme/` or `themes/<slug>/theme/`.
+- Icons: follow `guides/icon-guide.md` (skill `haravan-icons`).
+- Settings: skill `haravan-theme-settings`.
