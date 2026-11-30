@@ -8,4 +8,5 @@ output/
 /reports/
 themes/*/reports/tmp/
 themes/*/output/
+themes/smoke-test/
 .env*

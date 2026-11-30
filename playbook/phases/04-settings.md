@@ -1,0 +1,38 @@
+# 04 — Khung settings v2
+
+**Đầu vào:** theme nền sau giai đoạn 03, `design/sections.md`.
+**Đầu ra:** `config/settings_schema.json` + `config/settings_data.json` đúng khung, chưa cần đủ setting của từng section mới
+(thêm ở unit giai đoạn 05).
+**Gate:** user duyệt khung settings trên editor Haravan.
+
+Toàn bộ quy ước: `guides/settings-v2-guide.md`. Không chỉnh `config/settings.html` (nếu có, giữ như bản base).
+
+### 04.1 Dựng thứ tự group cố định và group trang nhiều section
+
+- Thứ tự group theo `settings-v2-guide.md` mục 2.1.
+- Trang chủ (và landing nếu có): mỗi dòng trong `design/sections.md` là một group `6.<n>. Trang chủ - <Section>`, đúng
+  thứ tự trên trang. Section base giữ group sẵn có (đổi tên / số nếu cần), section mới tạo group khung (header
+  `Cài đặt chung` + công tắc `Hiển thị?`).
+- Group trang template riêng theo danh sách trang trong brief.
+
+Bằng chứng: danh sách tên group sau khi sửa.
+
+### 04.2 Cụm Thiết lập chung và công tắc bán hàng đúng core-features
+
+Đối chiếu `guides/core-features.md` mục 0 và 0.1: 6 khối của "1. Thiết lập chung", group `**** Tính năng mua hàng &
+Giá sản phẩm ****` với `shop_buying`, `shop_price_show` `"default": true` và `true` trong data. Bằng chứng: các key đã
+kiểm tra.
+
+### 04.3 settings-validate sạch
+
+```bash
+node scripts/settings-validate.mjs --theme=themes/<slug>/theme --write
+node scripts/settings-validate.mjs --theme=themes/<slug>/theme
+```
+
+Lần chạy thứ hai phải sạch hoàn toàn (header đánh số đúng cấp, không key thiếu / mồ côi). Bằng chứng: kết quả lần hai.
+
+### 04.4 Danh sách ảnh demo đặt tên theo id setting
+
+`design/images/README.md`: mỗi `image_picker` cần ảnh demo → tên file (`<id>.jpg`), kích thước, định dạng theo
+`image-guide.md`. Ảnh tạo / chọn ở giai đoạn 05 (theo unit) hoặc 06; upload ở 06.6. Bằng chứng: đường dẫn README.
