@@ -4,7 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Live (local critical.css + cpn-header.js): page horizontal overflow — widest elements beyond the viewport.
-const assets = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "FOX Fashion", "assets");
+const { resolveThemeContext } = await import("../../../scripts/lib/theme-io.mjs");
+const assets = path.join(resolveThemeContext().themeDir, "assets");
 const css = await readFile(path.join(assets, "critical.css"), "utf8");
 const js = await readFile(path.join(assets, "cpn-header.js"), "utf8");
 const useLocal = !process.argv.includes("--store");

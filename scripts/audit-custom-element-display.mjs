@@ -3,7 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Custom elements used in Liquid markup vs CSS: which tags never get an explicit display (they default to inline).
-const theme = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "FOX Fashion");
+import { resolveThemeContext } from "./lib/theme-io.mjs";
+
+const theme = resolveThemeContext().themeDir;
 const read = async (dir, test) => {
   const out = [];
   for (const name of await readdir(path.join(theme, dir))) if (test(name)) out.push({ name: `${dir}/${name}`, text: await readFile(path.join(theme, dir, name), "utf8") });

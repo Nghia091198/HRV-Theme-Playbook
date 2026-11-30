@@ -5,9 +5,11 @@ import { fileURLToPath } from "node:url";
 // Read-only: which utility classes of utilities.min.css are used anywhere in the theme (Liquid, JS, settings data).
 // Reports how much of the file could be dropped. A class counts as used when it appears as a whole token anywhere,
 // including inside JS strings and settings values.
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const theme = path.join(root, "FOX Fashion");
-const css = await readFile(path.join(root, "src", "fox-fashion", "critical-css", "utilities.min.css"), "utf8");
+import { resolveThemeContext } from "./lib/theme-io.mjs";
+
+const context = resolveThemeContext();
+const theme = context.themeDir;
+const css = await readFile(path.join(context.criticalCssDir, "utilities.min.css"), "utf8");
 
 let corpus = "";
 for (const dir of ["layout", "templates", "snippets", "assets", "config"]) {
@@ -17,8 +19,8 @@ for (const dir of ["layout", "templates", "snippets", "assets", "config"]) {
     corpus += `\n${await readFile(path.join(theme, dir, name), "utf8")}`;
   }
 }
-for (const name of await readdir(path.join(root, "src", "fox-fashion", "critical-css"))) {
-  if (name !== "utilities.min.css") corpus += `\n${await readFile(path.join(root, "src", "fox-fashion", "critical-css", name), "utf8")}`;
+for (const name of await readdir(path.join(context.criticalCssDir))) {
+  if (name !== "utilities.min.css") corpus += `\n${await readFile(path.join(context.criticalCssDir, name), "utf8")}`;
 }
 
 const classNames = [...new Set([...css.matchAll(/\.(-?[_a-zA-Z][\w-]*(?:\\:[\w-]+)*)/g)].map((m) => m[1].replace(/\\/g, "")))];

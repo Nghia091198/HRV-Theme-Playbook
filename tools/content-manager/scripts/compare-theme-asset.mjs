@@ -6,7 +6,8 @@ import { HaravanClient } from "../mcp/haravan-client.mjs";
 // Read-only: compare theme files on the store (Admin API asset) with the local copies.
 // Usage: node compare-theme-asset.mjs --key=templates/page.faq.liquid [--key=assets/page-faq.css]
 const THEME_ID = 1001492566;
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "FOX Fashion");
+const { resolveThemeContext } = await import("../../../scripts/lib/theme-io.mjs");
+const root = resolveThemeContext().themeDir;
 const keys = process.argv.filter((a) => a.startsWith("--key=")).map((a) => a.slice(6));
 const client = new HaravanClient();
 const report = [];

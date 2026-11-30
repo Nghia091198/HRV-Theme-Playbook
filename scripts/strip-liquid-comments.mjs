@@ -6,9 +6,11 @@ import { fileURLToPath } from "node:url";
 // blocks (any whitespace-control form) and HTML <!-- … --> (conditional <!--[if …]> kept). A comment alone on its
 // line(s) takes the line with it. Checks: other Liquid tags unchanged, no comment tag left. Backup in
 // tmp/backup-liquid-comments. Dry run unless --write.
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const theme = path.join(root, "FOX Fashion");
-const backup = path.join(root, "tmp", "backup-liquid-comments");
+import { resolveThemeContext } from "./lib/theme-io.mjs";
+
+const context = resolveThemeContext();
+const theme = context.themeDir;
+const backup = path.join(context.tmpDir, "backup-liquid-comments");
 const DIRS = ["layout", "templates", "snippets"];
 const COMMENT = /\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}|<!--(?!\[if)[\s\S]*?-->/g;
 

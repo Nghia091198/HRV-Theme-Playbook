@@ -1,13 +1,10 @@
 import { mkdir, readdir, rename, stat } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolveThemeContext } from "./lib/theme-io.mjs";
 
-// Final cleanup of the theme folder: list temp / error / log / backup files and folders (dry run), or with --write
-// move them out of the theme into tmp/cleanup-final/<same relative path> (recoverable, nothing hard-deleted).
-// Also lists entries outside the Haravan theme structure, for review only (never moved).
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const theme = path.join(root, "FOX Fashion");
-const target = path.join(root, "tmp", "cleanup-final");
+const context = resolveThemeContext();
+const theme = context.themeDir;
+const target = path.join(context.tmpDir, "cleanup-final");
 const THEME_DIRS = new Set(["assets", "config", "layout", "locales", "snippets", "templates"]);
 const JUNK_FILE = /(\.(tmp|err|log|bak|bakup|backup|orig|swp)$|~$|^\.DS_Store$|^Thumbs\.db$|temp)/i;
 const JUNK_DIR = /^(tmp|temp|\.tmp|backup|backups|bak)$/i;

@@ -7,7 +7,8 @@ import { HaravanClient } from "../mcp/haravan-client.mjs";
 // next to the local copy. Usage: --prefix=fox_product_story_3_
 const THEME_ID = 1001492566;
 const prefix = process.argv.find((a) => a.startsWith("--prefix="))?.slice(9) || "fox_product_story_3_";
-const localFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "FOX Fashion", "config", "settings_data.json");
+const { resolveThemeContext } = await import("../../../scripts/lib/theme-io.mjs");
+const localFile = resolveThemeContext().dataPath;
 const pick = (data) => {
   const current = typeof data.current === "string" ? data.presets?.[data.current] : data.current;
   return Object.fromEntries(Object.entries(current || data).filter(([key]) => key.startsWith(prefix)));

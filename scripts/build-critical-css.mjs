@@ -1,14 +1,13 @@
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolveThemeContext } from "./lib/theme-io.mjs";
 
-// Bundle the render-blocking CSS that every page loads into assets/critical.css (same order as head_styles.liquid).
-// Default: checks only — SCSS syntax, other references, cascade conflicts with the files loaded in between.
-// --write: writes assets/critical.css (sources untouched).
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const theme = path.join(root, "FOX Fashion");
+const context = resolveThemeContext();
+const theme = context.themeDir;
 const assets = path.join(theme, "assets");
-const sourceDir = path.join(root, "src", "fox-fashion", "critical-css");
+const sourceDir = context.criticalCssDir;
+const contentCorpusPath = path.join(context.tmpDir, "content-corpus.txt");
+const purgeReportPath = path.join(context.tmpDir, "critical-css-purge-report.json");
 const dirFor = (file) => (BUNDLE.includes(file) ? sourceDir : assets);
 
 const BUNDLE = ["utilities.min.css", "breadcrumb.css", "style-global.scss.liquid", "section.css", "button.css", "cpn-form-controls.css", "cpn-slider.css", "media-progress.css", "scroll-style.css", "header.css", "product-card.css", "wishlist.css"];
@@ -114,7 +113,7 @@ async function themeCorpus() {
       corpus += `\n${await readFile(path.join(theme, dir, name), "utf8")}`;
     }
   }
-  corpus += `\n${await readFile(path.join(root, "tmp", "content-corpus.txt"), "utf8").catch(() => "")}`;
+  corpus += `\n${await readFile(contentCorpusPath, "utf8").catch(() => "")}`;
   return corpus;
 }
 
@@ -201,14 +200,31 @@ const INLINE = { file: "style-index.css", snippet: "critical-index-style.liquid"
 const inlineSource = await readFile(path.join(sourceDir, INLINE.file), "utf8").catch(() => null);
 if (inlineSource === null) report.inline = `thiếu ${INLINE.file} trong src`;
 else if (/\{\{|\{%/.test(inlineSource)) throw new Error(`${INLINE.file} contains Liquid; cannot inline as-is`);
+const eol = "\n";
+const bundle = BUNDLE.map((file) => sources[file].trim()).join(eol + eol) + eol;
+const currentBundle = await readFile(path.join(assets, "critical.css"), "utf8").catch(() => "");
+const normalizeLineEndings = (text) => text.replace(/\r\n?/g, "\n");
+report.drift = normalizeLineEndings(currentBundle) !== normalizeLineEndings(bundle);
+if (report.drift) {
+  const builtLines = normalizeLineEndings(bundle).split("\n");
+  const currentLines = normalizeLineEndings(currentBundle).split("\n");
+  const firstDiff = builtLines.findIndex((line, index) => line !== currentLines[index]);
+  report.drift_detail = {
+    built_lines: builtLines.length,
+    current_lines: currentLines.length,
+    differing_lines: builtLines.filter((line, index) => line !== currentLines[index]).length,
+    first_diff_line: firstDiff + 1,
+    built: builtLines[firstDiff]?.slice(0, 160),
+    current: currentLines[firstDiff]?.slice(0, 160),
+  };
+}
 if (process.argv.includes("--write")) {
   if (missing.length || scss.length || conflicts.length) throw new Error("checks failed, nothing written");
-  const eol = "\n";
-  const bundle = BUNDLE.map((file) => sources[file].trim()).join(eol + eol) + eol;
   await writeFile(path.join(assets, "critical.css"), bundle, "utf8");
   report.written = { file: "assets/critical.css", kb: Math.round(Buffer.byteLength(bundle) / 1024) };
-  await writeFile(path.join(root, "tmp", "critical-css-purge-report.json"), JSON.stringify(purgeLog, null, 1), "utf8");
-  report.written.purge_report = "tmp/critical-css-purge-report.json";
+  await mkdir(context.tmpDir, { recursive: true });
+  await writeFile(purgeReportPath, JSON.stringify(purgeLog, null, 1), "utf8");
+  report.written.purge_report = path.relative(context.themeDir, purgeReportPath);
   if (inlineSource !== null) {
     const snippet = `<style>${eol}${inlineSource.trim()}${eol}</style>${eol}`;
     await writeFile(path.join(theme, "snippets", INLINE.snippet), snippet, "utf8");
@@ -216,3 +232,4 @@ if (process.argv.includes("--write")) {
   }
 }
 console.log(JSON.stringify(report, null, 1));
+if (!process.argv.includes("--write") && (report.drift || missing.length || scss.length || conflicts.length)) process.exitCode = 1;

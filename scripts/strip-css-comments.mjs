@@ -1,13 +1,10 @@
 import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolveThemeContext } from "./lib/theme-io.mjs";
 
-// Remove comments from the theme's own CSS (assets/*.css, *.scss.liquid). Vendor / minified files keep theirs
-// (licence headers). Strings, url(...) and Liquid tags are left alone. Backup in tmp/backup-css-comments before
-// writing. Dry run unless --write.
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const assets = path.join(root, "FOX Fashion", "assets");
-const backup = path.join(root, "tmp", "backup-css-comments");
+const context = resolveThemeContext();
+const assets = path.join(context.themeDir, "assets");
+const backup = path.join(context.tmpDir, "backup-css-comments");
 const VENDOR = /\.min\.css$|swiper|flatpickr|vendor|glightbox|photoswipe|lightgallery|aos\.css|animate\.css|bootstrap|fancybox/i;
 
 const strip = (text, scss) => {

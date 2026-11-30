@@ -9,6 +9,7 @@ header-component, menu-drawer { display: block; }
 .fox-header__brand, .fox-header__actions, .fox-menu__row, .fox-mega__heading { display: flex; align-items: center; }
 .fox-header__actions { justify-content: flex-end; }
 .fox-header__logo img { display: block; width: auto; max-width: 150px; height: auto; max-height: 48px; }
+.fox-header__logo-text { display: block; max-width: 220px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.2; }
 .fox-header-action { position: relative; display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 0; background: transparent; color: inherit; }
 .fox-header__menu-toggle { display: none; }
 .fox-menu { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
@@ -285,7 +286,7 @@ header-component, menu-drawer { display: block; }
   from { opacity: .82; transform: translateY(calc(-100% - 15px)); }
   to { opacity: 1; transform: none; }
 }
-@media (max-width: 991px) { .fox-header__inner { min-height: 64px; padding-inline: 10px; } .fox-header__logo img { max-width: min(100px, 28vw); max-height: 34px; } }
+@media (max-width: 991px) { .fox-header__inner { min-height: 64px; padding-inline: 10px; } .fox-header__logo img { max-width: min(100px, 28vw); max-height: 34px; } .fox-header__logo-text { max-width: min(160px, 40vw); font-size: 18px; letter-spacing: .04em; } }
 
 .fox-menu__item[hidden] { display: none; }
 .fox-header__nav-page { display: none; }

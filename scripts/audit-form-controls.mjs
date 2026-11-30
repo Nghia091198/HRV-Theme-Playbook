@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 
 // Read-only audit of form-control CSS: autofill handling, focus rules that drop the outline without a replacement,
 // and controls whose font-size is below 16px (iOS zooms the page when such a field is focused).
-const assets = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "FOX Fashion", "assets");
+import { resolveThemeContext } from "./lib/theme-io.mjs";
+
+const assets = path.join(resolveThemeContext().themeDir, "assets");
 const CONTROL = /(input|textarea|select|__input|__field|__control|__note|__email|-search\b|search__input|\[type=)/i;
 const report = { autofill_rules: [], focus_without_replacement: [], small_font_controls: [] };
 

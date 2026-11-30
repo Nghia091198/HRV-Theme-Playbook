@@ -1,12 +1,10 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { HaravanClient } from "../mcp/haravan-client.mjs";
+import { resolveThemeContext } from "../../../scripts/lib/theme-io.mjs";
 
-// Read-only: export every rich-text body (products, collections, pages, articles) of the store to
-// ../tmp/content-corpus.txt, so build-critical-css.mjs keeps the utility classes merchants use in content.
 const client = new HaravanClient();
-const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "tmp", "content-corpus.txt");
+const out = path.join(resolveThemeContext().tmpDir, "content-corpus.txt");
 const chunks = [];
 const counts = {};
 

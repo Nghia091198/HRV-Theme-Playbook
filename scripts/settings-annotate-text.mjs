@@ -1,20 +1,17 @@
-import { collectVariableSources } from "./lib/liquid-settings-refs.mjs";
 import { schemaSettings } from "./lib/settings-v2.mjs";
 import { TEXT_SETTING_TYPES, annotateTextSettings, findUnannotatedTextOutputs } from "./lib/text-setting-annotations.mjs";
-import { readLiquidFiles, readThemeConfig, writeThemeFile } from "./lib/theme-io.mjs";
+import { collectSharedSources, readLiquidFiles, readThemeConfig, resolveThemeContext, writeThemeFile } from "./lib/theme-io.mjs";
 
 const shouldWrite = process.argv.includes("--write");
 
-const { schema } = await readThemeConfig();
+const context = resolveThemeContext();
+const { schema } = await readThemeConfig(context);
 const settings = schemaSettings(schema);
 const typeOf = new Map(settings.map((setting) => [setting.id, setting.type]));
 const textIds = new Set(settings.filter((setting) => TEXT_SETTING_TYPES.includes(setting.type)).map((setting) => setting.id));
 
-const liquidFiles = await readLiquidFiles();
-const sharedSources = new Map();
-for (const { liquid } of liquidFiles) {
-  for (const [variable, source] of collectVariableSources(liquid)) if (!sharedSources.has(variable)) sharedSources.set(variable, source);
-}
+const liquidFiles = await readLiquidFiles(context);
+const sharedSources = collectSharedSources(liquidFiles);
 
 let annotatedTotal = 0;
 const changedFiles = [];
@@ -27,12 +24,13 @@ for (const { file, liquid } of liquidFiles) {
   if (result.annotated.length > 0) {
     annotatedTotal += result.annotated.length;
     changedFiles.push({ file, count: result.annotated.length });
-    if (shouldWrite) await writeThemeFile(file, result.liquid);
+    if (shouldWrite) await writeThemeFile(context, file, result.liquid);
   }
   findUnannotatedTextOutputs(result.liquid, textIds).forEach((finding) => remaining.push({ file, ...finding }));
 }
 
 console.log(JSON.stringify({
+  theme: context.themeLabel,
   mode: shouldWrite ? "write" : "dry",
   annotatedTotal,
   changedFiles,

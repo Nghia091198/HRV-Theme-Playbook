@@ -3,7 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Read-only QC of the theme: rule violations, unused setting keys, unreferenced files, risky patterns.
-const theme = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "FOX Fashion");
+import { resolveThemeContext } from "./lib/theme-io.mjs";
+
+const theme = resolveThemeContext().themeDir;
 const DIRS = ["layout", "templates", "snippets", "assets", "config"];
 const files = [];
 for (const dir of DIRS) {

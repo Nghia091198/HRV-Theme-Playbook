@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 
 // Live home, mobile emulation + CPU 4x: total blocking time (sum of long-task time over 50 ms) until load + 5 s,
 // store cpn-slider.js vs local one; then checks lazy slider init (hero now, others when scrolled to).
-const local = await readFile(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "FOX Fashion", "assets", "cpn-slider.js"), "utf8");
+const { resolveThemeContext } = await import("../../../scripts/lib/theme-io.mjs");
+const local = await readFile(path.join(resolveThemeContext().themeDir, "assets", "cpn-slider.js"), "utf8");
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 
 async function run(useLocal) {

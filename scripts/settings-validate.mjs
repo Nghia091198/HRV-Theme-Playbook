@@ -1,19 +1,21 @@
-import { auditTheme, CONFIG_PATHS, readThemeConfig, writeJson } from "./lib/theme-io.mjs";
+import { auditTheme, readThemeConfig, resolveThemeContext, writeJson } from "./lib/theme-io.mjs";
 import { compactHeaders, reconcileData, validateSchema } from "./lib/settings-v2.mjs";
 
 const shouldPrune = process.argv.includes("--prune");
 const shouldWrite = process.argv.includes("--write");
 
-const config = await readThemeConfig();
+const context = resolveThemeContext();
+const config = await readThemeConfig(context);
 const compacted = compactHeaders(config.schema);
 const schema = compacted.schema;
 const issues = validateSchema(schema);
-const audit = await auditTheme({ schema, data: config.data });
+const audit = await auditTheme(context, { schema, data: config.data });
 const removableKeys = shouldPrune ? audit.orphanDataKeysUnused : [];
 const { current, added, removed } = reconcileData(schema, config.data.current ?? {}, removableKeys);
 const headerChanges = compacted.merged + compacted.renamed + compacted.removed + compacted.inserted;
 
 console.log(JSON.stringify({
+  theme: context.themeLabel,
   mode: shouldWrite ? "write" : "check",
   schemaIssues: issues,
   headers: { merged: compacted.merged, renamed: compacted.renamed, removed: compacted.removed, generalInserted: compacted.inserted },
@@ -26,8 +28,8 @@ console.log(JSON.stringify({
 }, null, 1));
 
 if (shouldWrite) {
-  await writeJson(CONFIG_PATHS.schema, schema);
-  await writeJson(CONFIG_PATHS.data, { ...config.data, current });
+  await writeJson(context.schemaPath, schema);
+  await writeJson(context.dataPath, { ...config.data, current });
 }
 
 const hasProblems = issues.length > 0

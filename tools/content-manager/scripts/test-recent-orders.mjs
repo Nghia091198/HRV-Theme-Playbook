@@ -5,7 +5,8 @@ import { chromium } from "playwright-core";
 
 // Behaviour test of the theme's real recent-orders.js with stubbed /products/<handle>.js responses and short timings.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const script = pathToFileURL(path.resolve(root, "..", "FOX Fashion", "assets", "recent-orders.js")).href;
+const { resolveThemeContext } = await import("../../../scripts/lib/theme-io.mjs");
+const script = pathToFileURL(path.join(resolveThemeContext().themeDir, "assets", "recent-orders.js")).href;
 const harness = path.join(root, "output", "recent-orders-test.html");
 await writeFile(harness, `<!doctype html><meta charset="utf-8"><body>
 <recent-orders data-delay="0" data-duration="1" data-gap="1" data-max-days="7" data-state="idle">
