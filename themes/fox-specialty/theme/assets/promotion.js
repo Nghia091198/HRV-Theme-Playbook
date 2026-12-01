@@ -320,7 +320,7 @@
     }));
   }).observe(document.body, { childList: true, subtree: true });
 
-  const CARD_ADD = '.proloop--action add-to-cart [data-role="trigger"]';
+  const CARD_ADD = ':is(.proloop--action, .proloop--quick) add-to-cart [data-role="trigger"]';
   const passThrough = new WeakSet();
 
   document.addEventListener('click', async (event) => {

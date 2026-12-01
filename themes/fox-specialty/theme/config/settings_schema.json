@@ -6737,6 +6737,30 @@
         "default": "Hết hàng"
       },
       {
+        "type": "header",
+        "content": "6. Thẻ sản phẩm"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_gift_badge_show",
+        "label": "Hiển thị nhãn gói quà?",
+        "info": "(nhãn góc trái ảnh ở mọi thẻ sản phẩm)",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "product_gift_badge_label",
+        "label": "Nhãn gói quà",
+        "default": "Có gói quà"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_swatch_show",
+        "label": "Hiển thị biến thể trên thẻ?",
+        "info": "(chấm màu / ô chọn phân loại dưới ảnh)",
+        "default": false
+      },
+      {
         "type": "select",
         "id": "swatch_limit",
         "label": "Số swatch màu tối đa hiển thị",
@@ -6766,7 +6790,7 @@
       },
       {
         "type": "header",
-        "content": "6. Cam kết mua sắm"
+        "content": "7. Cam kết mua sắm"
       },
       {
         "type": "checkbox",

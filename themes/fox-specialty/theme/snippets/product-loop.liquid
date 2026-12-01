@@ -47,6 +47,9 @@
 				{%- endif -%}
 			</a>
 			{%- if on_sale -%}<span class="pro--price-percent">-{{price_sale}}%</span>{%- endif -%}
+			{%- if settings.product_gift_badge_show and settings.product_gift_badge_label != blank and product_card_context != 'product-story' and product_card_context != 'header-mega' -%}
+			<span class="pro--gift-tag" setting-id="product_gift_badge_label" setting-type="text">{{ settings.product_gift_badge_label | escape }}</span>
+			{%- endif -%}
 			{%- if settings.promotion_app_show and settings.promotion_app != 'none' and settings.promotion_app != blank -%}
 			<span class="pro--promo-gift" data-promo-product="{{ product.id }}" hidden>
 				{%- if settings.promotion_gift != blank -%}<img src="{{ settings.promotion_gift }}" width="35" height="35" alt="" loading="lazy" decoding="async">{%- endif -%}
@@ -60,8 +63,9 @@
 				{%- if sold_out -%}<span class="tag-item soldout" setting-id="product_soldout" setting-type="text">{{settings.product_soldout}}</span>{%- endif -%}
 			</div>
 			{%- endif -%}
+			{%- if product_card_context == 'product-story' -%}
 			<div class="proloop--actions">
-			{%- if settings.wishlist_show != false -%}
+			{%- if settings.wishlist_show -%}
 			<div class="proloop--wishlist">
 				{%- assign wishlist_handle = product.handle -%}
 				{%- assign wishlist_product_id = product.id -%}
@@ -89,7 +93,23 @@
 				</button>
 			</div>
 			</div>
-			{%- if product.available and product.variants.size > 1 and variant_in_detail == false -%}
+			{%- else -%}
+			<div class="proloop--quick">
+				{%- assign quick_view_only = false -%}
+				{%- if price_contact or sold_out -%}{%- assign quick_view_only = true -%}{%- endif -%}
+				{%- unless settings.shop_buying -%}{%- assign quick_view_only = true -%}{%- endunless -%}
+				{%- if quick_view_only or product.variants.size > 1 -%}
+				<button type="button" class="js-open-quickview proloop--quick-button" data-action="quickview" data-product-handle="{{ product.handle }}" aria-controls="fox-quick-view-modal" aria-haspopup="dialog" aria-label="{% if quick_view_only %}Xem nhanh{% else %}Chọn loại và thêm{% endif %} {{ product.title | strip }}">
+					{%- if quick_view_only -%}Xem nhanh{%- else -%}<span aria-hidden="true">+</span> Thêm nhanh{%- endif -%}
+				</button>
+				{%- else -%}
+				<add-to-cart data-variant-id="{{ product.variants.first.id }}" data-product-id="{{ product.id }}" data-handle="{{ product.handle }}" data-quantity="1" data-mode="cart" data-state="idle">
+					<button type="button" class="proloop--quick-button" data-role="trigger" aria-label="Thêm {{ product.title | strip }} vào giỏ"><span aria-hidden="true">+</span> Thêm nhanh</button>
+				</add-to-cart>
+				{%- endif -%}
+			</div>
+			{%- endif -%}
+			{%- if settings.product_card_swatch_show and product.available and product.variants.size > 1 and variant_in_detail == false -%}
 			<div class="proloop--variant">
 				{%- include 'product-loop-swatch' -%} 
 			</div>
@@ -99,9 +119,18 @@
 			{%- if settings.product_show_type and product.type != '' -%}
 			<p class="pro--type">{{ product.type }}</p>
 			{%- endif -%}
+			<div class="pro--title-row">
 			<h3 class="pro--title">
 				<a href="{{ product.url }}" title="{{ product.title | strip }}">{{ product.title }}</a>
 			</h3>
+			{%- if settings.wishlist_show and product_card_context != 'product-story' -%}
+				{%- assign wishlist_handle = product.handle -%}
+				{%- assign wishlist_product_id = product.id -%}
+				{%- assign wishlist_title = product.title -%}
+				{%- assign wishlist_style = 'inline' -%}
+				{%- include 'wishlist-button' -%}
+			{%- endif -%}
+			</div>
 			{%- include 'product-review-badge' -%}
 			<div class="block-proloop-price {%if price_sale%}highlight{%endif%}">
 				<span class="pro--price">
@@ -114,7 +143,7 @@
 				{%- if on_sale -%}<span class="pro--price-original"><del>{{product.variants[0].compare_at_price | money}}</del></span>{%- endif -%}
 				{%- if on_sale and product_card_context == 'lookbook' -%}<span class="pro--price-badge" aria-hidden="true">-{{price_sale}}%</span>{%- endif -%}
 			</div>
-			{%- if product.available and product.variants.size > 1 and variant_in_detail -%}
+			{%- if settings.product_card_swatch_show and product.available and product.variants.size > 1 and variant_in_detail -%}
 			<div class="proloop--variant proloop--variant-detail">
 				{%- include 'product-loop-swatch' -%} 
 			</div>

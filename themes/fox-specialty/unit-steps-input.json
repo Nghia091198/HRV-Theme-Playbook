@@ -1,9 +1,9 @@
 [
-  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/site-footer.md mục U.1; giữ hợp đồng fox-footer-menu + details, form customer + recaptcha-defer." },
-  { "step": "U.2", "evidence": "snippets/footer.liquid dựng lại theo A2; assets/footer.css viết lại (không chặn hiển thị)." },
-  { "step": "U.3", "evidence": "Group 4. Chân trang sắp lại 7 khối theo mẫu; 7 key mới (footer_statement, footer_statement_em, footer_newsletter_eyebrow, footer_brand_desc, footer_hotline_label, footer_contact_link_title, footer_contact_link_url); data đổi nội dung quà tặng; settings-validate --write sạch." },
-  { "step": "U.4", "evidence": "Gắn tay 17 setting-id chữ (danh sách trong báo cáo unit); ảnh qua render-img tự gắn." },
-  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; audit-form-controls: ô email footer 16px; không custom element mới; footer.css ngoài critical.css." },
-  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — user chỉ đạo dựng đủ trước, thiết lập nội dung sau (\"cứ triển khai full trang, phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo ghi trong báo cáo unit, đo ở 07." },
+  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/product-card.md; giữ product-card, add-to-cart, quick view, wishlist-button, product-price-contact; ngữ cảnh story giữ nguyên." },
+  { "step": "U.2", "evidence": "snippets/product-loop.liquid (nhãn gói quà, nút Thêm nhanh, tim cạnh tên, swatch theo setting); src/critical-css/product-card.css khối A2; assets/promotion.js bộ chọn nút thêm giỏ; critical CSS build lại." },
+  { "step": "U.3", "evidence": "7. Trang Nhóm sản phẩm → Thẻ sản phẩm: product_gift_badge_show, product_gift_badge_label, product_card_swatch_show; settings-validate --write sạch." },
+  { "step": "U.4", "evidence": "Gắn tay product_gift_badge_label; product_soldout có sẵn." },
+  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; không custom element mới; build-critical-css --write 0 xung đột, 131 KB." },
+  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm demo (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo trong báo cáo unit, đo ở 07." },
   { "step": "U.7", "evidence": "Không có bài học mới." }
 ]

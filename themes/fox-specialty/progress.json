@@ -509,65 +509,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map trong themes/fox-specialty/reports/units/product-card.md; giữ product-card, add-to-cart, quick view, wishlist-button, product-price-contact; ngữ cảnh story giữ nguyên.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:55:36.278Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "snippets/product-loop.liquid (nhãn gói quà, nút Thêm nhanh, tim cạnh tên, swatch theo setting); src/critical-css/product-card.css khối A2; assets/promotion.js bộ chọn nút thêm giỏ; critical CSS build lại.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:55:36.281Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "7. Trang Nhóm sản phẩm → Thẻ sản phẩm: product_gift_badge_show, product_gift_badge_label, product_card_swatch_show; settings-validate --write sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:55:36.282Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Gắn tay product_gift_badge_label; product_soldout có sẵn.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:55:36.284Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; không custom element mới; build-critical-css --write 0 xung đột, 131 KB.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:55:36.284Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm demo (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo trong báo cáo unit, đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:55:36.285Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:55:36.286Z"
             }
           ]
         },

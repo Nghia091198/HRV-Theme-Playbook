@@ -1447,15 +1447,18 @@
     "mix_gift_show": false,
     "gift_builder_title": "Tự tay soạn giỏ quà",
     "header_menu_layout": "split",
-    "header_menu_left": "",
-    "header_menu_right": "",
+    "header_menu_left": "menu-left",
+    "header_menu_right": "menu-right",
     "footer_statement": "Trao quà Việt,",
     "footer_statement_em": "gửi trọn ân tình.",
     "footer_newsletter_eyebrow": "Thư mùa quà",
     "footer_brand_desc": "Quà Việt tinh tuyển cho mọi dịp trao gửi.",
     "footer_hotline_label": "Hotline đặt quà",
     "footer_contact_link_title": "Xem hệ thống cửa hàng",
-    "footer_contact_link_url": "/pages/he-thong-cua-hang"
+    "footer_contact_link_url": "/pages/he-thong-cua-hang",
+    "product_gift_badge_show": true,
+    "product_gift_badge_label": "Có gói quà",
+    "product_card_swatch_show": false
   },
   "presets": {}
 }
