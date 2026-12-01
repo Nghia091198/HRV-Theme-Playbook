@@ -47,7 +47,7 @@
       const nav = this.querySelector('.fox-header__nav');
       const list = nav?.querySelector(':scope > .fox-menu');
       const inner = this.querySelector('.fox-header__inner');
-      if (!nav || !list || !inner) {
+      if (this.dataset.navSplit === 'true' || !nav || !list || !inner) {
         this.setAttribute('data-menu-ready', '');
         return;
       }

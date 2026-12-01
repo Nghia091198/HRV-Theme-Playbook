@@ -1263,19 +1263,19 @@
         "type": "color",
         "id": "topbar_bg",
         "label": "Màu nền",
-        "default": "#1b2631"
+        "default": "#8C343B"
       },
       {
         "type": "color",
         "id": "topbar_text",
         "label": "Màu chữ",
-        "default": "#ffffff"
+        "default": "#F7F4EC"
       },
       {
         "type": "color",
         "id": "topbar_text_hover",
         "label": "Màu chữ khi hover",
-        "default": "#f2c94c"
+        "default": "#E0BF86"
       },
       {
         "type": "header",
@@ -1291,13 +1291,13 @@
         "type": "text",
         "id": "textContent_topbar_1",
         "label": "Nội dung",
-        "default": "Miễn phí vận chuyển cho đơn hàng từ 500.000₫"
+        "default": "Đặt quà Tết trước 20/12 giảm 15%"
       },
       {
         "type": "text",
         "id": "urlContent_topbar_1",
         "label": "Đường dẫn",
-        "default": "/collections/all"
+        "default": "/collections/qua-tet-2027"
       },
       {
         "type": "header",
@@ -1313,13 +1313,13 @@
         "type": "text",
         "id": "textContent_topbar_2",
         "label": "Nội dung",
-        "default": "Đổi trả dễ dàng trong 30 ngày"
+        "default": "Gói quà và thiệp viết tay miễn phí"
       },
       {
         "type": "text",
         "id": "urlContent_topbar_2",
         "label": "Đường dẫn",
-        "default": "/pages/about-us"
+        "default": "/pages/cau-hoi-thuong-gap"
       },
       {
         "type": "header",
@@ -1335,13 +1335,13 @@
         "type": "text",
         "id": "textContent_topbar_3",
         "label": "Nội dung",
-        "default": "Ưu đãi dành riêng cho thành viên mới"
+        "default": "Giao nội thành trong 4 giờ"
       },
       {
         "type": "text",
         "id": "urlContent_topbar_3",
         "label": "Đường dẫn",
-        "default": "/account/register"
+        "default": "/pages/chinh-sach-giao-hang"
       },
       {
         "type": "header",
@@ -1351,6 +1351,20 @@
         "type": "link_list",
         "id": "header_main_menu",
         "label": "Menu chính"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_nav_split",
+        "label": "Chia menu hai bên logo?",
+        "info": "(logo ở giữa; bỏ tích: logo bên trái, menu ở giữa)",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "header_nav_left_count",
+        "label": "Số mục menu bên trái logo",
+        "info": "(các mục còn lại nằm bên phải logo)",
+        "default": "4"
       },
       {
         "type": "select",

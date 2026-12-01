@@ -371,47 +371,47 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map (structure / visual / behavior / motion / responsive) trong themes/fox-specialty/reports/units/site-header.md mục U.1; reuse header-component, cpn-header.js, topbar slider.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T08:56:52.132Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "File sửa: snippets/header.liquid, component-header-menu-level.liquid, menu.liquid, topbar.liquid, head_styles.liquid; assets/cpn-header.js; src/critical-css/header.css (chi tiết themes/fox-specialty/reports/units/site-header.md mục U.2).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T08:56:52.135Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thêm header_nav_split (mặc định bật), header_nav_left_count ('4') vào 3. Đầu trang → 2. Menu chính; mặc định topbar mới (schema + data); settings-validate --write thêm 2 key, không lỗi.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T08:56:52.136Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-annotate-text --write: 1 chỗ tự động (ngoài unit); gắn tay textContent_topbar_N trên <a> và <span>; logo có sẵn setting-id; 15 chỗ còn lại thuộc unit khác.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T08:56:52.137Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; audit-custom-element-display không có element mới; header không có ô nhập; build-critical-css --write 0 xung đột, critical.css 127 KB.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T08:56:52.138Z"
             },
             {
               "id": "U.6",

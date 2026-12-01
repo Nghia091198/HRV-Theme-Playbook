@@ -74,7 +74,7 @@
           <li>
             {%- assign icon_key = 'check' -%}
             {%- include 'fabric-lab-icon' -%}
-            <span>
+            <span setting-id="{{ tip_key }}" setting-type="text">
               {{ settings[tip_key] | escape }}
             </span>
           </li>
