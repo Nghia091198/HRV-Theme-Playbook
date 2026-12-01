@@ -62,3 +62,21 @@ newsletter-popup { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .fox-np__input { transition: none; }
 }
+
+.fox-np.fox-np {
+  --np-glass:
+    radial-gradient(circle at 20% 30%, rgb(180 138 75 / 18%) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(135deg, color-mix(in srgb, var(--fox-color-pine, #244B3C) 78%, black), var(--fox-color-pine, #244B3C) 55%);
+  --np-line: rgb(224 191 134 / 35%);
+  --np-accent: var(--color-btn-bg-primary, #8C343B);
+}
+.fox-np .fox-np__dialog { color: #F7F4EC; }
+.fox-np .fox-np__eyebrow { color: #E0BF86; opacity: 1; }
+.fox-np .fox-np__title { font-family: var(--base-font-title); font-weight: 600; letter-spacing: 0; }
+.fox-np .fox-np__input { color: var(--color-text-theme, #34352F); background: #FBF7EE; border-color: transparent; border-radius: 999px; font-size: 16px; }
+.fox-np .fox-np__input::placeholder { color: rgb(52 53 47 / 55%); }
+.fox-np .fox-np__input:focus { border-color: #E0BF86; box-shadow: 0 0 0 3px rgb(224 191 134 / 30%); }
+.fox-np .fox-np__success-mark { background: #E0BF86; }
+.fox-np--banner .fox-np__dialog { width: min(46rem, calc(100vw - 2.4rem)); }
+.fox-np .fox-np__banner { border-radius: 28px; }
+.fox-np .fox-np__banner-img { aspect-ratio: 2 / 3; object-fit: cover; }

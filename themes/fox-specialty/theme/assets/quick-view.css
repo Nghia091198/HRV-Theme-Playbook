@@ -250,3 +250,53 @@ quick-view-component modal-component[data-modal-suspended="true"] dialog {
 @media (prefers-reduced-motion: reduce) {
   .fox-product--quickview .fox-product__status:not(:empty)::after { animation: none; }
 }
+
+quick-view-component modal-component {
+  --modal-color: var(--color-text-theme, #34352F);
+  --modal-radius: 2.4rem;
+  --modal-backdrop-color: rgb(24 28 22 / 35%);
+}
+
+quick-view-component dialog {
+  background: var(--color-bg-theme, #F7F4EC);
+  border: 1px solid rgb(180 138 75 / 55%);
+  box-shadow: 0 2.4rem 6rem rgb(0 0 0 / 28%), inset 0 0 0 10px var(--color-bg-theme, #F7F4EC), inset 0 0 0 11px rgb(180 138 75 / 45%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.fox-quick-view__content {
+  --fox-scrollbar-thumb: rgb(52 53 47 / 22%);
+  --fox-scrollbar-thumb-hover: rgb(52 53 47 / 36%);
+  padding: 2.2rem 2rem 2rem;
+}
+
+.fox-quick-view__close {
+  color: var(--color-text-theme, #34352F);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(52 53 47 / 12%);
+}
+
+.fox-product--quickview {
+  --fox-quick-view-muted: rgb(52 53 47 / 62%);
+  --fox-quick-view-in-stock: var(--fox-color-pine, #244B3C);
+  --fox-quick-view-sold-out: var(--color-btn-bg-primary, #8C343B);
+}
+
+.fox-product--quickview .fox-product__title {
+  font-family: var(--base-font-title);
+  font-weight: 600;
+}
+
+.fox-product--quickview .fox-product__price-wrap {
+  color: var(--color-btn-bg-primary, #8C343B);
+  font-family: var(--base-font-title);
+}
+
+.fox-product--quickview [data-role="sale-percent"]:not([hidden]):not(:empty) {
+  background: var(--color-btn-bg-primary, #8C343B);
+}
+
+.fox-product--quickview .fox-product__thumbnail.is-active {
+  border-color: var(--fox-color-gold, #B48A4B);
+}

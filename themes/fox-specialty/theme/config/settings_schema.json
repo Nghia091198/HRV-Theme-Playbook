@@ -419,13 +419,13 @@
         "type": "image_picker",
         "id": "newsletter_popup_banner",
         "label": "Hình ảnh máy tính",
-        "info": "(1200 x 800px)"
+        "info": "(800 x 1200px, ảnh dọc)"
       },
       {
         "type": "image_picker",
         "id": "newsletter_popup_banner_mobile",
         "label": "Hình ảnh điện thoại",
-        "info": "(720 x 960px)"
+        "info": "(720 x 1080px, ảnh dọc)"
       },
       {
         "type": "text",

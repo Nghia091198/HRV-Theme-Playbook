@@ -33,6 +33,8 @@ ghi ở cột "Hiển thị"; ảnh tròn thì cắt tròn ở kích thước nh
 | Id | Xuất | Model | Tham chiếu | Cảnh | Vùng an toàn |
 |---|---|---|---|---|---|
 | `newsletter_popup_form_image` | JPEG 800×1000 | sunburst | HQ-ANKHANG ảnh 1 | (T) hộp sơn mài đỏ mở hé trên mâm sơn mài, cành đào, thiệp trắng tựa hộp, ánh sáng cửa sổ trái | không cần (ảnh nằm nửa trái popup) |
+| `newsletter_popup_banner` | JPEG 800×1200 | sunburst | NOEL-PINE ảnh 1 | (N) giỏ quà Noel dọc khung, cành thông, nến; ảnh dọc tràn khung | không chữ (merchant tự làm banner có chữ nếu cần) |
+| `newsletter_popup_banner_mobile` | JPEG 720×1080 | sunburst | như trên | cùng cảnh, khung gần hơn | — |
 
 ### 3.2 Icon quà app khuyến mãi (không dùng model)
 

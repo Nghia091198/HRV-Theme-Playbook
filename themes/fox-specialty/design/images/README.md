@@ -20,8 +20,8 @@ Cột **Trạng thái**:
 | `logo` | 1. Thiết lập chung | PNG ≈444×184 | logo header | upload `brand/02-lockup-ngang/fox-specialty-ngang-mau-header@2x.png` |
 | `favicon` | 1. Thiết lập chung | PNG 32×32 | favicon | upload `brand/05-favicon/favicon-32.png` |
 | `share_fb_home` | 1. Thiết lập chung → 1.3 | PNG 1200×630 | ảnh chia sẻ mạng xã hội | upload `brand/06-mang-xa-hoi/fox-og-share-1200x630.png` |
-| `newsletter_popup_banner` | 1 → 5.1 | JPEG 1200×800 | popup banner desktop (mẫu B ảnh dọc tràn khung: dùng bản dọc cho cả desktop nếu dựng lại ở 05) | chờ 05 |
-| `newsletter_popup_banner_mobile` | 1 → 5.1 | JPEG 720×960 | popup banner mobile | chờ 05 |
+| `newsletter_popup_banner` | 1 → 5.1 | JPEG 800×1200 (dọc) | popup banner mẫu B (ảnh dọc tràn khung, bấm mở link) | tạo (bổ sung vào `content-prompts/05-banner-anh-setting.md` mục 3.1) |
+| `newsletter_popup_banner_mobile` | 1 → 5.1 | JPEG 720×1080 (dọc) | popup banner mobile | tạo |
 | `newsletter_popup_form_image` | 1 → 5.2 | JPEG 800×1000 | nửa ảnh của popup form mẫu C | tạo |
 | `footer_logo` | 4. Chân trang | PNG 320×80 (@2x của 160×40) | logo trên footer nền xanh thông | upload bản đảo màu `fox-specialty-ngang-dao-mau-header@2x.png` (thu về 320×80) |
 | `footer_payment_image` | 4. Chân trang | PNG ≈360×48 | logo cổng thanh toán | bỏ trống (merchant tự thêm logo cổng thật) |

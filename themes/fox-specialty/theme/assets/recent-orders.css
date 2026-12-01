@@ -63,3 +63,14 @@ html:has(dialog[open]) .fox-ro__card { opacity: 0; visibility: hidden; pointer-e
 @media (prefers-reduced-motion: reduce) {
   .fox-ro__card { transform: none; transition: none; }
 }
+
+.fox-ro.fox-ro { --fox-ro-glass: linear-gradient(135deg, color-mix(in srgb, var(--fox-color-pine, #244B3C) 82%, black), var(--fox-color-pine, #244B3C)); }
+.fox-ro .fox-ro__card { color: #F7F4EC; border-color: rgb(224 191 134 / 35%); border-radius: 999px; }
+.fox-ro .fox-ro__link { padding: 8px 44px 8px 8px; }
+.fox-ro .fox-ro__thumb { flex-basis: 56px; height: 56px; background: var(--fox-color-sand, #EDE6D6); border-radius: 50%; }
+.fox-ro .fox-ro__title { font-family: var(--base-font-title); font-weight: 600; -webkit-line-clamp: 1; }
+.fox-ro .fox-ro__time { color: #E0BF86; opacity: 1; }
+.fox-ro .fox-ro__link:focus-visible { border-radius: 999px; }
+@media (max-width: 767px) {
+  .fox-ro .fox-ro__thumb { flex-basis: 44px; height: 44px; }
+}

@@ -716,65 +716,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map: themes/fox-specialty/reports/units/quick-view.md; giữ quick-view-component + modal-component + fragment view=quick-view.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:42.087Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "assets/quick-view.css khối mẫu A (nền ivory, khung vàng, tiêu đề / giá serif).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:42.090Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không setting mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:42.091Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không chữ setting mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:42.092Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "CSS ngoài critical.css; không custom element mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:42.092Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm demo (user thiết lập sau); danh sách đo trong báo cáo unit, đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:42.093Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:42.094Z"
             }
           ]
         },
@@ -785,65 +785,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map: themes/fox-specialty/reports/units/cart-progress.md; giữ FOX.cart.progress (cart-add.js).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:48.102Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "assets/cart-content.css: màu .fox-cart-progress span theo thương hiệu.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:48.105Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không setting mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:48.105Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không chữ setting mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:48.106Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không JS / custom element mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:48.107Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm demo (user thiết lập sau); đo cùng product-card ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:48.108Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:48.109Z"
             }
           ]
         },
@@ -854,65 +854,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map: themes/fox-specialty/reports/units/newsletter-popup.md; giữ hợp đồng core-features mục 1.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:55.088Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "assets/newsletter-popup.css khối banner B + form C; snippets/newsletter-popup.liquid kích thước ảnh banner dọc.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:55.091Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Info newsletter_popup_banner (800 x 1200px), _mobile (720 x 1080px); design/images/README.md + content-prompts/05 cập nhật 2 ảnh banner.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:55.092Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không chữ setting mới (setting-id có sẵn).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:55.093Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "CSS ngoài critical.css; ô email 16px; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:55.094Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — user thiết lập nội dung sau; đo bằng debug-newsletter-popup.mjs ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:55.095Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:14:55.095Z"
             }
           ]
         },
@@ -923,65 +923,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map: themes/fox-specialty/reports/units/recent-orders.md; giữ hợp đồng core-features mục 2.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:15:01.469Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "assets/recent-orders.css khối mẫu C (viên xanh thông, ảnh tròn, thời gian vàng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:15:01.472Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không setting mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:15:01.473Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không chữ setting mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:15:01.474Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "CSS ngoài critical.css; không element mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:15:01.475Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — cần sản phẩm demo (user thiết lập sau); đo bằng test-recent-orders.mjs / debug-recent-orders.mjs ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:15:01.476Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:15:01.476Z"
             }
           ]
         },

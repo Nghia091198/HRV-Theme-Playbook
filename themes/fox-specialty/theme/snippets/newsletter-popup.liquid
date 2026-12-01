@@ -27,7 +27,7 @@
         {{ np_close }}
         <h2 id="fox-np-title" class="fox-np__sr" setting-id="newsletter_popup_banner_alt" setting-type="text">{{ settings.newsletter_popup_banner_alt | default: shop.name | escape }}</h2>
         <a class="fox-np__banner-link" href="{{ settings.newsletter_popup_banner_url | default: '/collections/all' | escape }}" data-np-banner>
-          {%- include 'render-img' with src: 'newsletter_popup_banner', src_mobile: 'newsletter_popup_banner_mobile', class: 'fox-np__banner-img', alt: settings.newsletter_popup_banner_alt, w: '1200', h: '800', w_mobile: '720', h_mobile: '960', sizes: '(min-width: 768px) 760px, 92vw', loading: 'lazy' -%}
+          {%- include 'render-img' with src: 'newsletter_popup_banner', src_mobile: 'newsletter_popup_banner_mobile', class: 'fox-np__banner-img', alt: settings.newsletter_popup_banner_alt, w: '800', h: '1200', w_mobile: '720', h_mobile: '1080', sizes: '(min-width: 768px) 460px, 92vw', loading: 'lazy' -%}
         </a>
       </div>
       {%- else -%}
