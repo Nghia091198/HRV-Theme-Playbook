@@ -1,5 +1,5 @@
 {%- assign cart_total_label = 'Tạm tính' -%}
-{%- assign cart_checkout_label = 'Thanh toán' -%}
+{%- assign cart_checkout_label = 'Đặt quà ngay' -%}
 {%- assign cart_view_label = 'Xem giỏ hàng' -%}
 {%- assign cart_empty_label = 'Giỏ hàng của bạn đang trống' -%} 
 {%- assign cart_continue_label = 'Tiếp tục mua sắm' -%}
@@ -25,10 +25,63 @@
  
   <div class="fox-mini-cart__list" data-role="list" aria-live="polite">
     {%- if cart.items.size > 0 -%}
+      {%- assign gift_basket_key = 'Giỏ quà' -%}
+      {%- assign gift_baskets = '' -%}
       {%- for item in cart.items -%}
-        {%- assign cart_item_line = forloop.index -%}
-        {%- include 'cart-item' -%}
+        {%- assign gift_basket = item.properties[gift_basket_key] | strip -%}
+        {%- if gift_basket != blank -%}
+          {%- capture gift_basket_token -%}|{{ gift_basket }}|{%- endcapture -%}
+          {%- unless gift_baskets contains gift_basket_token -%}{%- assign gift_baskets = gift_baskets | append: gift_basket_token -%}{%- endunless -%}
+        {%- endif -%}
       {%- endfor -%}
+      {%- if gift_baskets == blank -%}
+        {%- for item in cart.items -%}
+          {%- assign cart_item_line = forloop.index -%}
+          {%- include 'cart-item' -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign gift_basket_names = gift_baskets | split: '|' -%}
+        {%- for gift_basket_name in gift_basket_names -%}
+          {%- if gift_basket_name != blank -%}
+            {%- assign gift_basket_count = 0 -%}
+            {%- for item in cart.items -%}
+              {%- assign gift_basket = item.properties[gift_basket_key] | strip -%}
+              {%- if gift_basket == gift_basket_name -%}{%- assign gift_basket_count = gift_basket_count | plus: item.quantity -%}{%- endif -%}
+            {%- endfor -%}
+            {%- capture gift_card_key -%}Thiệp - {{ gift_basket_name }}{%- endcapture -%}
+            <section class="fox-mini-cart__group fox-mini-cart__group--basket" aria-label="Giỏ quà {{ gift_basket_name | escape }}">
+              <header class="fox-mini-cart__group-head">
+                <span class="fox-mini-cart__group-tag">Giỏ quà</span>
+                <b>{{ gift_basket_name | escape }}</b>
+                <span class="fox-mini-cart__group-count">{{ gift_basket_count }} món</span>
+              </header>
+              {%- if cart.attributes[gift_card_key] != blank -%}<p class="fox-mini-cart__group-card">Thiệp: “{{ cart.attributes[gift_card_key] | escape }}”</p>{%- endif -%}
+              {%- for item in cart.items -%}
+                {%- assign gift_basket = item.properties[gift_basket_key] | strip -%}
+                {%- if gift_basket == gift_basket_name -%}
+                  {%- assign cart_item_line = forloop.index -%}
+                  {%- include 'cart-item' -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </section>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- capture gift_loose_items -%}
+          {%- for item in cart.items -%}
+            {%- assign gift_basket = item.properties[gift_basket_key] | strip -%}
+            {%- if gift_basket == blank -%}
+              {%- assign cart_item_line = forloop.index -%}
+              {%- include 'cart-item' -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if gift_loose_items != blank -%}
+        <section class="fox-mini-cart__group" aria-label="Sản phẩm lẻ">
+          <header class="fox-mini-cart__group-head"><b>Sản phẩm lẻ</b></header>
+          {{ gift_loose_items }}
+        </section>
+        {%- endif -%}
+      {%- endif -%}
       {%- include 'cart-variant-map' -%}
     {%- else -%}
       <div class="fox-mini-cart__empty">
@@ -101,7 +154,7 @@
     </details>
     <div class="fox-mini-cart__actions">
       <a href="/cart" class="fox-mini-cart__view-btn">{{ cart_view_label }}</a>
-      <button type="button" class="btn btn-secondary btn-effect--out" button-effect data-role="checkout">
+      <button type="button" class="btn btn-primary btn-effect--out" button-effect data-role="checkout">
         <svg class="fox-mini-cart__checkout-icon btn--icon icon-svg" aria-hidden="true"><use xlink:href="#ic-fox-policy-secure"></use></svg>
         <span class="btn__label">{{ cart_checkout_label }} · <span data-role="total-price">{{ cart.total_price | money }}</span></span>
         <span data-btn-effect-span aria-hidden="true"></span>

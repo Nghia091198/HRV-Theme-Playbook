@@ -52,3 +52,61 @@ mini-cart { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .fox-mini-cart__view-btn { transition: none; }
 }
+
+.fox-mini-cart.fox-mini-cart {
+  --fox-cart-text: var(--color-text-theme, #34352F);
+  --fox-cart-line: var(--color-border, #DED8CA);
+  --fox-cart-soft: #fff;
+  --fox-cart-glass: rgb(251 247 238 / 88%);
+  --fox-cart-muted: rgb(52 53 47 / 62%);
+}
+.fox-mini-cart .fox-mini-cart__panel { inset-block: 20px; right: 20px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 28px; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: -20px 0 50px rgb(0 0 0 / 20%); }
+.fox-mini-cart .fox-mini-cart__overlay { background: rgb(24 28 22 / 25%); }
+.fox-mini-cart .fox-mini-cart__header { margin-bottom: 14px; padding: 22px 24px 14px; border-bottom: 1px solid rgb(180 138 75 / 35%); }
+.fox-mini-cart .fox-mini-cart__header h2 { font-family: var(--base-font-title); font-size: 2.6rem; font-weight: 600; }
+.fox-mini-cart .fox-mini-cart__count { color: #fff; background: var(--color-btn-bg-primary, #8C343B); }
+.fox-mini-cart .fox-mini-cart__close.fox-quick-view__close { background: #fff; border: 1px solid var(--fox-cart-line); }
+.fox-mini-cart .fox-mini-cart__body { padding-inline: 24px; }
+.fox-mini-cart .fox-mini-cart__shipping { color: #efe7d6; background: var(--fox-color-pine, #244B3C); border: 0; }
+.fox-mini-cart .fox-mini-cart__shipping-track { background: rgb(255 255 255 / 18%); }
+.fox-mini-cart .fox-mini-cart__shipping-track span { background: linear-gradient(90deg, #E0BF86, var(--fox-color-gold, #B48A4B)); }
+.fox-mini-cart .fox-mini-cart__group { padding: 12px; background: #fff; border: 1px solid var(--fox-cart-line); border-radius: 18px; }
+.fox-mini-cart .fox-mini-cart__group--basket { border-color: rgb(180 138 75 / 50%); }
+.fox-mini-cart .fox-mini-cart__group + .fox-mini-cart__group { margin-top: 2px; }
+.fox-mini-cart__group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+.fox-mini-cart__group-head b { font-family: var(--base-font-title); font-size: 17px; font-weight: 600; }
+.fox-mini-cart__group-count { color: var(--fox-cart-muted); }
+.fox-mini-cart__group-tag { position: relative; padding: 4px 10px 4px 16px; border-radius: 3px 20px 20px 3px; background: var(--color-bg-theme, #F7F4EC); color: var(--color-btn-bg-primary, #8C343B); font-size: 11px; font-weight: 600; }
+.fox-mini-cart__group-tag::before { position: absolute; top: 50%; left: 5px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ''; transform: translateY(-50%); }
+.fox-mini-cart__group-card { margin: -4px 0 10px; color: var(--fox-cart-muted); font-size: 12.5px; font-style: italic; }
+.fox-mini-cart .fox-mini-cart__item { border-bottom-color: var(--fox-cart-line); }
+.fox-mini-cart .fox-mini-cart__group .fox-mini-cart__item:last-child { padding-bottom: 0; border-bottom: 0; }
+.fox-mini-cart .fox-mini-cart__item-image { background: var(--fox-color-sand, #EDE6D6); }
+.fox-mini-cart .fox-mini-cart__remove:hover, .fox-mini-cart .fox-mini-cart__remove:focus-visible { background: var(--fox-color-sand, #EDE6D6); }
+.fox-mini-cart .fox-mini-cart__quantity { background: #fff; border-color: var(--fox-cart-line); }
+.fox-mini-cart .fox-mini-cart__quantity input { font-size: 16px; }
+.fox-mini-cart .fox-mini-cart__item-meta select { border-color: var(--fox-cart-line); background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2334352F' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E"); font-size: 16px; }
+.fox-mini-cart .fox-mini-cart__item-meta select option { background: #fff; color: var(--fox-cart-text); }
+.fox-mini-cart .fox-mini-cart__item-meta select:focus, .fox-mini-cart .fox-mini-cart__item-meta select:focus-visible { border-color: var(--fox-color-gold, #B48A4B); box-shadow: 0 0 0 2px rgb(180 138 75 / 20%); }
+.fox-mini-cart .fox-mini-cart__price-sale { color: var(--color-btn-bg-primary, #8C343B); }
+.fox-mini-cart .fox-mini-cart__price-original, .fox-mini-cart .product-horizontal .pro--price-original { color: var(--fox-cart-muted); }
+.fox-mini-cart .product-horizontal .product-inner { background: #fff; border: 1px solid var(--fox-cart-line); }
+.fox-mini-cart .product-horizontal .proloop--image .ratio-image { background: var(--fox-color-sand, #EDE6D6); }
+.fox-mini-cart .product-horizontal .block-addcart .btn-quickview { color: #fff; background: var(--color-btn-bg-primary, #8C343B); }
+.fox-mini-cart .fox-mini-cart__recommendation-dots .swiper-pagination-bullet { background: rgb(52 53 47 / 25%); }
+.fox-mini-cart .fox-mini-cart__recommendation-dots .swiper-pagination-bullet-active { background: var(--color-btn-bg-primary, #8C343B); }
+.fox-mini-cart .fox-mini-cart__collection-pill { background: #fff; border-color: var(--fox-cart-line); }
+.fox-mini-cart .fox-mini-cart__footer { margin-inline: -24px; padding: 16px 24px 20px; background: #FBF8F1; border-top-color: var(--fox-cart-line); }
+.fox-mini-cart .fox-mini-cart__summary strong { color: var(--color-btn-bg-primary, #8C343B); font-family: var(--base-font-title); font-size: 2.4rem; }
+.fox-mini-cart .fox-mini-cart__note textarea { background: #fff; border-color: var(--fox-cart-line); font-size: 16px; }
+.fox-mini-cart .fox-mini-cart__note textarea::placeholder { color: var(--fox-cart-muted); }
+.fox-mini-cart .fox-mini-cart__note textarea:focus { border-color: var(--fox-color-gold, #B48A4B); }
+.fox-mini-cart .fox-mini-cart__view-btn { border-color: var(--fox-cart-text); }
+.fox-mini-cart .fox-mini-cart__view-btn:hover { background: var(--fox-color-sand, #EDE6D6); border-color: var(--fox-cart-text); }
+.fox-mini-cart cart-root[data-busy]::after { background: rgb(247 244 236 / 50%); }
+.fox-mini-cart cart-root[data-busy]::before { border-color: rgb(52 53 47 / 20%); border-top-color: var(--color-btn-bg-primary, #8C343B); }
+@media (max-width: 480px) {
+  .fox-mini-cart .fox-mini-cart__panel { inset-block: 6px; right: 6px; border-radius: 22px; }
+  .fox-mini-cart .fox-mini-cart__body { padding-inline: 16px; }
+  .fox-mini-cart .fox-mini-cart__footer { margin-inline: -16px; padding-inline: 16px; }
+}

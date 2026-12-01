@@ -106,7 +106,7 @@ cart-root { position: relative; display: block; min-height: 0; }
 .fox-mini-cart__collection-pill { font-size: 1.4rem;flex: 0 0 auto; padding: 10px 16px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 999px; color: inherit; font-weight: 600; }
 
 .fox-cart-progress { position: fixed; top: 0; left: 0; z-index: 2147483000; width: 100%; height: 1px; pointer-events: none; opacity: 0; transition: opacity 240ms ease 180ms; }
-.fox-cart-progress span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #5c3d50, #ff7a45); box-shadow: 0 0 6px 1px rgb(255 122 69 / 70%); transform: scaleX(0); transform-origin: left center; }
+.fox-cart-progress span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, var(--fox-color-gold, #B48A4B), var(--color-btn-bg-primary, #8C343B)); box-shadow: 0 0 6px 1px rgb(180 138 75 / 60%); transform: scaleX(0); transform-origin: left center; }
 .fox-cart-progress[data-state="running"] { opacity: 1; transition: none; }
 .fox-cart-progress[data-state="running"] span { transform: scaleX(.85); transition: transform 2.4s cubic-bezier(.2, .8, .3, 1); }
 .fox-cart-progress[data-state="done"] span { transform: scaleX(1); transition: transform 180ms ease-out; }

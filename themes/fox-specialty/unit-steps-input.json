@@ -1,9 +1,9 @@
 [
-  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/floating-contact.md; dùng lại FAB + modal-component + bảng của base, thêm kiểu panel." },
-  { "step": "U.2", "evidence": "snippets/floating-contact.liquid (kiểu panel, đọc float_btt_mobile trực tiếp); assets/floating-contact.css khối .fox-float.is-panel." },
-  { "step": "U.3", "evidence": "float_contact_group thêm panel (mặc định), info mới; mặc định tiêu đề / phụ đề bảng (schema + data); settings-validate sạch." },
-  { "step": "U.4", "evidence": "float_contact_title, float_contact_subtitle có sẵn setting-id; không chữ mới." },
-  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; không custom element / JS mới; CSS ngoài critical.css." },
-  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa thiết lập link kênh (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo trong báo cáo unit, đo ở 07." },
+  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/mini-cart.md; giữ mini-cart, cart-root, cart.js; nhóm theo property Giỏ quà bằng Liquid." },
+  { "step": "U.2", "evidence": "snippets/cart-content.liquid (nhóm giỏ quà, lời nhắn thiệp, nút Đặt quà ngay btn-primary); assets/mini-cart.css khối mẫu B." },
+  { "step": "U.3", "evidence": "Không thêm setting; hợp đồng property Giỏ quà / attribute Thiệp - <tên> theo design/choices.md." },
+  { "step": "U.4", "evidence": "Không có chữ setting mới." },
+  { "step": "U.5", "evidence": "check-liquid-blocks 146 file balanced; ô nhập mini cart 16px; không custom element mới." },
+  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / giỏ quà (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo trong báo cáo unit, đo ở 07." },
   { "step": "U.7", "evidence": "Không có bài học mới." }
 ]
