@@ -5588,84 +5588,7 @@
     ]
   },
   {
-    "name": "6.13. Trang chủ - So sánh hình ảnh",
-    "settings": [
-      {
-        "type": "header",
-        "content": "Cài đặt chung"
-      },
-      {
-        "type": "checkbox",
-        "id": "image_compare_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "image_compare_title",
-        "label": "Tiêu đề",
-        "default": "Những thiết kế mới không thể bỏ lỡ"
-      },
-      {
-        "type": "textarea",
-        "id": "image_compare_desc",
-        "label": "Mô tả",
-        "default": "Sẵn sàng cho buổi tập tiếp theo với những thiết kế mạnh mẽ và linh hoạt."
-      },
-      {
-        "type": "text",
-        "id": "image_compare_position",
-        "label": "Vị trí mặc định (%)",
-        "default": "50"
-      },
-      {
-        "type": "header",
-        "content": "1. Hình ảnh bên trái"
-      },
-      {
-        "type": "image_picker",
-        "id": "image_compare_left_image",
-        "label": "Hình ảnh",
-        "info": "(JPEG 1672 x 860px, dưới 1MB)"
-      },
-      {
-        "type": "text",
-        "id": "image_compare_left_alt",
-        "label": "Alt",
-        "default": "Người phụ nữ ngồi tập yoga trong áo thun xám và quần legging đen"
-      },
-      {
-        "type": "text",
-        "id": "image_compare_left_label",
-        "label": "Chú thích",
-        "default": "Trước"
-      },
-      {
-        "type": "header",
-        "content": "2. Hình ảnh bên phải"
-      },
-      {
-        "type": "image_picker",
-        "id": "image_compare_right_image",
-        "label": "Hình ảnh",
-        "info": "(JPEG 1672 x 860px, dưới 1MB)"
-      },
-      {
-        "type": "text",
-        "id": "image_compare_right_alt",
-        "label": "Alt",
-        "default": "Người phụ nữ ngồi tập yoga trong bộ đồ tập màu xanh cobalt"
-      },
-      {
-        "type": "text",
-        "id": "image_compare_right_label",
-        "label": "Chú thích",
-        "default": "Sau"
-      }
-    ]
-  },
-  {
-    "name": "6.14. Trang chủ - Câu chuyện mới nhất",
+    "name": "6.13. Trang chủ - Câu chuyện mới nhất",
     "settings": [
       {
         "type": "checkbox",
@@ -6786,60 +6709,7 @@
     "settings": [
       {
         "type": "header",
-        "content": "1. Hướng dẫn chọn size"
-      },
-      {
-        "type": "checkbox",
-        "id": "size_guide_show",
-        "label": "Hiển thị?",
-        "info": "(trang sản phẩm và xem nhanh; cần ít nhất link trang bảng size hoặc link Google Sheet tại 15. Trang hướng dẫn chọn size)",
-        "default": true
-      },
-      {
-        "type": "paragraph",
-        "content": "Đường dẫn trang bảng size và link Google Sheet thiết lập tại 15. Trang hướng dẫn chọn size [page.size-guide] → 1. Dữ liệu bảng size (dùng chung cho popup ở trang sản phẩm và trang hướng dẫn chọn size)."
-      },
-      {
-        "type": "text",
-        "id": "size_guide_title",
-        "label": "Tiêu đề",
-        "default": "Hướng dẫn chọn size"
-      },
-      {
-        "type": "text",
-        "id": "size_guide_subtitle",
-        "label": "Mô tả",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Tìm size vừa vặn trong vài giây"
-      },
-      {
-        "type": "text",
-        "id": "size_guide_button_label",
-        "label": "Nhãn nút mở",
-        "default": "Hướng dẫn chọn size"
-      },
-      {
-        "type": "text",
-        "id": "size_guide_table_label",
-        "label": "Nhãn tab bảng size",
-        "default": "Bảng size"
-      },
-      {
-        "type": "text",
-        "id": "size_guide_finder_label",
-        "label": "Nhãn tab tìm size",
-        "default": "Tìm size phù hợp"
-      },
-      {
-        "type": "text",
-        "id": "size_guide_finder_note",
-        "label": "Ghi chú dưới kết quả",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Kết quả mang tính tham khảo, dựa trên bảng size của cửa hàng."
-      },
-      {
-        "type": "header",
-        "content": "2. Còn hàng tại cửa hàng"
+        "content": "1. Còn hàng tại cửa hàng"
       },
       {
         "type": "paragraph",
@@ -6867,7 +6737,7 @@
       },
       {
         "type": "header",
-        "content": "3. Chia sẻ"
+        "content": "2. Chia sẻ"
       },
       {
         "type": "paragraph",
@@ -6919,7 +6789,7 @@
       },
       {
         "type": "header",
-        "content": "4. Thanh mua nhanh"
+        "content": "3. Thanh mua nhanh"
       },
       {
         "type": "checkbox",
@@ -6944,7 +6814,7 @@
       },
       {
         "type": "header",
-        "content": "5. Tab thông tin sản phẩm"
+        "content": "4. Tab thông tin sản phẩm"
       },
       {
         "type": "paragraph",
@@ -6988,7 +6858,7 @@
       },
       {
         "type": "header",
-        "content": "5.1. Tab Đánh giá"
+        "content": "4.1. Tab Đánh giá"
       },
       {
         "type": "checkbox",
@@ -7005,7 +6875,7 @@
       },
       {
         "type": "header",
-        "content": "6. Câu hỏi thường gặp (bên cạnh mô tả)"
+        "content": "5. Câu hỏi thường gặp (bên cạnh mô tả)"
       },
       {
         "type": "checkbox",
@@ -7052,7 +6922,7 @@
       },
       {
         "type": "header",
-        "content": "7. Hỗ trợ mua hàng (dưới câu hỏi thường gặp)"
+        "content": "6. Hỗ trợ mua hàng (dưới câu hỏi thường gặp)"
       },
       {
         "type": "checkbox",
@@ -7116,7 +6986,7 @@
       },
       {
         "type": "header",
-        "content": "8. Có thể bạn cũng thích"
+        "content": "7. Có thể bạn cũng thích"
       },
       {
         "type": "checkbox",
@@ -7166,7 +7036,7 @@
       },
       {
         "type": "header",
-        "content": "9. Sản phẩm đã xem"
+        "content": "8. Sản phẩm đã xem"
       },
       {
         "type": "checkbox",
@@ -11590,218 +11460,7 @@
     ]
   },
   {
-    "name": "20. Trang hướng dẫn chọn size [page.size-guide]",
-    "settings": [
-      {
-        "type": "paragraph",
-        "content": "- Tạo mới một trang nội dung cho trang Hướng dẫn chọn size, bạn truy cập vào mục Website → Trang nội dung → Tạo trang."
-      },
-      {
-        "type": "paragraph",
-        "content": "- Tại bước Tạo trang, phần giao diện → bạn chọn page.size-guide và nhấp Lưu."
-      },
-      {
-        "type": "paragraph",
-        "content": "- Nguồn bảng size (trang bảng size, Google Sheet) đặt tại nhóm 1. Dữ liệu bảng size bên dưới, dùng chung cho popup ở trang sản phẩm; nhãn và tiêu đề popup đặt tại Trang sản phẩm → Hướng dẫn chọn size."
-      },
-      {
-        "type": "header",
-        "content": "1. Dữ liệu bảng size"
-      },
-      {
-        "type": "page",
-        "id": "size_guide_page",
-        "label": "Trang bảng size",
-        "info": "(chọn trang nội dung; bỏ trống để ẩn tab) Soạn trang: mỗi loại bắt đầu bằng tiêu đề H3 (ví dụ \"Size áo\"), tiếp theo là bảng size và nội dung tuỳ chọn; ngăn các loại bằng đường kẻ ngang. Có từ 2 loại trở lên sẽ hiện ô chọn loại; đặt tiêu đề trùng tên thuộc tính size của sản phẩm để tự chọn đúng loại."
-      },
-      {
-        "type": "text",
-        "id": "size_guide_sheet_url",
-        "label": "Link Google Sheet",
-        "info": "(Tệp → Chia sẻ → Công bố lên web → chọn trang tính, định dạng CSV → dán link; bỏ trống để ẩn tab) Mẫu nhập: dòng \"Loại | Tên loại\", dòng \"Mã | ma\" (tuỳ chọn), dòng tiêu đề bắt đầu bằng \"Size\" (thêm cột \"Size US\", \"Size EU\"… nếu cần), sau đó mỗi dòng một size, số đo dạng 150-160. Popup tự chọn loại size có mã trùng tên thuộc tính của sản phẩm (ví dụ thuộc tính \"Size giày\" khớp loại \"SIZE GIÀY\" hoặc dòng \"Mã | size-giay\").",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "2. Đầu trang"
-      },
-      {
-        "type": "text",
-        "id": "sgp_eyebrow",
-        "label": "Nhãn nhỏ",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Hướng dẫn chọn size"
-      },
-      {
-        "type": "text",
-        "id": "sgp_title",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để dùng tên trang)",
-        "default": "Tìm size vừa vặn trong 30 giây"
-      },
-      {
-        "type": "textarea",
-        "id": "sgp_desc",
-        "label": "Mô tả",
-        "default": "Nhập vài số đo cơ bản, chúng tôi gợi ý size phù hợp cho áo, quần và giày. Có bảng size chi tiết nếu bạn muốn tự đối chiếu."
-      },
-      {
-        "type": "checkbox",
-        "id": "sgp_animate",
-        "label": "Nền chuyển động?",
-        "info": "(các mảng màu mờ trôi chậm phía sau)",
-        "default": true
-      },
-      {
-        "type": "header",
-        "content": "3. Các bước"
-      },
-      {
-        "type": "checkbox",
-        "id": "sgp_steps_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "header",
-        "content": "3.1. Bước 1"
-      },
-      {
-        "type": "text",
-        "id": "sgp_step_1_title",
-        "label": "Bước 1",
-        "default": "Chọn loại sản phẩm"
-      },
-      {
-        "type": "text",
-        "id": "sgp_step_1_desc",
-        "label": "Mô tả bước 1",
-        "default": "Áo, quần hay giày, mỗi loại một bảng riêng."
-      },
-      {
-        "type": "header",
-        "content": "3.2. Bước 2"
-      },
-      {
-        "type": "text",
-        "id": "sgp_step_2_title",
-        "label": "Bước 2",
-        "default": "Nhập số đo"
-      },
-      {
-        "type": "text",
-        "id": "sgp_step_2_desc",
-        "label": "Mô tả bước 2",
-        "default": "Chiều cao, cân nặng hoặc số đo cơ thể."
-      },
-      {
-        "type": "header",
-        "content": "3.3. Bước 3"
-      },
-      {
-        "type": "text",
-        "id": "sgp_step_3_title",
-        "label": "Bước 3",
-        "default": "Nhận size gợi ý"
-      },
-      {
-        "type": "text",
-        "id": "sgp_step_3_desc",
-        "label": "Mô tả bước 3",
-        "default": "Kèm quy đổi US / UK / EU khi có."
-      },
-      {
-        "type": "header",
-        "content": "4. Mẹo chọn size"
-      },
-      {
-        "type": "checkbox",
-        "id": "sgp_tips_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "sgp_tip_link_label",
-        "label": "Nhãn liên kết",
-        "default": "Liên hệ tư vấn"
-      },
-      {
-        "type": "header",
-        "content": "4.1. Mẹo 1"
-      },
-      {
-        "type": "text",
-        "id": "sgp_tip_1_title",
-        "label": "Mẹo 1",
-        "info": "(biểu tượng thước)",
-        "default": "Đo đúng cách"
-      },
-      {
-        "type": "textarea",
-        "id": "sgp_tip_1_desc",
-        "label": "Mô tả mẹo 1",
-        "default": "Dùng thước dây mềm, giữ thước sát người nhưng không siết, đo vào buổi chiều."
-      },
-      {
-        "type": "text",
-        "id": "sgp_tip_1_url",
-        "label": "Đường dẫn mẹo 1",
-        "info": "(bỏ trống để ẩn liên kết)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "4.2. Mẹo 2"
-      },
-      {
-        "type": "text",
-        "id": "sgp_tip_2_title",
-        "label": "Mẹo 2",
-        "info": "(biểu tượng tính size)",
-        "default": "Nằm giữa hai size?"
-      },
-      {
-        "type": "textarea",
-        "id": "sgp_tip_2_desc",
-        "label": "Mô tả mẹo 2",
-        "default": "Chọn size nhỏ nếu thích ôm, size lớn nếu thích thoải mái khi vận động."
-      },
-      {
-        "type": "text",
-        "id": "sgp_tip_2_url",
-        "label": "Đường dẫn mẹo 2",
-        "info": "(bỏ trống để ẩn liên kết)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "4.3. Mẹo 3"
-      },
-      {
-        "type": "text",
-        "id": "sgp_tip_3_title",
-        "label": "Mẹo 3",
-        "info": "(biểu tượng chat)",
-        "default": "Vẫn chưa chắc?"
-      },
-      {
-        "type": "textarea",
-        "id": "sgp_tip_3_desc",
-        "label": "Mô tả mẹo 3",
-        "default": "Nhắn tư vấn, đội ngũ của chúng tôi trả lời trong vài phút kèm gợi ý theo dáng người."
-      },
-      {
-        "type": "text",
-        "id": "sgp_tip_3_url",
-        "label": "Đường dẫn mẹo 3",
-        "info": "(ví dụ: link Zalo / Messenger)",
-        "default": ""
-      }
-    ]
-  },
-  {
-    "name": "21. Trang hệ thống cửa hàng [page.stores]",
+    "name": "20. Trang hệ thống cửa hàng [page.stores]",
     "settings": [
       {
         "type": "paragraph",

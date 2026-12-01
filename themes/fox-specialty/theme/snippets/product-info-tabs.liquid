@@ -64,15 +64,8 @@
 {%- assign support_call_url = settings.product_support_call_url | strip -%}
 {%- assign support_has_size = false -%}
 {%- assign support_has_actions = false -%}
-{%- assign support_opens_size_guide = false -%}
-{%- if settings.size_guide_show -%}
-  {%- assign support_guide_page = pages[settings.size_guide_page].url -%}
-  {%- assign support_guide_sheet = settings.size_guide_sheet_url | strip -%}
-  {%- if support_guide_page != blank or support_guide_sheet != blank -%}{%- assign support_opens_size_guide = true -%}{%- endif -%}
-{%- endif -%}
 {%- if settings.product_support_show -%}
   {%- if support_size_title != blank and support_size_url != blank -%}{%- assign support_has_size = true -%}{%- endif -%}
-  {%- if support_size_title != blank and support_opens_size_guide -%}{%- assign support_has_size = true -%}{%- endif -%}
   {%- if support_chat_title != blank and support_chat_url != blank -%}{%- assign support_has_actions = true -%}{%- endif -%}
   {%- if support_call_title != blank and support_call_url != blank -%}{%- assign support_has_actions = true -%}{%- endif -%}
 {%- endif -%}
@@ -119,11 +112,7 @@
       {%- if support_has_size or support_has_actions -%}
       <aside class="fox-product-support" aria-label="Hỗ trợ mua hàng">
         {%- if support_has_size -%}
-        {%- if support_opens_size_guide -%}
-        <button type="button" class="fox-product-support__size" data-size-guide-open aria-haspopup="dialog">
-        {%- else -%}
         <a class="fox-product-support__size" href="{{ support_size_url | escape }}">
-        {%- endif -%}
           <svg class="icon-svg fox-product-support__size-icon" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-size"></use></svg>
           <span class="fox-product-support__size-text">
             <strong setting-id="product_support_size_title" setting-type="text">{{ support_size_title | escape }}</strong>
@@ -132,11 +121,7 @@
           <span class="fox-product-support__size-arrow" aria-hidden="true">
             <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-arrow"></use></svg>
           </span>
-        {%- if support_opens_size_guide -%}
-        </button>
-        {%- else -%}
         </a>
-        {%- endif -%}
         {%- endif -%}
 
         {%- if support_has_actions -%}

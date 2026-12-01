@@ -1,11 +1,4 @@
 {%- if product.variants.size > 1 -%}
-{%- assign size_guide_enabled = false -%}
-{%- if settings.size_guide_show -%}
-  {%- assign size_guide_page = pages[settings.size_guide_page].url -%}
-  {%- assign size_guide_sheet = settings.size_guide_sheet_url | strip -%}
-  {%- if size_guide_page != blank or size_guide_sheet != blank -%}{%- assign size_guide_enabled = true -%}{%- endif -%}
-{%- endif -%}
-
 <div class="fox-product__variants" data-role="variant-picker">
   {%- for option in product.options -%}
   {%- assign option_name = option.name | default: option -%}
@@ -19,25 +12,10 @@
   {%- if option_slug contains 'mau-sac' or option_slug contains 'mau' or option_slug contains 'color' -%}
     {%- assign is_color_option = true -%}
   {%- endif -%}
-  {%- assign is_size_option = false -%}
-  {%- if size_guide_enabled and is_color_option == false -%}
-    {%- if option_slug contains 'kich-thuoc' or option_slug contains 'size' -%}
-      {%- assign is_size_option = true -%}
-    {%- endif -%}
-  {%- endif -%}
   {%- capture option_label_id -%}fox-option-label-{{ fox_product_context }}{{ swatch_scope }}-{{ product.id }}-{{ option_index }}{%- endcapture -%}
-  <fieldset class="fox-product__option{% if is_size_option %} fox-product__option--size-guide{% endif %}" data-option-index="{{ option_index }}" aria-labelledby="{{ option_label_id }}"{% if is_size_option %} data-size-guide-option data-size-guide-code="{{ option_slug }}"{% endif %}>
+  <fieldset class="fox-product__option" data-option-index="{{ option_index }}" aria-labelledby="{{ option_label_id }}">
     <legend class="fox-product__option-head">
       <span class="fox-product__option-label" id="{{ option_label_id }}">{{ option_name | escape }}: <span data-role="option-name">{{ selected_option_value | escape }}</span></span>
-      {%- if is_size_option -%}
-      <button type="button" class="fox-product__size-guide-trigger fox-link-effect" data-size-guide-open data-size-guide-code="{{ option_slug }}" aria-haspopup="dialog">
-        <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-size"></use></svg>
-        <span class="fox-link-effect__label" setting-id="size_guide_button_label" setting-type="text">{{ settings.size_guide_button_label | default: 'Hướng dẫn chọn size' | escape }}</span>
-        <svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path>
-        </svg>
-      </button>
-      {%- endif -%}
     </legend>
     {%- if is_color_option -%}
     <div class="fox-product__swatches" role="radiogroup" aria-label="{{ option_name | escape }}">

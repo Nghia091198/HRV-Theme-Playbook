@@ -197,37 +197,37 @@
         }
       ],
       "gate": {
-        "approved": false,
-        "quote": "",
-        "at": null
+        "approved": true,
+        "quote": "oke tiếp tục duyệt gate 2 và triển khai theme tiếp nhé",
+        "at": "2026-12-01T06:08:02.273Z"
       }
     },
     {
       "id": "03-init",
       "reads": {
-        "guides/architecture.md": null,
-        "guides/haravan-guidelines.md": null,
-        "guides/coding-standard.md": null,
-        "guides/settings-v2-guide.md": null
+        "guides/architecture.md": "2026-12-01T06:09:06.655Z",
+        "guides/haravan-guidelines.md": "2026-12-01T06:09:08.776Z",
+        "guides/coding-standard.md": "2026-12-01T06:09:10.785Z",
+        "guides/settings-v2-guide.md": "2026-12-01T06:09:12.767Z"
       },
       "steps": [
         {
           "id": "03.1",
           "title": "Kiểm tra theme vừa sao chép từ base đều sạch",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "settings-validate --theme=themes/fox-specialty/theme: sạch (schemaIssues, unknownStaticKeys, orphan đều rỗng). check-liquid-blocks: 151 file, balanced. build-critical-css (kiểm tra): cascade_conflicts 0, missing 0; drift 1 dòng ở dòng 1 = utilities.min.css (đúng kỳ vọng do chưa có content corpus, performance.md mục 4); other_references: button.css nạp ở snippets/plugins-js.liquid (giống base).",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:09:37.503Z"
         },
         {
           "id": "03.2",
           "title": "Gỡ trang / section của base không dùng",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "Gỡ theo design/choices.md + sections.md: (1) Hướng dẫn chọn size: bỏ nút size ở snippets/product-swatch.liquid, ô hỗ trợ product-info-tabs.liquid chỉ còn dạng link, bỏ include size-guide-modal (layout/theme.liquid), script (footer-scripts.liquid), CSS (head_styles.liquid), rule .fox-product__size-guide-trigger (product.css), 2 icon (svg-cache.liquid); xoá assets/size-guide.css, size-guide.js, page-size-guide.css, snippets/size-guide-modal.liquid, size-guide-panel.liquid, templates/page.size-guide.liquid, page.size-guide-data.liquid; schema: xoá group '20. Trang hướng dẫn chọn size' + khối '1. Hướng dẫn chọn size' của group 8 (9 mục). (2) So sánh ảnh: bỏ include ở index.liquid, script, CSS, selector ở src/critical-css/style-index.css và critical-index-style.liquid; xoá assets/image-compare.css/.js, snippets/home-image-compare.liquid; schema xoá group 6.13, đánh lại 6.14→6.13, 21→20. settings-validate --prune --write: xoá 41 key data (image_compare_*, size_guide_*, sgp_*); lần kiểm tra lại sạch. check-liquid-blocks: 146 file balanced. qc-theme-audit: unreferenced (list-category.css, scroll-media-text.css, hex-to-rgb.liquid) trùng y hệt base-theme → không có file mồ côi mới. build-critical-css: 0 conflict, drift do purge mất thêm rule đã gỡ → build lại ở 03.5.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:14:52.575Z"
         },
         {
           "id": "03.3",

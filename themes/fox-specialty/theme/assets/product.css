@@ -226,26 +226,6 @@ product-component {
   min-width: 0;
 }
 
-.fox-product__size-guide-trigger {
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.6rem;
-  color: inherit;
-  background: none;
-  border: 0;
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1.4;
-  cursor: pointer;
-}
-
-.fox-product__size-guide-trigger .icon-svg {
-  position: relative;
-  z-index: 1;
-  width: 1.7rem;
-  height: 1.7rem;
-  flex: 0 0 auto;
-}
 .fox-product__swatches {
   display: flex;
   flex-wrap: wrap;

@@ -119,7 +119,6 @@
 {%- if settings.x1_featured_product_show and settings.product_show_share != false -%}
 {%- include 'link-css-preload' with css_file: 'share-links.css', blocking: false -%}
 {%- endif -%}
-{%- include 'link-css-preload' with css_file: 'image-compare.css', blocking: false -%}
 {%- include 'link-css-preload' with css_file: 'latest-stories.css', blocking: false -%}
 {%- if settings.latest_stories_show -%}
 {%- include 'link-css-preload' with css_file: 'blog.css', blocking: false -%}
@@ -166,12 +165,9 @@
 {%- elsif template == 'page.fabric-lab' -%}
 {%- include 'link-css-preload' with css_file: 'page-fabric-lab.css', blocking: true -%}
 {%- if settings.fabric_story_show -%}{%- include 'link-css-preload' with css_file: 'product-story.css', blocking: true -%}{%- endif -%}
-{%- elsif template == 'page.size-guide' -%}
-{%- include 'link-css-preload' with css_file: 'size-guide.css', blocking: true -%}
-{%- include 'link-css-preload' with css_file: 'page-size-guide.css', blocking: true -%}
 {%- elsif template == 'page.stores' -%}
 {%- include 'link-css-preload' with css_file: 'page-stores.css', blocking: true -%}
-{%- elsif template == 'page.wishlist' or template == 'page.size-guide-data' -%}
+{%- elsif template == 'page.wishlist' -%}
 {%- else -%}
 {%- include 'link-css-preload' with css_file: 'style-page.css', blocking: true -%}
 {%- include 'link-css-preload' with css_file: 'blog.css', blocking: true -%}

@@ -206,7 +206,7 @@ slidecontent[left] {margin-right:auto;text-align: left}
   transform-style: flat;
 }
 
-:is(.fox-home-marquee, .fox-lookbook, .fox-testimonial-product, .fox-product-tabs, .fox-iwto-section, .fox-featured-product, .fox-hed, .fox-image-compare-section, .fox-latest-stories) {
+:is(.fox-home-marquee, .fox-lookbook, .fox-testimonial-product, .fox-product-tabs, .fox-iwto-section, .fox-featured-product, .fox-hed, .fox-latest-stories) {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }

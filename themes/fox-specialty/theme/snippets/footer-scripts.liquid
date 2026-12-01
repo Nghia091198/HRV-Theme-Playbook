@@ -16,7 +16,6 @@
 {%- include 'plugins-js' -%}
 {%- if template contains 'index' -%}
 <script type="{{ fox_script_type }}" src="{{ 'countdown.js' | asset_url }}" defer></script>
-<script type="{{ fox_script_type }}" src="{{ 'image-compare.js' | asset_url }}" defer></script>
 <script type="{{ fox_script_type }}" src="{{ 'product-tabs.js' | asset_url }}" defer></script>
 
 {%- elsif template contains 'collection' or template contains 'search' -%} 
@@ -42,9 +41,6 @@
 <script defer type="{{ fox_script_type }}" src="{{ 'cpn-image-zoom.js' | asset_url }}"></script>
 <script defer type="{{ fox_script_type }}" src="{{ 'product.js' | asset_url }}"></script>
 <script defer type="{{ fox_script_type }}" src="{{ 'quick-view.js' | asset_url }}"></script>
-{%- if settings.size_guide_show or template contains 'page.size-guide' -%}
-<script defer type="{{ fox_script_type }}" src="{{ 'size-guide.js' | asset_url }}"></script>
-{%- endif -%}
 {%- if settings.float_contact_show or settings.float_btt_show -%}
 <script defer type="{{ fox_script_type }}" src="{{ 'floating-contact.js' | asset_url }}"></script> 
 {%- endif -%}
