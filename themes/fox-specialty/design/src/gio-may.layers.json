@@ -1,0 +1,14 @@
+{
+  "source": "design/src/gio-qua-may-tre-trong.png",
+  "width": 800,
+  "saturationMin": 0.2,
+  "lowerEllipse": { "y": 1000, "cx": 620, "cy": 1000, "rx": 548, "ry": 205 },
+  "frontPolygon": [
+    [84, 738], [110, 783], [150, 828], [220, 873], [320, 908], [430, 928], [540, 938], [620, 938], [720, 935],
+    [830, 923], [940, 898], [1030, 863], [1100, 813], [1140, 763], [1162, 712], [1254, 712], [1254, 1254], [0, 1254], [0, 738]
+  ],
+  "outputs": {
+    "back": "design/src/gio-may-lop-than.png",
+    "front": "design/src/gio-may-lop-vanh-truoc.png"
+  }
+}

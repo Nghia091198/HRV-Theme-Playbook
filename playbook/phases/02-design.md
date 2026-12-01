@@ -13,7 +13,9 @@ khối nào base đã có thì mẫu là **biến thể giao diện** của kh�
 ### 02.2 Dựng 3 mẫu A / B / C cho mỗi trang / khối
 
 Ảnh JPG, tên `{THEME}-{trang}-mau-{A|B|C}-{ten}.jpg` (vd `FOX-minicart-mau-A-gon-chot-don.jpg`), lưu `design/`. Theo
-phong cách brief và token màu; ảnh minh hoạ trong mẫu tuân `guides/image-guide.md`. Có thể duyệt theo đợt (trình bày
+phong cách brief và token màu; ảnh minh hoạ trong mẫu tuân `guides/image-guide.md`. Nguồn mẫu là HTML + CSS trong
+`design/src/` (`<body data-out="design/<tên>.jpg">`), render bằng `node scripts/render-html.mjs --name=<slug> --write`
+(`DELIVERY.md` mục 6). Có thể duyệt theo đợt (trình bày
 một nhóm trang, user chọn, rồi nhóm tiếp) nhưng phải đủ danh sách 02.1 trước khi sang 02.4. Bằng chứng: danh sách file.
 
 ### 02.3 Dựng bộ mẫu bắt buộc: popup, sales pop

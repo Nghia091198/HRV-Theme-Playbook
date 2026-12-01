@@ -102,9 +102,16 @@ User chưa trả lời hoặc trả lời mơ hồ = **không được bỏ**.
 
 ## 6. Quy tắc làm việc
 
-- File nhị phân (PNG, JPG, ICO, zip…) do agent tạo trong môi trường riêng của nó không ghi thẳng được vào repo: agent
-  giao file tải về (zip), ghi rõ thư mục đích trong `themes/<slug>/`, **user tải và giải nén tay**. Agent liệt kê thư mục
-  đích để xác nhận file đã có rồi mới ghi `done`; chưa có thì dừng, không ghi bằng chứng.
+- File nhị phân (PNG, JPG, ICO…) **không chuyển tay**: agent chỉ ghi nguồn dạng chữ vào repo, ảnh được tạo trên máy bằng
+  script, rồi agent kiểm tra kết quả script trước khi ghi `done`:
+  - Mẫu thiết kế / bộ logo: HTML + CSS trong `themes/<slug>/design/src/` hoặc `brand/src/`; phần tử có `data-out`
+    (`file[@N|@WxH]`, nhiều đầu ra cách nhau dấu cách; `.ico@16,32,48` gộp nhiều cỡ; đặt trên `<body>` thì chụp cả
+    trang). Chạy `node scripts/render-html.mjs --name=<slug> [--src=<file>] --write` (dùng Chrome / Edge đã cài, font
+    nạp từ `@fontsource`). Kết quả in `fonts` và `missingImages`: font dùng trong trang phải `true`, `missingImages` phải rỗng.
+  - Tách lớp ảnh (nền trong suốt, vành trước…): file `*.layers.json` rồi `node scripts/cutout-layers.mjs --name=<slug>
+    --config=<file> --write`.
+  - Chỉ ảnh **gốc** user gửi trong chat là phải chép tay vào `design/src/` (agent không chuyển được file nhị phân);
+    mọi bước sau đó do script làm.
 - Mọi thay đổi code nằm trong `themes/<slug>/`; không sửa `base-theme/`, `guides/`, `playbook/` trừ bước yêu cầu
   (08.5) hoặc user yêu cầu.
 - Công cụ theme luôn chạy với `--theme=themes/<slug>/theme` (settings, audit, build).
