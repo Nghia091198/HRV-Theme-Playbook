@@ -275,36 +275,36 @@
     {
       "id": "04-settings",
       "reads": {
-        "guides/settings-v2-guide.md": null,
-        "guides/core-features.md": null
+        "guides/settings-v2-guide.md": "2026-12-01T06:31:26.924Z",
+        "guides/core-features.md": "2026-12-01T06:31:29.147Z"
       },
       "steps": [
         {
           "id": "04.1",
           "title": "Dựng thứ tự group cố định và group trang nhiều section",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "Thứ tự group theo settings-v2-guide 2.1 (**** mua hàng ****, 1–5, 6.x, 7–14, 15+ page.<view>). Trang chủ tách 14 group đúng thứ tự design/sections.md: 6.1 Hero (slider) · 6.2 Dải chạy cam kết (marquee) · 6.3 Kệ quà theo hương vị (category) · 6.4 Quà theo người nhận (product-tabs) · 6.5 Mix quà (MỚI: Cài đặt chung + mix_gift_show) · 6.6 Banner mùa lễ hội (media-banner) · 6.7 Mâm quà (lookbook) · 6.8 Câu chuyện nguồn gốc (product-story) · 6.9 Thiệp cảm ơn (testimonial) · 6.10 Đếm ngược · 6.11 Bộ sưu tập (images-overlay) · 6.12 Hộp quà nổi bật (featured-product) · 6.13 Quy trình (scroll-media-text) · 6.14 Cẩm nang (latest-stories); key giữ nguyên. templates/index.liquid sắp include theo cùng thứ tự (include Mix quà thêm ở 05). Trang riêng: 17 đổi tên 'Trang quà tặng theo mùa [page.fabric-lab]'; thêm '21. Trang soạn giỏ quà [page.soan-gio-qua]' (hướng dẫn tạo trang + gift_builder_title). settings-validate --write thêm mix_gift_show, gift_builder_title; kiểm tra lại sạch.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:32:07.163Z"
         },
         {
           "id": "04.2",
           "title": "Cụm Thiết lập chung và công tắc bán hàng đúng core-features",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "Đối chiếu core-features mục 0 / 0.1: group '**** Tính năng mua hàng & Giá sản phẩm ****' đứng trước '1. Thiết lập chung', có shop_buying (default true), shop_price_show (default true), product_contact_title, product_contact_url; settings_data.json: shop_buying true, shop_price_show true. '1. Thiết lập chung' đủ 6 khối đúng thứ tự: 1 Logo và Favicon (use_logo, logo, favicon, ico_favicon + 1.3 Ảnh chia sẻ share_fb_home), 2 Kiểu chữ (base_font, base_font_title), 3 Màu sắc (theme_bg_color, theme_text_color, 2 bộ nút), 4 Mạng xã hội, 5 Popup đăng ký nhận tin, 6 Thông báo đơn hàng gần đây (6 mục). Ngoại lệ đã được user duyệt: size guide (core-features mục 3) đã gỡ ở 03.2.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:32:13.874Z"
         },
         {
           "id": "04.3",
           "title": "settings-validate sạch",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "node scripts/settings-validate.mjs --theme=themes/fox-specialty/theme --write rồi chạy lại không --write: schemaIssues rỗng, headers merged/renamed/removed/generalInserted 0, không key thiếu / mồ côi, unknownStaticKeys rỗng, imageCallSites rỗng.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:32:18.895Z"
         },
         {
           "id": "04.4",

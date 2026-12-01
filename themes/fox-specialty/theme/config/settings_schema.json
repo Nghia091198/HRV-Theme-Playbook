@@ -2200,7 +2200,7 @@
     ]
   },
   {
-    "name": "6.1. Trang chủ - Slider banner",
+    "name": "6.1. Trang chủ - Hero",
     "settings": [
       {
         "type": "header",
@@ -2920,7 +2920,96 @@
     ]
   },
   {
-    "name": "6.2. Trang chủ - Danh mục nhóm sản phẩm",
+    "name": "6.2. Trang chủ - Dải chạy cam kết",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "home_marquee_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "home_marquee_background",
+        "label": "Màu nền",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "home_marquee_color",
+        "label": "Màu chữ",
+        "default": "#5c3d50"
+      },
+      {
+        "type": "text",
+        "id": "home_marquee_label",
+        "label": "Tiêu đề",
+        "info": "(nhãn khu vực dành cho trình đọc màn hình)",
+        "default": "Điểm nổi bật của cửa hàng"
+      },
+      {
+        "type": "text",
+        "id": "home_marquee_text_1",
+        "label": "Nội dung 1",
+        "default": "Bứt phá hiệu suất"
+      },
+      {
+        "type": "image_picker",
+        "id": "home_marquee_image_1",
+        "label": "Hình ảnh",
+        "info": "(180x180px, sau nội dung 1; bỏ trống để ẩn)"
+      },
+      {
+        "type": "text",
+        "id": "home_marquee_text_2",
+        "label": "Nội dung 2",
+        "default": "Chào mừng đến với cửa hàng"
+      },
+      {
+        "type": "image_picker",
+        "id": "home_marquee_image_2",
+        "label": "Hình ảnh",
+        "info": "(180x180px, sau nội dung 2; bỏ trống để ẩn)"
+      },
+      {
+        "type": "text",
+        "id": "home_marquee_text_3",
+        "label": "Nội dung 3",
+        "default": "Sẵn sàng vận động"
+      },
+      {
+        "type": "select",
+        "id": "home_marquee_direction",
+        "label": "Chiều chạy",
+        "options": [
+          {
+            "value": "ltr",
+            "label": "Từ trái sang phải"
+          },
+          {
+            "value": "rtl",
+            "label": "Từ phải sang trái"
+          }
+        ],
+        "default": "ltr"
+      },
+      {
+        "type": "text",
+        "id": "home_marquee_speed",
+        "label": "Tốc độ chạy",
+        "info": "(0,1–2; giá trị càng lớn chạy càng nhanh)",
+        "default": "0.4"
+      },
+      {
+        "type": "checkbox",
+        "id": "home_marquee_pausable",
+        "label": "Tạm dừng khi rê chuột",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "6.3. Trang chủ - Kệ quà theo hương vị",
     "settings": [
       {
         "type": "header",
@@ -3168,7 +3257,213 @@
     ]
   },
   {
-    "name": "6.3. Trang chủ - Banner đa phương tiện",
+    "name": "6.4. Trang chủ - Quà theo người nhận",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cài đặt chung"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_tabs_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_tabs_show_icon",
+        "label": "Hiển thị icon tiêu đề?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_title",
+        "label": "Tiêu đề",
+        "default": "Sản phẩm bán chạy"
+      },
+      {
+        "type": "textarea",
+        "id": "product_tabs_desc",
+        "label": "Mô tả",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_cta_label",
+        "label": "Nhãn nút",
+        "info": "Bỏ trống để ẩn",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_cta_url",
+        "label": "Đường dẫn nút",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_limit",
+        "label": "Số sản phẩm mỗi tab",
+        "default": "8"
+      },
+      {
+        "type": "header",
+        "content": "1. Nhóm sản phẩm 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_tabs_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_1_label",
+        "label": "Tiêu đề",
+        "default": "Bán chạy"
+      },
+      {
+        "type": "image_picker",
+        "id": "product_tabs_1_image",
+        "label": "Hình ảnh",
+        "info": "(160x160px)"
+      },
+      {
+        "type": "collection",
+        "id": "product_tabs_1_collection",
+        "label": "Chọn nhóm sản phẩm"
+      },
+      {
+        "type": "header",
+        "content": "2. Nhóm sản phẩm 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_tabs_2_show",
+        "label": "Hiển thị?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_2_label",
+        "label": "Tiêu đề",
+        "default": ""
+      },
+      {
+        "type": "image_picker",
+        "id": "product_tabs_2_image",
+        "label": "Hình ảnh",
+        "info": "(160x160px)"
+      },
+      {
+        "type": "collection",
+        "id": "product_tabs_2_collection",
+        "label": "Chọn nhóm sản phẩm"
+      },
+      {
+        "type": "header",
+        "content": "3. Nhóm sản phẩm 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_tabs_3_show",
+        "label": "Hiển thị?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_3_label",
+        "label": "Tiêu đề",
+        "default": ""
+      },
+      {
+        "type": "image_picker",
+        "id": "product_tabs_3_image",
+        "label": "Hình ảnh",
+        "info": "(160x160px)"
+      },
+      {
+        "type": "collection",
+        "id": "product_tabs_3_collection",
+        "label": "Chọn nhóm sản phẩm"
+      },
+      {
+        "type": "header",
+        "content": "4. Nhóm sản phẩm 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_tabs_4_show",
+        "label": "Hiển thị?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_4_label",
+        "label": "Tiêu đề",
+        "default": ""
+      },
+      {
+        "type": "image_picker",
+        "id": "product_tabs_4_image",
+        "label": "Hình ảnh",
+        "info": "(160x160px)"
+      },
+      {
+        "type": "collection",
+        "id": "product_tabs_4_collection",
+        "label": "Chọn nhóm sản phẩm"
+      },
+      {
+        "type": "header",
+        "content": "5. Nhóm sản phẩm 5"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_tabs_5_show",
+        "label": "Hiển thị?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "product_tabs_5_label",
+        "label": "Tiêu đề",
+        "default": ""
+      },
+      {
+        "type": "image_picker",
+        "id": "product_tabs_5_image",
+        "label": "Hình ảnh",
+        "info": "(160x160px)"
+      },
+      {
+        "type": "collection",
+        "id": "product_tabs_5_collection",
+        "label": "Chọn nhóm sản phẩm"
+      }
+    ]
+  },
+  {
+    "name": "6.5. Trang chủ - Mix quà",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cài đặt chung"
+      },
+      {
+        "type": "checkbox",
+        "id": "mix_gift_show",
+        "label": "Hiển thị?",
+        "default": false
+      },
+      {
+        "type": "paragraph",
+        "content": "Section Mix quà dùng chung lõi với trang Soạn giỏ quà [page.soan-gio-qua]. Cài đặt chi tiết được bổ sung khi dựng section."
+      }
+    ]
+  },
+  {
+    "name": "6.6. Trang chủ - Banner mùa lễ hội",
     "settings": [
       {
         "type": "header",
@@ -3298,96 +3593,7 @@
     ]
   },
   {
-    "name": "6.4. Trang chủ - Chữ chạy",
-    "settings": [
-      {
-        "type": "checkbox",
-        "id": "home_marquee_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "color",
-        "id": "home_marquee_background",
-        "label": "Màu nền",
-        "default": "#ffffff"
-      },
-      {
-        "type": "color",
-        "id": "home_marquee_color",
-        "label": "Màu chữ",
-        "default": "#5c3d50"
-      },
-      {
-        "type": "text",
-        "id": "home_marquee_label",
-        "label": "Tiêu đề",
-        "info": "(nhãn khu vực dành cho trình đọc màn hình)",
-        "default": "Điểm nổi bật của cửa hàng"
-      },
-      {
-        "type": "text",
-        "id": "home_marquee_text_1",
-        "label": "Nội dung 1",
-        "default": "Bứt phá hiệu suất"
-      },
-      {
-        "type": "image_picker",
-        "id": "home_marquee_image_1",
-        "label": "Hình ảnh",
-        "info": "(180x180px, sau nội dung 1; bỏ trống để ẩn)"
-      },
-      {
-        "type": "text",
-        "id": "home_marquee_text_2",
-        "label": "Nội dung 2",
-        "default": "Chào mừng đến với cửa hàng"
-      },
-      {
-        "type": "image_picker",
-        "id": "home_marquee_image_2",
-        "label": "Hình ảnh",
-        "info": "(180x180px, sau nội dung 2; bỏ trống để ẩn)"
-      },
-      {
-        "type": "text",
-        "id": "home_marquee_text_3",
-        "label": "Nội dung 3",
-        "default": "Sẵn sàng vận động"
-      },
-      {
-        "type": "select",
-        "id": "home_marquee_direction",
-        "label": "Chiều chạy",
-        "options": [
-          {
-            "value": "ltr",
-            "label": "Từ trái sang phải"
-          },
-          {
-            "value": "rtl",
-            "label": "Từ phải sang trái"
-          }
-        ],
-        "default": "ltr"
-      },
-      {
-        "type": "text",
-        "id": "home_marquee_speed",
-        "label": "Tốc độ chạy",
-        "info": "(0,1–2; giá trị càng lớn chạy càng nhanh)",
-        "default": "0.4"
-      },
-      {
-        "type": "checkbox",
-        "id": "home_marquee_pausable",
-        "label": "Tạm dừng khi rê chuột",
-        "default": true
-      }
-    ]
-  },
-  {
-    "name": "6.5. Trang chủ - Bộ phối đồ",
+    "name": "6.7. Trang chủ - Mâm quà",
     "settings": [
       {
         "type": "header",
@@ -3784,7 +3990,7 @@
     ]
   },
   {
-    "name": "6.6. Trang chủ - Câu chuyện sản phẩm",
+    "name": "6.8. Trang chủ - Câu chuyện nguồn gốc",
     "settings": [
       {
         "type": "header",
@@ -4405,7 +4611,7 @@
     ]
   },
   {
-    "name": "6.7. Trang chủ - Nhận xét của khách hàng",
+    "name": "6.9. Trang chủ - Thiệp cảm ơn",
     "settings": [
       {
         "type": "header",
@@ -4678,194 +4884,7 @@
     ]
   },
   {
-    "name": "6.8. Trang chủ - Tab sản phẩm",
-    "settings": [
-      {
-        "type": "header",
-        "content": "Cài đặt chung"
-      },
-      {
-        "type": "checkbox",
-        "id": "product_tabs_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "product_tabs_show_icon",
-        "label": "Hiển thị icon tiêu đề?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_title",
-        "label": "Tiêu đề",
-        "default": "Sản phẩm bán chạy"
-      },
-      {
-        "type": "textarea",
-        "id": "product_tabs_desc",
-        "label": "Mô tả",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_cta_label",
-        "label": "Nhãn nút",
-        "info": "Bỏ trống để ẩn",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_cta_url",
-        "label": "Đường dẫn nút",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_limit",
-        "label": "Số sản phẩm mỗi tab",
-        "default": "8"
-      },
-      {
-        "type": "header",
-        "content": "1. Nhóm sản phẩm 1"
-      },
-      {
-        "type": "checkbox",
-        "id": "product_tabs_1_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_1_label",
-        "label": "Tiêu đề",
-        "default": "Bán chạy"
-      },
-      {
-        "type": "image_picker",
-        "id": "product_tabs_1_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "collection",
-        "id": "product_tabs_1_collection",
-        "label": "Chọn nhóm sản phẩm"
-      },
-      {
-        "type": "header",
-        "content": "2. Nhóm sản phẩm 2"
-      },
-      {
-        "type": "checkbox",
-        "id": "product_tabs_2_show",
-        "label": "Hiển thị?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_2_label",
-        "label": "Tiêu đề",
-        "default": ""
-      },
-      {
-        "type": "image_picker",
-        "id": "product_tabs_2_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "collection",
-        "id": "product_tabs_2_collection",
-        "label": "Chọn nhóm sản phẩm"
-      },
-      {
-        "type": "header",
-        "content": "3. Nhóm sản phẩm 3"
-      },
-      {
-        "type": "checkbox",
-        "id": "product_tabs_3_show",
-        "label": "Hiển thị?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_3_label",
-        "label": "Tiêu đề",
-        "default": ""
-      },
-      {
-        "type": "image_picker",
-        "id": "product_tabs_3_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "collection",
-        "id": "product_tabs_3_collection",
-        "label": "Chọn nhóm sản phẩm"
-      },
-      {
-        "type": "header",
-        "content": "4. Nhóm sản phẩm 4"
-      },
-      {
-        "type": "checkbox",
-        "id": "product_tabs_4_show",
-        "label": "Hiển thị?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_4_label",
-        "label": "Tiêu đề",
-        "default": ""
-      },
-      {
-        "type": "image_picker",
-        "id": "product_tabs_4_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "collection",
-        "id": "product_tabs_4_collection",
-        "label": "Chọn nhóm sản phẩm"
-      },
-      {
-        "type": "header",
-        "content": "5. Nhóm sản phẩm 5"
-      },
-      {
-        "type": "checkbox",
-        "id": "product_tabs_5_show",
-        "label": "Hiển thị?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "product_tabs_5_label",
-        "label": "Tiêu đề",
-        "default": ""
-      },
-      {
-        "type": "image_picker",
-        "id": "product_tabs_5_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "collection",
-        "id": "product_tabs_5_collection",
-        "label": "Chọn nhóm sản phẩm"
-      }
-    ]
-  },
-  {
-    "name": "6.9. Trang chủ - Ưu đãi đếm ngược",
+    "name": "6.10. Trang chủ - Đếm ngược",
     "settings": [
       {
         "type": "header",
@@ -5174,7 +5193,7 @@
     ]
   },
   {
-    "name": "6.10. Trang chủ - Hình ảnh phủ nội dung",
+    "name": "6.11. Trang chủ - Bộ sưu tập",
     "settings": [
       {
         "type": "header",
@@ -5436,7 +5455,7 @@
     ]
   },
   {
-    "name": "6.11. Trang chủ - Sản phẩm nổi bật",
+    "name": "6.12. Trang chủ - Hộp quà nổi bật",
     "settings": [
       {
         "type": "checkbox",
@@ -5518,7 +5537,7 @@
     ]
   },
   {
-    "name": "6.12. Trang chủ - Giới thiệu kèm hình ảnh",
+    "name": "6.13. Trang chủ - Quy trình",
     "settings": [
       {
         "type": "header",
@@ -5614,7 +5633,7 @@
     ]
   },
   {
-    "name": "6.13. Trang chủ - Câu chuyện mới nhất",
+    "name": "6.14. Trang chủ - Cẩm nang",
     "settings": [
       {
         "type": "checkbox",
@@ -9354,7 +9373,7 @@
     ]
   },
   {
-    "name": "17. Trang công nghệ chất liệu [page.fabric-lab]",
+    "name": "17. Trang quà tặng theo mùa [page.fabric-lab]",
     "settings": [
       {
         "type": "paragraph",
@@ -11535,6 +11554,29 @@
         "label": "Mô tả",
         "info": "(bỏ trống: dùng nội dung trang)",
         "default": "Thử đồ, đổi size và nhận hàng tại cửa hàng gần bạn nhất."
+      }
+    ]
+  },
+  {
+    "name": "21. Trang soạn giỏ quà [page.soan-gio-qua]",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "- Tại bước Tạo trang, phần giao diện → bạn chọn page.soan-gio-qua và nhấp Lưu."
+      },
+      {
+        "type": "header",
+        "content": "Cài đặt chung"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_title",
+        "label": "Tiêu đề",
+        "default": "Tự tay soạn giỏ quà"
+      },
+      {
+        "type": "paragraph",
+        "content": "Cài đặt chi tiết (vỏ quà, số món tối đa, giỏ gợi ý sẵn) được bổ sung khi dựng trang."
       }
     ]
   }
