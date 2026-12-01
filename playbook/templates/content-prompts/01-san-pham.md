@@ -37,6 +37,9 @@ Quy tắc biến thể: tên option đúng tên Haravan sẽ dùng; chỉ tổ h
 - Bài học từ lượt test FOX Specialty: mô tả hình dạng ruột sản phẩm thật cụ thể (tránh từ khiến model ra hình khác, vd
   "rolled tea leaves" → lá viên); hộp có nắp chụp từ trên: ghi "nắp là bản sao đường bao thân, cùng rộng / sâu", ghi lưới
   ngăn theo số món, và "camera pulled back … ≤ 75% chiều cao khung" để giữ lề.
+- Bài học thứ hai: bảng cảnh theo **nhóm** làm các sản phẩm cùng nhóm ra cùng bố cục. Luôn có bảng **chữ ký cảnh từng
+  sản phẩm** (nền · mặt đặt · góc hero · đạo cụ gắn nguồn gốc · nơi-giờ cảnh use / gift) + luật chống trùng (sổ cảnh 6
+  trường, khác ≥ 3 / 6 với sản phẩm khác cùng nhóm, contact sheet hero theo nhóm khi QC).
 
 ## 5. Visual spec từng sản phẩm
 

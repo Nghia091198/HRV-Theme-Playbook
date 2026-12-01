@@ -59,7 +59,8 @@ liệu:
   1120×1400, **không phóng to** (image-guide mục 2: không upscale ảnh nguồn). Đủ cho thẻ (≤ 600px) và ô lớn trang sản phẩm
   ở màn hình mật độ cao. Thẻ sản phẩm (`gc`) dùng 4:5;
   lưới trang sản phẩm cắt ô lớn ngang và ô nhỏ — **chủ thể giữa khung, chừa lề 10%** mỗi cạnh để cắt không mất hàng.
-- Ảnh đầu tiên của sản phẩm = ảnh thẻ. Nền studio (S) cho ảnh đầu để lưới danh mục đồng đều.
+- Ảnh đầu tiên của sản phẩm = ảnh thẻ. Hero chụp kiểu studio (ánh sáng mềm bên trái, sản phẩm 60–65% khung) nhưng **nền,
+  mặt đặt và góc máy theo chữ ký cảnh mục 6.2a** — lưới danh mục đồng đều nhờ ánh sáng và chất màu, không nhờ cùng nền.
 - Vai trò chuẩn mỗi sản phẩm (đánh số = thứ tự upload):
 
 | # | Vai trò | Model | Tham chiếu | Ghi chú |
@@ -190,6 +191,52 @@ duplicated objects, floating objects, impossible reflections, harsh flash, clutt
 | spread | — | — | — | (chỉ hộp / giỏ) top-down: container open at one side with its lid (same outline, same width and depth as the box), every item laid out in neat rows beside it, countable; camera pulled back, 10% clear margin on every side |
 
 Không lặp cùng một bàn / góc cho 2 sản phẩm liền nhau: luân phiên travertine ↔ teak board ở hero, H ↔ T ↔ O ở cảnh.
+
+> **Bảng trên chỉ là khung vai trò.** Lượt P1 đầu cho thấy dùng nguyên bảng làm các sản phẩm cùng nhóm (trà sen, Shan
+> tuyết, ô long; hạt điều, mắc ca) ra **cùng bố cục, cùng bàn, cùng góc, cùng đạo cụ**. Từ nay **bắt buộc** dùng chữ ký
+> cảnh riêng ở mục 6.2a; bảng trên chỉ quyết định *vai trò* của ảnh (hero / open / texture / use / gift / spread).
+
+### 6.2a Chữ ký cảnh từng sản phẩm (bắt buộc, ưu tiên hơn mục 6.2)
+
+Mỗi sản phẩm có một **thế giới riêng gắn với nguồn gốc** của nó. Giữ chung: bảng màu, ánh sáng mềm, chất ảnh thật, hệ bao
+bì (mục 2). Khác nhau: **nền + mặt đặt, góc máy hero, đạo cụ chữ ký, nơi và giờ của cảnh `use` / `gift`**.
+
+| Mã | Hero: nền · mặt đặt · góc | Đạo cụ chữ ký (nguồn gốc) | `open` / `texture` | `use` (nơi · giờ) | `gift` (dịp · nơi) |
+|---|---|---|---|---|---|
+| TRA-SEN | nền sand · phiến travertine · 3/4, máy cao 15° | đài sen khô + một lá sen non cuộn | top-down trên mặt gỗ teak sẫm, rải vài cánh sen | bàn trà cạnh cửa sổ nhìn ra mặt hồ, **bình minh**, chén men ngọc (celadon) | Tết · mâm sơn mài đỏ, cành đào |
+| TRA-SHAN | nền giấy **xanh thông** · phiến đá phiến (slate) sẫm · **ngang tầm mắt, chính diện** | cành chè cổ thụ có rêu và địa y | 45° trên mặt gốc gỗ thô, búp bạc trên lá chuối khô | nhà sàn vùng núi, **sương sớm** ngoài cửa, ấm gang trên bếp than | sếp / đối tác · bàn walnut, bút máy đóng nắp, sổ da |
+| TRA-OLONG | nền ivory · tấm **gỗ sơn mài đỏ** · 3/4 thấp 5° | ấm thuỷ tinh có lá trà đã nở xanh bên trong | top-down trên sứ trắng, viên trà cuộn + vài lá đã nở | bàn ngoài hiên vườn, **chiều muộn**, ấm thuỷ tinh ngược sáng | bạn bè · khay mây, hai cốc thuỷ tinh, khăn kẻ |
+| TRA-NHAI | nền xanh xám nhạt · gạch men trắng · top-down | nhành nhài tươi, nụ trắng | macro nụ nhài khô lẫn lá | bàn làm việc gần cửa sổ, **trưa**, ly trà nhài pha lạnh có đá | quà tri ân nhỏ · hộp kraft, thiệp trơn |
+| CF-ARABICA | nền sand · phiến **terrazzo** sáng · 3/4 | cành cà phê có quả chín đỏ | 45° hạt trong chén gỗ, vài quả cà phê tươi | căn gác gỗ thông Đà Lạt, **sáng sớm**, dụng cụ pour-over | đồng nghiệp · bàn làm việc sáng sủa, cây xanh nhỏ |
+| CF-ROBUSTA | nền nâu đất · mặt **gỗ thô + bao bố** · chính diện thấp | gáo mật ong, mảnh sáp ong (sơ chế mật ong) | macro hạt sẫm cạnh giọt mật | bàn gỗ thấp kiểu quán vỉa hè, **chiều**, phin nhôm, ly cà phê sữa | bố · bàn trà gỗ cũ, ấm sứ, ánh vàng chiều |
+| CF-SETPHIN | nền ivory · top-down | rơm lót hộp, một tách gốm | hộp mở, rơm lót, các món xếp | quầy bếp nhà mới, **sáng**, chậu cây | tân gia · ruy băng xanh thông, thiệp trơn |
+| HAT-DIEU | nền **đỏ trầm** (giấy nhung) · đĩa gốm men trắng · 3/4 | quả điều tươi (trái đỏ vàng gắn hạt) | top-down hạt đổ trên vải linen sand | **khay mứt Tết bát giác** bày giữa bàn khách, chén trà | gia đình · phong bao đỏ trơn, cành mai vàng |
+| HAT-MACCA | nền **xanh thông** (vải linen) · thớt gỗ tròn · **góc thấp 0–5°** | cành mắc ca còn vỏ xanh + dụng cụ tách bằng đồng | 45° vỏ nứt và nhân trên khay walnut | góc đọc sách, **tối**, đèn bàn vàng, cuốn sách gập, cốc ca cao | Noel · khay gỗ, nến sáp ong, cam sấy |
+| SAY-XOAI | nền vàng kem · **gạch nung terracotta** · top-down | nửa quả xoài tươi cắt múi | macro lát xoài trong mờ ngược sáng | ban công nắng **trưa hè**, rổ mây, ly nước | đồng nghiệp · bàn văn phòng, sticky note trơn |
+| SAY-HONG | nền **xám sương** · vải linen xám · 3/4 | cành hồng còn lá khô | macro vỏ hồng phấn trắng tự nhiên | ô cửa gỗ Đà Lạt **sương sớm**, ấm trà nóng | ông bà · khay sơn mài, bánh trà |
+| MUT-GUNG | nền ivory · **gạch men hoa văn trơn** · top-down | củ gừng tươi, dao gốm | macro lát gừng lấp lánh đường | khay mứt Tết + ấm trà, **tối giao thừa**, đèn vàng | gia đình · giấy đỏ gói, dây cói |
+| MUT-DUA | nền sand · nửa gáo dừa · 3/4 | lá dứa (pandan) tươi, cơm dừa nạo | 3 vị xếp 3 đĩa nhỏ (màu ngà / xanh / nâu) | bàn trà miền Tây, **chiều**, lá dừa đổ bóng | trẻ nhỏ · hộp quà tròn, nơ đỏ |
+| BANH-PIA | nền xanh lá chuối · **mẹt tre lót lá chuối** · 3/4 | lá chuối, chén trà nhỏ | mặt cắt bánh trên lá chuối | bàn tre ven sông, **sáng**, ấm trà đất | bạn bè · gói giấy dầu, dây đỏ |
+| KEO-CUDO | nền giấy **kraft** · mặt gỗ · top-down | lạc rang, lát gừng | macro thanh kẹo bẻ đôi, bánh tráng mỏng | bàn uống trà quê, **chiều**, chén chè xanh | quà quê · túi vải mộc |
+| HQ-ANKHANG | nền đỏ trầm sẫm · **bàn sơn mài đen** · 3/4 | cành mai vàng + câu đối trơn không chữ | (theo mục 5, hình học hộp) | mâm cỗ Tết **ngày mùng 1**, ánh nắng sớm | biếu bố mẹ · phòng khách, đèn lồng đỏ trơn |
+| HQ-PHUCLOC | nền ivory · phiến **đá cẩm thạch trắng** · chính diện | cành lan hồ điệp trắng | (theo mục 5) | phòng khách hiện đại, **chiều**, bình gốm | đối tác · bàn họp walnut, thiệp trơn |
+| HQ-NHUY | nền xanh thông sẫm · **lụa đỏ** trải · 3/4 cao | đôi đèn lồng nhỏ trơn | 2 tầng mở xếp cạnh | phòng khách sang, **tối**, đèn ấm | khách VIP · bàn tiếp khách |
+| HQ-TRIAN | nền xám ấm · bàn họp · top-down | chồng 3 hộp, cây bút | các món trong khay | sảnh văn phòng, **sáng**, xe đẩy giao quà | nhân viên · bàn làm việc |
+| NOEL-PINE | nền xanh thông sẫm · tủ teak · 3/4 | cành thông, cam sấy, quế | (theo mục 5) | phòng khách **tối Noel**, đèn dây vàng mờ | Noel · dưới cây thông |
+| NOEL-SPICE | nền đỏ trầm · khay gỗ · top-down | hồi, quế, cam sấy | (theo mục 5) | bàn ăn **tối**, nến | đồng nghiệp · bàn làm việc, nến nhỏ |
+| VO-* | nền ivory / sand · studio · 3/4 | không | lót trong rõ | — | — |
+
+**Luật chống trùng (Codex tự kiểm khi QC):**
+
+1. Ghi **sổ cảnh** trong manifest cho mọi ảnh `APPROVED`: `backdrop`, `surface`, `angle`, `key_prop`, `location`, `time`.
+2. Ảnh mới phải **khác ít nhất 3 / 6 trường** so với mọi ảnh đã duyệt của sản phẩm **khác** cùng nhóm, và khác ít nhất
+   2 / 6 so với mọi ảnh còn lại của bộ.
+3. Không dùng lại cùng **bàn teak + cửa sổ rèm linen** cho quá 2 sản phẩm; không dùng `travertine` cho hero của quá 2
+   sản phẩm.
+4. QC đặt các hero cùng nhóm cạnh nhau (contact sheet); nếu 2 ảnh nhìn lướt "cùng một buổi chụp" → loại ảnh mới, ghi lý
+   do `REJECTED: trùng bố cục với <mã>/<cảnh>`.
+5. Lưới danh mục vẫn hài hoà nhờ **cùng ánh sáng mềm bên trái, cùng chất màu, sản phẩm 60–65% khung** — không nhờ
+   cùng nền.
 
 ### 6.3 Prompt mẫu đầy đủ (Codex viết các ảnh khác theo cùng mức chi tiết)
 
