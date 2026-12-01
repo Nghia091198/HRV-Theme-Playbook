@@ -134,7 +134,7 @@ Lưu ý dữ liệu: Set Noel ấm áp chốt theo mẫu = Noel Pine + Arabica +
 | Blog / Bài viết | C / C + sidebar — `FOX-blog-mau-C-chip-luoi.jpg`, `FOX-bai-viet-chot-C-sidebar.jpg` |
 | Liên hệ | v2 A — `FOX-lien-he-v2-mau-A-the-noi-son-mai.jpg` |
 | Về chúng tôi | v2 A — `FOX-gioi-thieu-v2-mau-A-day-du.jpg` |
-| FAQ | **chưa có lựa chọn riêng** — dùng mẫu A (cột nhóm + accordion, gần base nhất) trừ khi user đổi |
+| FAQ | C — lưới 4 nhóm thẻ kính (user: "FAQ mẫu C") — `FOX-faq-mau-C-luoi-nhom.jpg` |
 | Hệ thống cửa hàng | C — `FOX-cua-hang-mau-C-ban-do-tran.jpg` |
 | Quà theo mùa | trang kết hợp — `FOX-qua-theo-mua-chot-ket-hop.jpg` |
 | Yêu thích | A + chia sẻ — `FOX-yeu-thich-chot-A-chia-se.jpg` |

@@ -171,29 +171,29 @@
         {
           "id": "02.4",
           "title": "User chọn mẫu cho từng trang / khối",
-          "status": "pending",
-          "evidence": "",
-          "approval": "",
+          "status": "done",
+          "evidence": "Bảng 'Tổng hợp mẫu đã chọn (02.4)' trong design/choices.md, kèm các mục Chốt đợt trang chủ / 1 / 3 / 4 / 5 với nguyên văn lời user.",
+          "approval": "chốt design | minicart mẫu B / quickview mẫu A / dot mẫu A / popup mẫu B / popup form mẫu C / salepop mẫu c | danh mục: chọn mẫu C, nhưng thanh lọc của mẫu A, chọn mẫu B nhưng set gợi ý của mẫu A | giỏ hàng: mẫu C / tai khoan: giữ như theme mẫu (fox activewear) chỉ sửa lại style theo giao diện hiện tại / blog: mẫu C / bài viết mẫu C, nhưng có thêm sidebar bên phải | trang cửa hàng mẫu C / trang quà theo mùa, kết hợp 3 mẫu lại thành 1 trang / trang yêu thích mẫu A / 404: mẫu C | liên hệ mẫu A, giới thiệu mẫu A, qua theo mua ok, yêu thích -> chôt, soan gio qua -> chốt | Soạn giỏ quà: mẫu A | Tìm kiếm: mẫu A nhé | FAQ mẫu C",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T05:54:32.629Z"
         },
         {
           "id": "02.5",
           "title": "Chốt danh sách section trang chủ / landing (design/sections.md)",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "design/sections.md: 14 section trang chủ theo thứ tự mẫu FOX-trang-chu-mau-A2-chot-v4.jpg, snippet base / mới (home-mix-gift mới), group 6.1–6.14; bỏ home-image-compare; commit 63faef4.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T05:54:38.298Z"
         },
         {
           "id": "02.6",
           "title": "Gói prompt nội dung cho Codex: sản phẩm, danh mục, bài viết, trang (content-prompts/)",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "themes/fox-specialty/content-prompts/: README.md, 00-chung-9router.md, 01-san-pham.md (24 sản phẩm, ≈142 ảnh), 02-danh-muc.md (20 collection, 10 ảnh), 03-bai-viet.md (9 bài, 27 ảnh), 04-trang-noi-dung.md (13 trang, chữ theo khối mẫu chốt); 05-banner-anh-setting.md để bước 04.5; commit 09be469, a806bbb và commit này.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T05:56:06.715Z"
         }
       ],
       "gate": {
