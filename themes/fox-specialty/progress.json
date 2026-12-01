@@ -241,29 +241,29 @@
         {
           "id": "03.4",
           "title": "Logo, favicon, ảnh chia sẻ",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "design/images/README.md: logo ← brand/02-lockup-ngang/fox-specialty-ngang-mau-header@2x.png (22 KB), favicon ← brand/05-favicon/favicon-32.png (2 KB); upload thật ở 06.6. Ảnh chia sẻ mặc định theme/assets/share_fb_home.png đã thay bằng brand/06-mang-xa-hoi/fox-og-share-1200x630.png (user chép; preview-image xác nhận 1200×630, 146 KB, PNG).",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:20:28.099Z"
         },
         {
           "id": "03.5",
           "title": "Build critical CSS (hoặc ghi lý do hoãn)",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "node scripts/build-critical-css.mjs --theme=themes/fox-specialty/theme --write: cascade_conflicts 0, missing 0; assets/critical.css 125 KB, snippets/critical-index-style.liquid 6 KB; chạy kiểm tra lại: drift false. Purge chỉ dựa trên code theme (chưa có content corpus) → build lại ở 06.7.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:21:01.281Z"
         },
         {
           "id": "03.6",
           "title": "Báo cáo khác biệt so với base",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "themes/fox-specialty/reports/03-init.md: phần đã gỡ (size guide, so sánh ảnh), token đã đổi, logo / favicon / ảnh chia sẻ, critical CSS, tính năng chuẩn giữ nguyên, việc hoãn sang 04–07.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:21:25.469Z"
         }
       ],
       "gate": {
