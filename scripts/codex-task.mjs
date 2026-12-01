@@ -25,6 +25,19 @@ const base = dirname(resolve(jobFile));
 const log = resolve(base, job.log);
 const pidFile = `${log}.pid`;
 
+if (has("stop")) {
+  const pid = existsSync(pidFile) ? Number(readFileSync(pidFile, "utf8")) : 0;
+  if (!pid) {
+    console.error("Không có pid của job.");
+    process.exit(1);
+  }
+  const result = shell
+    ? spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { encoding: "utf8" })
+    : spawnSync("kill", ["-TERM", `-${pid}`], { encoding: "utf8" });
+  console.log(`${result.stdout || ""}${result.stderr || ""}`.trim() || `Đã dừng pid ${pid}.`);
+  process.exit(result.status ?? 0);
+}
+
 if (has("status")) {
   const pid = existsSync(pidFile) ? Number(readFileSync(pidFile, "utf8")) : 0;
   let running = false;
