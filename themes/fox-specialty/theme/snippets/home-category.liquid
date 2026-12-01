@@ -23,7 +23,7 @@
     </header>
     {%- endif -%}
 
-    <ul class="fox-hcb__grid{% if hcs_count <= 3 %} fox-hcb__grid--even{% endif %}" role="list" style="--fox-hcb-count: {{ hcs_count }}">
+    <ul class="fox-hcb__grid fox-hcb__grid--even" role="list" style="--fox-hcb-count: {{ hcs_count }}">
       {%- assign hcs_index = 0 -%}
       {%- for i in (1..6) -%}
         {%- capture k_show -%}hcs_{{ i }}_show{%- endcapture -%}
@@ -98,6 +98,13 @@
 @media (prefers-reduced-motion: reduce) {
   .fox-hcb__img, .fox-hcb__arrow { transition: none; }
 }
+.fox-hcb__title { font-family: var(--base-font-title); font-weight: 600; }
+.fox-hcb .fox-hcb__grid--even { grid-template-columns: repeat(var(--fox-hcb-count, 6), minmax(0, 1fr)); grid-auto-rows: auto; }
+.fox-hcb .fox-hcb__tile { height: auto; aspect-ratio: 1; border-radius: 2.2rem; background: var(--fox-color-sand, #EDE6D6); }
+.fox-hcb .fox-hcb__name { font-family: var(--base-font-title); font-size: 1.8rem; font-weight: 600; }
+.fox-hcb .fox-hcb__arrow { width: 3.4rem; height: 3.4rem; }
+@media (max-width: 1099px) { .fox-hcb .fox-hcb__grid--even { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .fox-hcb .fox-hcb__grid--even { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; } .fox-hcb .fox-hcb__grid--even .fox-hcb__item:first-child { grid-column: auto; } .fox-hcb .fox-hcb__name { font-size: 1.5rem; } }
 </style>
 {%- endif -%}
 {%- endif -%}

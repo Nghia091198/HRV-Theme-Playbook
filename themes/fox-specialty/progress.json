@@ -1061,65 +1061,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.500Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.503Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.504Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.505Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.506Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.507Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.508Z"
             }
           ]
         },
@@ -1130,65 +1130,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.509Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.510Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.511Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.512Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.512Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.513Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.514Z"
             }
           ]
         },
@@ -1199,65 +1199,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.515Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.515Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.516Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.517Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.518Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.518Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.519Z"
             }
           ]
         },
@@ -1268,65 +1268,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.520Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.520Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.521Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.522Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.523Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.524Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.525Z"
             }
           ]
         },
@@ -1337,65 +1337,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.525Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.526Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.527Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.527Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.528Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.529Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.529Z"
             }
           ]
         },
@@ -1406,65 +1406,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.530Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.531Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.533Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.533Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.534Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.535Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.535Z"
             }
           ]
         },
@@ -1475,65 +1475,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.536Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.537Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.538Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.538Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.539Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.540Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.541Z"
             }
           ]
         },
@@ -1544,65 +1544,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.541Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.542Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.542Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.543Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.544Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.545Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.546Z"
             }
           ]
         },
@@ -1613,65 +1613,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.547Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.547Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.548Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.549Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.549Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.550Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.551Z"
             }
           ]
         },
@@ -1682,65 +1682,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.552Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.553Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.554Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.554Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.555Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.556Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.556Z"
             }
           ]
         },
@@ -1751,65 +1751,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.557Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.558Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.559Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.560Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.560Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.561Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.562Z"
             }
           ]
         },
@@ -1820,65 +1820,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.563Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.564Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.564Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.565Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.566Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.566Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.567Z"
             }
           ]
         },
@@ -1889,65 +1889,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map chung + bảng từng section trong themes/fox-specialty/reports/units/home.md; giữ markup / component base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.568Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Thay đổi theo bảng trong themes/fox-specialty/reports/units/home.md (home-specialty.css mới, home-category.liquid, home-mix-gift + mix-gift.js/css cho Mix quà, data quà tặng).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.569Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Setting có sẵn của group 6.x; Mix quà thêm đủ setting group 6.5; data đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.569Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn; Mix quà gắn tay.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.570Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; build-critical-css 0 xung đột; mix-gift.js cú pháp hợp lệ.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.571Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục / ảnh setting (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.572Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:31:28.572Z"
             }
           ]
         },

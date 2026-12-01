@@ -1,13 +1,32 @@
-# Trang chủ — trạng thái các section (đợt 1)
+# Trang chủ — báo cáo các section (05, nhóm 5.1)
 
-| Unit | Trạng thái | Đã làm |
+Mẫu chốt: `design/FOX-trang-chu-mau-A2-chot-v4.jpg`, section theo `design/sections.md`.
+
+## Chung cho cả nhóm (U.1, U.4, U.5, U.6, U.7)
+
+- **U.1**: mọi section giữ markup, component và hành vi của base (`home-*.liquid`, slider / tabs / lookbook / story / scroll-viewport). Đổi giao diện bằng: CSS nguồn critical (`style-index.css`, hero), CSS trong snippet (`home-category.liquid`), file mới **`assets/home-specialty.css`** (không chặn hiển thị, nạp ở `templates/index.liquid`: tiêu đề serif, tab đỏ trầm, bo góc thẻ, thẻ thiệp), và nội dung data quà tặng (149 key).
+- **U.4**: setting-id có sẵn ở các section base; Mix quà gắn tay đủ.
+- **U.5**: `settings-validate` sạch; `check-liquid-blocks` 147 file; `build-critical-css --write` 0 xung đột; `mix-gift.js` kiểm cú pháp hợp lệ; ô nhập Mix quà 16px.
+- **U.6**: **chưa kiểm tra trên store** — store chưa có sản phẩm, danh mục, ảnh setting (user thiết lập sau). Đo ở 07 bằng ảnh chụp 3 khổ + so với mẫu A2.
+- **U.7**: không bài học mới.
+
+## Từng section
+
+| Unit | Thay đổi | Ghi chú cần đo / còn khác mẫu |
 |---|---|---|
-| home-slider | **xong U.1–U.5** | Skin A2 trong `src/critical-css/style-index.css` (cao min(78vh, 760px), lớp tối nghiêng trái, tiêu đề serif 3.2–6rem, nút bo tròn; mobile chữ ở đáy); data: 3 slide ảnh (Tết, Noel, doanh nghiệp), màu nút đỏ trầm / hover xanh thông, bỏ video ActiveWear |
-| home-mix-gift | **code xong, chưa ghi tiến độ** (unit thứ 5, chờ 3 unit trước) | File mới `snippets/home-mix-gift.liquid`, `assets/mix-gift.js` (`<mix-gift>`), `assets/mix-gift.css`; group 6.5 đủ setting; `index.liquid` include sau Quà theo người nhận; đăng ký `guides/core-features.md` mục 4 |
-| home-marquee, home-category, home-product-tabs, home-media-banner, home-lookbook, home-product-story, home-testimonial, home-countdown, home-images-overlay, home-featured-product, home-scroll-media-text, home-latest-stories | **chưa xong** | Mới đổi nội dung data sang quà tặng (149 key: tiêu đề, mô tả, nhãn, link danh mục / sản phẩm theo `content-prompts/`), màu nền marquee / lookbook / story / testimonial theo token; lookbook ẩn nút Thêm nhanh / tim / nhãn gói quà của thẻ. **Chưa** tinh chỉnh giao diện từng section theo mẫu A2 v4 (bố cục, tiêu đề serif + dòng nhỏ vàng, kệ 6 ô bằng nhau, thẻ thiệp cảm ơn…) |
+| home-slider | hero cao min(78vh, 760px), lớp tối trái, tiêu đề serif lớn, nút bo tròn; 3 slide ảnh | — |
+| home-marquee | nền đỏ trầm, chữ ivory, chữ serif; 3 cam kết quà tặng | ảnh tròn `home_marquee_image_*` từ Codex |
+| home-category | **6 ô bằng nhau** (6 cột / 3 / 2), ô vuông nền sand, tên serif | — |
+| home-product-tabs | "Bạn đang tặng ai?", 4 tab người nhận → danh mục `qua-tang-*`; tab đang chọn đỏ trầm | ảnh icon tab từ Codex |
+| home-mix-gift | section mới (xem `guides/core-features.md` mục 4) | cần danh mục `mix-qua`, 2 ảnh giỏ, vỏ quà |
+| home-media-banner | nội dung Noel, tiêu đề serif | giữ hiệu ứng thu khung của base |
+| home-lookbook | "Mâm quà Tết đủ đầy", điểm chạm theo handle sản phẩm mới, ẩn Thêm nhanh / tim / nhãn trên thẻ | — |
+| home-product-story | "Câu chuyện nguồn gốc", nền sand | video câu chuyện merchant tự upload |
+| home-testimonial | "Thiệp cảm ơn từ khách hàng", sao vàng, thẻ bo kiểu thiệp | nội dung đánh giá thật do merchant nhập |
+| home-countdown | "Giảm 15% đơn đặt trước 20/12" | ngày đếm ngược merchant đặt |
+| home-images-overlay | "Quà cho từng dịp": Tết · Noel · Doanh nghiệp · Tân gia · Sinh nhật | — |
+| home-featured-product | Hộp quà An Khang | — |
+| home-scroll-media-text | "Mỗi món quà đi qua bốn đôi tay" | — |
+| home-latest-stories | blog `cam-nang`, "Cẩm nang quà tặng" | cần bài viết |
 
-## home-slider — U.1 Reference map
-Mẫu hero A2 v4: ảnh lớn, chữ bên trái (dòng nhỏ, tiêu đề serif lớn, mô tả, 2 nút). Base `home-slider.liquid` + `heroslider` / `slider-component` / `slidecontent` (reveal) — giữ nguyên markup và hành vi (video có poster, eager slide đầu). Chỉ đổi CSS nguồn critical và data.
-
-## home-slider — U.3–U.6
-Không setting mới (dùng `slide_*` có sẵn). setting-id có sẵn. `build-critical-css --write`: 0 xung đột, inline trang chủ 7 KB, không lệch nguồn. **Chưa kiểm tra trên store** (chờ ảnh `slide_*` từ Codex + user thiết lập).
+Khác mẫu còn lại (chấp nhận ở 05, rà ở 07): khoảng cách / cỡ chữ từng section theo base; các section chưa có dòng nhỏ (eyebrow) vàng như mẫu vì base không có ô này.

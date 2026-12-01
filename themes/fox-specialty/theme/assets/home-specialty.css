@@ -1,0 +1,47 @@
+:is(.fox-home-marquee, .fox-product-tabs, .fox-lookbook, .fox-product-story, .fox-testimonial-product, .fox-iwto-section, .fox-featured-product, .fox-smt, .fox-latest-stories, .fox-hmb, .fox-countdown) :is(h2, h3) {
+  font-family: var(--base-font-title);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+:is(.fox-product-tabs, .fox-iwto-section, .fox-latest-stories, .fox-featured-product) h2 {
+  font-size: clamp(3rem, 3.6vw, 4.4rem);
+  line-height: 1.15;
+}
+
+.fox-home-marquee {
+  font-family: var(--base-font-title);
+}
+
+.fox-product-tabs [role="tab"] {
+  border-radius: 999px;
+}
+
+.fox-product-tabs [role="tab"][aria-selected="true"] {
+  color: var(--color-btn-text-primary, #fff);
+  background: var(--color-btn-bg-primary, #8C343B);
+  border-color: var(--color-btn-bg-primary, #8C343B);
+}
+
+.fox-testimonial-product :is(article, li) {
+  border-radius: 6px 24px 24px 6px;
+}
+
+.fox-iwto-section :is(article, .fox-iwto-card) {
+  border-radius: 2.4rem;
+  overflow: hidden;
+}
+
+.fox-latest-stories :is(.fox-latest-stories__media, .fox-latest-stories__card) {
+  border-radius: 2rem;
+  overflow: hidden;
+}
+
+.fox-latest-stories__date {
+  color: var(--color-btn-bg-primary, #8C343B);
+  background: var(--color-bg-theme, #F7F4EC);
+}
+
+.fox-smt__content h2 {
+  font-size: clamp(3.2rem, 4.4vw, 5.6rem);
+}
