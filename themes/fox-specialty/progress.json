@@ -232,11 +232,11 @@
         {
           "id": "03.3",
           "title": "Áp token thương hiệu (font, màu, bo góc, nền)",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "Schema default + data: base_font Be Vietnam Pro, base_font_title Playfair Display (thêm 2 option vào cả 2 danh sách font); theme_color #244B3C, theme_bg_color #F7F4EC, theme_text_color #34352F; nút 1 #8C343B/#FFFFFF, hover #244B3C/#FFFFFF; nút 2 #B48A4B/#FFFFFF, hover #244B3C/#FFFFFF (khớp brief: đỏ trầm primary, xanh thông ink, vàng ấm highlight). snippets/head_styles.liquid: fallback font mới, font tiêu đề serif có fallback Georgia/serif, tên font đặt trong ngoặc kép, sửa fallback màu nút (base viết hex không ngoặc kép), --color-border #DED8CA, thêm --fox-color-sand / --fox-color-gold, bo góc --radius-sm 6px / md 18px / lg 28px. settings-validate sạch, check-liquid-blocks balanced.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:16:01.682Z"
         },
         {
           "id": "03.4",

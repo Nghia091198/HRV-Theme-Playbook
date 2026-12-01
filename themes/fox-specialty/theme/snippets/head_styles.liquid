@@ -1,5 +1,5 @@
-{%- assign fox_base_font = settings.base_font | default: 'Mulish' -%}
-{%- assign fox_base_font_title = settings.base_font_title | default: fox_base_font -%}
+{%- assign fox_base_font = settings.base_font | default: 'Be Vietnam Pro' -%}
+{%- assign fox_base_font_title = settings.base_font_title | default: 'Playfair Display' -%}
 {%- assign fox_base_font_query = fox_base_font | replace: ' ', '+' -%}
 {%- assign fox_base_font_title_query = fox_base_font_title | replace: ' ', '+' -%}
 {%- if fox_base_font contains 'Arial' and fox_base_font_title contains 'Arial' -%}
@@ -21,15 +21,19 @@
 {%- endif -%} 
  
 <style> 
+{%- assign fox_title_fallback = 'system-ui, -apple-system, sans-serif' -%}
+{%- if fox_base_font_title == 'Playfair Display' or fox_base_font_title == 'Tinos' or fox_base_font_title == 'Noticia Text' or fox_base_font_title == 'Spectral' or fox_base_font_title == 'Roboto Slab' -%}{%- assign fox_title_fallback = 'Georgia, "Times New Roman", serif' -%}{%- endif %}
 :root {
-	--base-font: {{fox_base_font}}, system-ui, -apple-system, sans-serif;
-	--base-font-title: {{fox_base_font_title}}, system-ui, -apple-system, sans-serif;
-  --color-bg-theme: {{settings.theme_bg_color | default: '#ffffff'}};
-  --color-text-theme: {{settings.theme_text_color | default: '#171718'}};
-	--color-border: #CECECE;
-  --radius-sm: 4px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
+	--base-font: "{{fox_base_font}}", system-ui, -apple-system, sans-serif;
+	--base-font-title: "{{fox_base_font_title}}", {{ fox_title_fallback }};
+  --color-bg-theme: {{settings.theme_bg_color | default: '#F7F4EC'}};
+  --color-text-theme: {{settings.theme_text_color | default: '#34352F'}};
+	--color-border: #DED8CA;
+	--fox-color-sand: #EDE6D6;
+	--fox-color-gold: #B48A4B;
+  --radius-sm: 6px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
 	--stroke-width: 1px;
 	--icon-width: 24px;
 	--icon-height: 24px;
@@ -37,22 +41,22 @@
 [swiper-config] {
 	--swiper-theme-color: #121212;
 	--swiper-navigation-size: 24px;
-	--swiper-pagination-bullet-inactive-color: {{settings.theme_color | default: '#171718'}};
-	--swiper-pagination-color: {{settings.theme_color | default: '#171718'}};
+	--swiper-pagination-bullet-inactive-color: {{settings.theme_color | default: '#244B3C'}};
+	--swiper-pagination-color: {{settings.theme_color | default: '#244B3C'}};
 	--swiper-pagination-bullet-inactive-opacity: .4;
 	--swiper-pagination-bullet-horizontal-gap: 4px;
 	--swiper-pagination-bullet-width: 10px;
 	--swiper-pagination-bullet-height: 10px;
 }
 [button-color] {
-	--color-btn-bg-primary: {{settings.theme_btn_bgcolor | default: #1B2631}};
-	--color-btn-text-primary: {{settings.theme_btn_textcolor | default: #ffffff}};
-	--color-btn-bg-primary-hover: {{settings.theme_btn_bgcolor_hover | default: #FFFFFF}};
-	--color-btn-text-primary-hover: {{settings.theme_btn_textcolor_hover | default: #1B2631}};
-	--color-btn-bg-secondary: {{settings.theme_btn_bgcolor_2 | default:#FFFFFF}};
-	--color-btn-text-secondary: {{settings.theme_btn_textcolor_2 | default: #1B2631}};
-	--color-btn-bg-secondary-hover: {{settings.theme_btn_bgcolor_2_hover | default: #FFFFFF}};
-	--color-btn-text-secondary-hover: {{settings.theme_btn_textcolor_2_hover | default: #1B2631}};
+	--color-btn-bg-primary: {{settings.theme_btn_bgcolor | default: '#8C343B'}};
+	--color-btn-text-primary: {{settings.theme_btn_textcolor | default: '#FFFFFF'}};
+	--color-btn-bg-primary-hover: {{settings.theme_btn_bgcolor_hover | default: '#244B3C'}};
+	--color-btn-text-primary-hover: {{settings.theme_btn_textcolor_hover | default: '#FFFFFF'}};
+	--color-btn-bg-secondary: {{settings.theme_btn_bgcolor_2 | default: '#B48A4B'}};
+	--color-btn-text-secondary: {{settings.theme_btn_textcolor_2 | default: '#FFFFFF'}};
+	--color-btn-bg-secondary-hover: {{settings.theme_btn_bgcolor_2_hover | default: '#244B3C'}};
+	--color-btn-text-secondary-hover: {{settings.theme_btn_textcolor_2_hover | default: '#FFFFFF'}};
 	--color-btn-bg-transparent: transparent;
 	--color-btn-text-transparent: var(--color-text-theme);
 	--color-btn-bg-transparent-hover: var(--color-btn-bg-primary);

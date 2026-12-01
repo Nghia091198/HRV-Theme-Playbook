@@ -131,9 +131,17 @@
           {
             "value": "Mulish",
             "label": "Mulish"
+          },
+          {
+            "value": "Be Vietnam Pro",
+            "label": "Be Vietnam Pro"
+          },
+          {
+            "value": "Playfair Display",
+            "label": "Playfair Display"
           }
         ],
-        "default": "Mulish"
+        "default": "Be Vietnam Pro"
       },
       {
         "type": "header",
@@ -195,9 +203,17 @@
           {
             "value": "Mulish",
             "label": "Mulish"
+          },
+          {
+            "value": "Be Vietnam Pro",
+            "label": "Be Vietnam Pro"
+          },
+          {
+            "value": "Playfair Display",
+            "label": "Playfair Display"
           }
         ],
-        "default": "Mulish"
+        "default": "Playfair Display"
       },
       {
         "type": "header",
@@ -208,19 +224,19 @@
         "id": "theme_color",
         "label": "Màu chủ đạo",
         "info": "(chấm phân trang slider, màu nhấn menu)",
-        "default": "#1B2631"
+        "default": "#244B3C"
       },
       {
         "type": "color",
         "id": "theme_bg_color",
         "label": "Màu nền trang",
-        "default": "#F5F5F5"
+        "default": "#F7F4EC"
       },
       {
         "type": "color",
         "id": "theme_text_color",
         "label": "Màu chữ",
-        "default": "#1B2631"
+        "default": "#34352F"
       },
       {
         "type": "header",
@@ -230,7 +246,7 @@
         "type": "color",
         "id": "theme_btn_bgcolor",
         "label": "Màu nền nút",
-        "default": "#1B2631"
+        "default": "#8C343B"
       },
       {
         "type": "color",
@@ -242,13 +258,13 @@
         "type": "color",
         "id": "theme_btn_bgcolor_hover",
         "label": "Màu nền nút khi rê chuột",
-        "default": "#FFFFFF"
+        "default": "#244B3C"
       },
       {
         "type": "color",
         "id": "theme_btn_textcolor_hover",
         "label": "Màu chữ nút khi rê chuột",
-        "default": "#1B2631"
+        "default": "#FFFFFF"
       },
       {
         "type": "header",
@@ -258,7 +274,7 @@
         "type": "color",
         "id": "theme_btn_bgcolor_2",
         "label": "Màu nền nút",
-        "default": "#1B2631"
+        "default": "#B48A4B"
       },
       {
         "type": "color",
@@ -270,13 +286,13 @@
         "type": "color",
         "id": "theme_btn_bgcolor_2_hover",
         "label": "Màu nền nút khi rê chuột",
-        "default": "#FFFFFF"
+        "default": "#244B3C"
       },
       {
         "type": "color",
         "id": "theme_btn_textcolor_2_hover",
         "label": "Màu chữ nút khi rê chuột",
-        "default": "#1B2631"
+        "default": "#FFFFFF"
       },
       {
         "type": "header",
