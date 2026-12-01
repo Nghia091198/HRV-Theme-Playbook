@@ -55,7 +55,9 @@ liệu:
 
 ## 3. Ảnh: kích thước, vai trò, số lượng
 
-- **Tỷ lệ 4:5**, xuất **1600×2000 px**, JPEG ≤ **600 KB** (mục tiêu), tối đa 900 KB thì báo. Thẻ sản phẩm (`gc`) dùng 4:5;
+- **Tỷ lệ 4:5**, xuất **1120×1400 px**, JPEG ≤ **500 KB**. 9Router trả ảnh 4:5 khoảng **1122×1402 px** → chỉ cắt / thu về
+  1120×1400, **không phóng to** (image-guide mục 2: không upscale ảnh nguồn). Đủ cho thẻ (≤ 600px) và ô lớn trang sản phẩm
+  ở màn hình mật độ cao. Thẻ sản phẩm (`gc`) dùng 4:5;
   lưới trang sản phẩm cắt ô lớn ngang và ô nhỏ — **chủ thể giữa khung, chừa lề 10%** mỗi cạnh để cắt không mất hàng.
 - Ảnh đầu tiên của sản phẩm = ảnh thẻ. Nền studio (S) cho ảnh đầu để lưới danh mục đồng đều.
 - Vai trò chuẩn mỗi sản phẩm (đánh số = thứ tự upload):
@@ -74,6 +76,9 @@ liệu:
 
 - **Biến thể nhìn khác nhau** (vị, nhân, cỡ hộp, màu): mỗi giá trị có **ảnh 1 riêng** (gắn vào biến thể đó); hộp quà / giỏ
   nhiều cỡ thêm **ảnh 2 `open` và ảnh 6 `spread` riêng mỗi cỡ** (đếm đúng số món). Ảnh 3–5 dùng chung.
+- **Ngoại lệ: bao bì giống hệt nhau giữa các biến thể, chỉ ruột khác** (BANH-PIA: cùng hộp tròn, khác nhân): **một hero
+  dùng chung** cho mọi biến thể, mỗi biến thể có **ảnh `open` riêng** để thấy ruột (mặt cắt nhân) và ảnh `open` đó là ảnh
+  gắn vào biến thể. Cách tính ở mục 6.4 (1 hero + 2 open + 3 cảnh chung).
 - **Biến thể chỉ khác khối lượng**: ảnh 1 là cỡ lớn; thêm ảnh `size` (flare, bối cảnh S) đặt **hai cỡ cạnh nhau** — gắn
   ảnh này cho biến thể cỡ nhỏ.
 
@@ -97,7 +102,7 @@ viết "giá gốc", "chỉ hôm nay", % giảm trong mô tả. Tồn kho demo: 
 | `SAY-HONG` | P2 | Hồng treo gió Đà Lạt | Trái cây sấy | Quy cách: Hộp 300g (260.000₫), Hộp 500g (410.000₫) | PK-ROUND | `size` cho Hộp 300g |
 | `MUT-GUNG` | P1 | Mứt gừng dẻo Huế | Mứt & bánh | Hộp 250g (120.000₫) | PK-ROUND | — |
 | `MUT-DUA` | P2 | Mứt dừa non Bến Tre | Mứt & bánh | Vị: Nguyên bản, Lá dứa, Cà phê; Hộp 300g (140.000₫) | PK-ROUND | ảnh 1 + `open` riêng mỗi vị (màu mứt: trắng ngà / xanh lá dứa / nâu cà phê) |
-| `BANH-PIA` | P1 | Bánh pía Sóc Trăng | Mứt & bánh | Nhân: Đậu xanh sầu riêng, Khoai môn trứng muối; Hộp 4 bánh (145.000₫) | PK-ROUND | `open` riêng mỗi nhân (mặt cắt bánh: vàng đậu / tím khoai + lòng đỏ) |
+| `BANH-PIA` | P1 | Bánh pía Sóc Trăng | Mứt & bánh | Nhân: Đậu xanh sầu riêng, Khoai môn trứng muối; Hộp 4 bánh (145.000₫) | PK-ROUND | **1 hero chung** (hộp giống nhau) + `open` riêng mỗi nhân (mặt cắt bánh: vàng đậu / tím khoai + lòng đỏ), `open` gắn vào biến thể |
 | `KEO-CUDO` | P2 | Kẹo cu đơ Hà Tĩnh | Mứt & bánh | Hộp 8 thanh (95.000₫) | PK-KRAFT-BOX | — |
 | `HQ-ANKHANG` ★ | P1 | Hộp quà An Khang | Hộp quà Tết | Kích cỡ hộp: Hộp 4 món (1.290.000₫, so sánh 1.490.000₫), Hộp 6 món (1.690.000₫), Hộp 9 món (2.390.000₫) | PK-LACQ-RED | ảnh 1 + `open` riêng mỗi cỡ, đếm đúng số ngăn |
 | `HQ-PHUCLOC` ★ | P1 | Hộp quà Phúc Lộc | Hộp quà Tết | Kích cỡ hộp: Hộp 4 món (990.000₫, so sánh 1.190.000₫), Hộp 6 món (1.390.000₫) | PK-LACQ-PINE | ảnh 1 + `open` riêng mỗi cỡ |
@@ -135,7 +140,7 @@ Ghi vào `visual-spec.json` mỗi sản phẩm / biến thể. Bất biến: bao
 
 | Mã | Ruột sản phẩm (mô tả khi mở) |
 |---|---|
-| TRA-SEN | dark green-black rolled tea leaves mixed with tiny pale-yellow lotus stamens; brewed liquor pale gold |
+| TRA-SEN | long, narrow, irregular twisted green-black tea leaves, no pearls or pellets, mixed with tiny pale-yellow lotus stamen flecks under 2 mm; brewed liquor pale gold. **Không dùng cụm "rolled tea leaves"** (model ra lá dạng viên) |
 | TRA-SHAN | long twisted silver-white downy leaves; liquor bright amber |
 | TRA-OLONG | tightly rolled jade-green pearls; liquor golden green; open leaves after brewing |
 | TRA-NHAI | fine twisted dark leaves with a few dried white jasmine buds; liquor light yellow |
@@ -150,7 +155,7 @@ Ghi vào `visual-spec.json` mỗi sản phẩm / biến thể. Bất biến: bao
 | MUT-DUA | soft coconut ribbons: ivory (Nguyên bản), pandan green (Lá dứa), light coffee brown (Cà phê) |
 | BANH-PIA | round flaky pastry, many thin layers; filling cross-section: mung bean yellow with a small durian-cream centre / taro purple with a salted egg yolk centre |
 | KEO-CUDO | peanut brittle bars between two thin rice paper sheets, golden caramel |
-| HQ-* | lacquer / kraft box, sand linen compartments, each compartment holds one item packaging from mục 4 |
+| HQ-* | lacquer / kraft box, sand linen compartments, each compartment holds one item packaging from mục 4. **Hình học bắt buộc khi chụp thẳng từ trên:** nắp là bản sao đường bao ngoài của thân (cùng chiều rộng, cùng chiều sâu); lưới ngăn theo cỡ: **4 món** thân vuông, lưới 2×2 · **6 món** thân chữ nhật ngang, lưới 3×2 · **9 món** thân gần vuông, 9 ô vuông lưới 3×3 |
 | NOEL-* | rattan basket, items arranged upright, pine sprigs, dried orange slices, cinnamon sticks, red ribbon |
 | VO-* | empty container, lining visible, ready to fill |
 
@@ -178,11 +183,11 @@ duplicated objects, floating objects, impossible reflections, harsh flash, clutt
 | Vai trò | Trà | Cà phê | Hạt / sấy / mứt / bánh | Hộp quà / giỏ |
 |---|---|---|---|---|
 | hero | tin standing on travertine, lid closed, one lotus pod (TRA-SEN) or nothing | pouch standing, slight lean, a few beans at the base | jar / box closed, 3–5 pieces in front on a small ceramic dish | box / basket closed, 3/4 view, ribbon visible |
-| open | top-down: open tin, leaves on a bamboo scoop, small ceramic cup | 45°: pouch open, beans (or ground) in a ceramic bowl | top-down: product poured into a shallow ceramic dish next to the open container | top-down: lid leaning beside the box, every compartment visible and countable |
-| texture | macro of leaves in the scoop | macro of beans / grounds | macro of 3–4 pieces, crumbs, skin, sugar crystals | macro of lacquer edge + gold line, or rattan weave + linen |
+| open | top-down: open tin, leaves on a bamboo scoop, small ceramic cup — mô tả lá **đúng nguyên văn mục 5** của từng loại trà | 45°: pouch open, beans (or ground) in a ceramic bowl | top-down: product poured into a shallow ceramic dish next to the open container | top-down: lid lying flat beside the box (lid = exact copy of the box outline, same width and depth), every compartment visible and countable; **camera pulled back so the lid + box together occupy at most 75% of the frame height**, 10% clear margin top and bottom |
+| texture | macro of leaves in the scoop — dùng mô tả lá mục 5, không "rolled" (trừ ô long) | macro of beans / grounds | macro of 3–4 pieces, crumbs, skin, sugar crystals | macro of lacquer edge + gold line, or rattan weave + linen |
 | use | (H) clay teapot resting beside two ceramic cups of just-poured pale tea, thin steam, open tin behind | (H) phin dripping into a glass over ice, a long spoon resting on a sand napkin, pouch open behind | (H) shallow ceramic dish of the product on a tea tray beside two cups of tea, two or three pieces set aside on a saucer | (T) box opened on a low lacquer tray beside a peach-blossom sprig and two cups of tea |
 | gift | (O) the tin tied with a red string bow on a walnut desk, a blank sand card leaning on it | (O) the pouch with a blank kraft tag on a walnut desk beside a linen notebook, afternoon light | (T) the box on a Tết tray beside a blank red envelope and a blossom sprig | box / basket with a half-tied ribbon and a blank card on a teak sideboard; Noel set: (N) with candle and pine |
-| spread | — | — | — | (chỉ hộp / giỏ) top-down: container open at one side, every item laid out in neat rows beside it, countable |
+| spread | — | — | — | (chỉ hộp / giỏ) top-down: container open at one side with its lid (same outline, same width and depth as the box), every item laid out in neat rows beside it, countable; camera pulled back, 10% clear margin on every side |
 
 Không lặp cùng một bàn / góc cho 2 sản phẩm liền nhau: luân phiên travertine ↔ teak board ở hero, H ↔ T ↔ O ở cảnh.
 
@@ -207,17 +212,25 @@ background, orange colour cast.
 
 ```text
 Vertical 4:5 top-down ecommerce photo. The same rectangular Vietnamese lacquer box as the reference, deep red with a
-thin gold border line, lid leaning against its left side. Inside, sand linen lining with exactly six compartments in
+thin gold border line, open, with its lid lying flat beside it on the left; the lid is an exact copy of the box's outer
+outline, the same width and the same depth as the box body. Inside, sand linen lining with exactly six compartments in
 a 3 by 2 grid, each holding one item: a small matte ivory tea tin with a thin red band, a round ivory paper box tied
 with red string, a small clear glass jar of roasted cashews with a cork lid, a small glass jar of cracked macadamia
 nuts, a small matte pine-green coffee pouch, a round flaky mung-bean pastry in a paper cup. Box placed on warm sand
 linen over a teak surface. Soft window light from camera-left, warm 4300K, gentle shadow inside each compartment.
-Shot on 50mm at f/8, straight top-down, box centred with 10% clear margin. Real lacquer sheen with soft reflections,
-linen weave visible, natural irregular nuts. Keep identical to the reference: box colour, gold line, proportions.
+Shot on 50mm at f/8, straight top-down, camera pulled back so the lid and box together fill no more than 75% of the
+frame height, 10% clear margin on every side. Real lacquer sheen with soft reflections, linen weave visible, natural
+irregular nuts. Keep identical to the reference: box colour, gold line, proportions.
 Avoid: people, hands, fingers, text, letters, numbers, logos, labels with writing, watermarks, fake stamps,
 plastic-looking food, waxy pastry, CGI render look, duplicated objects, extra compartments, missing compartments,
 orange colour cast.
 ```
+
+**Hộp 9 món:** thay câu bố cục bằng `the box body is nearly square with exactly nine square compartments in a 3 by 3
+grid; the lid is an exact copy of the body's outer outline`. Hai khối (nắp + thân) cạnh nhau rất rộng nên đặt **nắp nằm
+dưới thân** (xếp dọc) để vừa khung 4:5, giữ câu `camera pulled back … no more than 75% of the frame height`. Lần test
+đầu, lề trên / dưới chỉ đạt 3–4%: nếu vẫn sát mép, cho phép **mở rộng nền khi xuất** (thêm nền linen cùng tông ở trên /
+dưới bằng chức năng edit / outpaint nếu 9Router hỗ trợ), **không** thu nhỏ rồi chèn nền phẳng khác màu.
 
 **CF-ARABICA · ảnh 4 use (sunburst, tham chiếu ảnh 1)**
 
@@ -252,7 +265,7 @@ Santa Claus, snowmen, glitter, plastic ornaments, duplicated objects, CGI render
 
 ```text
 Vertical 4:5 top-down flat-lay, no people. The same deep-red lacquer box with a thin gold border as the reference, open,
-placed in the upper third with its lid beside it; below it the six items laid out in two neat rows of three on warm
+placed in the upper third with its lid beside it (the lid is an exact copy of the box outline, same width and depth); below it the six items laid out in two neat rows of three on warm
 sand linen: a small ivory tea tin with a red band, a round ivory paper box tied with red string, a small glass jar of
 cashews, a small glass jar of cracked macadamia, a small pine-green coffee pouch, a round flaky pastry in a paper cup.
 Even soft window light from camera-left, warm 4300K. Shot on 50mm at f/8, straight top-down, everything inside a 10%

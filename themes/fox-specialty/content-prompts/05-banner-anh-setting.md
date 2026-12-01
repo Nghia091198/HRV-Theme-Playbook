@@ -10,6 +10,9 @@
 - Tên file = **id setting**, lưu thẳng vào `D:\Haravan-Theme-Playbook\themes\fox-specialty\design\images\` (ảnh thô,
   các lần thử, manifest để ở `D:\Theme by claude\fox-images\fox-specialty\setting\`).
 - Desktop và mobile là **hai lần tạo riêng** với bố cục riêng (không cắt từ bản desktop).
+- Kích thước trong bảng là **kích thước đích**. Lượt test sản phẩm cho thấy 9Router trả ảnh nhỏ hơn yêu cầu (4:5 chỉ
+  ~1122×1402). Trước khi tạo, chạy **một lần thử cho mỗi tỷ lệ** (2.4:1, 16:9, 9:16, 1:1, 4:5, 2:3, 3:4, 1.06:1) và ghi
+  kích thước nguồn; tỷ lệ nào nguồn nhỏ hơn đích thì **không phóng to**, ghi `BLOCKED` theo file 00 mục 6 và báo agent.
 - **Vùng an toàn**: chỗ theme đặt chữ / nút phải "yên" (mặt phẳng, bóng mềm, không vật thể quan trọng). Ghi rõ ở từng ảnh.
 - Dung lượng: banner ≥ 1600px ≤ 1 MB; ảnh card ≤ 500 KB; ảnh ≤ 400px ≤ 200 KB. JPEG 82–86 (giảm từng 2, không dưới 76).
   PNG chỉ khi ghi rõ.

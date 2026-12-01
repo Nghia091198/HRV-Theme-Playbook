@@ -98,7 +98,10 @@ quá 2 ảnh cùng kiểu bố cục, cùng tông bảng chỉ đạo. Thiếu n
 
 ## 6. Xuất file
 
-- Tạo ở độ phân giải cao nhất có thể, thu về kích thước file vùng ghi (Lanczos, làm nét nhẹ).
+- **Không phóng to ảnh nguồn.** Ghi kích thước thật 9Router trả về vào manifest (`source_width`, `source_height`); chỉ cắt
+  và thu nhỏ (Lanczos, làm nét nhẹ). Ảnh 4:5 của 9Router khoảng 1122×1402 → sản phẩm xuất 1120×1400.
+- Ảnh cần rộng hơn ảnh nguồn (banner 1920px…): **không tự phóng**, ghi `BLOCKED: nguồn <W>px < yêu cầu <W>px` và báo
+  agent; agent quyết định đổi kích thước xuất hoặc cách tạo.
 - Ảnh chụp: JPEG progressive chất lượng 82–86, xoá metadata. PNG chỉ khi cần trong suốt.
 - Dung lượng theo file vùng; vượt thì giảm chất lượng từng 2 đơn vị, không dưới 76; vẫn vượt thì báo.
 - Không WebP cho ảnh upload qua Haravan.

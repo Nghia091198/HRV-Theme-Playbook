@@ -32,7 +32,11 @@ Quy tắc biến thể: tên option đúng tên Haravan sẽ dùng; chỉ tổ h
 
 - Tỷ lệ theo thẻ / trang sản phẩm đã chọn: {tỷ lệ}, xuất {WxH}, ≤ {KB}.
 - Bộ vai trò mỗi sản phẩm: hero (flare, làm tham chiếu) · bối cảnh · cận chất liệu · … (sunburst + `--reference`).
-- Biến thể cần ảnh riêng: {danh sách option → ảnh riêng}.
+- Biến thể cần ảnh riêng: {danh sách option → ảnh riêng}. Bao bì giống hệt nhau, chỉ ruột khác → 1 hero chung + ảnh
+  "mở / cắt" riêng mỗi biến thể (gắn ảnh đó vào biến thể).
+- Bài học từ lượt test FOX Specialty: mô tả hình dạng ruột sản phẩm thật cụ thể (tránh từ khiến model ra hình khác, vd
+  "rolled tea leaves" → lá viên); hộp có nắp chụp từ trên: ghi "nắp là bản sao đường bao thân, cùng rộng / sâu", ghi lưới
+  ngăn theo số món, và "camera pulled back … ≤ 75% chiều cao khung" để giữ lề.
 
 ## 5. Visual spec từng sản phẩm
 

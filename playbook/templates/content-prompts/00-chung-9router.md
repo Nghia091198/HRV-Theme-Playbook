@@ -68,7 +68,9 @@ cùng kiểu bố cục, cùng tông bảng chỉ đạo. Thiếu nhóm cảnh t
 
 ## 5. Xuất file
 
-- Tạo ở độ phân giải cao nhất có thể, thu về kích thước file vùng ghi (Lanczos, làm nét nhẹ).
+- **Không phóng to ảnh nguồn.** Ghi kích thước thật model trả về vào manifest; chỉ cắt và thu nhỏ (Lanczos, làm nét nhẹ).
+  Kích thước xuất trong file vùng phải ≤ kích thước nguồn thật (đo bằng một lần thử cho mỗi tỷ lệ trước khi chạy lô).
+  Nguồn nhỏ hơn đích: ghi `BLOCKED` và báo agent, không tự phóng.
 - Ảnh chụp: JPEG progressive chất lượng 82–86, xoá metadata. PNG chỉ khi cần trong suốt.
 - Giới hạn dung lượng theo `guides/image-guide.md` (repo theme) và file vùng; vượt thì giảm chất lượng từng 2 đơn vị,
   không dưới 76; vẫn vượt thì báo, không nén nát ảnh.
