@@ -71,6 +71,18 @@ Mẫu chốt đã render: `FOX-danh-muc-chot-C-loc-A.jpg`, `FOX-san-pham-chot-B-
 - Base chưa có fancybox (đã tìm trong `theme/`); kiểm tra lại trình xem ảnh sẵn có của base (`lightbox`, `zoom`) trước khi dựng
   ở 05.3 — nếu có thì nâng cấp thay vì viết mới.
 
+### Chốt đợt 4 — trang phụ
+
+> "giỏ hàng: mẫu C / tai khoan: giữ như theme mẫu (fox activewear) chỉ sửa lại style theo giao diện hiện tại / blog: mẫu C / bài viết mẫu C, nhưng có thêm sidebar bên phải"
+
+| Trang | Chốt | Ghi chú |
+|---|---|---|
+| Giỏ hàng | **C** — bảng dòng gọn + khối tổng sơn mài xanh + "Thường mua kèm" | Nhóm dòng theo giỏ quà (line item properties), "Sửa lời nhắn" mỗi giỏ; mã giảm giá, ghi chú, hoá đơn VAT trong khối tổng |
+| Tài khoản (đăng nhập, đăng ký, tổng quan, đơn hàng, sổ địa chỉ) | **Giữ bố cục base FOX ActiveWear**, chỉ đổi style theo token + font + bo góc / kính của theme | Không dựng mẫu mới; khi dựng (05.4) chỉ sửa CSS / class, không đổi cấu trúc Liquid của `customers[*]` |
+| Blog | **C** — banner sơn mài đỏ + chip chủ đề, lưới 3 cột đều | |
+| Bài viết | **C** (ảnh tràn có tiêu đề đè, trích dẫn lớn, thẻ quà chen trong bài) **+ sidebar phải** | Mẫu chốt `FOX-bai-viet-chot-C-sidebar.jpg`; sidebar: mục lục (dính), quà nhắc đến trong bài, bài mới, chủ đề |
+| Tìm kiếm | **Chưa chọn** | Chờ user |
+
 ## Phản hồi vòng 3 (user)
 
 > "mẫu a2, nhưng sectio chọn theo hương vi để các item bằng nhau, thêm phần testimoal của a3 / tôi muốn có 1 section mix

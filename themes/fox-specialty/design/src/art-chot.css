@@ -1,0 +1,5 @@
+.artC{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start}.artC .read{max-width:none;margin:0}
+.sbar{position:sticky;top:20px;display:grid;gap:18px}.sbar__box{border-radius:22px;padding:20px}.sbar__box h4{font-family:var(--serif);font-size:19px;margin-bottom:10px}
+.sbar .toc a{font-size:13px}.sbar .lc{padding:8px;margin-bottom:8px}.sbar .lc b{font-size:14px}
+.mini-ar{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.mini-ar:first-of-type{border-top:none}.mini-ar b{font-family:var(--serif);font-size:15px;line-height:1.3}.mini-ar .ph__label{display:none}
+.tagc{display:flex;flex-wrap:wrap;gap:6px}.tagc span{border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12px;background:#fff}
