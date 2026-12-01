@@ -42,3 +42,24 @@ Mỗi section một dòng, đúng thứ tự trên trang:
 ```
 
 Danh sách này là nguồn cho group `6.x` (giai đoạn 04) và unit trang chủ (giai đoạn 05). Bằng chứng: `design/sections.md`.
+
+### 02.6 Gói prompt nội dung cho Codex: sản phẩm, danh mục, bài viết, trang (content-prompts/)
+
+Chủ đề, màu, phong cách ảnh và các trang chính đã chốt nên nội dung demo **làm sớm, song song với các giai đoạn sau**:
+agent không tự tạo ảnh / sản phẩm, mà viết gói prompt để **user giao cho Codex** (model 9Router) chạy trên máy user.
+Đọc `playbook/templates/content-prompts/README.md` và `tools/content-manager/skills/IMAGE-ART-DIRECTION.md` trước khi viết.
+
+Tạo `themes/<slug>/content-prompts/` từ bộ template, **mỗi vùng một file**:
+
+| File | Nội dung | Làm ở |
+|---|---|---|
+| `00-chung-9router.md` | model, CLI, preflight, QC ảnh, manifest, an toàn store; mọi file khác trỏ về file này | 02.6 |
+| `01-san-pham.md` | danh mục sản phẩm, biến thể, giá / tồn kho demo, visual spec, storyboard và prompt từng ảnh | 02.6 |
+| `02-danh-muc.md` | collection, mô tả, SEO, ảnh danh mục (chip tròn, thẻ) | 02.6 |
+| `03-bai-viet.md` | danh sách bài, dàn ý, độ dài, link nội bộ, ảnh bìa + ảnh trong bài theo mẫu bài viết đã chọn | 02.6 |
+| `04-trang-noi-dung.md` | chữ các trang (Giới thiệu, Liên hệ, FAQ, Hệ thống cửa hàng, trang riêng…); ảnh trang chỉ viết khi mẫu trang đã chốt | 02.6 |
+| `05-banner-anh-setting.md` | ảnh setting theo id (banner, slide, ảnh section, popup) | **04.5** |
+
+Quy tắc: số liệu kích thước / tỷ lệ ảnh lấy từ mẫu đã chọn (`design/choices.md`); không bịa thành phần, chứng nhận, công
+dụng; giá và tồn kho ghi rõ là demo; mọi thứ tạo trên store ở trạng thái **nháp / ẩn** cho tới giai đoạn 06. Bằng chứng:
+danh sách file trong `content-prompts/` + commit.

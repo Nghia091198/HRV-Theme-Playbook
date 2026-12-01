@@ -36,3 +36,13 @@ Lần chạy thứ hai phải sạch hoàn toàn (header đánh số đúng cấ
 
 `design/images/README.md`: mỗi `image_picker` cần ảnh demo → tên file (`<id>.jpg`), kích thước, định dạng theo
 `image-guide.md`. Ảnh tạo / chọn ở giai đoạn 05 (theo unit) hoặc 06; upload ở 06.6. Bằng chứng: đường dẫn README.
+
+### 04.5 Gói prompt ảnh setting / banner cho Codex (content-prompts/05-banner-anh-setting.md)
+
+Lúc này mẫu mọi trang đã chốt (02) và id ảnh đã có (04.4), nên viết **một file** cho Codex tạo toàn bộ ảnh setting, từ
+template `playbook/templates/content-prompts/05-banner-anh-setting.md`. Mỗi ảnh một mục: id setting = tên file, vai trò
+trong mẫu (dẫn tên file mẫu), kích thước Desktop / Mobile, vùng an toàn cho chữ và CTA (lấy từ mẫu), model, prompt,
+tham chiếu (ảnh sản phẩm đã duyệt từ `01-san-pham.md` nếu cảnh cần đúng sản phẩm), giới hạn dung lượng. Ảnh nhiều lớp
+(PNG trong suốt, ví dụ giỏ quà tách vành trước) ghi rõ cách tách. Codex trả ảnh vào `design/images/` đúng tên id;
+agent kiểm tra kích thước, dung lượng, định dạng (`image-guide.md` mục 7) trước khi dùng. Bằng chứng: đường dẫn file +
+commit.

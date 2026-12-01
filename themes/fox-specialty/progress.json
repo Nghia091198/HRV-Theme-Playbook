@@ -185,6 +185,15 @@
           "approval": "",
           "skip": null,
           "at": null
+        },
+        {
+          "id": "02.6",
+          "title": "Gói prompt nội dung cho Codex: sản phẩm, danh mục, bài viết, trang (content-prompts/)",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
         }
       ],
       "gate": {
@@ -305,6 +314,15 @@
           "approval": "",
           "skip": null,
           "at": null
+        },
+        {
+          "id": "04.5",
+          "title": "Gói prompt ảnh setting / banner cho Codex (content-prompts/05-banner-anh-setting.md)",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
         }
       ],
       "gate": {
@@ -356,7 +374,8 @@
       "id": "06-demo",
       "reads": {
         "guides/image-guide.md": null,
-        "tools/content-manager/skills/IMAGE-ART-DIRECTION.md": null
+        "tools/content-manager/skills/IMAGE-ART-DIRECTION.md": null,
+        "playbook/templates/content-prompts/README.md": null
       },
       "steps": [
         {
@@ -370,7 +389,7 @@
         },
         {
           "id": "06.2",
-          "title": "Sản phẩm demo",
+          "title": "Sản phẩm demo: đối chiếu kết quả gói Codex, tạo / xác minh trên store",
           "status": "pending",
           "evidence": "",
           "approval": "",
@@ -379,7 +398,7 @@
         },
         {
           "id": "06.3",
-          "title": "Bài viết và trang nội dung",
+          "title": "Danh mục, bài viết và trang nội dung từ gói Codex",
           "status": "pending",
           "evidence": "",
           "approval": "",

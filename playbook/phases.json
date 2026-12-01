@@ -39,7 +39,8 @@
         { "id": "02.2", "title": "Dựng 3 mẫu A / B / C cho mỗi trang / khối" },
         { "id": "02.3", "title": "Dựng bộ mẫu bắt buộc: popup, sales pop" },
         { "id": "02.4", "title": "User chọn mẫu cho từng trang / khối", "approval": true },
-        { "id": "02.5", "title": "Chốt danh sách section trang chủ / landing (design/sections.md)" }
+        { "id": "02.5", "title": "Chốt danh sách section trang chủ / landing (design/sections.md)" },
+        { "id": "02.6", "title": "Gói prompt nội dung cho Codex: sản phẩm, danh mục, bài viết, trang (content-prompts/)" }
       ],
       "gate": "User duyệt bộ mẫu đã chọn và danh sách section"
     },
@@ -67,7 +68,8 @@
         { "id": "04.1", "title": "Dựng thứ tự group cố định và group trang nhiều section" },
         { "id": "04.2", "title": "Cụm Thiết lập chung và công tắc bán hàng đúng core-features" },
         { "id": "04.3", "title": "settings-validate sạch" },
-        { "id": "04.4", "title": "Danh sách ảnh demo đặt tên theo id setting" }
+        { "id": "04.4", "title": "Danh sách ảnh demo đặt tên theo id setting" },
+        { "id": "04.5", "title": "Gói prompt ảnh setting / banner cho Codex (content-prompts/05-banner-anh-setting.md)" }
       ],
       "gate": "User duyệt khung settings trên editor"
     },
@@ -104,11 +106,11 @@
       "id": "06-demo",
       "title": "Nội dung demo",
       "doc": "playbook/phases/06-demo.md",
-      "reads": ["guides/image-guide.md", "tools/content-manager/skills/IMAGE-ART-DIRECTION.md"],
+      "reads": ["guides/image-guide.md", "tools/content-manager/skills/IMAGE-ART-DIRECTION.md", "playbook/templates/content-prompts/README.md"],
       "steps": [
         { "id": "06.1", "title": "Xác nhận store đích và token (user tự nhập)", "approval": true },
-        { "id": "06.2", "title": "Sản phẩm demo" },
-        { "id": "06.3", "title": "Bài viết và trang nội dung" },
+        { "id": "06.2", "title": "Sản phẩm demo: đối chiếu kết quả gói Codex, tạo / xác minh trên store" },
+        { "id": "06.3", "title": "Danh mục, bài viết và trang nội dung từ gói Codex" },
         { "id": "06.4", "title": "Menu" },
         { "id": "06.5", "title": "Mã khuyến mãi cho trang giỏ" },
         { "id": "06.6", "title": "Upload ảnh setting và gán template trang" },

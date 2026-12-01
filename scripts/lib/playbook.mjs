@@ -238,6 +238,32 @@ export function nextAction(progress, manifest) {
   return { ...base, action: ACTIONS.approveGate, message: `Dừng, chờ user duyệt gate: ${definition.gate}.` };
 }
 
+export function syncSteps(progress, manifest) {
+  const next = structuredClone(progress);
+  const changes = [];
+  if (next.phases.length !== manifest.phases.length) throw new Error("Số giai đoạn khác manifest; đồng bộ bước không xử lý thêm / bớt giai đoạn.");
+  manifest.phases.forEach((definition, index) => {
+    const state = next.phases[index];
+    if (state.id !== definition.id) throw new Error(`Giai đoạn thứ ${index + 1} là "${state.id}", manifest là "${definition.id}".`);
+    const existing = new Map(state.steps.map((step) => [step.id, step]));
+    const definedIds = new Set(definition.steps.map((step) => step.id));
+    const dropped = state.steps.filter((step) => !definedIds.has(step.id));
+    const droppedFinished = dropped.find(isFinished);
+    if (droppedFinished) throw new Error(`${definition.id}: bước ${droppedFinished.id} đã ${droppedFinished.status} nhưng không còn trong manifest; không tự xoá.`);
+    const added = definition.steps.filter((step) => !existing.has(step.id)).map((step) => step.id);
+    if (added.length && state.gate.approved) throw new Error(`${definition.id} đã duyệt gate; không thêm bước ${added.join(", ")}.`);
+    state.steps = definition.steps.map((step) => {
+      const current = existing.get(step.id);
+      return current ? { ...current, title: step.title } : newStep(step);
+    });
+    for (const doc of definition.reads) if (!(doc in state.reads)) state.reads[doc] = null;
+    if (added.length || dropped.length) changes.push({ phase: definition.id, added, removed: dropped.map((step) => step.id) });
+  });
+  const violations = validateProgress(next, manifest);
+  if (violations.length) throw new Error(`Đồng bộ làm progress sai luật: ${violations.join(" ")}`);
+  return { progress: next, changes };
+}
+
 export function manifestDocIssues(manifest, readDoc) {
   const issues = [];
   for (const phase of manifest.phases) {

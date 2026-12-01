@@ -13,15 +13,19 @@ User chạy `tools/content-manager/set-haravan-token.cmd` để lưu `HARAVAN_AC
 **Token không bao giờ dán vào chat, file hay theme.** Kiểm tra kết nối bằng `node tools/content-manager/scripts/check-connection.mjs`.
 Bước duyệt: ghi nguyên văn lời user xác nhận store đích.
 
-### 06.2 Sản phẩm demo
+### 06.2 Sản phẩm demo: đối chiếu kết quả gói Codex, tạo / xác minh trên store
 
-Đủ biến thể (màu, kích thước dùng tên Haravan "Màu sắc", "Kích thước"), ảnh theo từng màu, mô tả tiếng Việt, giá thật
-hợp lý. Ảnh theo `image-guide.md` + `IMAGE-ART-DIRECTION.md`. Bằng chứng: danh sách handle đã tạo.
+Nguồn: kết quả user chạy `content-prompts/01-san-pham.md` bằng Codex (manifest, ảnh `APPROVED`, dữ liệu sản phẩm). Nếu
+Codex đã tạo sản phẩm nháp trên store đích: đọc lại từng sản phẩm, đối chiếu handle / SKU / biến thể / ảnh với manifest,
+rồi mới chuyển hiển thị. Nếu chưa: tạo theo skill `create-product` từ dữ liệu trong manifest, không tạo lại cái đã có.
+Đủ biến thể (tên option Haravan đúng như file), ảnh theo từng biến thể, mô tả tiếng Việt, giá demo hợp lý. Bằng chứng:
+danh sách handle đã tạo / xác minh + đường dẫn manifest.
 
-### 06.3 Bài viết và trang nội dung
+### 06.3 Danh mục, bài viết và trang nội dung từ gói Codex
 
-Bài viết cho blog, các trang nội dung, **trang dùng template riêng** (tạo trang và gán template `page.<view>`).
-Bằng chứng: danh sách handle.
+Nguồn: `content-prompts/02-danh-muc.md`, `03-bai-viet.md`, `04-trang-noi-dung.md`. Danh mục (gán sản phẩm), bài viết
+cho blog, các trang nội dung, **trang dùng template riêng** (tạo trang và gán template `page.<view>`). Bằng chứng:
+danh sách handle.
 
 ### 06.4 Menu
 
