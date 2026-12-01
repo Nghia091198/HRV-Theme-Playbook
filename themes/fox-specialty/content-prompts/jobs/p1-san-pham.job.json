@@ -1,0 +1,12 @@
+{
+  "prompt": "p1-san-pham.prompt.md",
+  "cd": "../..",
+  "log": "p1-san-pham.log",
+  "args": [
+    "--sandbox", "workspace-write",
+    "-c", "sandbox_workspace_write.network_access=true",
+    "--add-dir", "D:\\Theme by claude",
+    "--skip-git-repo-check",
+    "--output-last-message", "D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\p1-san-pham.last.md"
+  ]
+}
