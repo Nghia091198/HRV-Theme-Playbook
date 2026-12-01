@@ -440,65 +440,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map trong themes/fox-specialty/reports/units/site-footer.md mục U.1; giữ hợp đồng fox-footer-menu + details, form customer + recaptcha-defer.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:47:27.379Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "snippets/footer.liquid dựng lại theo A2; assets/footer.css viết lại (không chặn hiển thị).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:47:27.382Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Group 4. Chân trang sắp lại 7 khối theo mẫu; 7 key mới (footer_statement, footer_statement_em, footer_newsletter_eyebrow, footer_brand_desc, footer_hotline_label, footer_contact_link_title, footer_contact_link_url); data đổi nội dung quà tặng; settings-validate --write sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:47:27.383Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Gắn tay 17 setting-id chữ (danh sách trong báo cáo unit); ảnh qua render-img tự gắn.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:47:27.384Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; audit-form-controls: ô email footer 16px; không custom element mới; footer.css ngoài critical.css.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:47:27.385Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — user chỉ đạo dựng đủ trước, thiết lập nội dung sau (\"cứ triển khai full trang, phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo ghi trong báo cáo unit, đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:47:27.386Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:47:27.387Z"
             }
           ]
         },

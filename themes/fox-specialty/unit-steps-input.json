@@ -1,0 +1,9 @@
+[
+  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/site-footer.md mục U.1; giữ hợp đồng fox-footer-menu + details, form customer + recaptcha-defer." },
+  { "step": "U.2", "evidence": "snippets/footer.liquid dựng lại theo A2; assets/footer.css viết lại (không chặn hiển thị)." },
+  { "step": "U.3", "evidence": "Group 4. Chân trang sắp lại 7 khối theo mẫu; 7 key mới (footer_statement, footer_statement_em, footer_newsletter_eyebrow, footer_brand_desc, footer_hotline_label, footer_contact_link_title, footer_contact_link_url); data đổi nội dung quà tặng; settings-validate --write sạch." },
+  { "step": "U.4", "evidence": "Gắn tay 17 setting-id chữ (danh sách trong báo cáo unit); ảnh qua render-img tự gắn." },
+  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; audit-form-controls: ô email footer 16px; không custom element mới; footer.css ngoài critical.css." },
+  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — user chỉ đạo dựng đủ trước, thiết lập nội dung sau (\"cứ triển khai full trang, phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo ghi trong báo cáo unit, đo ở 07." },
+  { "step": "U.7", "evidence": "Không có bài học mới." }
+]

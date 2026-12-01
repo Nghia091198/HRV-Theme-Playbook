@@ -1952,7 +1952,7 @@
     "settings": [
       {
         "type": "header",
-        "content": "1. Cột 1"
+        "content": "Cài đặt chung"
       },
       {
         "type": "checkbox",
@@ -1962,7 +1962,63 @@
       },
       {
         "type": "header",
-        "content": "1.1. Logo"
+        "content": "1. Lời chào thương hiệu"
+      },
+      {
+        "type": "text",
+        "id": "footer_statement",
+        "label": "Dòng 1",
+        "default": "Trao quà Việt,"
+      },
+      {
+        "type": "text",
+        "id": "footer_statement_em",
+        "label": "Dòng 2 (chữ nghiêng màu vàng)",
+        "default": "gửi trọn ân tình."
+      },
+      {
+        "type": "header",
+        "content": "2. Đăng ký nhận tin"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_newsletter_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Thư mùa quà"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_title",
+        "label": "Tiêu đề",
+        "default": "Nhận gợi ý quà theo mùa & ưu đãi đặt trước"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_placeholder",
+        "label": "Gợi ý nhập email",
+        "default": "Email của bạn"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_button_label",
+        "label": "Nhãn nút",
+        "default": "Đăng ký"
+      },
+      {
+        "type": "textarea",
+        "id": "footer_newsletter_description",
+        "label": "Ghi chú dưới ô email",
+        "default": "Mỗi tháng 2 thư, huỷ bất cứ lúc nào."
+      },
+      {
+        "type": "header",
+        "content": "3. Cột thương hiệu"
       },
       {
         "type": "checkbox",
@@ -1974,97 +2030,57 @@
         "type": "image_picker",
         "id": "footer_logo",
         "label": "Hình ảnh",
-        "info": "(PNG 160 x 40px, dưới 100KB)"
-      },
-      {
-        "type": "header",
-        "content": "1.2. Đăng ký nhận tin"
-      },
-      {
-        "type": "checkbox",
-        "id": "footer_newsletter_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "footer_newsletter_title",
-        "label": "Tiêu đề",
-        "default": "Đăng ký nhận tin"
+        "info": "(PNG nền trong suốt, bản logo sáng màu cho nền tối, 320 x 80px, dưới 100KB)"
       },
       {
         "type": "textarea",
-        "id": "footer_newsletter_description",
+        "id": "footer_brand_desc",
         "label": "Mô tả",
-        "default": "Cập nhật ưu đãi độc quyền và những sản phẩm mới nhất."
+        "default": "Quà Việt tinh tuyển cho mọi dịp trao gửi."
       },
       {
         "type": "text",
-        "id": "footer_newsletter_placeholder",
-        "label": "Gợi ý nhập email",
-        "default": "Nhập email của bạn"
-      },
-      {
-        "type": "text",
-        "id": "footer_newsletter_button_label",
-        "label": "Nhãn nút",
-        "default": "Đăng ký"
-      },
-      {
-        "type": "header",
-        "content": "2. Cột 2 - Thông tin liên lạc"
-      },
-      {
-        "type": "checkbox",
-        "id": "footer_contact_show",
-        "label": "Hiển thị?",
-        "info": "(bỏ trống để ẩn)",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "footer_contact_title",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để ẩn)",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "footer_contact_address",
-        "label": "Địa chỉ",
-        "info": "(bỏ trống để ẩn)",
-        "default": ""
+        "id": "footer_hotline_label",
+        "label": "Nhãn hotline",
+        "default": "Hotline đặt quà"
       },
       {
         "type": "text",
         "id": "footer_contact_phone",
-        "label": "Số điện thoại",
-        "info": "(bỏ trống để ẩn)",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "footer_contact_email",
-        "label": "Email",
-        "info": "(bỏ trống để ẩn)",
-        "default": ""
-      },
-      {
-        "type": "textarea",
-        "id": "footer_contact_extra",
-        "label": "Thông tin thêm",
+        "label": "Số hotline",
         "info": "(bỏ trống để ẩn)",
         "default": ""
       },
       {
         "type": "header",
-        "content": "3. Cột 3"
+        "content": "4. Cột menu 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_about_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "footer_about_title",
+        "label": "Tiêu đề",
+        "default": "Mua sắm"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_about_menu",
+        "label": "Chọn danh mục menu"
+      },
+      {
+        "type": "header",
+        "content": "5. Cột menu 2"
       },
       {
         "type": "checkbox",
         "id": "footer_help_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
@@ -2079,44 +2095,74 @@
       },
       {
         "type": "header",
-        "content": "4. Cột 4"
+        "content": "6. Ghé cửa hàng"
       },
       {
         "type": "checkbox",
-        "id": "footer_about_show",
+        "id": "footer_contact_show",
         "label": "Hiển thị?",
-        "default": false
+        "info": "(bỏ trống để ẩn)",
+        "default": true
       },
       {
         "type": "text",
-        "id": "footer_about_title",
+        "id": "footer_contact_title",
         "label": "Tiêu đề",
-        "default": "Về FOX"
+        "info": "(bỏ trống để ẩn)",
+        "default": "Ghé cửa hàng"
       },
       {
-        "type": "link_list",
-        "id": "footer_about_menu",
-        "label": "Chọn danh mục menu"
+        "type": "text",
+        "id": "footer_contact_address",
+        "label": "Địa chỉ",
+        "info": "(bỏ trống để ẩn)",
+        "default": ""
+      },
+      {
+        "type": "textarea",
+        "id": "footer_contact_extra",
+        "label": "Giờ mở cửa / thông tin thêm",
+        "info": "(bỏ trống để ẩn)",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "footer_contact_email",
+        "label": "Email",
+        "info": "(bỏ trống để ẩn)",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "footer_contact_link_title",
+        "label": "Nhãn liên kết",
+        "default": "Xem hệ thống cửa hàng"
+      },
+      {
+        "type": "text",
+        "id": "footer_contact_link_url",
+        "label": "Đường dẫn",
+        "default": "/pages/he-thong-cua-hang"
       },
       {
         "type": "header",
-        "content": "5. Bản quyền và thanh toán"
+        "content": "7. Bản quyền và thanh toán"
       },
       {
         "type": "checkbox",
         "id": "footer_bottom_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "header",
-        "content": "5.1. Bản quyền"
+        "content": "7.1. Bản quyền"
       },
       {
         "type": "checkbox",
         "id": "footer_copyright_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
@@ -2127,13 +2173,13 @@
       },
       {
         "type": "header",
-        "content": "5.2. Phương thức thanh toán"
+        "content": "7.2. Phương thức thanh toán"
       },
       {
         "type": "checkbox",
         "id": "footer_payment_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "image_picker",

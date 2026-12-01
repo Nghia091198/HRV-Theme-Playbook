@@ -1,164 +1,134 @@
-{%- assign fox_footer_contact_phone = settings.footer_contact_phone -%}
-{%- assign fox_footer_contact_email = settings.footer_contact_email -%}
+{%- if settings.footer_show -%}
+{%- assign fox_footer_phone = settings.footer_contact_phone -%}
+{%- assign fox_footer_email = settings.footer_contact_email -%}
+{%- assign fox_footer_statement_visible = false -%}
+{%- if settings.footer_statement != blank or settings.footer_statement_em != blank -%}{%- assign fox_footer_statement_visible = true -%}{%- endif -%}
 {%- assign fox_footer_contact_visible = false -%}
 {%- if settings.footer_contact_show -%}
-  {%- if settings.footer_contact_title != blank or settings.footer_contact_address != blank or fox_footer_contact_phone != blank or fox_footer_contact_email != blank or settings.footer_contact_extra != blank -%}
-    {%- assign fox_footer_contact_visible = true -%}
-  {%- endif -%}
+  {%- if settings.footer_contact_address != blank or settings.footer_contact_extra != blank or fox_footer_email != blank or settings.footer_contact_link_url != blank -%}{%- assign fox_footer_contact_visible = true -%}{%- endif -%}
 {%- endif -%}
-{%- if settings.footer_show -%}
-  <footer
-    class="fox-footer"
-    style="--fox-footer-bg: {{ settings.theme_color | default: '#1B2631' | escape }};">
-    <div class="container-fluid">
-      <div class="fox-footer__main{% if fox_footer_contact_visible %} fox-footer__main--with-contact{% endif %}">
-        <div class="fox-footer__brand">
-          <a class="fox-footer__logo-link" href="/" aria-label="Trang chủ - {{ shop.name | escape }}">
-            {%- if settings.footer_logo_show-%}
-              {%- include 'render-img' with src: 'footer_logo', alt: shop.name, w: '160', h: '40', class: 'img-fluid fox-footer__logo' -%}
-            {%- else -%}
-              <span class="fox-footer__logo-text">{{ shop.name | escape }}</span>
-            {%- endif -%}
-          </a>
-
-          {%- if settings.footer_newsletter_show -%}
-            <div class="fox-footer__newsletter">
-              {%- if settings.footer_newsletter_title != blank -%}
-                <h2 class="fox-footer__newsletter-title" setting-id="footer_newsletter_title" setting-type="text">{{ settings.footer_newsletter_title | escape }}</h2>
-              {%- endif -%}
-              {%- if settings.footer_newsletter_description != blank -%}
-                <p class="fox-footer__newsletter-description" setting-id="footer_newsletter_description" setting-type="textarea">{{ settings.footer_newsletter_description | escape }}</p>
-              {%- endif -%}
-
-              {%- capture recaptcha_form_html -%}
-              {%- form 'customer' -%}
-                <input type="hidden" name="contact[tags]" value="Đăng ký nhận bản tin, Khách hàng tiềm năng">
-                <div class="fox-footer__newsletter-field">
-                  <label class="fox-footer__sr-only" for="FoxFooterEmail">Email</label>
-                  <input
-                    id="FoxFooterEmail"
-                    class="fox-footer__newsletter-input"
-                    type="email"
-                    name="contact[email]"
-                    value=""
-                    placeholder="{{ settings.footer_newsletter_placeholder | default: 'Nhập email của bạn' | escape }}"
-                    autocomplete="email" 
-                    autocapitalize="off"
-                    spellcheck="false"
-                    required>
-                  <button class="fox-footer__newsletter-button" type="submit">
-                    <span setting-id="footer_newsletter_button_label" setting-type="text">{{ settings.footer_newsletter_button_label | default: 'Đăng ký' | escape }}</span>
-                    <svg aria-hidden="true" focusable="false">
-                      <use xlink:href="#ic-arrow-45top-r"></use>
-                    </svg>
-                  </button>
-                </div>
-                {%- if form.posted_successfully? -%}
-                  <p class="fox-footer__form-message fox-footer__form-message--success" role="status">
-                    Cảm ơn bạn đã đăng ký nhận tin.
-                  </p>
-                {%- elsif form.errors != blank -%}
-                  <p class="fox-footer__form-message fox-footer__form-message--error" role="alert">
-                    Không thể đăng ký. Vui lòng kiểm tra lại email.
-                  </p>
-                {%- endif -%}
-              {%- endform -%}
-              {%- endcapture -%}
-              {%- include 'recaptcha-defer' -%}
-            </div>
-          {%- endif -%}
-
-          {%- capture fox_footer_socials -%}{%- include 'list-socials' with style:'social--basic',link_style:true -%}{%- endcapture -%}
-          {%- assign fox_footer_socials = fox_footer_socials | strip -%}
-          {%- if fox_footer_socials != blank -%}<div class="fox-footer__socials">{{ fox_footer_socials }}</div>{%- endif -%}
-        </div>
-
-        {%- if fox_footer_contact_visible -%}
-          <div class="fox-footer__contact">
-            {%- if settings.footer_contact_title != blank -%}
-              <h2 class="fox-footer__contact-title" setting-id="footer_contact_title" setting-type="text">{{ settings.footer_contact_title | escape }}</h2>
-            {%- endif -%}
-            {%- if settings.footer_contact_address != blank or fox_footer_contact_phone != blank or fox_footer_contact_email != blank -%}
-              <ul class="fox-footer__contact-list">
-                {%- if settings.footer_contact_address != blank -%}
-                  <li class="fox-footer__contact-item">
-                    <svg aria-hidden="true" focusable="false"><use xlink:href="#ic-map"></use></svg>
-                    <span setting-id="footer_contact_address" setting-type="text">{{ settings.footer_contact_address | escape }}</span>
-                  </li>
-                {%- endif -%}
-                {%- if fox_footer_contact_phone != blank -%}
-                  <li class="fox-footer__contact-item">
-                    <svg aria-hidden="true" focusable="false"><use xlink:href="#ic-phone"></use></svg>
-                    <a rel="nofollow" href="tel:{{ fox_footer_contact_phone | remove: ' ' | remove: '.' | remove: '-' | escape }}" setting-id="footer_contact_phone" setting-type="text">{{ fox_footer_contact_phone | escape }}</a>
-                  </li>
-                {%- endif -%}
-                {%- if fox_footer_contact_email != blank -%}
-                  <li class="fox-footer__contact-item">
-                    <svg aria-hidden="true" focusable="false"><use xlink:href="#ic-mail"></use></svg>
-                    <a rel="nofollow" href="mailto:{{ fox_footer_contact_email | strip | escape }}" setting-id="footer_contact_email" setting-type="text">{{ fox_footer_contact_email | escape }}</a>
-                  </li>
-                {%- endif -%}
-              </ul>
-            {%- endif -%}
-            {%- if settings.footer_contact_extra != blank -%}
-              <p class="fox-footer__contact-extra" setting-id="footer_contact_extra" setting-type="textarea">{{ settings.footer_contact_extra | escape }}</p>
-            {%- endif -%}
+<footer class="fox-footer" style="--fox-footer-bg: {{ settings.theme_color | default: '#244B3C' | escape }};">
+  <div class="fox-footer__pattern" aria-hidden="true"></div>
+  <div class="container-fluid fox-footer__container">
+    {%- if fox_footer_statement_visible or settings.footer_newsletter_show -%}
+    <div class="fox-footer__top">
+      {%- if fox_footer_statement_visible -%}
+      <p class="fox-footer__statement">
+        {%- if settings.footer_statement != blank -%}<span setting-id="footer_statement" setting-type="text">{{ settings.footer_statement | escape }}</span>{%- endif -%}
+        {%- if settings.footer_statement_em != blank -%}<em setting-id="footer_statement_em" setting-type="text">{{ settings.footer_statement_em | escape }}</em>{%- endif -%}
+      </p>
+      {%- endif -%}
+      {%- if settings.footer_newsletter_show -%}
+      <div class="fox-footer__newsletter">
+        <span class="fox-footer__tag-hole" aria-hidden="true"></span>
+        {%- if settings.footer_newsletter_eyebrow != blank -%}<p class="fox-footer__newsletter-eyebrow" setting-id="footer_newsletter_eyebrow" setting-type="text">{{ settings.footer_newsletter_eyebrow | escape }}</p>{%- endif -%}
+        {%- if settings.footer_newsletter_title != blank -%}<h2 class="fox-footer__newsletter-title" setting-id="footer_newsletter_title" setting-type="text">{{ settings.footer_newsletter_title | escape }}</h2>{%- endif -%}
+        {%- capture recaptcha_form_html -%}
+        {%- form 'customer' -%}
+          <input type="hidden" name="contact[tags]" value="Đăng ký nhận bản tin, Khách hàng tiềm năng">
+          <div class="fox-footer__newsletter-field">
+            <label class="fox-footer__sr-only" for="FoxFooterEmail">Email</label>
+            <input id="FoxFooterEmail" class="fox-footer__newsletter-input" type="email" name="contact[email]" value="" placeholder="{{ settings.footer_newsletter_placeholder | default: 'Email của bạn' | escape }}" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+            <button class="btn btn-secondary btn-effect--out fox-footer__newsletter-button" type="submit" button-effect>
+              <span class="btn__label" setting-id="footer_newsletter_button_label" setting-type="text">{{ settings.footer_newsletter_button_label | default: 'Đăng ký' | escape }}</span>
+              <span data-btn-effect-span aria-hidden="true"></span>
+            </button>
           </div>
-        {%- endif -%}
-
-        {%- if settings.footer_help_show -%}
-          <fox-footer-menu class="fox-footer-menu" data-state="idle">
-            <details class="fox-footer__menu-group" open>
-              <summary class="fox-footer__menu-summary">
-                <span setting-id="footer_help_title" setting-type="text">{{ settings.footer_help_title | default: 'Hỗ trợ' | escape }}</span>
-                <span class="fox-footer__menu-toggle" aria-hidden="true">
-                  <svg focusable="false"><use xlink:href="#ic-chevron"></use></svg>
-                </span>
-              </summary>
-              <ul class="fox-footer__menu">
-                {%- for link in linklists[settings.footer_help_menu].links -%}
-                  <li><a class="fox-footer__menu-link fox-text-link" href="{{ link.url | escape }}">{{ link.title | escape }}</a></li>
-                {%- endfor -%}
-              </ul>
-            </details>
-          </fox-footer-menu>
-        {%- endif -%}
-
-        {%- if settings.footer_about_show -%}
-          <fox-footer-menu class="fox-footer-menu" data-state="idle">
-            <details class="fox-footer__menu-group" open>
-              <summary class="fox-footer__menu-summary">
-                <span setting-id="footer_about_title" setting-type="text">{{ settings.footer_about_title | default: 'Về FOX' | escape }}</span>
-                <span class="fox-footer__menu-toggle" aria-hidden="true">
-                  <svg focusable="false"><use xlink:href="#ic-chevron"></use></svg>
-                </span>
-              </summary>
-              <ul class="fox-footer__menu">
-                {%- for link in linklists[settings.footer_about_menu].links -%}
-                  <li><a class="fox-footer__menu-link fox-text-link" href="{{ link.url | escape }}">{{ link.title | escape }}</a></li>
-                {%- endfor -%}
-              </ul>
-            </details>
-          </fox-footer-menu>
-        {%- endif -%}
-      </div>
-
-      <div class="fox-footer__bottom">
-        <p class="fox-footer__copyright" setting-id="footer_copyright" setting-type="text">
-          {%- if settings.footer_copyright_show -%}
-            {%- if settings.footer_copyright != blank -%}
-              {{ settings.footer_copyright | escape }}
-            {%- else -%}
-              Copyright &copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}
-            {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="fox-footer__form-message fox-footer__form-message--success" role="status">Cảm ơn bạn đã đăng ký nhận tin.</p>
+          {%- elsif form.errors != blank -%}
+            <p class="fox-footer__form-message fox-footer__form-message--error" role="alert">Không thể đăng ký. Vui lòng kiểm tra lại email.</p>
           {%- endif -%}
-        </p>
+        {%- endform -%}
+        {%- endcapture -%}
+        {%- include 'recaptcha-defer' -%}
+        {%- if settings.footer_newsletter_description != blank -%}<p class="fox-footer__newsletter-note" setting-id="footer_newsletter_description" setting-type="textarea">{{ settings.footer_newsletter_description | escape }}</p>{%- endif -%}
+      </div>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
 
-        {%- if settings.footer_payment_show -%}
-          {%assign payment_alt = settings.footer_payment_alt | default: 'Các phương thức thanh toán được chấp nhận' | escape %}
-          {%- include 'render-img' with src: 'footer_payment_image', alt: payment_alt, w: '360', h: '48', class: 'fox-footer__payment-image' -%}
+    <div class="fox-footer__main">
+      <div class="fox-footer__brand">
+        <a class="fox-footer__logo-link" href="/" aria-label="Trang chủ - {{ shop.name | escape }}">
+          {%- if settings.footer_logo_show and settings.footer_logo != blank -%}
+            {%- include 'render-img' with src: 'footer_logo', alt: shop.name, w: '320', h: '80', class: 'img-fluid fox-footer__logo' -%}
+          {%- else -%}
+            <span class="fox-footer__logo-text">{{ shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+        {%- if settings.footer_brand_desc != blank -%}<p class="fox-footer__brand-desc" setting-id="footer_brand_desc" setting-type="textarea">{{ settings.footer_brand_desc | escape }}</p>{%- endif -%}
+        {%- if fox_footer_phone != blank -%}
+        <p class="fox-footer__hotline">
+          {%- if settings.footer_hotline_label != blank -%}<span class="fox-footer__hotline-label" setting-id="footer_hotline_label" setting-type="text">{{ settings.footer_hotline_label | escape }}</span>{%- endif -%}
+          <a class="fox-footer__hotline-number" rel="nofollow" href="tel:{{ fox_footer_phone | remove: ' ' | remove: '.' | remove: '-' | escape }}" setting-id="footer_contact_phone" setting-type="text">{{ fox_footer_phone | escape }}</a>
+        </p>
+        {%- endif -%}
+        {%- capture fox_footer_socials -%}{%- include 'list-socials' with style:'social--basic',link_style:true -%}{%- endcapture -%}
+        {%- assign fox_footer_socials = fox_footer_socials | strip -%}
+        {%- if fox_footer_socials != blank -%}<div class="fox-footer__socials">{{ fox_footer_socials }}</div>{%- endif -%}
+      </div>
+
+      {%- if settings.footer_about_show and linklists[settings.footer_about_menu].links.size > 0 -%}
+      <fox-footer-menu class="fox-footer-menu" data-state="idle">
+        <details class="fox-footer__menu-group" open>
+          <summary class="fox-footer__menu-summary">
+            <span setting-id="footer_about_title" setting-type="text">{{ settings.footer_about_title | default: 'Mua sắm' | escape }}</span>
+            <span class="fox-footer__menu-toggle" aria-hidden="true"><svg focusable="false"><use xlink:href="#ic-chevron"></use></svg></span>
+          </summary>
+          <ul class="fox-footer__menu">
+            {%- for link in linklists[settings.footer_about_menu].links -%}
+              <li><a class="fox-footer__menu-link fox-text-link" href="{{ link.url | escape }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </details>
+      </fox-footer-menu>
+      {%- endif -%}
+
+      {%- if settings.footer_help_show and linklists[settings.footer_help_menu].links.size > 0 -%}
+      <fox-footer-menu class="fox-footer-menu" data-state="idle">
+        <details class="fox-footer__menu-group" open>
+          <summary class="fox-footer__menu-summary">
+            <span setting-id="footer_help_title" setting-type="text">{{ settings.footer_help_title | default: 'Hỗ trợ' | escape }}</span>
+            <span class="fox-footer__menu-toggle" aria-hidden="true"><svg focusable="false"><use xlink:href="#ic-chevron"></use></svg></span>
+          </summary>
+          <ul class="fox-footer__menu">
+            {%- for link in linklists[settings.footer_help_menu].links -%}
+              <li><a class="fox-footer__menu-link fox-text-link" href="{{ link.url | escape }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </details>
+      </fox-footer-menu>
+      {%- endif -%}
+
+      {%- if fox_footer_contact_visible -%}
+      <div class="fox-footer__contact">
+        {%- if settings.footer_contact_title != blank -%}<h2 class="fox-footer__contact-title" setting-id="footer_contact_title" setting-type="text">{{ settings.footer_contact_title | escape }}</h2>{%- endif -%}
+        <ul class="fox-footer__contact-list">
+          {%- if settings.footer_contact_address != blank -%}<li class="fox-footer__contact-item"><span setting-id="footer_contact_address" setting-type="text">{{ settings.footer_contact_address | escape }}</span></li>{%- endif -%}
+          {%- if settings.footer_contact_extra != blank -%}<li class="fox-footer__contact-item"><span setting-id="footer_contact_extra" setting-type="textarea">{{ settings.footer_contact_extra | escape }}</span></li>{%- endif -%}
+          {%- if fox_footer_email != blank -%}<li class="fox-footer__contact-item"><a rel="nofollow" href="mailto:{{ fox_footer_email | strip | escape }}" setting-id="footer_contact_email" setting-type="text">{{ fox_footer_email | escape }}</a></li>{%- endif -%}
+        </ul>
+        {%- if settings.footer_contact_link_title != blank and settings.footer_contact_link_url != blank -%}
+        <a class="fox-footer__contact-link fox-text-link" href="{{ settings.footer_contact_link_url | escape }}"><span setting-id="footer_contact_link_title" setting-type="text">{{ settings.footer_contact_link_title | escape }}</span> <span aria-hidden="true">→</span></a>
         {%- endif -%}
       </div>
+      {%- endif -%}
     </div>
-  </footer>
+
+    {%- if settings.footer_bottom_show -%}
+    <div class="fox-footer__bottom">
+      {%- if settings.footer_copyright_show -%}
+      <p class="fox-footer__copyright" setting-id="footer_copyright" setting-type="text">
+        {%- if settings.footer_copyright != blank -%}{{ settings.footer_copyright | escape }}{%- else -%}&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}{%- endif -%}
+      </p>
+      {%- endif -%}
+      {%- if settings.footer_payment_show -%}
+        {%- assign payment_alt = settings.footer_payment_alt | default: 'Các phương thức thanh toán được chấp nhận' | escape -%}
+        {%- include 'render-img' with src: 'footer_payment_image', alt: payment_alt, w: '360', h: '48', class: 'fox-footer__payment-image' -%}
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+  </div>
+</footer>
 {%- endif -%}
