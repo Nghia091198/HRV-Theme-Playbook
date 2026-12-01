@@ -20,6 +20,23 @@ chữ Charcoal `#34352F` (giả định, xác nhận ở 02.4).
 | Đợt | File | Ghi chú |
 |---|---|---|
 | Toàn site (đợt 1) | `FOX-{minicart,quickview,lien-he-noi,popup-banner,popup-form,sales-pop}-mau-{A,B,C}-*.jpg` (18 file), nguồn `design/src/dot1-toan-site.html` + `site.css` | Header / footer theo trang chủ A2 đã chốt; popup 3 Banner + 3 Form và sales pop 3 mẫu theo 02.3; sales pop không nhãn "Đã xác thực" |
+| Danh mục + sản phẩm (đợt 3) | `FOX-danh-muc-mau-{A,B,C}-*.jpg`, `FOX-san-pham-mau-{A,B,C}-*.jpg`, nguồn `design/src/dot3-danh-muc-san-pham.html` + `cat.css` | Thẻ sản phẩm theo trang chủ A2; trang sản phẩm có kiểu gói quà, lời nhắn thiệp, "Set quà gợi ý" (thay bộ đồ gợi ý), không có hướng dẫn size |
+
+### Chốt đợt 1 — toàn site
+
+> "minicart mẫu B / quickview mẫu A / dot mẫu A / popup mẫu B / popup form mẫu C / salepop mẫu c"
+
+| Khối | Mẫu chốt | File |
+|---|---|---|
+| Header, footer | A2 (theo trang chủ) | `FOX-trang-chu-mau-A2-chot-v4.jpg` |
+| Mini cart | **B** — ngăn kính nổi bo góc | `FOX-minicart-mau-B-kinh-noi.jpg` |
+| Quick view | **A** — khung vàng, kiểu gói + lời nhắn | `FOX-quickview-mau-A-khung-vang.jpg` |
+| Nút liên hệ nổi | **A** — bảng kênh nền sơn mài | `FOX-lien-he-noi-mau-A-bang-kenh.jpg` |
+| Popup banner | **B** — ảnh dọc tràn khung | `FOX-popup-banner-mau-B-anh-doc.jpg` |
+| Popup form | **C** — nửa ảnh, nửa sơn mài xanh thông | `FOX-popup-form-mau-C-son-mai.jpg` |
+| Thông báo đơn hàng | **C** — viên xanh thông | `FOX-sales-pop-mau-C-vien-xanh-thong.jpg` |
+
+Lưu ý khi dựng: popup form C phải giữ hợp đồng core (`form 'customer'`, nút `btn btn-secondary` + `button-effect`, CSS popup không đặt màu nút) — màu vàng của nút trong mẫu lấy từ bộ màu nút 2 của theme, không viết cứng trong `newsletter-popup.css`.
 | Trang chủ | `FOX-trang-chu-mau-A-editorial-am.jpg`, `FOX-trang-chu-mau-B-kinh-sang-trong.jpg`, `FOX-trang-chu-mau-C-luoi-thuong-mai.jpg` | Trang đầy đủ 13 section mỗi mẫu; vùng ảnh là khung giữ chỗ có ghi nội dung ảnh (ảnh thật ở giai đoạn 06) |
 | Trang chủ — vòng 2 | `FOX-trang-chu-mau-A2-son-mai-kinh.jpg`, `FOX-trang-chu-mau-A3-ban-qua-editorial.jpg` | Phát triển từ A theo phản hồi: "chọn mẫu A, nhưng từ đó thêm 2 mẫu gợi ý, các vấn đề đang thấy, các section đang thấy chưa đặc sắc, chưa mới mẻ lắm, footer hơi tệ" |
 | Trang chủ — vòng 3 | `FOX-trang-chu-mau-A2-chot-v2.jpg` | A2 + kệ quà đều nhau + Mix quà (mẫu A) + tường đánh giá A3 |
