@@ -26,6 +26,15 @@ export function workspacePaths(slug) {
   };
 }
 
+export function workspaceFile(slug, relativeFile) {
+  const { workspace } = workspacePaths(slug);
+  const file = path.resolve(workspace, relativeFile);
+  if (path.relative(workspace, file).startsWith("..") || path.isAbsolute(path.relative(workspace, file))) {
+    throw new Error(`"${relativeFile}" nằm ngoài themes/${slug}/.`);
+  }
+  return file;
+}
+
 export async function readManifest() {
   return JSON.parse(await readFile(MANIFEST_PATH, "utf8"));
 }

@@ -34,6 +34,28 @@ node scripts/playbook-progress.mjs --name=<slug> --action=done --phase=<id> --st
 
 Không ghi "đã làm", "ok", "xong" làm bằng chứng.
 
+### Ghi qua file input
+
+Khi `--evidence`, `--reason`, `--quote` hoặc `--title` có dấu cách, dấu tiếng Việt hay ký tự đặc biệt (lời user luôn
+phải giữ nguyên văn), ghi các trường vào `themes/<slug>/progress-input.json` rồi chạy:
+
+```bash
+node scripts/playbook-progress.mjs --name=<slug> --input=progress-input.json
+```
+
+```json
+{ "action": "approve-gate", "phase": "00-brief", "quote": "duyệt nhé" }
+```
+
+Trường: `action`, `phase`, `doc`, `step`, `unit`, `title`, `evidence`, `reason`, `quote` (đều là chuỗi). Tham số dòng
+lệnh thắng giá trị trong file. File được xoá sau khi ghi thành công; ghi bị từ chối thì file giữ nguyên để sửa.
+
+### Mở lại bước đã xong
+
+User đổi ý về một bước đã `done` / `skipped` khi gate giai đoạn chưa duyệt: `action: "reopen"` với `step`, `reason` và
+`quote` (nguyên văn lời user). Bước đó và mọi bước sau nó trong cùng danh sách về `pending`; lịch sử ghi ở `reopens` của
+giai đoạn. Không mở lại được giai đoạn đã duyệt gate. Không sửa tay `progress.json` thay cho `reopen`.
+
 ### Bước cần user duyệt (`approval`)
 
 Trình bày lựa chọn cho user, chờ câu trả lời, rồi ghi **nguyên văn**:
@@ -80,6 +102,9 @@ User chưa trả lời hoặc trả lời mơ hồ = **không được bỏ**.
 
 ## 6. Quy tắc làm việc
 
+- File nhị phân (PNG, JPG, ICO, zip…) do agent tạo trong môi trường riêng của nó không ghi thẳng được vào repo: agent
+  giao file tải về (zip), ghi rõ thư mục đích trong `themes/<slug>/`, **user tải và giải nén tay**. Agent liệt kê thư mục
+  đích để xác nhận file đã có rồi mới ghi `done`; chưa có thì dừng, không ghi bằng chứng.
 - Mọi thay đổi code nằm trong `themes/<slug>/`; không sửa `base-theme/`, `guides/`, `playbook/` trừ bước yêu cầu
   (08.5) hoặc user yêu cầu.
 - Công cụ theme luôn chạy với `--theme=themes/<slug>/theme` (settings, audit, build).

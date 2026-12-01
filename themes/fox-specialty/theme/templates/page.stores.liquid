@@ -1,0 +1,76 @@
+{%- assign stores_title = settings.stores_title | strip | default: page.title -%}
+{%- assign stores_desc = settings.stores_desc | strip -%}
+<div class="fox-stores">
+  <div class="container">
+    {%- include 'component-breadcrumb' with container: false, bgColor: 'transparent' -%}
+    <header class="fox-stores__hero">
+      <div class="fox-stores__intro">
+        <h1 class="fox-stores__title" setting-id="stores_title" setting-type="text">{{ stores_title | escape }}</h1>
+        {%- if stores_desc != blank -%}
+          <p class="fox-stores__desc" setting-id="stores_desc" setting-type="textarea">{{ stores_desc | escape }}</p>
+        {%- elsif page.content != blank -%}
+          <div class="fox-stores__desc rte">{{ page.content }}</div>
+        {%- endif -%}
+      </div>
+      <div class="fox-stores__stats" data-role="stats" hidden>
+        <p class="fox-stores__stat"><strong data-role="stat-stores"></strong><span>Cửa hàng &amp; kho</span></p>
+        <p class="fox-stores__stat"><strong data-role="stat-provinces"></strong><span>Tỉnh / thành</span></p>
+      </div>
+    </header>
+
+    <store-locator class="fox-stores__locator" data-sheet-url="{{ settings.stores_sheet_url | strip | escape }}" data-state="loading">
+      <div class="fox-stores__panel">
+        <div class="fox-stores__search">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="fox-stores-search" type="search" data-role="search" placeholder="Tìm theo tên, đường, phường, tỉnh…" autocomplete="off" aria-label="Tìm cửa hàng">
+        </div>
+        <div class="fox-stores__chips" role="group" aria-label="Lọc theo tỉnh / thành" data-role="provinces"></div>
+        <div class="fox-stores__near">
+          <span data-role="sort-label">Tất cả cửa hàng</span>
+          <button type="button" class="fox-stores__near-button" data-role="near">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            <span>Cửa hàng gần bạn</span>
+          </button>
+        </div>
+        <p class="fox-stores__status" data-role="status" role="status" aria-live="polite">Đang tải danh sách cửa hàng…</p>
+        <ol class="fox-stores__list" data-role="list" aria-label="Danh sách cửa hàng"></ol>
+      </div>
+      <div class="fox-stores__map" data-role="map">
+        <div class="fox-stores__map-empty" data-role="map-empty">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+          <p data-role="map-empty-text">Bản đồ cửa hàng sẽ hiển thị tại đây.</p>
+        </div>
+        <iframe data-role="map-frame" title="Bản đồ cửa hàng" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+      </div>
+      <template data-role="store-template">
+        <li class="fox-stores__store">
+          <button type="button" class="fox-stores__select" data-role="select">
+            <span class="fox-stores__index" data-role="index"></span>
+            <span class="fox-stores__head">
+              <span class="fox-stores__name" data-role="name"></span>
+              <span class="fox-stores__badge" data-role="type" hidden></span>
+              <span class="fox-stores__distance" data-role="distance" hidden></span>
+            </span>
+          </button>
+          <div class="fox-stores__info">
+            <p class="fox-stores__line" data-role="address" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span></span></p>
+            <p class="fox-stores__line" data-role="hours" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span></p>
+            <p class="fox-stores__line" data-role="services" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg><span></span></p>
+            <div class="fox-stores__actions">
+              <a class="btn btn-primary fox-stores__action" data-role="directions" target="_blank" rel="noopener" button-effect hidden>
+                <svg class="fox-stores__action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg>
+                <span class="btn__label">Chỉ đường</span>
+                <span data-btn-effect-span aria-hidden="true"></span>
+              </a>
+              <a class="btn btn-secondary fox-stores__action" data-role="phone" button-effect hidden>
+                <svg class="fox-stores__action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                <span class="btn__label" data-role="phone-label"></span>
+                <span data-btn-effect-span aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+        </li>
+      </template>
+    </store-locator>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{%- if template == 'index' -%}
+<script type="fox/deferred" src="{{ 'jquery-3.5.1.min.js' | asset_url }}"></script>
+{%- include 'link-css-preload' with css_file: 'toast-notify.min.css' -%}
+<script type="fox/deferred" src="{{ 'toast-notify.min.js' | asset_url }}"></script>
+<script type="fox/deferred" src="{{ 'toast-theme.js' | asset_url }}"></script>
+{%- else -%}
+<script type="text/javascript" src="{{ 'jquery-3.5.1.min.js' | asset_url }}" defer></script>
+<link href="{{ 'api.jquery.js' | haravan_asset_url }}" rel="preload" as="script" type="text/javascript">
+
+{%- include 'link-css-preload' with css_file: 'toast-notify.min.css' -%}
+<link href="{{ 'toast-notify.min.js' | asset_url }}" rel="preload" as="script" type="text/javascript">
+<script type="text/javascript" src="{{ 'toast-notify.min.js' | asset_url }}" defer></script>
+<script type="text/javascript" src="{{ 'toast-theme.js' | asset_url }}" defer></script>
+{%- endif -%}

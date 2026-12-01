@@ -6,10 +6,28 @@ export const ACTIONS = Object.freeze({
   skip: "skip",
   addUnit: "add-unit",
   approveGate: "approve-gate",
+  reopen: "reopen",
 });
 
 export const UNIT_LIST_STEP_SUFFIX = ".1";
 export const UNIT_COMPLETION_STEP_SUFFIX = ".2";
+
+export const ACTION_TEXT_FIELDS = Object.freeze(["phase", "doc", "step", "unit", "title", "evidence", "reason", "quote"]);
+export const ACTION_TYPE_FIELD = "action";
+
+export function buildAction({ cliValues = {}, input = {}, at }) {
+  if (input === null || typeof input !== "object" || Array.isArray(input)) throw new Error("File input phải là một object JSON.");
+  const pick = (field) => {
+    const fromCli = cliValues[field];
+    if (fromCli) return fromCli;
+    const fromInput = input[field] ?? "";
+    if (typeof fromInput !== "string") throw new Error(`File input: "${field}" phải là chuỗi.`);
+    return fromInput;
+  };
+  const action = { type: pick(ACTION_TYPE_FIELD), at };
+  for (const field of ACTION_TEXT_FIELDS) action[field] = pick(field);
+  return action;
+}
 
 const isFinished = (step) => step.status === STEP_STATUS.done || step.status === STEP_STATUS.skipped;
 
@@ -120,6 +138,16 @@ export function applyAction(progress, manifest, action) {
 
   const { steps, index: stepIndex, label } = locateStep(state, definition, action.step, action.unit);
   const step = steps[stepIndex];
+
+  if (action.type === ACTIONS.reopen) {
+    if (!isFinished(step)) throw new Error(`${label} chưa xong, không cần mở lại.`);
+    if (!action.reason || !action.quote) throw new Error("Mở lại bước phải có lý do (--reason) và nguyên văn lời user (--quote).");
+    const reopenedIds = steps.slice(stepIndex).filter(isFinished).map((item) => item.id);
+    for (let index = stepIndex; index < steps.length; index += 1) steps[index] = newStep(steps[index]);
+    state.reopens = [...(state.reopens ?? []), { unit: action.unit || undefined, steps: reopenedIds, reason: action.reason, quote: action.quote, at: action.at }];
+    return next;
+  }
+
   if (isFinished(step)) throw new Error(`${label} đã ${step.status}.`);
   assertPreviousFinished(steps, stepIndex, label);
 

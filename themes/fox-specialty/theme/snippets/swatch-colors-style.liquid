@@ -1,0 +1,12 @@
+<style>
+{%- for color_index in (1..21) -%}
+  {%- capture color_show_key -%}use_color_filter_{{ color_index }}{%- endcapture -%}
+  {%- capture color_name_key -%}name_color_filter_{{ color_index }}{%- endcapture -%}
+  {%- capture color_code_key -%}code_color_filter_{{ color_index }}{%- endcapture -%}
+  {%- assign color_name = settings[color_name_key] | strip -%}
+  {%- assign color_code = settings[color_code_key] | strip -%}
+  {%- if settings[color_show_key] and color_name != blank and color_code != blank -%}
+.fox-color--{{ color_name | handleize }}{--fox-swatch-color:{{ color_code }}}
+  {%- endif -%}
+{%- endfor -%}
+</style>

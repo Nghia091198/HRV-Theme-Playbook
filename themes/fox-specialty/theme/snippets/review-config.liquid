@@ -1,0 +1,11 @@
+{%- if settings.app_review_show -%}
+  {%- case settings.app_review_app -%}
+    {%- when 'easy_review' -%}
+
+    {%- when 'omni_review' -%}
+      {%if shop.metafields.onistudio['reviewapp.config']%}
+        <script>window.OniReviewConfig={{shop.metafields.onistudio['reviewapp.config']}}</script>
+        <script defer src="https://assets.onistudio.net/static/onireviews.js"></script>
+      {%endif%}
+  {%- endcase -%}
+{%- endif -%}

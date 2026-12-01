@@ -41,6 +41,9 @@ python scripts/brand/derive-logo-assets.py <thư-mục-kit> --ink "<ink>" --acce
 Xuất ảnh tổng quan, ảnh dạng tròn, zip. Zip bị `.gitignore` loại: giữ thêm bản giải nén các thư mục cần dùng
 (`02-lockup-ngang`, `05-favicon`, `06-mang-xa-hoi`). Bằng chứng: cây thư mục `brand/` (liệt kê 8 thư mục).
 
+Bộ logo là file nhị phân: agent không ghi thẳng vào repo được thì giao zip để user tải và giải nén vào
+`themes/<slug>/brand/` (`DELIVERY.md` mục 6); agent liệt kê `brand/` để xác nhận trước khi ghi bước.
+
 ### 01.7 Chốt token màu ink / accent vào brief
 
 Ghi `ink`, `accent` (mã hex) và màu nền / chữ đề xuất vào `brief.md` mục "Token". Các màu này là giá trị `default` của

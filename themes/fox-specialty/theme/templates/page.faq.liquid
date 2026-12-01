@@ -1,0 +1,174 @@
+{%- assign faq_title = settings.faq_title | default: page.title -%} 
+{%- assign faq_default_topic = 'Câu hỏi khác' -%}
+
+{%- assign faq_count = 0 -%}
+{%- assign topic_list = '|' -%}
+{%- for faq_index in (1..10) -%}
+  {%- capture faq_show_key -%}faq_{{ faq_index }}_show{%- endcapture -%}{%- capture faq_question_key -%}faq_{{ faq_index }}_question{%- endcapture -%}
+  {%- capture faq_answer_key -%}faq_{{ faq_index }}_answer{%- endcapture -%}
+  {%- capture faq_topic_key -%}faq_{{ faq_index }}_topic{%- endcapture -%}
+  {%- if settings[faq_show_key] and settings[faq_question_key] != blank and settings[faq_answer_key] != blank -%}
+    {%- assign faq_count = faq_count | plus: 1 -%}
+    {%- assign topic = settings[faq_topic_key] | strip | default: faq_default_topic -%}
+    {%- capture topic_token -%}|{{ topic }}|{%- endcapture -%}
+    {%- unless topic_list contains topic_token -%}
+      {%- assign topic_list = topic_list | append: topic | append: '|' -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign topics = topic_list | split: '|' -%}
+{%- assign topic_total = 0 -%}
+{%- capture topic_cards -%}
+  {%- for topic in topics -%}
+    {%- if topic != blank -%}
+      {%- assign topic_total = topic_total | plus: 1 -%}
+      {%- assign topic_count = 0 -%}
+      {%- assign topic_sample = '' -%}
+      {%- for faq_index in (1..10) -%}
+        {%- capture faq_show_key -%}faq_{{ faq_index }}_show{%- endcapture -%}{%- capture faq_question_key -%}faq_{{ faq_index }}_question{%- endcapture -%}
+        {%- capture faq_answer_key -%}faq_{{ faq_index }}_answer{%- endcapture -%}
+        {%- capture faq_topic_key -%}faq_{{ faq_index }}_topic{%- endcapture -%}
+        {%- assign faq_topic = settings[faq_topic_key] | strip | default: faq_default_topic -%}
+        {%- if settings[faq_show_key] and settings[faq_question_key] != blank and settings[faq_answer_key] != blank and faq_topic == topic -%}
+          {%- assign topic_count = topic_count | plus: 1 -%}
+          {%- if topic_sample == '' -%}{%- assign topic_sample = settings[faq_question_key] -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="swiper-slide fox-faq__topic-slide">
+        <a class="fox-faq__topic" href="#fox-faq-{{ topic | handleize }}" data-role="nav-link">
+          <span class="fox-faq__topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9v.5"/><path d="M12 14.4h.01"/></svg></span>
+          <span class="fox-faq__topic-name" setting-id="{{ faq_topic_key }}" setting-type="text">{{ topic | escape }}</span>
+          <span class="fox-faq__topic-count">{{ topic_count }} câu hỏi</span>
+          <span class="fox-faq__topic-sample" setting-id="{{ faq_question_key }}" setting-type="text">{{ topic_sample | escape }}</span>
+        </a>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<faq-page class="fox-faq" data-state="idle">
+  <section class="fox-faq__hero" aria-labelledby="fox-faq-title">
+    <div class="fox-faq__orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="container fox-faq__hero-inner">
+      {%- include 'component-breadcrumb' with container: false -%}
+      {%- if settings.faq_eyebrow != blank -%}<p class="fox-faq__eyebrow" setting-id="faq_eyebrow" setting-type="text">{{ settings.faq_eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="fox-faq-title" class="fox-faq__title" setting-id="faq_title" setting-type="text">{{ faq_title | escape }}</h1>
+      {%- if settings.faq_desc != blank -%}<p class="fox-faq__desc" setting-id="faq_desc" setting-type="textarea">{{ settings.faq_desc | escape }}</p>{%- endif -%}
+    </div>
+  </section>
+
+  <div class="container fox-faq__container">
+    {%- if faq_count > 0 -%}
+    <section class="fox-faq__topics" aria-label="Chủ đề câu hỏi">
+      {%- if topic_total > 5 -%}
+      <slider-component
+        class="fox-faq__topics-slider"
+        data-state="idle"
+        data-loop="false"
+        data-pagination="false"
+        data-navigation="true"
+        data-slides-mobile="auto"
+        data-slides-tablet="auto"
+        data-slides-desktop="auto"
+        data-space-mobile="12"
+        data-space-tablet="14"
+        data-space-desktop="14">
+        <header class="fox-faq__topics-head">
+          <p class="fox-faq__topics-summary">{{ topic_total }} chủ đề · {{ faq_count }} câu hỏi</p>
+          {%- assign slider_controls_vertical = false -%}
+          {%- assign slider_controls_floating = false -%}
+          {%- assign slider_controls_label = 'Điều hướng chủ đề câu hỏi' -%}
+          {%- assign slider_controls_item_count = topic_total -%}
+          {%- include 'component-slider-controls' -%}
+        </header>
+        <div class="swiper fox-faq__topics-viewport" data-role="viewport">
+          <div class="swiper-wrapper">{{ topic_cards }}</div>
+        </div>
+      </slider-component>
+      {%- else -%}
+      <header class="fox-faq__topics-head">
+        <p class="fox-faq__topics-summary">{{ topic_total }} chủ đề · {{ faq_count }} câu hỏi</p>
+      </header>
+      <div class="fox-faq__topics-grid" style="--fox-faq-topics: {{ topic_total }}">{{ topic_cards }}</div>
+      {%- endif -%}
+    </section>
+
+    <div class="fox-faq__body{% if settings.faq_contact_show != true %} fox-faq__body--full{% endif %}">
+      <div class="fox-faq__groups">
+        {%- assign first_question = true -%}
+        {%- for topic in topics -%}
+          {%- if topic != blank -%}
+          <section id="fox-faq-{{ topic | handleize }}" class="fox-faq__group" data-role="group" aria-labelledby="fox-faq-{{ topic | handleize }}-title">
+            {%- assign group_count = 0 -%}
+            {%- for faq_index in (1..10) -%}
+              {%- capture faq_show_key -%}faq_{{ faq_index }}_show{%- endcapture -%}{%- capture faq_question_key -%}faq_{{ faq_index }}_question{%- endcapture -%}
+              {%- capture faq_answer_key -%}faq_{{ faq_index }}_answer{%- endcapture -%}
+              {%- capture faq_topic_key -%}faq_{{ faq_index }}_topic{%- endcapture -%}
+              {%- assign faq_topic = settings[faq_topic_key] | strip | default: faq_default_topic -%}
+              {%- if settings[faq_show_key] and settings[faq_question_key] != blank and settings[faq_answer_key] != blank and faq_topic == topic -%}{%- assign group_count = group_count | plus: 1 -%}{%- endif -%}
+            {%- endfor -%}
+            <header class="fox-faq__group-head">
+              <span class="fox-faq__group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9v.5"/><path d="M12 14.4h.01"/></svg></span>
+              <h2 id="fox-faq-{{ topic | handleize }}-title" class="fox-faq__group-title" setting-id="{{ faq_topic_key }}" setting-type="text">{{ topic | escape }}</h2>
+              <span class="fox-faq__group-count">{{ group_count }} câu hỏi</span>
+            </header>
+            <accordion-component class="fox-faq__list" data-multiple="true" data-state="idle">
+              {%- for faq_index in (1..10) -%}
+                {%- capture faq_show_key -%}faq_{{ faq_index }}_show{%- endcapture -%}{%- capture faq_question_key -%}faq_{{ faq_index }}_question{%- endcapture -%}
+                {%- capture faq_answer_key -%}faq_{{ faq_index }}_answer{%- endcapture -%}
+                {%- capture faq_topic_key -%}faq_{{ faq_index }}_topic{%- endcapture -%}
+                {%- assign faq_topic = settings[faq_topic_key] | strip | default: faq_default_topic -%}
+                {%- if settings[faq_show_key] and settings[faq_question_key] != blank and settings[faq_answer_key] != blank and faq_topic == topic -%}
+                <div class="fox-accordion__item fox-faq__item" data-role="item">
+                  <button type="button" id="fox-faq-q-{{ faq_index }}" aria-expanded="{% if first_question %}true{% else %}false{% endif %}" aria-controls="fox-faq-a-{{ faq_index }}">{{ settings[faq_question_key] | escape }}</button>
+                  <div id="fox-faq-a-{{ faq_index }}" role="region" aria-labelledby="fox-faq-q-{{ faq_index }}" class="fox-faq__answer rte">
+                    <p setting-id="{{ faq_answer_key }}" setting-type="textarea">{{ settings[faq_answer_key] | escape | newline_to_br }}</p>
+                  </div>
+                </div>
+                {%- assign first_question = false -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </accordion-component>
+          </section>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if settings.faq_contact_show -%}
+      <aside class="fox-faq__aside">
+        <section class="fox-faq__contact" aria-labelledby="fox-faq-contact-title">
+          <h2 id="fox-faq-contact-title" class="fox-faq__contact-title" setting-id="faq_contact_title" setting-type="text">{{ settings.faq_contact_title | escape }}</h2>
+          {%- if settings.faq_contact_desc != blank -%}<p class="fox-faq__contact-desc" setting-id="faq_contact_desc" setting-type="textarea">{{ settings.faq_contact_desc | escape }}</p>{%- endif -%}
+          <ul class="fox-faq__channels">
+            {%- for channel_index in (1..3) -%}
+              {%- capture title_key -%}faq_contact_{{ channel_index }}_title{%- endcapture -%}
+              {%- capture desc_key -%}faq_contact_{{ channel_index }}_desc{%- endcapture -%}
+              {%- capture url_key -%}faq_contact_{{ channel_index }}_url{%- endcapture -%}
+              {%- if settings[title_key] != blank-%}
+              <li>
+                <a class="fox-faq__channel" href="{{ settings[url_key] | escape }}">
+                  <span class="fox-faq__channel-icon" aria-hidden="true">
+                    {%- case channel_index -%}
+                      {%- when 1 -%}<svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg>
+                      {%- when 2 -%}<svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                      {%- else -%}<svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                    {%- endcase -%}
+                  </span>
+                  <span class="fox-faq__channel-text">
+                    <strong setting-id="{{ title_key }}" setting-type="text">{{ settings[title_key] | escape }}</strong>
+                    {%- if settings[desc_key] != blank -%}<span setting-id="{{ desc_key }}" setting-type="text">{{ settings[desc_key] | escape }}</span>{%- endif -%}
+                  </span>
+                  <svg class="fox-faq__channel-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </section>
+      </aside>
+      {%- endif -%}
+    </div>
+    {%- else -%}
+    <p class="fox-faq__empty">Chưa có câu hỏi nào. Vui lòng liên hệ với chúng tôi để được hỗ trợ.</p>
+    {%- endif -%}
+  </div>
+</faq-page>

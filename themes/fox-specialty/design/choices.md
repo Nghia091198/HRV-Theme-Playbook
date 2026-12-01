@@ -1,0 +1,155 @@
+# Thiết kế — FOX Specialty
+
+> 02.1: danh sách trang / khối cần mẫu, theo thứ tự dựng ở `05-build.md` 05.1. Cột "Base" đối chiếu `base-theme/`
+> (FOX ActiveWear v2.000): **biến thể** = base đã có, mẫu chỉ đổi giao diện; **mới** = base chưa có; **bỏ** = không dựng.
+> Cột "Mẫu đã chọn" điền ở 02.4.
+
+Token: primary Đỏ trầm `#8C343B`, secondary Xanh thông `#244B3C`, highlight Vàng ấm `#B48A4B`, nền Ivory `#F7F4EC`,
+chữ Charcoal `#34352F` (giả định, xác nhận ở 02.4).
+
+## Quyết định của user (02.1)
+
+| Mục | Quyết định | Lời user |
+|---|---|---|
+| Font | Thêm **Playfair Display** (tiêu đề) và **Be Vietnam Pro** (nội dung) vào danh sách `base_font` / `base_font_title`, đặt làm `default`; sửa schema + nạp font ở giai đoạn khung settings | "Thêm font mới vào danh sách (vd Playfair + Be Vietnam Pro)" |
+| Section so sánh ảnh | **Bỏ** `home-image-compare` | "Bỏ section so sánh ảnh trước/sau" |
+| Thứ tự dựng mẫu | Trang chủ trước, sau đó toàn site | "Trang chủ trước" |
+
+## Mẫu đã dựng (02.2)
+
+| Đợt | File | Ghi chú |
+|---|---|---|
+| Trang chủ | `FOX-trang-chu-mau-A-editorial-am.jpg`, `FOX-trang-chu-mau-B-kinh-sang-trong.jpg`, `FOX-trang-chu-mau-C-luoi-thuong-mai.jpg` | Trang đầy đủ 13 section mỗi mẫu; vùng ảnh là khung giữ chỗ có ghi nội dung ảnh (ảnh thật ở giai đoạn 06) |
+| Trang chủ — vòng 2 | `FOX-trang-chu-mau-A2-son-mai-kinh.jpg`, `FOX-trang-chu-mau-A3-ban-qua-editorial.jpg` | Phát triển từ A theo phản hồi: "chọn mẫu A, nhưng từ đó thêm 2 mẫu gợi ý, các vấn đề đang thấy, các section đang thấy chưa đặc sắc, chưa mới mẻ lắm, footer hơi tệ" |
+| Trang chủ — vòng 3 | `FOX-trang-chu-mau-A2-chot-v2.jpg` | A2 + kệ quà đều nhau + Mix quà (mẫu A) + tường đánh giá A3 |
+| Mix quà (mới) | `FOX-mix-qua-mau-A-hop-qua-kinh.jpg`, `FOX-mix-qua-mau-B-stepper-thanh-gio.jpg`, `FOX-mix-qua-mau-C-vong-qua.jpg` | Mỗi file gồm các trạng thái: chọn món (bay vào giỏ), popup đặt tên, (A) giỏ hàng nhóm theo giỏ quà |
+
+## Phản hồi vòng 3 (user)
+
+> "mẫu a2, nhưng sectio chọn theo hương vi để các item bằng nhau, thêm phần testimoal của a3 / tôi muốn có 1 section mix
+> quà, ý tưởng khi người dụng chọn sp1, sp2 , sp3, thì fly vào giỏ quà, khi add giỏ quà sẽ có popup đặt tên giỏ quà để
+> đánh dấu mà ghi vào attribute hoặc properties (chỗ này đánh giá lại để chọn) dùng để phân biệt nếu giỏ hàng có > 1 giỏ
+> quà thì biết sp nào thuộc giỏ nào"
+
+### Đánh giá: line item `properties` hay cart `attributes`
+
+Đề xuất: **line item properties** (`Giỏ quà: <tên>` trên mọi dòng của giỏ).
+
+| Tiêu chí | properties | attributes |
+|---|---|---|
+| Core đã hỗ trợ | Có: `FOX.cart.add(variantId, qty, properties)`, `addMany` nhận `item.properties`; `cart-item.liquid` đã in properties; `promotion-combo.js` đã nhóm dòng theo `properties.Combo` (cùng mẫu) | Không có helper; phải tự đồng bộ |
+| Cùng 1 sản phẩm ở 2 giỏ | Tách thành 2 dòng (properties khác nhau), mỗi dòng biết thuộc giỏ nào | Gộp chung 1 dòng, số lượng cộng dồn → mất thông tin giỏ nào |
+| Đổi số lượng / xoá trong giỏ hàng | Dòng tự mang tên giỏ, không cần đồng bộ | Phải sửa lại bảng map trong attribute mỗi lần |
+| Hiện trên đơn hàng | Theo từng dòng sản phẩm | Một khối ghi chú chung của đơn |
+
+Chi tiết đề xuất, chốt ở U.1 khi dựng:
+
+- Tên giỏ: bắt buộc, ≤ 30 ký tự, **không trùng** tên giỏ đã có trong giỏ hàng (popup báo lỗi).
+- Lời nhắn thiệp: một cart attribute mỗi giỏ (`Thiệp - <tên giỏ>`) để không lặp trên từng dòng; xoá giỏ thì xoá attribute.
+- Hộp quà: nếu là sản phẩm có giá thì thêm như một dòng cùng property; **không** để giá 0đ (core hiện "Liên hệ" khi giá 0đ).
+- Giỏ hàng / mini cart: nhóm dòng theo tên giỏ, nút "Xoá giỏ" xoá mọi dòng cùng tên; "Sửa giỏ" (mở lại Mix quà) là phần tuỳ chọn, cân nhắc ở bản sau.
+- Cần kiểm tra ở giai đoạn 05/06: thuộc tính hiện đúng trên checkout và đơn hàng Haravan; tương tác với khuyến mãi Combo / Mua X tặng Y; công tắc `shop_buying` tắt thì section không cho thêm.
+- Thêm vào giỏ đi qua `FOX.cart.addMany` (một lần cho cả giỏ), không gọi `/cart/add.js` trực tiếp.
+
+## Phản hồi vòng 4 (user)
+
+| Mục | Quyết định | Lời user |
+|---|---|---|
+| Mix quà | Mẫu A, giỏ quà là **ảnh thật**, có hiệu ứng đặt sản phẩm vào giỏ | "Mẫu A, nhưng mà ảnh giỏ quà thật, khi chọn sản phẩm sẽ có hiệu ứng đặt quà(sp) và giỏ quà" |
+| Khách hàng nói | Giữ **"Thiệp cảm ơn" (A2)**, bỏ tường đánh giá A3 | "nghĩ lại vẫn giữ của mẫu A2" |
+| Đánh dấu giỏ quà | **Line item properties** | "Đồng ý dùng line item properties" |
+
+Mẫu: `FOX-trang-chu-mau-A2-chot-v3.jpg`, `FOX-mix-qua-mau-A-chot-v2.jpg`.
+
+### Mix quà — đặc tả hiệu ứng (đề xuất, chốt ở U.1)
+
+- Ảnh giỏ: mỗi kiểu giỏ (giỏ mây / hộp sơn mài / hộp kraft) có **2 ảnh setting**: thân giỏ (JPG/PNG) và **vành trước PNG
+  trong suốt**; sản phẩm đặt giữa 2 lớp nên trông như nằm trong giỏ. Thiếu ảnh vành trước thì sản phẩm nằm trên giỏ, có bóng.
+- Ảnh sản phẩm trong giỏ: ảnh đại diện sản phẩm (`img_url` cỡ nhỏ), bo góc + viền trắng như nhãn ảnh; tối đa 6 vị trí
+  đặt sẵn, mỗi món nghiêng ngẫu nhiên −8°…8°.
+- 4 nhịp: (1) bấm "+" → ảnh nhấc lên; (2) bản sao bay theo đường cong ~600ms, nhỏ còn 60%; (3) rơi xuống sau vành trước;
+  (4) giỏ lắc 2 nhịp ~300ms, số đếm +1, chip món mới. `prefers-reduced-motion`: bỏ bay / lắc, chỉ hiện món trong giỏ.
+- Bỏ món: bấm × trên chip hoặc bấm lại ✓ trên thẻ.
+
+### Phản hồi vòng 5 (user)
+
+> "90% rồi, hình giỏ tôi sẽ up, hình giỏ quà bạn đang tạo nhìn AI chibi quá"
+
+Chờ ảnh giỏ thật của user để dựng lại `FOX-mix-qua-mau-A-chot-v2.jpg` và trang chủ v3; ảnh vẽ giỏ hiện tại không dùng.
+
+User gửi ảnh `gio-qua-may-tre-trong.png` (1254×1254, giỏ mây có quai, nền kem). Agent tách 2 lớp cho mẫu:
+`gio-may-lop-than.png` (bỏ nền) và `gio-may-lop-vanh-truoc.png` (chỉ vành + thân trước, trong suốt). Mẫu mới:
+`FOX-mix-qua-mau-A-chot-v3.jpg`, `FOX-trang-chu-mau-A2-chot-v4.jpg`. Lớp tách ở bản 800px chỉ dùng cho mẫu; ảnh demo thật
+xử lý lại ở giai đoạn 06 theo `image-guide.md`.
+
+### Chốt đợt trang chủ
+
+> "chốt design, nhưng playbook có vấn đề về việc tôi phải tự tải và giải nén tay, cái này khi tôi nói chốt bạn tự thực hiện được mà nhỉ"
+
+Trang chủ: **`FOX-trang-chu-mau-A2-chot-v4.jpg`**. Mix quà: **`FOX-mix-qua-mau-A-chot-v3.jpg`**. Chưa ghi bước 02.4
+(còn các đợt toàn site, danh mục, sản phẩm… và bộ mẫu popup / sales pop của 02.3).
+
+## Đợt 1 — Toàn site (5.0)
+
+| # | Trang / khối | Base | Ghi chú | Mẫu đã chọn |
+|---|---|---|---|---|
+| 1.1 | Header (menu, mega menu, tìm kiếm, tài khoản, yêu thích, giỏ) | biến thể `header.liquid` | header kính nhẹ trên nền Ivory | |
+| 1.2 | Footer | biến thể `footer` | | |
+| 1.3 | Mini cart + thanh tiến trình thêm giỏ | biến thể `mini-cart.*`, `cart-add.js` | | |
+| 1.4 | Quick view | biến thể `quick-view.*` | bỏ khối size guide | |
+| 1.5 | Popup đăng ký nhận tin (3 Banner + 3 Form) | biến thể `newsletter-popup.*` | bước 02.3 | |
+| 1.6 | Thông báo đơn hàng gần đây (3 mẫu) | biến thể `recent-orders.*` | bước 02.3, không nhãn "Đã xác thực" | |
+| 1.7 | Nút liên hệ nổi | biến thể `floating-contact.*` | | |
+
+## Đợt 2 — Trang chủ (5.1)
+
+Danh sách section chốt ở 02.5 (`design/sections.md`). Đề xuất ban đầu, ánh xạ từ 14 section của base:
+
+| # | Section base | Đề xuất cho FOX Specialty | Base |
+|---|---|---|---|
+| 2.1 | `home-slider` | Hero editorial ảnh lớn, tiêu đề serif, CTA | biến thể |
+| 2.2 | `home-category` | Danh mục: Trà, Cà phê, Hạt & sấy, Hộp quà | biến thể |
+| 2.3 | `home-media-banner` | Banner chiến dịch (Tết / Noel / quanh năm) | biến thể |
+| 2.4 | `home-marquee` | Dải chạy cam kết (giao nhanh, gói quà, xuất hoá đơn) | biến thể |
+| 2.5 | `home-lookbook` | Bàn quà có điểm chạm sản phẩm | biến thể |
+| 2.6 | `home-product-story` | Câu chuyện nguồn gốc sản phẩm | biến thể |
+| 2.7 | `home-testimonial-product` | Khách hàng / doanh nghiệp nói về quà | biến thể |
+| 2.8 | `home-product-tabs` | Tab sản phẩm theo nhóm | biến thể |
+| 2.9 | `home-countdown` | Đếm ngược mùa quà | biến thể |
+| 2.10 | `home-images-overlay` | Lưới ảnh bộ sưu tập quà | biến thể |
+| 2.11 | `home-featured-product` | Hộp quà nổi bật | biến thể |
+| 2.12 | `home-scroll-media-text` | Quy trình tuyển chọn / đóng gói | biến thể |
+| 2.13 | `home-image-compare` | **Bỏ** (user chốt) | bỏ |
+| 2.14 | `home-latest-stories` | Bài viết: cách chọn quà, văn hoá trà | biến thể |
+| 2.15 | — | **Mix quà** (mẫu A chốt v2): chọn món bay và rơi vào giỏ quà ảnh thật, đặt tên giỏ (line item properties) | **mới** |
+
+## Đợt 3 — Danh mục, sản phẩm (5.2–5.3)
+
+| # | Trang / khối | Base | Ghi chú |
+|---|---|---|---|
+| 3.1 | Trang danh mục (lọc, sắp xếp, phân trang, banner, cam kết) | biến thể `collection.liquid` | |
+| 3.2 | Thẻ sản phẩm `product-loop` | biến thể | dùng chung mọi lưới |
+| 3.3 | Trang sản phẩm (gallery, form, sticky bar, còn hàng, liên quan, đã xem) | biến thể `product.liquid` | bỏ size guide |
+
+## Đợt 4 — Tài khoản, blog, giỏ, tìm kiếm, trang nội dung (5.4–5.8)
+
+| # | Trang / khối | Base |
+|---|---|---|
+| 4.1 | Tài khoản (đăng nhập, đăng ký, tài khoản, địa chỉ, đơn hàng) | biến thể `customers[*]` |
+| 4.2 | Blog + bài viết (thanh bên, mục lục, liên quan) | biến thể `blog`, `article` |
+| 4.3 | Trang giỏ hàng | biến thể `cart.liquid` |
+| 4.4 | Tìm kiếm (trang kết quả + bảng dưới header) | biến thể `search.liquid`, `search-panel.*` |
+| 4.5 | Trang nội dung `page` | biến thể `page.liquid` |
+
+## Đợt 5 — Trang template riêng (5.9)
+
+| # | Trang | Base | Ghi chú |
+|---|---|---|---|
+| 5.1 | Liên hệ | biến thể `page.contact` | |
+| 5.2 | Về chúng tôi | biến thể `page.about-us` | |
+| 5.3 | FAQ | biến thể `page.faq` | base đã có, brief ghi "mới" — sửa: biến thể |
+| 5.4 | Hệ thống cửa hàng | biến thể `page.stores` | |
+| 5.5 | Quà tặng theo mùa (Tết / Noel) + **Set quà gợi ý** | biến thể `page.fabric-lab` | hero, giá trị, bảng so sánh set quà, 2 set gợi ý (Tết / Noel, từ `fabric-lab-look`), hướng dẫn bảo quản, câu chuyện |
+| 5.6 | Yêu thích | biến thể `page.wishlist` | |
+| 5.7 | 404 | biến thể `404.liquid` | |
+| — | Hướng dẫn size `page.size-guide` | **bỏ** | user xác nhận |

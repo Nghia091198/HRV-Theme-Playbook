@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "theme": "fox-specialty",
+  "createdAt": "2026-11-30T09:51:42.103Z",
+  "phases": [
+    {
+      "id": "00-brief",
+      "reads": {
+        "playbook/ORCHESTRATOR.md": "2026-11-30T09:51:49.557Z",
+        "playbook/DELIVERY.md": "2026-11-30T09:51:51.808Z",
+        "guides/core-features.md": "2026-11-30T09:51:53.720Z"
+      },
+      "steps": [
+        {
+          "id": "00.1",
+          "title": "Hỏi đủ thông tin brief",
+          "status": "done",
+          "evidence": "CreativeDirection-FOXSpecialty_trang-rieng-LienHe-VeChungToi-FAQ-HeThongCuaHang-QuaTangTetNoel_store-chua-co-de-phase06_mua-mac-dinh-Everyday-IvorySage",
+          "approval": "",
+          "skip": null,
+          "at": "2026-11-30T10:29:31.375Z"
+        },
+        {
+          "id": "00.2",
+          "title": "Ghi brief.md theo template",
+          "status": "done",
+          "evidence": "themes/fox-specialty/brief.md",
+          "approval": "",
+          "skip": null,
+          "at": "2026-11-30T10:29:59.160Z"
+        }
+      ],
+      "gate": {
+        "approved": true,
+        "quote": "duyệt nhé",
+        "at": "2026-11-30T10:41:16.098Z"
+      }
+    },
+    {
+      "id": "01-brand",
+      "reads": {
+        "guides/brand-logo-guide.md": "2026-11-30T10:50:19.388Z"
+      },
+      "steps": [
+        {
+          "id": "01.1",
+          "title": "Tra nhãn hiệu, ghi rủi ro vào brief",
+          "status": "skipped",
+          "evidence": "",
+          "approval": "",
+          "skip": {
+            "reason": "Dùng lại thương hiệu FOX của FOX Theme Studio, user không yêu cầu tra lại nhãn hiệu. Rủi ro: chưa tra 'FOX Specialty'; rủi ro trùng 'Fox Racing' đã biết từ FOX Activewear vẫn còn.",
+            "quote": "đâu cần kết nối nhỉ, logo  từ file này bạn sửa lại đúng chủ đề theme đang build là được"
+          },
+          "at": "2026-12-01T01:28:09.009Z"
+        },
+        {
+          "id": "01.2",
+          "title": "Dựng 5 hướng biểu tượng",
+          "status": "skipped",
+          "evidence": "",
+          "approval": "",
+          "skip": {
+            "reason": "User yêu cầu dùng lại biểu tượng FOX Activewear (phương án 5A) và sửa theo chủ đề, không dựng 5 hướng biểu tượng mới.",
+            "quote": "đâu cần kết nối nhỉ, logo  từ file này bạn sửa lại đúng chủ đề theme đang build là được"
+          },
+          "at": "2026-12-01T01:28:17.394Z"
+        },
+        {
+          "id": "01.3",
+          "title": "User chọn hướng",
+          "status": "done",
+          "evidence": "Hướng chọn: biểu tượng cáo FOX Activewear phương án 5A (file FOX-Activewear-logo.zip user gửi), đổi màu và dòng phụ theo FOX Specialty.",
+          "approval": "đâu cần kết nối nhỉ, logo  từ file này bạn sửa lại đúng chủ đề theme đang build là được",
+          "skip": null,
+          "at": "2026-12-01T01:28:22.260Z"
+        },
+        {
+          "id": "01.4",
+          "title": "Dựng 3–5 biến thể",
+          "status": "skipped",
+          "evidence": "",
+          "approval": "",
+          "skip": {
+            "reason": "User giữ bộ Charcoal + Sage đã làm, không dựng biến thể; không có phương án khác để so sánh.",
+            "quote": "Bỏ 01.4, giữ bộ Charcoal + Sage"
+          },
+          "at": "2026-12-01T01:28:53.081Z"
+        },
+        {
+          "id": "01.5",
+          "title": "User chốt biến thể",
+          "status": "done",
+          "evidence": "Chốt bộ logo FOX Specialty bản màu mới: biểu tượng cáo 5A, ink Xanh thông #244B3C, accent Đỏ trầm #8C343B, nền kính tối xanh thông với vệt Vàng ấm #B48A4B; ảnh tổng quan FOX-Specialty-logo-tong-quan.png đã giao trong chat.",
+          "approval": "chốt nhé",
+          "skip": null,
+          "at": "2026-12-01T01:43:21.013Z"
+        },
+        {
+          "id": "01.6",
+          "title": "Dựng bộ logo chuẩn 8 thư mục",
+          "status": "done",
+          "evidence": "themes/fox-specialty/brand/: 00-svg, 01-bieu-tuong, 02-lockup-ngang, 03-lockup-doc, 04-logo-chung, 05-favicon, 06-mang-xa-hoi, 07-dang-tron, 2 ảnh tổng quan, FOX-Specialty-logo.zip (user giải nén tay; agent dời 8 thư mục lên brand/ do Windows tạo thư mục bọc). Đọc 00-svg/fox-mark.svg và fox-mark-white.svg: đúng #244B3C / #8C343B.",
+          "approval": "",
+          "skip": null,
+          "at": "2026-12-01T01:49:29.415Z"
+        },
+        {
+          "id": "01.7",
+          "title": "Chốt token màu ink / accent vào brief",
+          "status": "done",
+          "evidence": "themes/fox-specialty/brief.md mục Token: accent Đỏ trầm #8C343B, ink Xanh thông #244B3C, highlight Vàng ấm #B48A4B; khớp brand/00-svg/fox-mark.svg",
+          "approval": "",
+          "skip": null,
+          "at": "2026-12-01T01:49:33.918Z"
+        }
+      ],
+      "gate": {
+        "approved": true,
+        "quote": "duyệt nhé",
+        "at": "2026-12-01T01:53:38.627Z"
+      },
+      "reopens": [
+        {
+          "steps": [
+            "01.5",
+            "01.6",
+            "01.7"
+          ],
+          "reason": "User đổi bộ màu: Đỏ trầm #8C343B là primary, Xanh thông #244B3C là secondary, Vàng ấm #B48A4B; bộ logo Charcoal + Sage không dùng nữa.",
+          "quote": "tập trung 3 mã này nhé, Đỏ trầm là primary, Xanh thông là secondary",
+          "at": "2026-12-01T01:43:14.899Z"
+        }
+      ]
+    },
+    {
+      "id": "02-design",
+      "reads": {
+        "guides/pattern-discovery.md": "2026-12-01T01:53:47.113Z",
+        "guides/image-guide.md": "2026-12-01T01:53:49.301Z",
+        "guides/core-features.md": "2026-12-01T01:53:51.287Z"
+      },
+      "steps": [
+        {
+          "id": "02.1",
+          "title": "Lập danh sách trang / khối cần mẫu",
+          "status": "done",
+          "evidence": "themes/fox-specialty/design/choices.md",
+          "approval": "",
+          "skip": null,
+          "at": "2026-12-01T01:54:33.271Z"
+        },
+        {
+          "id": "02.2",
+          "title": "Dựng 3 mẫu A / B / C cho mỗi trang / khối",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "02.3",
+          "title": "Dựng bộ mẫu bắt buộc: popup, sales pop",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "02.4",
+          "title": "User chọn mẫu cho từng trang / khối",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "02.5",
+          "title": "Chốt danh sách section trang chủ / landing (design/sections.md)",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        }
+      ],
+      "gate": {
+        "approved": false,
+        "quote": "",
+        "at": null
+      }
+    },
+    {
+      "id": "03-init",
+      "reads": {
+        "guides/architecture.md": null,
+        "guides/haravan-guidelines.md": null,
+        "guides/coding-standard.md": null,
+        "guides/settings-v2-guide.md": null
+      },
+      "steps": [
+        {
+          "id": "03.1",
+          "title": "Kiểm tra theme vừa sao chép từ base đều sạch",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "03.2",
+          "title": "Gỡ trang / section của base không dùng",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "03.3",
+          "title": "Áp token thương hiệu (font, màu, bo góc, nền)",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "03.4",
+          "title": "Logo, favicon, ảnh chia sẻ",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "03.5",
+          "title": "Build critical CSS (hoặc ghi lý do hoãn)",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "03.6",
+          "title": "Báo cáo khác biệt so với base",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        }
+      ],
+      "gate": {
+        "approved": false,
+        "quote": "",
+        "at": null
+      }
+    },
+    {
+      "id": "04-settings",
+      "reads": {
+        "guides/settings-v2-guide.md": null,
+        "guides/core-features.md": null
+      },
+      "steps": [
+        {
+          "id": "04.1",
+          "title": "Dựng thứ tự group cố định và group trang nhiều section",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "04.2",
+          "title": "Cụm Thiết lập chung và công tắc bán hàng đúng core-features",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "04.3",
+          "title": "settings-validate sạch",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "04.4",
+          "title": "Danh sách ảnh demo đặt tên theo id setting",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        }
+      ],
+      "gate": {
+        "approved": false,
+        "quote": "",
+        "at": null
+      }
+    },
+    {
+      "id": "05-build",
+      "reads": {
+        "guides/lessons-learned.md": null,
+        "guides/performance.md": null,
+        "guides/component-library.md": null,
+        "guides/pattern-discovery.md": null,
+        "guides/scroll-viewport.md": null,
+        "guides/image-guide.md": null,
+        "guides/icon-guide.md": null,
+        "guides/settings-v2-guide.md": null
+      },
+      "steps": [
+        {
+          "id": "05.1",
+          "title": "Lập danh sách unit theo thứ tự dựng",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "05.2",
+          "title": "Hoàn tất mọi unit",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        }
+      ],
+      "units": [],
+      "gate": {
+        "approved": false,
+        "quote": "",
+        "at": null
+      }
+    },
+    {
+      "id": "06-demo",
+      "reads": {
+        "guides/image-guide.md": null,
+        "tools/content-manager/skills/IMAGE-ART-DIRECTION.md": null
+      },
+      "steps": [
+        {
+          "id": "06.1",
+          "title": "Xác nhận store đích và token (user tự nhập)",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "06.2",
+          "title": "Sản phẩm demo",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "06.3",
+          "title": "Bài viết và trang nội dung",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "06.4",
+          "title": "Menu",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "06.5",
+          "title": "Mã khuyến mãi cho trang giỏ",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "06.6",
+          "title": "Upload ảnh setting và gán template trang",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "06.7",
+          "title": "Xuất content corpus, build lại critical CSS",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        }
+      ],
+      "gate": {
+        "approved": false,
+        "quote": "",
+        "at": null
+      }
+    },
+    {
+      "id": "07-qa",
+      "reads": {
+        "guides/performance.md": null,
+        "guides/lessons-learned.md": null,
+        "guides/settings-v2-guide.md": null
+      },
+      "steps": [
+        {
+          "id": "07.1",
+          "title": "Kiểm tra tĩnh: settings, Liquid, quy tắc theme",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "07.2",
+          "title": "Kiểm tra hành vi trên store",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "07.3",
+          "title": "Lighthouse hiệu năng và accessibility",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "07.4",
+          "title": "Rà checklist settings và hiệu năng",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "07.5",
+          "title": "Báo cáo QA và lỗi còn tồn",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        }
+      ],
+      "gate": {
+        "approved": false,
+        "quote": "",
+        "at": null
+      }
+    },
+    {
+      "id": "08-release",
+      "reads": {
+        "guides/lessons-learned.md": null,
+        "guides/performance.md": null
+      },
+      "steps": [
+        {
+          "id": "08.1",
+          "title": "Dọn file thừa và comment",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "08.2",
+          "title": "Critical CSS không lệch nguồn",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "08.3",
+          "title": "Đóng gói zip theme",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "08.4",
+          "title": "Viết handover.md",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "08.5",
+          "title": "Cập nhật lessons-learned và playbook",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        }
+      ],
+      "gate": {
+        "approved": false,
+        "quote": "",
+        "at": null
+      }
+    }
+  ]
+}

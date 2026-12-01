@@ -75,6 +75,8 @@ Không giao việc vụn chỉ để tạo nghi thức; một unit nhỏ Deliver
   ```bash
   node scripts/playbook-progress.mjs --name=<slug> --action=approve-gate --phase=<id> --quote="<lời user>"
   ```
+  Lời user có dấu cách / dấu tiếng Việt: ghi vào `themes/<slug>/progress-input.json` và chạy `--input=progress-input.json`
+  (`DELIVERY.md` mục 2, "Ghi qua file input").
 - User yêu cầu sửa → giao lại Delivery trong cùng giai đoạn; gate giữ nguyên chưa duyệt.
 - Câu trả lời mơ hồ ("ừ", "ok" khi đang hỏi chuyện khác) không phải lời duyệt; hỏi lại cho rõ.
 

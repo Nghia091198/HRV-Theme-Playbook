@@ -1,0 +1,77 @@
+{% assign fox_customer_mode = auth_mode | default: 'login' %}
+{%- assign fox_customer_banner_style = '' -%}
+{%- if settings.customer_auth_banner_show -%}
+  {%- capture fox_customer_banner_style -%}{% if settings.customer_auth_banner_desktop != blank %}--fox-customer-banner-desktop: url('{{ settings.customer_auth_banner_desktop }}'); {% endif %}{% if settings.customer_auth_banner_mobile != blank %}--fox-customer-banner-mobile: url('{{ settings.customer_auth_banner_mobile }}'); {% endif %}{% endcapture -%}
+{%- endif -%}
+
+<div
+  class="fox-customer"
+  data-customer-mode="{{ fox_customer_mode }}"
+  data-customer-otp="{{ settings.header_account_use_otp_template | default: false }}"
+  style="{{ fox_customer_banner_style }}--fox-customer-overlay: {{ settings.customer_auth_overlay_opacity | default: 42 }}%;"
+>
+  <div class="fox-customer__backdrop" aria-hidden="true">
+    <svg class="fox-customer__paths" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <path d="M-100 640C280 380 420 760 760 510c280-200 490 10 940-260" />
+      <path d="M-80 180c400 180 540-100 900 100 300 170 600-30 880 140" />
+      <path d="M-120 820c320-220 600-80 860-260 260-180 520-80 900-240" />
+      <path d="M120 960c140-340 390-490 700-390 300 100 420-220 820-420" />
+      <path d="M-80 420c280 80 440-160 760-40 300 110 490 120 900-60" />
+      <path d="M300 -80c120 300 400 380 570 650 140 220 400 260 760 190" />
+    </svg>
+  </div>
+
+  <div class="fox-customer__layout">
+    <section class="fox-customer__editorial" aria-labelledby="fox-customer-editorial-title">
+      {%- include 'component-breadcrumb' with container: false, center: false, bgColor: 'transparent', textColor: '#fff' -%}
+      {%- assign fox_customer_title_key = '' -%}
+      {%- assign fox_customer_desc_key = '' -%}
+      {%- if fox_customer_mode == 'register' -%}
+        {%- assign fox_customer_title_key = 'customer_auth_register_title' -%}
+        {%- assign fox_customer_desc_key = 'customer_auth_register_description' -%}
+      {%- elsif fox_customer_mode != 'reset' and fox_customer_mode != 'activate' -%}
+        {%- assign fox_customer_title_key = 'customer_auth_login_title' -%}
+        {%- assign fox_customer_desc_key = 'customer_auth_login_description' -%}
+      {%- endif -%}
+      <h1 id="fox-customer-editorial-title"{% if fox_customer_title_key != blank %} setting-id="{{ fox_customer_title_key }}" setting-type="text"{% endif %}>
+        {% if fox_customer_mode == 'register' %}
+          {{ settings.customer_auth_register_title | default: 'Phong cách của bạn bắt đầu tại đây.' }}
+        {% elsif fox_customer_mode == 'reset' %}
+          Thiết lập mật khẩu mới cho hành trình của bạn.
+        {% elsif fox_customer_mode == 'activate' %}
+          Chào mừng bạn đến với FOX.
+        {% else %}
+          {{ settings.customer_auth_login_title | default: 'Tiếp tục hành trình của bạn.' }}
+        {% endif %}
+      </h1>
+      <p{% if fox_customer_desc_key != blank %} setting-id="{{ fox_customer_desc_key }}" setting-type="textarea"{% endif %}>
+        {% if fox_customer_mode == 'register' %}
+          {{ settings.customer_auth_register_description | default: 'Tạo tài khoản để nhận trải nghiệm mua sắm cá nhân hóa và quyền truy cập sớm vào các bộ sưu tập mới.' }}
+        {% elsif fox_customer_mode == 'reset' %}
+          Chọn mật khẩu mới để tiếp tục khám phá các bộ sưu tập yêu thích.
+        {% elsif fox_customer_mode == 'activate' %}
+          Tạo mật khẩu để hoàn tất kích hoạt tài khoản của bạn.
+        {% else %}
+          {{ settings.customer_auth_login_description | default: 'Khám phá bộ sưu tập mới, lưu sản phẩm yêu thích và theo dõi đơn hàng trong một trải nghiệm liền mạch.' }}
+        {% endif %}
+      </p>
+    </section>
+
+    <section class="fox-customer__card" aria-label="Tài khoản khách hàng">
+      {% if fox_customer_mode == 'reset' or fox_customer_mode == 'activate' %}
+        {{ fox_customer_password_content }}
+      {% else %}
+        <nav class="fox-customer__switch" aria-label="Tài khoản">
+          <a class="{% if fox_customer_mode == 'login' %}is-active{% endif %}" href="/account/login">Đăng nhập</a>
+          <a class="{% if fox_customer_mode == 'register' %}is-active{% endif %}" href="/account/register">Đăng ký</a>
+        </nav>
+        {% if fox_customer_mode == 'register' %}
+          {% include 'customer-register' %}
+        {% else %}
+          {% include 'customer-login' %}
+        {% endif %}
+      {% endif %}
+    </section>
+  </div>
+</div>
+ 
