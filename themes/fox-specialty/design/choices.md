@@ -21,6 +21,10 @@ chữ Charcoal `#34352F` (giả định, xác nhận ở 02.4).
 |---|---|---|
 | Toàn site (đợt 1) | `FOX-{minicart,quickview,lien-he-noi,popup-banner,popup-form,sales-pop}-mau-{A,B,C}-*.jpg` (18 file), nguồn `design/src/dot1-toan-site.html` + `site.css` | Header / footer theo trang chủ A2 đã chốt; popup 3 Banner + 3 Form và sales pop 3 mẫu theo 02.3; sales pop không nhãn "Đã xác thực" |
 | Danh mục + sản phẩm (đợt 3) | `FOX-danh-muc-mau-{A,B,C}-*.jpg`, `FOX-san-pham-mau-{A,B,C}-*.jpg`, nguồn `design/src/dot3-danh-muc-san-pham.html` + `cat.css` | Thẻ sản phẩm theo trang chủ A2; trang sản phẩm có kiểu gói quà, lời nhắn thiệp, "Set quà gợi ý" (thay bộ đồ gợi ý), không có hướng dẫn size |
+| Trang chủ | `FOX-trang-chu-mau-A-editorial-am.jpg`, `FOX-trang-chu-mau-B-kinh-sang-trong.jpg`, `FOX-trang-chu-mau-C-luoi-thuong-mai.jpg` | Trang đầy đủ 13 section mỗi mẫu; vùng ảnh là khung giữ chỗ có ghi nội dung ảnh (ảnh thật ở giai đoạn 06) |
+| Trang chủ — vòng 2 | `FOX-trang-chu-mau-A2-son-mai-kinh.jpg`, `FOX-trang-chu-mau-A3-ban-qua-editorial.jpg` | Phát triển từ A theo phản hồi: "chọn mẫu A, nhưng từ đó thêm 2 mẫu gợi ý, các vấn đề đang thấy, các section đang thấy chưa đặc sắc, chưa mới mẻ lắm, footer hơi tệ" |
+| Trang chủ — vòng 3 | `FOX-trang-chu-mau-A2-chot-v2.jpg` | A2 + kệ quà đều nhau + Mix quà (mẫu A) + tường đánh giá A3 |
+| Mix quà (mới) | `FOX-mix-qua-mau-A-hop-qua-kinh.jpg`, `FOX-mix-qua-mau-B-stepper-thanh-gio.jpg`, `FOX-mix-qua-mau-C-vong-qua.jpg` | Mỗi file gồm các trạng thái: chọn món (bay vào giỏ), popup đặt tên, (A) giỏ hàng nhóm theo giỏ quà |
 
 ### Chốt đợt 1 — toàn site
 
@@ -37,10 +41,34 @@ chữ Charcoal `#34352F` (giả định, xác nhận ở 02.4).
 | Thông báo đơn hàng | **C** — viên xanh thông | `FOX-sales-pop-mau-C-vien-xanh-thong.jpg` |
 
 Lưu ý khi dựng: popup form C phải giữ hợp đồng core (`form 'customer'`, nút `btn btn-secondary` + `button-effect`, CSS popup không đặt màu nút) — màu vàng của nút trong mẫu lấy từ bộ màu nút 2 của theme, không viết cứng trong `newsletter-popup.css`.
-| Trang chủ | `FOX-trang-chu-mau-A-editorial-am.jpg`, `FOX-trang-chu-mau-B-kinh-sang-trong.jpg`, `FOX-trang-chu-mau-C-luoi-thuong-mai.jpg` | Trang đầy đủ 13 section mỗi mẫu; vùng ảnh là khung giữ chỗ có ghi nội dung ảnh (ảnh thật ở giai đoạn 06) |
-| Trang chủ — vòng 2 | `FOX-trang-chu-mau-A2-son-mai-kinh.jpg`, `FOX-trang-chu-mau-A3-ban-qua-editorial.jpg` | Phát triển từ A theo phản hồi: "chọn mẫu A, nhưng từ đó thêm 2 mẫu gợi ý, các vấn đề đang thấy, các section đang thấy chưa đặc sắc, chưa mới mẻ lắm, footer hơi tệ" |
-| Trang chủ — vòng 3 | `FOX-trang-chu-mau-A2-chot-v2.jpg` | A2 + kệ quà đều nhau + Mix quà (mẫu A) + tường đánh giá A3 |
-| Mix quà (mới) | `FOX-mix-qua-mau-A-hop-qua-kinh.jpg`, `FOX-mix-qua-mau-B-stepper-thanh-gio.jpg`, `FOX-mix-qua-mau-C-vong-qua.jpg` | Mỗi file gồm các trạng thái: chọn món (bay vào giỏ), popup đặt tên, (A) giỏ hàng nhóm theo giỏ quà |
+
+### Chốt đợt 3 — danh mục, sản phẩm
+
+> "danh mục: chọn mẫu C, nhưng thanh lọc của mẫu A, chọn mẫu B nhưng set gợi ý của mẫu A và 1 lưu ý, khi ảnh > 5 thì item cuối sẽ có lớp overlay đè ghi +{count} ảnh, click vào show full gallery ảnh (gallery này xem xét tự dựng hay dùng plugin, tự dựng thì tham khảo các tính năng cơ bản của fancy box)"
+>
+> Duyệt đề xuất tự dựng gallery: "triển khau nhé"
+
+| Trang | Chốt | Mẫu tham chiếu |
+|---|---|---|
+| Danh mục | **C** (banner sơn mài đỏ, danh mục con tròn, ô cẩm nang chen lưới) + **thanh lọc ngang của A** (chip bộ lọc, đếm sản phẩm, sắp xếp); bỏ nút "Lọc & sắp xếp" mở ngăn kéo của C | `FOX-danh-muc-mau-C-banner-do-o-bien-tap.jpg`, `FOX-danh-muc-mau-A-banner-son-mai.jpg` |
+| Sản phẩm | **B** (lưới ảnh 2 cột, thẻ kính dính theo, sơ đồ "Bên trong hộp") + **Set quà gợi ý dạng phép cộng của A** thay dải ngang | `FOX-san-pham-mau-B-luoi-anh-the-kinh.jpg`, `FOX-san-pham-mau-A-khung-vang.jpg` |
+
+#### Lưới ảnh sản phẩm + gallery toàn màn hình (đặc tả)
+
+Mẫu chốt đã render: `FOX-danh-muc-chot-C-loc-A.jpg`, `FOX-san-pham-chot-B-set-A.jpg`, `FOX-san-pham-gallery-toan-man-hinh.jpg`
+(nguồn `design/src/dot3-chot.html`).
+
+- Lưới hiện tối đa **5 ô** (1 ô lớn + 4 ô nhỏ như mẫu B). Ảnh > 5: ô thứ 5 phủ lớp tối, chữ `+{count} ảnh`,
+  `count = tổng ảnh − 4`; chữ "ảnh" lấy từ locale. ≤ 5 ảnh: không phủ, lưới co theo số ảnh.
+- Bấm bất kỳ ô nào → mở gallery toàn màn hình ở đúng ảnh đó (ô phủ mở ở ảnh thứ 5).
+- **Tự dựng** (`product-gallery.js` + CSS riêng, chỉ tải khi bấm lần đầu), không dùng plugin. Tính năng lấy theo fancybox
+  bản cơ bản: ảnh giữa + nút trước / sau + bộ đếm `3 / 12`; dải thumbnail đáy; phím ← → / Esc; vuốt ngang chuyển ảnh,
+  vuốt xuống đóng (mobile); phóng to bằng chạm đôi / con lăn và kéo để xem; khoá cuộn trang, giữ focus trong gallery,
+  trả focus về ô đã bấm khi đóng; tải ảnh lớn lười theo `img_url` cỡ phù hợp; `prefers-reduced-motion` bỏ hiệu ứng trượt.
+- Không làm: trình chiếu tự động, chia sẻ mạng xã hội, video, tải ảnh về.
+- Cần kiểm ở 05 / 07: biến thể có ảnh riêng thì lưới + gallery đổi theo biến thể; ảnh trùng biến thể không lặp.
+- Base chưa có fancybox (đã tìm trong `theme/`); kiểm tra lại trình xem ảnh sẵn có của base (`lightbox`, `zoom`) trước khi dựng
+  ở 05.3 — nếu có thì nâng cấp thay vì viết mới.
 
 ## Phản hồi vòng 3 (user)
 
