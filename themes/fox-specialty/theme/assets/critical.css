@@ -2433,24 +2433,73 @@ product-card:not(.product-card--story) .pro--title a {
 	flex: 0 0 auto;
 }
 
-.fox-wishlist-btn--inline .fox-wishlist-btn__trigger {
+.proloop--wish {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	z-index: 4;
+	opacity: 0;
+	transform: scale(.85);
+	transition: opacity .25s ease, transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.proloop--wish .fox-wishlist-btn__trigger {
 	display: grid;
-	width: 32px;
-	height: 32px;
+	width: 34px;
+	height: 34px;
 	place-items: center;
 	border: 0;
-	background: transparent;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, .86);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
 	color: var(--color-text-theme, #34352F);
+	box-shadow: 0 4px 12px rgba(52, 53, 47, .14);
 	cursor: pointer;
 }
 
-.fox-wishlist-btn--inline .fox-wishlist-btn__trigger[aria-pressed='true'] {
+.proloop--wish .fox-wishlist-btn__trigger:hover,
+.proloop--wish .fox-wishlist-btn__trigger:focus-visible,
+.proloop--wish .fox-wishlist-btn__trigger[aria-pressed='true'] {
 	color: var(--color-btn-bg-primary, #8C343B);
 }
 
-.fox-wishlist-btn--inline .icon-svg {
-	width: 18px;
-	height: 18px;
+.proloop--wish .fox-wishlist-btn__trigger:focus-visible {
+	outline: 2px solid var(--color-btn-bg-primary, #8C343B);
+	outline-offset: 2px;
+}
+
+.proloop--wish .icon-svg {
+	width: 17px;
+	height: 17px;
+}
+
+.pro--gift-tag {
+	transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+product-card:hover .proloop--wish,
+product-card:has(:focus-visible) .proloop--wish,
+product-card:has(.fox-wishlist-btn__trigger[aria-pressed='true']) .proloop--wish {
+	opacity: 1;
+	transform: none;
+}
+
+product-card:has(.proloop--wish):hover .pro--gift-tag,
+product-card:has(.proloop--wish):has(:focus-visible) .pro--gift-tag,
+product-card:has(.fox-wishlist-btn__trigger[aria-pressed='true']) .pro--gift-tag {
+	transform: translateX(40px);
+}
+
+@media (hover: none) {
+	.proloop--wish {
+		opacity: 1;
+		transform: none;
+	}
+
+	product-card:has(.proloop--wish) .pro--gift-tag {
+		transform: translateX(40px);
+	}
 }
 
 product-card:not(.product-card--story) .block-proloop-price {
@@ -2500,7 +2549,9 @@ product-card:not(.product-card--story) .pro--price-original {
 
 @media (prefers-reduced-motion: reduce) {
 	.proloop--quick,
-	.proloop--quick-button {
+	.proloop--quick-button,
+	.proloop--wish,
+	.pro--gift-tag {
 		transition: none;
 	}
 }

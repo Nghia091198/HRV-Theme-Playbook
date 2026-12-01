@@ -94,6 +94,15 @@
 			</div>
 			</div>
 			{%- else -%}
+			{%- if settings.wishlist_show -%}
+			<div class="proloop--wish">
+				{%- assign wishlist_handle = product.handle -%}
+				{%- assign wishlist_product_id = product.id -%}
+				{%- assign wishlist_title = product.title -%}
+				{%- assign wishlist_style = 'inline' -%}
+				{%- include 'wishlist-button' -%}
+			</div>
+			{%- endif -%}
 			<div class="proloop--quick">
 				{%- assign quick_view_only = false -%}
 				{%- if price_contact or sold_out -%}{%- assign quick_view_only = true -%}{%- endif -%}
@@ -123,13 +132,6 @@
 			<h3 class="pro--title">
 				<a href="{{ product.url }}" title="{{ product.title | strip }}">{{ product.title }}</a>
 			</h3>
-			{%- if settings.wishlist_show and product_card_context != 'product-story' -%}
-				{%- assign wishlist_handle = product.handle -%}
-				{%- assign wishlist_product_id = product.id -%}
-				{%- assign wishlist_title = product.title -%}
-				{%- assign wishlist_style = 'inline' -%}
-				{%- include 'wishlist-button' -%}
-			{%- endif -%}
 			</div>
 			{%- include 'product-review-badge' -%}
 			<div class="block-proloop-price {%if price_sale%}highlight{%endif%}">
