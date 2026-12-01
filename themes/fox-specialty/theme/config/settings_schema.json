@@ -3533,11 +3533,95 @@
         "type": "checkbox",
         "id": "mix_gift_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "paragraph",
-        "content": "Section Mix quà dùng chung lõi với trang Soạn giỏ quà [page.soan-gio-qua]. Cài đặt chi tiết được bổ sung khi dựng section."
+        "content": "Mỗi món thêm vào giỏ hàng kèm thuộc tính \"Giỏ quà: <tên giỏ>\"; lời nhắn lưu vào ghi chú đơn \"Thiệp - <tên giỏ>\". Section ẩn khi tắt tính năng mua hàng hoặc ẩn giá."
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Mix quà"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_title",
+        "label": "Tiêu đề",
+        "default": "Tự tay mix giỏ quà"
+      },
+      {
+        "type": "textarea",
+        "id": "mix_gift_desc",
+        "label": "Mô tả",
+        "default": "Chọn món, đặt tên giỏ và viết lời nhắn — chúng tôi gói tay và gửi kèm thiệp."
+      },
+      {
+        "type": "header",
+        "content": "1. Sản phẩm"
+      },
+      {
+        "type": "collection",
+        "id": "mix_gift_collection",
+        "label": "Nhóm sản phẩm để chọn"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_limit",
+        "label": "Số sản phẩm hiển thị",
+        "default": "9"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_max",
+        "label": "Số món tối đa trong giỏ",
+        "info": "(tối thiểu luôn là 3 món)",
+        "default": "6"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container",
+        "label": "Đường dẫn sản phẩm vỏ quà",
+        "info": "(giỏ / hộp được thêm vào giỏ hàng cùng các món; bỏ trống nếu không bán vỏ riêng)"
+      },
+      {
+        "type": "header",
+        "content": "2. Ảnh giỏ quà"
+      },
+      {
+        "type": "image_picker",
+        "id": "mix_gift_basket_back",
+        "label": "Thân giỏ",
+        "info": "(PNG nền trong suốt 1040 x 1040px; món quà nằm giữa thân và vành trước)"
+      },
+      {
+        "type": "image_picker",
+        "id": "mix_gift_basket_front",
+        "label": "Vành trước",
+        "info": "(PNG nền trong suốt 1040 x 1040px, cùng khung với ảnh thân giỏ)"
+      },
+      {
+        "type": "header",
+        "content": "3. Nhãn"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_name_label",
+        "label": "Nhãn tên giỏ",
+        "default": "Tên giỏ quà"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_card_label",
+        "label": "Nhãn lời nhắn",
+        "default": "Lời nhắn thiệp (tuỳ chọn)"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_button",
+        "label": "Nhãn nút",
+        "default": "Thêm giỏ quà vào giỏ hàng"
       }
     ]
   },

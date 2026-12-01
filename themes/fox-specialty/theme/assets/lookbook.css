@@ -219,6 +219,7 @@
   .fox-lookbook .proloop--image { border-radius: 14px; }
 
   .fox-lookbook .proloop--actions { display: none; }
+.fox-lookbook :is(.proloop--quick, .proloop--wish, .pro--gift-tag) { display: none; }
 
   .fox-lookbook .proloop--image .pro--price-percent { display: none; }
   .fox-lookbook .pro--price-badge {

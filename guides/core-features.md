@@ -193,3 +193,17 @@ rủi ro theo Luật Bảo vệ quyền lợi người tiêu dùng 2023). Không
 
 Thêm tính năng chuẩn mới: ghi vào file này (vị trí settings, key, file, hành vi bắt buộc, không làm, kiểm tra) và cập nhật
 thứ tự group trong `guides/settings-v2-guide.md` mục 2.1.
+
+---
+
+## 4. Mix quà / Soạn giỏ quà (theme quà tặng — FOX Specialty)
+
+| Mục | Quy định |
+|---|---|
+| Settings | `6.5. Trang chủ - Mix quà`: `mix_gift_show`, `_eyebrow`, `_title`, `_desc`, `_collection`, `_limit`, `_max`, `_container` (đường dẫn sản phẩm vỏ quà), `_basket_back`, `_basket_front` (PNG 2 lớp), `_name_label`, `_card_label`, `_button` |
+| File | `snippets/home-mix-gift.liquid`, `assets/mix-gift.js` (`<mix-gift>`), `assets/mix-gift.css`; trang `page.soan-gio-qua` dùng lại cùng component |
+| Hợp đồng giỏ hàng | mỗi dòng (vỏ + món) có line item property **`Giỏ quà: <tên giỏ>`**; lời nhắn lưu cart attribute **`Thiệp - <tên giỏ>`**; thêm bằng `FOX.cart.addMany` (đi qua `rawAdd`, nên công tắc bán hàng và app khuyến mãi vẫn áp dụng); mini cart / trang giỏ nhóm dòng theo property này (`cart-content.liquid`) |
+
+**Hành vi bắt buộc**: tối thiểu 3 món, tối đa `_max`; tên giỏ bắt buộc, ≤ 30 ký tự, **không trùng** tên giỏ đã có trong giỏ hàng (đọc `/cart.js`); món bay vào giỏ (≈ 600ms) rồi giỏ nảy (≈ 300ms), `prefers-reduced-motion` bỏ hiệu ứng; thêm xong mở mini cart và reset; section ẩn khi `shop_buying` hoặc `shop_price_show` tắt; chỉ sản phẩm còn hàng, giá > 0.
+
+**Không làm**: vỏ quà giá 0đ; tự đặt tên giỏ; gộp giỏ trùng tên.

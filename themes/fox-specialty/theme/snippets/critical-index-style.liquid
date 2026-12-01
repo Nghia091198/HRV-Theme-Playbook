@@ -211,4 +211,19 @@ slidecontent[left] {margin-right:auto;text-align: left}
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+.slide-banner-container img,
+.slide-banner-container video,
+.slide-banner-container iframe { height: min(78vh, 760px); }
+.slide-banner--content { padding: 30px clamp(18px, 5vw, 80px); background: linear-gradient(90deg, rgb(24 20 16 / 45%), transparent 55%); }
+.slide-banner--content .slide-content__title { max-width: 640px; font-family: var(--base-font-title); font-size: clamp(3.2rem, 4.6vw, 6rem); font-weight: 600; line-height: 1.08; }
+.slide-banner--content .slide-content__desc { max-width: 480px; font-size: 1.6rem; line-height: 1.5; opacity: .9; }
+.slide-content__btn .btn { border-radius: 999px; }
+@media (max-width: 991.9px) {
+  .slide-banner-container img,
+  .slide-banner-container video,
+  .slide-banner-container iframe { height: min(72vh, 600px); }
+  .slide-banner--content { align-items: flex-end; padding-bottom: 48px; background: linear-gradient(0deg, rgb(24 20 16 / 55%), transparent 60%); }
+  .slide-banner--content .slide-content__title { font-size: 3rem; }
+}
 </style>

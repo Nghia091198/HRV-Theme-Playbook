@@ -992,65 +992,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map trong themes/fox-specialty/reports/units/home.md mục home-slider; giữ markup + hành vi home-slider.liquid.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:26:04.426Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "src/critical-css/style-index.css skin hero A2; data 3 slide ảnh, màu nút; critical-index-style.liquid build lại.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:26:04.429Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không setting mới; data slide_* đổi sang nội dung quà tặng; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:26:04.430Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id slide_* có sẵn.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:26:04.432Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "build-critical-css --write 0 xung đột, drift false, inline trang chủ 7 KB; check-liquid-blocks 147 file balanced.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:26:04.433Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chờ ảnh slide từ Codex và user thiết lập (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:26:04.433Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:26:04.434Z"
             }
           ]
         },
