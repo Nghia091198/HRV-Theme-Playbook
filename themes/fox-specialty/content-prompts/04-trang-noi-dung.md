@@ -6,7 +6,7 @@
 
 ## 1. Phạm vi
 
-- **12 trang**. `batch_id`: `FOXSP-TR-V1`. Store đích chưa có → chữ (HTML) + manifest cục bộ.
+- **13 trang**. `batch_id`: `FOXSP-TR-V1`. Store đích chưa có → chữ (HTML) + manifest cục bộ.
 - Dữ liệu liên hệ, địa chỉ, giờ mở cửa là **demo** (ghi chú `demo` trong manifest), merchant thay khi dùng thật.
 - Trang dùng template riêng: tên template (`page.<view>`) chốt ở giai đoạn dựng; tạm ghi theo base, agent sửa nếu đổi.
 
@@ -24,6 +24,7 @@
 | 10 | `huong-dan-mua-hang` | Hướng dẫn mua hàng | `page` | không cần |
 | 11 | `chinh-sach-bao-mat` | Chính sách bảo mật | `page` | không cần |
 | 12 | `dieu-khoan-dich-vu` | Điều khoản dịch vụ | `page` | không cần |
+| 13 | `soan-gio-qua` | Soạn giỏ quà | `page.soan-gio-qua` (mới) | chờ mẫu; ảnh giỏ 2 lớp ở file 05 |
 
 ## 2. Dữ liệu demo dùng chung
 
@@ -67,7 +68,7 @@ Viết HTML sạch (`h2`, `h3`, `p`, `ul`, `ol`), không inline style; giọng v
 5. **Quà tặng theo mùa** — trang dựng từ biến thể `page.fabric-lab`. Chữ cho các khối dự kiến (agent khớp lại khi mẫu
    đợt 5 chốt): hero (tiêu đề + 1 câu); 3 giá trị của quà theo mùa; **bảng so sánh set quà** (Hộp An Khang 4 / 6 / 9 món:
    số món, giá demo, hợp tặng ai); **2 Set quà gợi ý**: *Set Tết sum vầy* (An Khang 6 món + Trà sen + Mứt gừng) và *Set
-   Noel ấm áp* (Noel Pine + Robusta + Kẹo cu đơ), mỗi set 2 câu mô tả + danh sách handle; hướng dẫn bảo quản quà mùa Tết;
+   Noel ấm áp* (Noel Pine + Arabica + Mắc ca), mỗi set 2 câu mô tả + danh sách handle; hướng dẫn bảo quản quà mùa Tết;
    câu chuyện mùa (2 đoạn).
 6. **Yêu thích** — không cần nội dung (theme dựng); chỉ tạo trang và gán template.
 7. **Quà doanh nghiệp** — vì sao chọn FOX Specialty cho quà doanh nghiệp (3 ý); quy trình 4 bước (tư vấn → chọn mẫu →

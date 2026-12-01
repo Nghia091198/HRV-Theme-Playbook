@@ -84,6 +84,47 @@ Mẫu chốt đã render: `FOX-danh-muc-chot-C-loc-A.jpg`, `FOX-san-pham-chot-B-
 | Bài viết | **C** (ảnh tràn có tiêu đề đè, trích dẫn lớn, thẻ quà chen trong bài) **+ sidebar phải** | Mẫu chốt `FOX-bai-viet-chot-C-sidebar.jpg`; sidebar: mục lục (dính), quà nhắc đến trong bài, bài mới, chủ đề |
 | Tìm kiếm | **Chưa chọn** | Chờ user |
 
+### Chốt đợt 5 — trang riêng (vòng 1)
+
+> "trang liên hệ design chưa đạt / trang giới thiệu: đang bị đơn giản, quá ít section / trang cửa hàng mẫu C. / trang quà theo mùa, kết hợp 3 mẫu lại thành 1 trang / trang yêu thích mẫu A, nhưng phải giữ lại tính năng nổi bật như share wishlist của FOX nhe / 404: mẫu C / thêm 1 trang Soạn giỏ quà: -> lên ý tưởng design, và tính năng như section mix quà ở trang chu"
+
+| Trang | Kết quả | File |
+|---|---|---|
+| Liên hệ | **Chưa đạt** → dựng lại 3 mẫu v2, giữ đủ tính năng base `page.contact` (thẻ địa chỉ / hotline / email / cửa hàng, giờ làm việc, form có chủ đề, bản đồ) + khối quà doanh nghiệp, hỏi nhanh | `FOX-lien-he-v2-mau-{A,B,C}-*.jpg` — **chờ chọn** |
+| Về chúng tôi | **Quá ít section** → 2 mẫu v2 (11 section, tương ứng các khối ảnh của base `page.about-us`) | `FOX-gioi-thieu-v2-mau-{A,B}-*.jpg` — **chờ chọn** |
+| Hệ thống cửa hàng | **C** — bản đồ tràn, thẻ kính nổi | `FOX-cua-hang-mau-C-ban-do-tran.jpg` |
+| Quà theo mùa | **Kết hợp A + B + C** thành 1 trang (thứ tự ghi trên ảnh) | `FOX-qua-theo-mua-chot-ket-hop.jpg` |
+| Yêu thích | **A** + giữ tính năng base `page.wishlist`: khung tóm tắt (còn / hết / giảm giá, số sản phẩm, tổng giá trị, tiết kiệm), thêm tất cả vào giỏ, **chia sẻ danh sách** (link + mạng xã hội), xoá tất cả; chế độ **danh sách được chia sẻ** (lưu vào yêu thích của tôi, xem danh sách của tôi); ô hết hàng mờ | `FOX-yeu-thich-chot-A-chia-se.jpg`, `FOX-yeu-thich-chot-A-che-do-duoc-chia-se.jpg` |
+| 404 | **C** — nền sơn mài xanh, số vàng, gợi ý sản phẩm | `FOX-404-mau-C-son-mai.jpg` |
+| Soạn giỏ quà (**mới**) | 2 mẫu ý tưởng — **chờ chọn** | `FOX-soan-gio-qua-mau-{A,B}-*.jpg` |
+| Tìm kiếm (đợt 4) | **Chưa chọn** | |
+
+Lưu ý dữ liệu: Set Noel ấm áp chốt theo mẫu = Noel Pine + Arabica + Mắc ca (2.120.000₫); đã sửa
+`content-prompts/01-san-pham.md` mục 8 và `04-trang-noi-dung.md` cho khớp.
+
+#### Trang Soạn giỏ quà — đặc tả tính năng (đề xuất, chốt ở U.1)
+
+Dùng chung lõi với section **Mix quà** trang chủ (cùng JS, cùng cách đánh dấu giỏ bằng line item properties, cùng ảnh giỏ 2 lớp).
+Section trang chủ là bản rút gọn (1 vỏ mặc định, ít món); trang này là bản đầy đủ:
+
+1. **Bước 1 — Chọn vỏ quà**: sản phẩm tag `vo-qua` (Giỏ mây Vừa 4 món / Lớn 6 món, Hộp sơn mài Đỏ / Xanh 6 món, Hộp kraft
+   4 món). Số món tối đa theo vỏ (setting hoặc dữ liệu biến thể); tối thiểu 3 món. Đổi vỏ giữ món đã chọn, cắt bớt nếu vượt.
+2. **Bước 2 — Chọn món**: sản phẩm tag `mix-qua`, lọc theo nhóm (Trà, Cà phê, Hạt, Trái cây sấy, Mứt & bánh) và khoảng giá,
+   sắp xếp. Bấm + → hiệu ứng 4 nhịp như Mix quà (nhấc, bay đường cong, rơi giữa thân và vành trước, giỏ nảy);
+   `prefers-reduced-motion` bỏ bay / nảy. Bấm lại hoặc × để bỏ. Đầy chỗ thì nút + khoá, báo "Giỏ đã đủ N món".
+   Món có biến thể (50g / 100g) chọn biến thể ngay trên thẻ.
+3. **Bước 3 — Tên giỏ & thiệp**: tên bắt buộc, ≤ 30 ký tự, **không trùng** tên giỏ đã có trong giỏ hàng (đọc từ cart);
+   lời nhắn thiệp tuỳ chọn ≤ 200 ký tự (cart attribute `Thiệp - <tên giỏ>`).
+4. **Thêm vào giỏ hàng**: `FOX.cart.addMany` một lần cho vỏ + mọi món, mỗi dòng property `Giỏ quà: <tên>`; xong mở mini cart
+   (mẫu B) với nhóm giỏ vừa thêm. Nút "Soạn thêm giỏ khác" reset về bước 1.
+5. **Khung tóm tắt dính**: ảnh giỏ thật theo vỏ đã chọn (mỗi vỏ 2 lớp ảnh — làm ở `05-banner-anh-setting.md`), đếm món,
+   thanh chỗ trống, danh sách món, tổng tiền gồm vỏ (giá thật từ sản phẩm, không tự tính giá khác).
+6. **Giỏ gợi ý sẵn**: 3 preset (danh sách handle trong settings) → bấm "Dùng giỏ này" điền sẵn vỏ + món, người dùng sửa tiếp.
+7. **Lưu tạm**: trạng thái đang soạn giữ trong `sessionStorage` để quay lại không mất; không lưu lên server.
+8. **Mobile**: khung tóm tắt thành thanh đáy (ảnh giỏ nhỏ + số món + tổng + nút tiếp), bấm mở ngăn kéo.
+9. Công tắc `shop_buying` tắt → ẩn nút thêm giỏ, hiện liên hệ; giá ẩn theo `shop_price_show`.
+10. Template `page.soan-gio-qua`, group settings riêng (tiêu đề, mô tả, preset, số món tối đa theo vỏ, chữ các bước).
+
 ## Phản hồi vòng 3 (user)
 
 > "mẫu a2, nhưng sectio chọn theo hương vi để các item bằng nhau, thêm phần testimoal của a3 / tôi muốn có 1 section mix

@@ -336,7 +336,7 @@ gạch nối, **dùng đúng bảng dưới** (file 02–04 link theo các handl
 ## 8. Dữ liệu cho tính năng theme (ghi vào manifest, agent dùng ở giai đoạn 05–06)
 
 - **Set quà gợi ý** (trang sản phẩm): `HQ-ANKHANG` + `TRA-SEN` + `MUT-GUNG`; `CF-ARABICA` + `HAT-MACCA` + `SAY-XOAI`;
-  `TRA-SHAN` + `BANH-PIA` + `HAT-DIEU`; `NOEL-PINE` + `CF-ROBUSTA` + `KEO-CUDO`.
+  `TRA-SHAN` + `BANH-PIA` + `HAT-DIEU`; `NOEL-PINE` + `CF-ARABICA` + `HAT-MACCA`.
 - **Mix quà**: danh sách sản phẩm tag `mix-qua` + 3 vỏ quà; mỗi vỏ cần thêm 2 ảnh lớp (thân + vành trước PNG) — làm ở
   file `05-banner-anh-setting.md`, không làm ở đây.
 - **Giá so sánh demo**: 4 sản phẩm ★; nhắc agent khi lên store thật cần merchant thay.
