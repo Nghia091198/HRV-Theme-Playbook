@@ -24,6 +24,8 @@ trước đó Codex chỉ tạo ảnh + dữ liệu cục bộ + manifest.
 - Prompt ảnh theo `tools/content-manager/skills/IMAGE-ART-DIRECTION.md` (bảng chỉ đạo hình ảnh cho cả lô, công thức 7 lớp,
   khối loại trừ). Chữ hiển thị trên store 100% tiếng Việt.
 - Tỷ lệ / kích thước ảnh lấy từ mẫu đã chọn trong `design/choices.md`, dẫn tên file mẫu.
+- **Hỏi user trước khi viết** 3 điều quyết định cả bộ ảnh: có người trong ảnh không (thời trang thường có người mẫu; quà
+  tặng, đồ ăn thường chỉ có sản phẩm), số ảnh mỗi sản phẩm, tinh thần ảnh. Ghi câu trả lời vào đầu file `01`.
 - Không bịa: thành phần, chứng nhận, công dụng sức khoẻ, giải thưởng, xuất xứ "độc quyền". Giá, tồn kho, đánh giá: ghi rõ
   là **demo**.
 - Mọi thứ tạo trên store: **nháp / ẩn** cho tới khi agent đối chiếu ở 06.

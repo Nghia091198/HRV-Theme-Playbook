@@ -3,6 +3,9 @@
 > Đọc `00-chung-9router.md` trước. File này chỉ ghi phần riêng của sản phẩm.
 > Nguồn chốt: `brief.md`, `design/choices.md`, mẫu `design/FOX-trang-chu-mau-A2-chot-v4.jpg`,
 > `design/FOX-san-pham-chot-B-set-A.jpg`, `design/FOX-mix-qua-mau-A-chot-v3.jpg`.
+>
+> Quyết định của user về ảnh: **không có người** ("chủ đề hiện tại là gift mà, là các sản phẩm quà mà ko có liên quan
+> người"); tinh thần **hiện đại Việt, ấm, tinh tế**; số ảnh đánh giá lại theo đó: 5 ảnh / sản phẩm, hộp quà và giỏ quà 6.
 
 ## 1. Phạm vi
 
@@ -26,11 +29,11 @@ BRAND WORLD — FOX Specialty
              (N) Noel: pine sprigs, dried orange slices, cinnamon sticks, one beeswax candle, warm evening light
 - Light:     soft window light from camera-left, warm 4300K, gentle falloff and one soft shadow; studio: large softbox
              from camera-left with a white bounce on the right
-- People:    Vietnamese adults 25–60; mostly hands and forearms or cropped torso; natural nails, no heavy jewellery;
-             clothing: ivory or sand linen, pine knitwear; faces only where a scene asks for it
+- People:    NONE — no people, no hands, no fingers, no faces, no body parts in any image; use is implied by objects
+             (tea just poured and steaming, a lid set aside, a ribbon half-tied, a blank card leaning on the box)
 - Props:     max 2–3 per frame: handmade ceramic cups, bamboo tea scoop, sand linen napkin, red cotton string,
              kraft paper, dried lotus pod (Tết / tea scenes), pine sprig (Noel only)
-- Camera:    full-frame; 50mm for scenes, 85mm for hands, 100mm macro for texture; 45° or straight top-down for food
+- Camera:    full-frame; 50mm for scenes, 85mm for packshots, 100mm macro for texture; 45° or straight top-down for food
 - Grade:     natural colour, soft contrast, slightly lifted shadows, no orange or teal filter
 ```
 
@@ -62,11 +65,15 @@ liệu:
 | 1 | `hero` — packshot | flare | — (ảnh này **là** tham chiếu) | bối cảnh S, 3/4 nghiêng 30°, sản phẩm 60–65% khung, bóng mềm |
 | 2 | `open` — mở bao bì, thấy ruột | flare | ảnh 1 | top-down hoặc 45°: lá trà / hạt / mứt bày trong chén gốm cạnh bao bì mở |
 | 3 | `texture` — cận chất liệu | sunburst | ảnh 1 | macro 100mm: lá trà xoắn, hạt điều vỏ lụa, vân sơn mài, sợi mây |
-| 4 | `use` — đang dùng | sunburst | ảnh 1 | pha trà / pha phin / bày đĩa mời khách, bối cảnh H |
-| 5 | `gift` — khoảnh khắc trao / mùa | sunburst | ảnh 1 | tay trao quà, mâm Tết (T), bàn làm việc (O) hoặc Noel (N) |
+| 4 | `use` — đang dùng, **không người** | sunburst | ảnh 1 | trà vừa rót còn bốc hơi, phin đang nhỏ giọt, đĩa hạt / mứt đã bày mời khách; bối cảnh H |
+| 5 | `gift` — khoảnh khắc trao, **không người** | sunburst | ảnh 1 | quà đã gói ruy băng, thiệp trắng tựa vào hộp, đặt trên mâm Tết (T), bàn làm việc (O) hoặc Noel (N) |
+| 6 | `spread` — **chỉ hộp quà / giỏ quà** | flare | ảnh 1 của cỡ đó | flat-lay từ trên: hộp / giỏ mở, toàn bộ món bày ra cạnh hộp theo hàng, đếm được |
 
-- **Biến thể nhìn khác nhau** (vị, nhân, cỡ hộp, màu): mỗi giá trị có **ảnh 1 riêng** (gắn vào biến thể đó); hộp quà nhiều
-  cỡ thêm **ảnh 2 riêng** (mở nắp, đếm đúng số món). Ảnh 3–5 dùng chung.
+**Không có người trong bất kỳ ảnh nào** (theme quà tặng; sản phẩm là nhân vật chính). Đa dạng đến từ bối cảnh, góc máy,
+ánh sáng, đạo cụ — không từ người mẫu.
+
+- **Biến thể nhìn khác nhau** (vị, nhân, cỡ hộp, màu): mỗi giá trị có **ảnh 1 riêng** (gắn vào biến thể đó); hộp quà / giỏ
+  nhiều cỡ thêm **ảnh 2 `open` và ảnh 6 `spread` riêng mỗi cỡ** (đếm đúng số món). Ảnh 3–5 dùng chung.
 - **Biến thể chỉ khác khối lượng**: ảnh 1 là cỡ lớn; thêm ảnh `size` (flare, bối cảnh S) đặt **hai cỡ cạnh nhau** — gắn
   ảnh này cho biến thể cỡ nhỏ.
 
@@ -124,7 +131,7 @@ Trong ảnh, món bên trong dùng đúng bao bì của món đó (thu nhỏ n�
 ## 5. Visual spec từng sản phẩm (phần bất biến)
 
 Ghi vào `visual-spec.json` mỗi sản phẩm / biến thể. Bất biến: bao bì (mục 2), màu, số món, hình dáng ruột sản phẩm.
-Được đổi: bối cảnh, đạo cụ, ánh sáng trong biên bảng chỉ đạo, người.
+Được đổi: bối cảnh, đạo cụ, ánh sáng trong biên bảng chỉ đạo. **Không bao giờ có người.**
 
 | Mã | Ruột sản phẩm (mô tả khi mở) |
 |---|---|
@@ -154,16 +161,16 @@ Ghi vào `visual-spec.json` mỗi sản phẩm / biến thể. Bất biến: bao
 ```text
 [1 Shot]    Vertical 4:5 ecommerce photo, <role framing>.
 [2 Subject] <product spec from mục 2 + 5, exact variant>, <what is visible>.
-[3 Action]  <for scenes with hands: one clear action>.
+[3 Implied]  <what just happened, shown only by objects: steam rising, lid set aside, ribbon half-tied; NO people>.
 [4 Setting] <location code S/H/T/O/N from BRAND WORLD + 1–2 concrete details>.
 [5 Light]   <from BRAND WORLD, plus time of day>.
 [6 Camera]  <lens, aperture, angle>, product centred with 10% clear margin on every side.
 [7 Real]    real food texture: <crumbs, natural irregular shapes, steam only from hot tea/coffee>, real paper fibres,
             natural lacquer reflections, no perfect symmetry.
 Keep identical to the reference: packaging shape, colours, band / ribbon placement, number of items.
-Avoid: text, letters, numbers, logos, labels with writing, watermarks, brand marks, fake stamps, plastic-looking food,
-waxy pastry, CGI render look, oversaturated colours, HDR look, distorted hands, extra fingers, duplicated objects,
-floating objects, impossible reflections, harsh flash, cluttered background, orange colour cast.
+Avoid: people, hands, fingers, faces, arms, body parts, text, letters, numbers, logos, labels with writing, watermarks,
+brand marks, fake stamps, plastic-looking food, waxy pastry, CGI render look, oversaturated colours, HDR look,
+duplicated objects, floating objects, impossible reflections, harsh flash, cluttered background, orange colour cast.
 ```
 
 ### 6.2 Cảnh theo vai trò (áp cho mọi sản phẩm, thay chi tiết theo nhóm)
@@ -173,8 +180,9 @@ floating objects, impossible reflections, harsh flash, cluttered background, ora
 | hero | tin standing on travertine, lid closed, one lotus pod (TRA-SEN) or nothing | pouch standing, slight lean, a few beans at the base | jar / box closed, 3–5 pieces in front on a small ceramic dish | box / basket closed, 3/4 view, ribbon visible |
 | open | top-down: open tin, leaves on a bamboo scoop, small ceramic cup | 45°: pouch open, beans (or ground) in a ceramic bowl | top-down: product poured into a shallow ceramic dish next to the open container | top-down: lid leaning beside the box, every compartment visible and countable |
 | texture | macro of leaves in the scoop | macro of beans / grounds | macro of 3–4 pieces, crumbs, skin, sugar crystals | macro of lacquer edge + gold line, or rattan weave + linen |
-| use | (H) hands pouring tea from a clay pot into two cups, steam | (H) phin dripping into a glass with ice or a cup, hand holding the spoon | (H) hand taking a piece from a dish while tea is served | (T) box opened on a low lacquer tray beside peach blossom, two cups of tea |
-| gift | (O) hands sliding the tin across a walnut desk with a red string bow | (O) colleague handing the pouch over a desk | (T) hands placing the box onto a Tết tray | hands passing the box / basket between two people, only torsos visible; Noel set: (N) |
+| use | (H) clay teapot resting beside two ceramic cups of just-poured pale tea, thin steam, open tin behind | (H) phin dripping into a glass over ice, a long spoon resting on a sand napkin, pouch open behind | (H) shallow ceramic dish of the product on a tea tray beside two cups of tea, two or three pieces set aside on a saucer | (T) box opened on a low lacquer tray beside a peach-blossom sprig and two cups of tea |
+| gift | (O) the tin tied with a red string bow on a walnut desk, a blank sand card leaning on it | (O) the pouch with a blank kraft tag on a walnut desk beside a linen notebook, afternoon light | (T) the box on a Tết tray beside a blank red envelope and a blossom sprig | box / basket with a half-tied ribbon and a blank card on a teak sideboard; Noel set: (N) with candle and pine |
+| spread | — | — | — | (chỉ hộp / giỏ) top-down: container open at one side, every item laid out in neat rows beside it, countable |
 
 Không lặp cùng một bàn / góc cho 2 sản phẩm liền nhau: luân phiên travertine ↔ teak board ở hero, H ↔ T ↔ O ở cảnh.
 
@@ -190,9 +198,9 @@ white bounce on the right, one soft natural shadow falling to the right. Shot on
 the surface, three-quarter view, product filling 62% of the frame, centred with 10% clear margin on every side.
 Real paper fibres on the tin, fine pores in the travertine, a little dust on the lotus pod. Natural colour, soft
 contrast, slightly lifted shadows.
-Avoid: text, letters, numbers, logos, labels with writing, watermarks, brand marks, fake stamps, CGI render look,
-oversaturated colours, HDR look, duplicated objects, floating objects, harsh flash, cluttered background,
-orange colour cast.
+Avoid: people, hands, fingers, text, letters, numbers, logos, labels with writing, watermarks, brand marks, fake stamps,
+CGI render look, oversaturated colours, HDR look, duplicated objects, floating objects, harsh flash, cluttered
+background, orange colour cast.
 ```
 
 **HQ-ANKHANG · Hộp 6 món · ảnh 2 open (flare, tham chiếu ảnh 1 Hộp 6 món)**
@@ -206,37 +214,51 @@ nuts, a small matte pine-green coffee pouch, a round flaky mung-bean pastry in a
 linen over a teak surface. Soft window light from camera-left, warm 4300K, gentle shadow inside each compartment.
 Shot on 50mm at f/8, straight top-down, box centred with 10% clear margin. Real lacquer sheen with soft reflections,
 linen weave visible, natural irregular nuts. Keep identical to the reference: box colour, gold line, proportions.
-Avoid: text, letters, numbers, logos, labels with writing, watermarks, fake stamps, plastic-looking food, waxy
-pastry, CGI render look, duplicated objects, extra compartments, missing compartments, orange colour cast.
+Avoid: people, hands, fingers, text, letters, numbers, logos, labels with writing, watermarks, fake stamps,
+plastic-looking food, waxy pastry, CGI render look, duplicated objects, extra compartments, missing compartments,
+orange colour cast.
 ```
 
 **CF-ARABICA · ảnh 4 use (sunburst, tham chiếu ảnh 1)**
 
 ```text
-Vertical 4:5 lifestyle photo. On a dark teak tea table by a tall window with a sheer linen curtain, a stainless-steel
-phin drips dark coffee into a clear glass over ice; the same matte pine-green stand-up pouch with a thin gold stripe
-as the reference stands behind it, top folded open, a few medium-roast beans scattered on a sand linen napkin.
-A Vietnamese woman's hand in an ivory linen sleeve rests a long spoon on the napkin. Soft morning window light from
-camera-left, warm 4300K, gentle shadows. Shot on 50mm at f/2.8, eye level slightly above the table, pouch and phin
-centred with 10% margin, background curtain softly blurred. Natural skin texture, real condensation on the glass,
-coffee drip mid-fall. Natural colour, soft contrast.
-Avoid: text, letters, logos, labels with writing, watermarks, distorted hands, extra fingers, duplicated objects,
-CGI render look, HDR look, orange colour cast.
+Vertical 4:5 still-life photo, no people. On a dark teak tea table by a tall window with a sheer linen curtain, a
+stainless-steel phin drips dark coffee into a clear glass over ice, one drop mid-fall; the same matte pine-green
+stand-up pouch with a thin gold stripe as the reference stands behind it, top folded open; a long spoon rests on a sand
+linen napkin with a few medium-roast beans scattered beside it. Soft morning window light from camera-left, warm
+4300K, gentle shadows. Shot on 50mm at f/2.8, slightly above table height, pouch and phin centred with 10% margin,
+curtain softly blurred. Real condensation on the glass, real bean sheen, linen weave visible. Natural colour, soft
+contrast. Keep identical to the reference: pouch shape, colour, gold stripe.
+Avoid: people, hands, fingers, faces, arms, body parts, text, letters, logos, labels with writing, watermarks,
+duplicated objects, CGI render look, HDR look, orange colour cast.
 ```
 
 **NOEL-PINE · Giỏ vừa · ảnh 5 gift (sunburst, tham chiếu ảnh 1 Giỏ vừa)**
 
 ```text
-Vertical 4:5 lifestyle photo, cropped at shoulder height, no faces. Two Vietnamese adults in pine-green and sand knit
-sweaters; one hands the same hand-woven rattan basket with curved handle, sand linen lining and red ribbon as the
-reference to the other, whose hands are reaching to take the handle. Inside the basket stand a pine-green coffee
-pouch, a glass jar of cracked macadamia, a round ivory paper box with red string and a few wind-dried persimmons,
-tucked with pine sprigs, dried orange slices and cinnamon sticks. Background: a living room in warm evening light,
-one beeswax candle and pine branches on a teak sideboard, softly blurred. Shot on 50mm at f/2.8, basket centred with
-10% margin. Real knit texture, natural skin, real rattan fibres. Natural colour, soft contrast, slightly lifted
-shadows. Keep identical to the reference: basket shape, handle, lining, ribbon.
-Avoid: text, letters, logos, labels with writing, watermarks, Santa Claus, snowmen, glitter, plastic ornaments,
-distorted hands, extra fingers, duplicated objects, CGI render look, orange colour cast.
+Vertical 4:5 still-life photo, no people. The same hand-woven rattan basket with curved handle, sand linen lining and
+red ribbon as the reference sits on a teak sideboard; the red ribbon on the handle is half-tied with one loose end, a
+blank sand-coloured card leans against the basket. Inside stand a pine-green coffee pouch, a glass jar of cracked
+macadamia, a round ivory paper box with red string and a few wind-dried persimmons, tucked with pine sprigs, dried
+orange slices and cinnamon sticks. One lit beeswax candle and pine branches beside it, a softly blurred living room in
+warm evening light behind. Shot on 50mm at f/2.8, basket centred with 10% margin. Real rattan fibres, natural pine
+needles, soft candle glow on the linen. Natural colour, soft contrast, slightly lifted shadows. Keep identical to the
+reference: basket shape, handle, lining, ribbon.
+Avoid: people, hands, fingers, faces, arms, body parts, text, letters, logos, labels with writing, watermarks,
+Santa Claus, snowmen, glitter, plastic ornaments, duplicated objects, CGI render look, orange colour cast.
+```
+
+**HQ-ANKHANG · Hộp 6 món · ảnh 6 spread (flare, tham chiếu ảnh 1 Hộp 6 món)**
+
+```text
+Vertical 4:5 top-down flat-lay, no people. The same deep-red lacquer box with a thin gold border as the reference, open,
+placed in the upper third with its lid beside it; below it the six items laid out in two neat rows of three on warm
+sand linen: a small ivory tea tin with a red band, a round ivory paper box tied with red string, a small glass jar of
+cashews, a small glass jar of cracked macadamia, a small pine-green coffee pouch, a round flaky pastry in a paper cup.
+Even soft window light from camera-left, warm 4300K. Shot on 50mm at f/8, straight top-down, everything inside a 10%
+margin and countable. Real lacquer sheen, linen weave, natural food texture.
+Avoid: people, hands, fingers, text, letters, numbers, logos, labels with writing, extra items, missing items,
+duplicated objects, CGI render look, orange colour cast.
 ```
 
 **VO-GIOMAY · ảnh 1 hero (flare, tham chiếu ảnh của user)**
@@ -253,9 +275,10 @@ kiểu đan, màu mây. Giỏ rỗng, lót linen cát, nơ đỏ trên quai, b�
 | TRA-SHAN, HAT-MACCA (2 quy cách, bao bì khác) | (2 hero + 4) × 2 = 12 |
 | CF-ARABICA, CF-ROBUSTA (2 dạng) | (1 hero + 2 open + 3) × 2 = 12 |
 | MUT-DUA (3 vị), BANH-PIA (2 nhân) | (3+3+3) + (1+2+3) = 15 |
-| HQ-ANKHANG (3 cỡ), HQ-PHUCLOC (2), HQ-TRIAN (2) | (6+3) + (4+3) + (4+3) = 23 |
-| NOEL-PINE (2 cỡ), VO-SONMAI (2 màu) | (2+4) + (2+3) = 11 |
-| **Tổng dự kiến** | **≈ 142 ảnh** (P1 ≈ 74, P2 ≈ 68), chưa tính lần thử lại |
+| HQ-ANKHANG (3 cỡ), HQ-PHUCLOC (2), HQ-TRIAN (2) | (3 hero + 3 open + 3 spread + 3) + (2+2+2+3) + (2+2+2+3) = 30 |
+| HQ-NHUY, NOEL-SPICE (một loại) | thêm 1 ảnh `spread` mỗi sản phẩm = +2 |
+| NOEL-PINE (2 cỡ), VO-SONMAI (2 màu) | (2 hero + 2 spread + 4) + (2+3) = 13 |
+| **Tổng dự kiến** | **≈ 153 ảnh** (P1 ≈ 81, P2 ≈ 72), chưa tính lần thử lại; **không ảnh nào có người** |
 
 Đây là mục tiêu có điều kiện. Ảnh không đạt sau 3 lần: bỏ cảnh đó, ghi lý do; sản phẩm vẫn tối thiểu **hero + open + 1
 cảnh** mới được coi là đủ.

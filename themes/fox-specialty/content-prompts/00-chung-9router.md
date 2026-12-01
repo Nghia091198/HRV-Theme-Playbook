@@ -46,7 +46,7 @@ Thứ tự khi mâu thuẫn: **skill** quyết định cách gọi công cụ / 
 |---|---|---|
 | Điều phối, viết nội dung, QC, Haravan | `cx/gpt-6-sol` | giữ nguyên model chính của Codex |
 | Ảnh chuẩn: packshot, ảnh mở hộp nhìn từ trên, ảnh làm tham chiếu | `cx/gpt-image-2.6-flare` | ảnh cần đúng bao bì, đúng màu, bố cục sạch |
-| Ảnh đời sống: bàn trà, mâm Tết, văn phòng, tay trao quà, ảnh bìa bài viết | `cx/gpt-image-2.6-sunburst` | dùng ảnh chuẩn **cùng sản phẩm / biến thể** làm `--reference` khi cảnh có sản phẩm |
+| Ảnh đời sống: bàn trà, mâm Tết, bàn làm việc, Noel, ảnh bìa bài viết — **không người** | `cx/gpt-image-2.6-sunburst` | dùng ảnh chuẩn **cùng sản phẩm / biến thể** làm `--reference` khi cảnh có sản phẩm |
 
 Chọn model trong lệnh CLI, không đổi cấu hình. Đây là lựa chọn thẩm mỹ, không đảm bảo. Ghi **model đã yêu cầu**; API
 không trả model thực tế thì không khẳng định đã xác minh.
@@ -88,7 +88,8 @@ Không lặp lại bài test đã thành công trong phiên trừ khi cần gỡ
 - sai sản phẩm, đổi hình dáng / màu bao bì so với tham chiếu, số món trong hộp sai so với biến thể;
 - **chữ, logo, nhãn, tem giả** trên bao bì, thiệp, biển hiệu (nhãn để trơn hoặc chỉ có hoạ tiết không chữ);
 - đồ ăn trông giả: hạt nhựa, lá trà như giấy, bánh bóng sáp, hơi nước như khói vẽ;
-- tay / ngón / mặt méo, thừa; vật thể kỳ dị; bóng đổ hai hướng; ảnh gần trùng ảnh trước; sai định dạng.
+- **có người, tay, ngón tay, mặt hoặc bộ phận cơ thể** trong ảnh (theme quà tặng: mọi ảnh chỉ có đồ vật, bối cảnh);
+- vật thể kỳ dị; bóng đổ hai hướng; ảnh gần trùng ảnh trước; sai định dạng.
 
 **Lỗi nhẹ (chấp nhận nếu cả bộ cân bằng):** sáng hơi phẳng, bố cục chưa nổi bật, nền chưa đẹp.
 

@@ -5,7 +5,7 @@ Giao cho Codex theo thứ tự. Mỗi lần một file vùng; Codex đọc `00-c
 | File | Trạng thái | Phạm vi |
 |---|---|---|
 | `00-chung-9router.md` | sẵn sàng | model 9Router, CLI, QC, manifest, an toàn store |
-| `01-san-pham.md` | sẵn sàng | 24 sản phẩm (P1: 12, P2: 12), ≈ 142 ảnh |
+| `01-san-pham.md` | sẵn sàng | 24 sản phẩm (P1: 12, P2: 12), ≈ 153 ảnh, **không người trong ảnh** |
 | `02-danh-muc.md` | sẵn sàng (sau 01) | 20 collection, 10 ảnh nguồn cho chip danh mục |
 | `03-bai-viet.md` | sẵn sàng (sau 01) | 9 bài, 27 ảnh |
 | `04-trang-noi-dung.md` | sẵn sàng (chữ); ảnh trang là ảnh setting → file 05 | 13 trang |
