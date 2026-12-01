@@ -267,9 +267,9 @@
         }
       ],
       "gate": {
-        "approved": false,
-        "quote": "",
-        "at": null
+        "approved": true,
+        "quote": "share_fb_home.png sẽ không cần file này vì setting v2 là dạng settings.share_fb_home rồi, nếu còn xót thì sửa luôn, duyệt gate 03",
+        "at": "2026-12-01T06:28:18.490Z"
       }
     },
     {

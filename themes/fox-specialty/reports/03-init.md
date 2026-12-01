@@ -39,8 +39,12 @@ không ngoặc kép); `--color-border` #DED8CA; thêm `--fox-color-sand` #EDE6D6
 
 ## 4. Logo, favicon, ảnh chia sẻ (03.4)
 
-- `design/images/README.md`: `logo` ← `fox-specialty-ngang-mau-header@2x.png`, `favicon` ← `favicon-32.png` (upload ở 06.6).
-- `theme/assets/share_fb_home.png` ← `fox-og-share-1200x630.png` (1200×630, 146 KB).
+- `design/images/README.md`: `logo` ← `fox-specialty-ngang-mau-header@2x.png`, `favicon` ← `favicon-32.png`,
+  `share_fb_home` ← `fox-og-share-1200x630.png` (upload ở 06.6).
+- Ảnh chia sẻ chuyển từ file tĩnh `assets/share_fb_home.png` (base đọc bằng `asset_url`, sai quy ước settings v2) sang
+  setting `image_picker` **`share_fb_home`** (1. Thiết lập chung → 1.3. Ảnh chia sẻ mạng xã hội). `snippets/fb-open-graph-tags.liquid`
+  đọc `settings.share_fb_home`, bỏ trống thì không in `og:image`. Đã xoá `assets/share_fb_home.png`. Base-theme còn lỗi
+  này (chưa sửa ở base).
 
 ## 5. Critical CSS (03.5)
 

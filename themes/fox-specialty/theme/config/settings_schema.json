@@ -73,6 +73,16 @@
       },
       {
         "type": "header",
+        "content": "1.3. Ảnh chia sẻ mạng xã hội"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_fb_home",
+        "label": "Hình ảnh",
+        "info": "(1200 x 630px) Hiện khi chia sẻ link trang chủ, trang nội dung và danh mục chưa có ảnh lên Facebook, Zalo…"
+      },
+      {
+        "type": "header",
         "content": "2.1. Kiểu chữ – Kiểu chữ nội dung"
       },
       {
