@@ -326,32 +326,32 @@
         }
       ],
       "gate": {
-        "approved": false,
-        "quote": "",
-        "at": null
+        "approved": true,
+        "quote": "duyệt gate 04",
+        "at": "2026-12-01T08:41:14.755Z"
       }
     },
     {
       "id": "05-build",
       "reads": {
-        "guides/lessons-learned.md": null,
-        "guides/performance.md": null,
-        "guides/component-library.md": null,
-        "guides/pattern-discovery.md": null,
-        "guides/scroll-viewport.md": null,
-        "guides/image-guide.md": null,
-        "guides/icon-guide.md": null,
-        "guides/settings-v2-guide.md": null
+        "guides/lessons-learned.md": "2026-12-01T08:41:46.062Z",
+        "guides/performance.md": "2026-12-01T08:41:48.269Z",
+        "guides/component-library.md": "2026-12-01T08:41:50.399Z",
+        "guides/pattern-discovery.md": "2026-12-01T08:41:52.563Z",
+        "guides/scroll-viewport.md": "2026-12-01T08:41:54.822Z",
+        "guides/image-guide.md": "2026-12-01T08:41:58.068Z",
+        "guides/icon-guide.md": "2026-12-01T08:42:00.095Z",
+        "guides/settings-v2-guide.md": "2026-12-01T08:42:02.434Z"
       },
       "steps": [
         {
           "id": "05.1",
           "title": "Lập danh sách unit theo thứ tự dựng",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "39 unit theo thứ tự 05-build.md: 5.0 toàn site (site-header, site-footer, product-card, floating-contact, mini-cart, quick-view, cart-progress, newsletter-popup, recent-orders) → 5.1 trang chủ 14 section theo design/sections.md (home-slider … home-latest-stories, gồm home-mix-gift mới) → 5.2 collection → 5.3 product → 5.4 customer-account → 5.5 blog, article → 5.6 cart → 5.7 search → 5.8 page-default → 5.9 page-contact, page-about, page-faq, page-stores, page-seasonal, page-wishlist, page-gift-builder, page-404. Size guide không có unit (đã gỡ, user chốt).",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T08:42:29.608Z"
         },
         {
           "id": "05.2",
@@ -363,7 +363,2699 @@
           "at": null
         }
       ],
-      "units": [],
+      "units": [
+        {
+          "id": "site-header",
+          "title": "5.0 Header: menu, mega menu, tìm kiếm dropdown, tài khoản, yêu thích, giỏ (mẫu A2)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "site-footer",
+          "title": "5.0 Footer (mẫu A2: nền xanh thông, nhận tin, social)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "product-card",
+          "title": "5.0 Thẻ sản phẩm dùng chung (product-loop): nhãn Có gói quà, thêm nhanh, yêu thích",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "floating-contact",
+          "title": "5.0 Nút liên hệ nổi (mẫu A bảng kênh sơn mài)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "mini-cart",
+          "title": "5.0 Mini cart (mẫu B ngăn kính nổi) + nhóm theo giỏ quà",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "quick-view",
+          "title": "5.0 Quick view (mẫu A khung vàng, kiểu gói + lời nhắn)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "cart-progress",
+          "title": "5.0 Thanh tiến trình thêm vào giỏ",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "newsletter-popup",
+          "title": "5.0 Popup đăng ký nhận tin (banner mẫu B, form mẫu C)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "recent-orders",
+          "title": "5.0 Thông báo đơn hàng gần đây (mẫu C viên xanh thông)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-slider",
+          "title": "5.1 Trang chủ 6.1 Hero",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-marquee",
+          "title": "5.1 Trang chủ 6.2 Dải chạy cam kết",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-category",
+          "title": "5.1 Trang chủ 6.3 Kệ quà theo hương vị (6 ô bằng nhau)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-product-tabs",
+          "title": "5.1 Trang chủ 6.4 Quà theo người nhận",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-mix-gift",
+          "title": "5.1 Trang chủ 6.5 Mix quà (mới, lõi dùng chung với Soạn giỏ quà)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-media-banner",
+          "title": "5.1 Trang chủ 6.6 Banner mùa lễ hội",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-lookbook",
+          "title": "5.1 Trang chủ 6.7 Mâm quà",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-product-story",
+          "title": "5.1 Trang chủ 6.8 Câu chuyện nguồn gốc",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-testimonial",
+          "title": "5.1 Trang chủ 6.9 Thiệp cảm ơn",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-countdown",
+          "title": "5.1 Trang chủ 6.10 Đếm ngược",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-images-overlay",
+          "title": "5.1 Trang chủ 6.11 Bộ sưu tập theo dịp",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-featured-product",
+          "title": "5.1 Trang chủ 6.12 Hộp quà nổi bật",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-scroll-media-text",
+          "title": "5.1 Trang chủ 6.13 Quy trình",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "home-latest-stories",
+          "title": "5.1 Trang chủ 6.14 Cẩm nang",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "collection",
+          "title": "5.2 Danh mục (mẫu C + thanh lọc ngang A)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "product",
+          "title": "5.3 Sản phẩm (mẫu B, Set quà gợi ý A, lưới ảnh +N, gallery toàn màn hình tự dựng)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "customer-account",
+          "title": "5.4 Tài khoản (giữ bố cục base, đổi style)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "blog",
+          "title": "5.5 Danh sách bài viết (mẫu C)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "article",
+          "title": "5.5 Bài viết (mẫu C + sidebar phải)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "5.6 Giỏ hàng (mẫu C, nhóm theo giỏ quà, lời nhắn mỗi giỏ)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "search",
+          "title": "5.7 Tìm kiếm (mẫu A) + bảng dưới header",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-default",
+          "title": "5.8 Trang nội dung mặc định",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-contact",
+          "title": "5.9 Liên hệ (v2 mẫu A)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-about",
+          "title": "5.9 Về chúng tôi (v2 mẫu A, 11 section)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-faq",
+          "title": "5.9 FAQ (mẫu C lưới 4 nhóm)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-stores",
+          "title": "5.9 Hệ thống cửa hàng (mẫu C bản đồ tràn)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-seasonal",
+          "title": "5.9 Quà tặng theo mùa (trang ghép A+B+C, từ page.fabric-lab)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-wishlist",
+          "title": "5.9 Yêu thích (mẫu A + chia sẻ danh sách)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-gift-builder",
+          "title": "5.9 Soạn giỏ quà (mẫu A, mới)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "id": "page-404",
+          "title": "5.9 404 (mẫu C sơn mài)",
+          "steps": [
+            {
+              "id": "U.1",
+              "title": "Pattern discovery + reference map",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.2",
+              "title": "Code theo mẫu đã duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.3",
+              "title": "Settings của unit + giá trị mặc định",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.4",
+              "title": "Gắn setting-id (annotate + gắn tay)",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.5",
+              "title": "Kiểm tra tự động",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.6",
+              "title": "Kiểm tra trên trình duyệt",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            },
+            {
+              "id": "U.7",
+              "title": "Ghi bài học mới",
+              "status": "pending",
+              "evidence": "",
+              "approval": "",
+              "skip": null,
+              "at": null
+            }
+          ]
+        }
+      ],
       "gate": {
         "approved": false,
         "quote": "",

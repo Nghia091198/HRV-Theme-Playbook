@@ -38,7 +38,7 @@ ghi ở cột "Hiển thị"; ảnh tròn thì cắt tròn ở kích thước nh
 
 | Id | Xuất | Cách làm |
 |---|---|---|
-| `promotion_gift` | PNG 35×35 nền trong suốt | Vẽ bằng code (SVG → PNG bằng `sharp`): hộp quà nét đơn 1.6px màu `#8C343B`, nơ màu `#B48A4B`. Xuất thêm bản 70×70 để kiểm. |
+| `promotion_gift` | PNG 35×35 nền trong suốt | Theo `guides/icon-guide.md` (không tự vẽ SVG): lấy icon quà từ thư viện **lib-icons** (bộ `outline`, tìm `redeem` / `card-giftcard`), tô màu `#8C343B`, rasterize bằng `sharp` ra 35×35 và 70×70 để kiểm. Ghi set + slug vào manifest. Không gọi được lib-icons thì `BLOCKED` và báo agent. |
 
 ### 3.3 Mega menu
 
