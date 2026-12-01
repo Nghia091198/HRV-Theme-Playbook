@@ -117,6 +117,8 @@ User chưa trả lời hoặc trả lời mơ hồ = **không được bỏ**.
   - Tự kiểm tra ảnh đã tạo: `node scripts/preview-image.mjs --name=<slug> --file=<ảnh> --alpha-bands` (tỉ lệ điểm đục theo
     10 dải ngang, đối chiếu với bản mẫu) — không tuyên bố ảnh đúng khi chưa đo.
   - Sau khi cài thêm gói: `node scripts/npm-audit.mjs`; còn lỗ hổng thì báo user gói, mức độ và cách sửa trước khi nâng.
+  - Mẫu nhiều phần lặp (thẻ sản phẩm, thẻ bài viết, khung ảnh): viết chỗ giữ `<div data-kit="cards:0:4">` và nạp
+    `design/src/kit.js` cuối trang; script dựng HTML lặp trong Chrome lúc render, nên file nguồn ngắn và ít lỗi chép.
 - Mọi thay đổi code nằm trong `themes/<slug>/`; không sửa `base-theme/`, `guides/`, `playbook/` trừ bước yêu cầu
   (08.5) hoặc user yêu cầu.
 - Công cụ theme luôn chạy với `--theme=themes/<slug>/theme` (settings, audit, build).
