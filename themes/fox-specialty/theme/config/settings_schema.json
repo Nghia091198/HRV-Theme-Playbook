@@ -1348,23 +1348,38 @@
         "content": "2. Menu chính"
       },
       {
+        "type": "select",
+        "id": "header_menu_layout",
+        "label": "Kiểu menu",
+        "options": [
+          {
+            "value": "center",
+            "label": "Logo bên trái, 1 menu ở giữa"
+          },
+          {
+            "value": "split",
+            "label": "Logo ở giữa, 2 menu hai bên"
+          }
+        ],
+        "default": "split"
+      },
+      {
         "type": "link_list",
         "id": "header_main_menu",
-        "label": "Menu chính"
+        "label": "Menu chính",
+        "info": "(kiểu Logo bên trái: menu ở giữa header; mọi kiểu: menu trên điện thoại)"
       },
       {
-        "type": "checkbox",
-        "id": "header_nav_split",
-        "label": "Chia menu hai bên logo?",
-        "info": "(logo ở giữa; bỏ tích: logo bên trái, menu ở giữa)",
-        "default": true
+        "type": "link_list",
+        "id": "header_menu_left",
+        "label": "Menu bên trái logo",
+        "info": "(kiểu Logo ở giữa; menu dài tự chia trang có nút trước / sau)"
       },
       {
-        "type": "text",
-        "id": "header_nav_left_count",
-        "label": "Số mục menu bên trái logo",
-        "info": "(các mục còn lại nằm bên phải logo)",
-        "default": "4"
+        "type": "link_list",
+        "id": "header_menu_right",
+        "label": "Menu bên phải logo",
+        "info": "(kiểu Logo ở giữa; nằm trước các icon tìm kiếm, giỏ hàng)"
       },
       {
         "type": "select",

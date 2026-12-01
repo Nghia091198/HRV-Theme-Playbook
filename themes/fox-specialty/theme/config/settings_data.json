@@ -1446,8 +1446,9 @@
     "share_fb_home": "",
     "mix_gift_show": false,
     "gift_builder_title": "Tự tay soạn giỏ quà",
-    "header_nav_split": true,
-    "header_nav_left_count": "4"
+    "header_menu_layout": "split",
+    "header_menu_left": "",
+    "header_menu_right": ""
   },
   "presets": {}
 }

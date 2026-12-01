@@ -416,20 +416,20 @@
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Đo store bằng tools/content-manager/scripts/debug-header.mjs (1440 / 1100 / 390): code mới đã lên, sticky đúng, mobile đúng, không lỗi JS, không tràn ngang. Chưa kiểm tra (ghi rõ trong themes/fox-specialty/reports/units/site-header.md mục U.6): chia 2 menu, menu dài chia trang, màu / font / topbar trên store, bàn phím, editor — chờ user thiết lập menu + cài đặt (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"), đo lại ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:31:45.057Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "guides/lessons-learned.md mục 8: thêm 3 bài học (thư mục liên kết CLI, watch không đẩy thay đổi trước khi bật / file đã xoá, đồng bộ code không ghi đè cài đặt store).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T09:31:45.060Z"
             }
           ]
         },

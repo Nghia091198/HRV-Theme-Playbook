@@ -9,16 +9,18 @@
 {%- if settings.header_cart_show and settings.shop_buying -%}{%- assign fox_header_cart = true -%}{%- endif -%}
 {%- assign fox_header_wishlist = false -%}
 {%- if settings.wishlist_show and settings.header_wishlist_show -%}{%- assign fox_header_wishlist = true -%}{%- endif -%}
-{%- assign fox_menu_total = linklists[fox_header_menu].links.size -%}
-{%- assign fox_menu_left = settings.header_nav_left_count | plus: 0 -%}
+{%- assign fox_menu_left = settings.header_menu_left -%}
+{%- assign fox_menu_right = settings.header_menu_right -%}
 {%- assign fox_nav_split = false -%}
-{%- if settings.header_nav_split and fox_menu_left > 0 and fox_menu_left < fox_menu_total -%}{%- assign fox_nav_split = true -%}{%- endif -%}
+{%- if settings.header_menu_layout == 'split' -%}
+  {%- if linklists[fox_menu_left].links.size > 0 or linklists[fox_menu_right].links.size > 0 -%}{%- assign fox_nav_split = true -%}{%- endif -%}
+{%- endif -%}
 <a class="fox-skip-link" href="#MainContent">Bỏ qua đến nội dung chính</a>
 <header-component class="fox-header{% if fox_nav_split %} fox-header--split{% endif %}" data-state="ready" data-template-home="false" data-sticky="{{ fox_header_sticky }}" data-nav-split="{{ fox_nav_split }}" data-mega-url="/?view=header-mega">
   <header class="fox-header__bar" data-role="header">
     <div class="fox-header__inner container-fluid">
       {%- if fox_nav_split -%}
-      <nav class="fox-header__nav fox-header__nav--start" aria-label="Điều hướng chính">{%- include 'menu' with menuHandle: fox_header_menu, menu_offset: 0, menu_limit: fox_menu_left -%}</nav>
+      <nav class="fox-header__nav fox-header__nav--start" aria-label="Điều hướng chính">{%- if linklists[fox_menu_left].links.size > 0 -%}{%- include 'menu' with menuHandle: fox_menu_left -%}{%- endif -%}</nav>
       {%- endif -%}
       <div class="fox-header__brand">
         <button type="button" class="fox-header-action fox-header__menu-toggle js-open-menu-mobile" data-action="open-menu" aria-controls="fox-menu-mobile" aria-expanded="false" aria-label="Mở menu"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></button>
@@ -26,9 +28,9 @@
       </div>
       {%- if fox_nav_split -%}
       <div class="fox-header__end">
-        <nav class="fox-header__nav fox-header__nav--end" aria-label="Điều hướng phụ">{%- include 'menu' with menuHandle: fox_header_menu, menu_offset: fox_menu_left, menu_limit: 50 -%}</nav>
+        <nav class="fox-header__nav fox-header__nav--end" aria-label="Điều hướng phụ">{%- if linklists[fox_menu_right].links.size > 0 -%}{%- include 'menu' with menuHandle: fox_menu_right -%}{%- endif -%}</nav>
       {%- else -%}
-      <nav class="fox-header__nav" aria-label="Điều hướng chính">{%- include 'menu' with menuHandle: fox_header_menu, menu_offset: 0, menu_limit: 50 -%}</nav>
+      <nav class="fox-header__nav" aria-label="Điều hướng chính">{%- include 'menu' with menuHandle: fox_header_menu -%}</nav>
       {%- endif -%}
       <div class="fox-header__actions">
         {% if fox_header_search %}<button type="button" class="fox-header-action js-open-search" aria-label="Tìm kiếm" aria-controls="block-search-modal" aria-haspopup="dialog" aria-expanded="false"><svg class="icon-svg" aria-hidden="true"><use xlink:href="#ic-search"></use></svg></button>{% endif %}

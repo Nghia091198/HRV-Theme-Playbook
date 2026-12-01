@@ -44,36 +44,19 @@
     }
 
     setupMenuPaging() {
-      const nav = this.querySelector('.fox-header__nav');
-      const list = nav?.querySelector(':scope > .fox-menu');
       const inner = this.querySelector('.fox-header__inner');
-      if (this.dataset.navSplit === 'true' || !nav || !list || !inner) {
+      const navs = Array.from(this.querySelectorAll('.fox-header__nav')).filter((nav) => nav.querySelector(':scope > .fox-menu'));
+      if (!inner || !navs.length) {
         this.setAttribute('data-menu-ready', '');
         return;
       }
-      const makeButton = (direction) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = `fox-header__nav-page fox-header__nav-page--${direction}`;
-        button.setAttribute('aria-label', direction === 'prev' ? 'Xem các mục menu trước' : 'Xem các mục menu tiếp theo');
-        button.innerHTML = '<svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-chevron-right"></use></svg>';
-        button.hidden = true;
-        return button;
-      };
-      this.menuPaging = { nav, list, inner, items: Array.from(list.children), prev: makeButton('prev'), next: makeButton('next'), pages: [], page: 0 };
-      const pager = document.createElement('div');
-      pager.className = 'fox-header__nav-pager';
-      pager.append(this.menuPaging.prev, this.menuPaging.next);
-      nav.append(pager);
-      this.menuPaging.pager = pager;
       const { signal } = this.controller;
-      this.menuPaging.prev.addEventListener('click', () => this.showMenuPage(this.menuPaging.page - 1), { signal });
-      this.menuPaging.next.addEventListener('click', () => this.showMenuPage(this.menuPaging.page + 1), { signal });
+      this.menuPagings = navs.map((nav) => this.createMenuPaging(nav, inner, signal));
       let frame = 0;
       const schedule = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          this.layoutMenuPages();
+          this.menuPagings.forEach((paging) => this.layoutMenuPages(paging));
           this.syncOpenMegaGeometry();
           this.setAttribute('data-menu-ready', '');
         });
@@ -84,24 +67,57 @@
       document.fonts?.ready?.then(schedule);
       signal.addEventListener('abort', () => {
         cancelAnimationFrame(frame);
-        this.menuPaging.items.forEach((item) => { item.hidden = false; });
-        this.menuPaging.pager.remove();
-        delete nav.dataset.paged;
+        this.menuPagings.forEach((paging) => {
+          paging.items.forEach((item) => { item.hidden = false; });
+          paging.pager.remove();
+          delete paging.nav.dataset.paged;
+        });
       }, { once: true });
     }
 
-    menuOverflow() {
-      const inner = this.menuPaging?.inner;
+    createMenuPaging(nav, inner, signal) {
+      const makeButton = (direction) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `fox-header__nav-page fox-header__nav-page--${direction}`;
+        button.setAttribute('aria-label', direction === 'prev' ? 'Xem các mục menu trước' : 'Xem các mục menu tiếp theo');
+        button.innerHTML = '<svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-chevron-right"></use></svg>';
+        button.hidden = true;
+        return button;
+      };
+      const list = nav.querySelector(':scope > .fox-menu');
+      const paging = { nav, list, inner, items: Array.from(list.children), prev: makeButton('prev'), next: makeButton('next'), pages: [], page: 0 };
+      paging.pager = document.createElement('div');
+      paging.pager.className = 'fox-header__nav-pager';
+      paging.pager.append(paging.prev, paging.next);
+      nav.append(paging.pager);
+      paging.prev.addEventListener('click', () => this.showMenuPage(paging, paging.page - 1), { signal });
+      paging.next.addEventListener('click', () => this.showMenuPage(paging, paging.page + 1), { signal });
+      return paging;
+    }
+
+    menuOverflow(paging) {
+      if (this.dataset.navSplit === 'true') return Math.max(0, paging.list.getBoundingClientRect().right - paging.nav.getBoundingClientRect().right, paging.pager.getBoundingClientRect().right - paging.nav.getBoundingClientRect().right);
       const actions = this.querySelector('.fox-header__actions');
-      if (!inner || !actions) return 0;
-      const innerRight = inner.getBoundingClientRect().right - parseFloat(getComputedStyle(inner).paddingRight);
+      if (!actions) return 0;
+      const innerRight = paging.inner.getBoundingClientRect().right - parseFloat(getComputedStyle(paging.inner).paddingRight);
       return Math.max(0, actions.getBoundingClientRect().right - innerRight);
     }
 
-    layoutMenuPages(shrink = 0) {
-      const paging = this.menuPaging;
-      if (!paging) return;
-      const { nav, list, inner, items, prev, next } = paging;
+    menuAvailableWidth(paging, shrink) {
+      if (this.dataset.navSplit === 'true') return paging.nav.clientWidth - shrink;
+      const innerStyle = getComputedStyle(paging.inner);
+      const innerWidth = paging.inner.clientWidth - parseFloat(innerStyle.paddingLeft) - parseFloat(innerStyle.paddingRight);
+      const contentWidth = (element) => {
+        const rects = Array.from(element?.children || []).map((child) => child.getBoundingClientRect()).filter((rect) => rect.width > 0);
+        return rects.length ? Math.max(...rects.map((rect) => rect.right)) - Math.min(...rects.map((rect) => rect.left)) : 0;
+      };
+      const side = Math.max(160, contentWidth(this.querySelector('.fox-header__brand')), contentWidth(this.querySelector('.fox-header__actions')));
+      return innerWidth - side * 2 - 24 - shrink;
+    }
+
+    layoutMenuPages(paging, shrink = 0) {
+      const { nav, list, items, prev, next } = paging;
       items.forEach((item) => { item.hidden = false; });
       prev.hidden = true;
       next.hidden = true;
@@ -109,18 +125,11 @@
       delete nav.dataset.paged;
       if (!window.matchMedia('(min-width: 992px)').matches || !items.length) return;
 
-      const innerStyle = getComputedStyle(inner);
-      const innerWidth = inner.clientWidth - parseFloat(innerStyle.paddingLeft) - parseFloat(innerStyle.paddingRight);
-      const contentWidth = (element) => {
-        const rects = Array.from(element?.children || []).map((child) => child.getBoundingClientRect()).filter((rect) => rect.width > 0);
-        return rects.length ? Math.max(...rects.map((rect) => rect.right)) - Math.min(...rects.map((rect) => rect.left)) : 0;
-      };
-      const side = Math.max(160, contentWidth(this.querySelector('.fox-header__brand')), contentWidth(this.querySelector('.fox-header__actions')));
-      const available = innerWidth - side * 2 - 24 - shrink;
+      const available = this.menuAvailableWidth(paging, shrink);
       const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
       const widths = items.map((item) => item.getBoundingClientRect().width);
       const total = widths.reduce((sum, width) => sum + width, 0) + gap * (items.length - 1);
-      if (total <= available && this.menuOverflow() <= 1) return;
+      if (total <= available && this.menuOverflow(paging) <= 1) return;
 
       const buttonSpace = 2 * (32 + 6);
       const room = Math.max(available - buttonSpace, Math.max(...widths));
@@ -141,15 +150,14 @@
       nav.dataset.paged = 'true';
       const keep = Math.min(paging.page, paging.pages.length - 1);
       const overflow = Math.max(...paging.pages.map((_, index) => {
-        this.showMenuPage(index);
-        return this.menuOverflow();
+        this.showMenuPage(paging, index);
+        return this.menuOverflow(paging);
       }));
-      this.showMenuPage(keep);
-      if (overflow > 1 && shrink < 400 && paging.pages.some((pageItems) => pageItems.length > 1)) this.layoutMenuPages(shrink + overflow + 8);
+      this.showMenuPage(paging, keep);
+      if (overflow > 1 && shrink < 400 && paging.pages.some((pageItems) => pageItems.length > 1)) this.layoutMenuPages(paging, shrink + overflow + 8);
     }
 
-    showMenuPage(page) {
-      const paging = this.menuPaging;
+    showMenuPage(paging, page) {
       if (!paging || paging.pages.length < 2) return;
       paging.page = Math.max(0, Math.min(page, paging.pages.length - 1));
       const visible = new Set(paging.pages[paging.page]);
@@ -644,3 +652,4 @@
   if (!customElements.get('header-component')) customElements.define('header-component', HeaderComponent);
   if (!customElements.get('menu-drawer')) customElements.define('menu-drawer', MenuDrawer);
 })();
+

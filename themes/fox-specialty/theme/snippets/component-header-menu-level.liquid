@@ -1,7 +1,5 @@
 <ul class="fox-menu{% if mobile %} fox-menu--mobile{% endif %}" role="list">
-  {%- assign menu_from = menu_offset | default: 0 -%}
-  {%- assign menu_count = menu_limit | default: 50 -%}
-  {% for link in linklists[menuHandle].links offset: menu_from limit: menu_count %}
+  {% for link in linklists[menuHandle].links %}
     {% include 'component-header-menu-shared' with operation: 'menu-state', menu_link: link %}
     {% assign lv2_links = menu_children %}
     {% assign is_mega = menu_is_mega %}
@@ -94,3 +92,4 @@
     </li>
   {% endfor %}
 </ul>
+

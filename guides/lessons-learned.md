@@ -112,3 +112,9 @@ hiệu năng ở `performance.md`.
 - **Sửa file build trực tiếp mà quên nguồn** (từng sửa `critical.css` không sửa `src/critical-css/`): lần build sau mất
   thay đổi. `build-critical-css` chế độ kiểm tra báo `drift` khi nguồn và file build lệch nhau.
 - **Không tuyên bố "đã kiểm tra trên store"** khi chưa đo; ghi rõ phần chưa kiểm tra.
+- **CLI liên kết theo thư mục** (`.haravan-cli_local.json`): theme dựng ở `themes/<slug>/theme/` phải có file liên kết
+  riêng; sync từ `base-theme/` lên cùng theme id sẽ ghi đè code theme mới. Kiểm tra file này trước khi nhờ user đẩy.
+- **Watch chỉ đẩy file thay đổi sau khi bật**: thay đổi có từ trước phải push một lần (hoặc ghi lại file); file đã xoá ở
+  local trước đó vẫn còn trên store, cần xoá tay — lập danh sách bằng cách so thư mục theme với base.
+- **Đồng bộ code không đổi cài đặt đã lưu trên store**: font, màu, topbar… vẫn là giá trị cũ cho tới khi đẩy
+  `settings_data.json` hoặc chỉnh trong editor. Đo màu / font trên store chỉ có nghĩa sau bước đó.
