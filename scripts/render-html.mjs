@@ -73,7 +73,10 @@ async function renderFile(browser, sharp, css, file) {
     element.setAttribute("data-render-index", String(index));
     return { index, spec: element.getAttribute("data-out"), tag: element.tagName.toLowerCase(), quality: element.getAttribute("data-quality") };
   }));
-  const fonts = await page.evaluate((families) => Object.fromEntries(families.map((family) => [family, document.fonts.check(`16px "${family}"`, "Việt")])), FONT_FAMILIES);
+  const fonts = await page.evaluate((families) => {
+    const loaded = [...document.fonts].filter((face) => face.status === "loaded").map((face) => face.family.replace(/["']/g, ""));
+    return Object.fromEntries(families.map((family) => [family, loaded.includes(family)]));
+  }, FONT_FAMILIES);
   const missingImages = await page.$$eval("img", (images) => images.filter((image) => !image.naturalWidth).map((image) => image.getAttribute("src")));
   const rendered = [];
   for (const target of targets) {

@@ -110,8 +110,13 @@ User chưa trả lời hoặc trả lời mơ hồ = **không được bỏ**.
     nạp từ `@fontsource`). Kết quả in `fonts` và `missingImages`: font dùng trong trang phải `true`, `missingImages` phải rỗng.
   - Tách lớp ảnh (nền trong suốt, vành trước…): file `*.layers.json` rồi `node scripts/cutout-layers.mjs --name=<slug>
     --config=<file> --write`.
-  - Chỉ ảnh **gốc** user gửi trong chat là phải chép tay vào `design/src/` (agent không chuyển được file nhị phân);
-    mọi bước sau đó do script làm.
+  - Chỉ ảnh **gốc** user gửi trong chat là phải đưa vào `design/src/`. Ảnh nhỏ (≤ ~50KB sau khi thu nhỏ cho mẫu) agent tự
+    chuyển: chia base64 thành dòng `index:hash8:đoạn` (~600 ký tự/dòng) vào file `.chunks`, chạy
+    `node scripts/import-base64.mjs --name=<slug> --src=<file.chunks> --out=<ảnh> --chunked --sha256=<sha256 gốc> --write`;
+    script báo đúng dòng hỏng để gửi lại, sai sha256 thì không ghi. Ảnh lớn hơn: nhờ user chép tay.
+  - Tự kiểm tra ảnh đã tạo: `node scripts/preview-image.mjs --name=<slug> --file=<ảnh> --alpha-bands` (tỉ lệ điểm đục theo
+    10 dải ngang, đối chiếu với bản mẫu) — không tuyên bố ảnh đúng khi chưa đo.
+  - Sau khi cài thêm gói: `node scripts/npm-audit.mjs`; còn lỗ hổng thì báo user gói, mức độ và cách sửa trước khi nâng.
 - Mọi thay đổi code nằm trong `themes/<slug>/`; không sửa `base-theme/`, `guides/`, `playbook/` trừ bước yêu cầu
   (08.5) hoặc user yêu cầu.
 - Công cụ theme luôn chạy với `--theme=themes/<slug>/theme` (settings, audit, build).

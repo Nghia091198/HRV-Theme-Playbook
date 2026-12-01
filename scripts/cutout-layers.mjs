@@ -27,12 +27,18 @@ const { data: pixels, info } = await source.raw().toBuffer({ resolveWithObject: 
 const { width, height, channels } = info;
 const single = { raw: { width, height, channels: 1 } };
 
+async function singleChannel(pipeline) {
+  const data = new Uint8Array(await pipeline.toColourspace("b-w").raw().toBuffer());
+  if (data.length !== width * height) throw new Error(`Mặt nạ có ${data.length} điểm, cần ${width * height} (sai số kênh).`);
+  return data;
+}
+
 async function rasterMask(svg) {
-  return new Uint8Array(await sharp(Buffer.from(svg)).resize(width, height).greyscale().blur(EDGE_BLUR).raw().toBuffer());
+  return singleChannel(sharp(Buffer.from(svg)).resize(width, height).flatten({ background: "#000000" }).blur(EDGE_BLUR));
 }
 
 async function smooth(alpha) {
-  return new Uint8Array(await sharp(Buffer.from(alpha), single).median(MEDIAN_SIZE).blur(EDGE_BLUR).raw().toBuffer());
+  return singleChannel(sharp(Buffer.from(alpha), single).median(MEDIAN_SIZE).blur(EDGE_BLUR));
 }
 
 let subject = await smooth(saturationAlpha(pixels, channels, config.saturationMin ?? DEFAULT_SATURATION_MIN));
