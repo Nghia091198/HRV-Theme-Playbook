@@ -32,8 +32,10 @@ if (has("status")) {
     try { process.kill(pid, 0); running = true; } catch { running = false; }
   }
   const lines = existsSync(log) ? readFileSync(log, "utf8").split(/\r?\n/) : [];
-  console.log(JSON.stringify({ pid, running, lines: lines.length }, null, 1));
+  const errors = existsSync(`${log}.err`) ? readFileSync(`${log}.err`, "utf8").split(/\r?\n/) : [];
+  console.log(JSON.stringify({ pid, running, lines: lines.length, errorLines: errors.length }, null, 1));
   console.log(lines.slice(-Number(arg("tail") || 60)).join("\n"));
+  if (errors.some(Boolean)) console.log(`--- stderr ---\n${errors.slice(-20).join("\n")}`);
   process.exit(0);
 }
 
@@ -46,8 +48,27 @@ if (existsSync(pidFile)) {
   } catch {}
 }
 
-const prompt = readFileSync(resolve(base, job.prompt), "utf8");
-const args = ["exec", ...(job.args || []), "--cd", resolve(base, job.cd), "-"].map(quote);
+const promptPath = resolve(base, job.prompt);
+const execArgs = ["exec", "--json", ...(job.args || []), "--cd", resolve(base, job.cd), "-"];
+
+if (shell) {
+  const psQuote = (value) => `'${String(value).replaceAll("'", "''")}'`;
+  const argumentList = execArgs.map((value) => (/[\s"]/.test(value) ? `"${value.replaceAll('"', '\\"')}"` : value)).join(" ");
+  const script = [
+    ...(job.envFromUser || []).map((name) => `$v = [Environment]::GetEnvironmentVariable(${psQuote(name)}, 'User'); if (-not $v) { $v = [Environment]::GetEnvironmentVariable(${psQuote(name)}, 'Machine') }; if ($v) { [Environment]::SetEnvironmentVariable(${psQuote(name)}, $v, 'Process') } else { Write-Error ${psQuote(`Thiếu biến môi trường ${name} (User / Machine)`)}; exit 2 }`),
+    `$p = Start-Process -FilePath 'codex.cmd' -ArgumentList ${psQuote(argumentList)} -RedirectStandardInput ${psQuote(promptPath)} -RedirectStandardOutput ${psQuote(log)} -RedirectStandardError ${psQuote(`${log}.err`)} -WindowStyle Hidden -PassThru`,
+    `Set-Content -Path ${psQuote(pidFile)} -Value $p.Id`,
+    "Write-Output $p.Id",
+  ].join("\n");
+  const launcher = `${log}.launch.ps1`;
+  writeFileSync(launcher, script, "utf8");
+  const result = spawnSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", launcher], { encoding: "utf8" });
+  console.log(JSON.stringify({ started: result.status === 0, pid: (result.stdout || "").trim(), log, error: (result.stderr || "").trim() || undefined }, null, 1));
+  process.exit(result.status ?? 1);
+}
+
+const prompt = readFileSync(promptPath, "utf8");
+const args = execArgs.map(quote);
 const out = openSync(log, "a");
 const child = spawn("codex", args, { detached: true, stdio: ["pipe", out, out], shell, windowsHide: true });
 child.stdin.end(prompt);

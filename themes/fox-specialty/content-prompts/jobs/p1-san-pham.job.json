@@ -2,6 +2,7 @@
   "prompt": "p1-san-pham.prompt.md",
   "cd": "../..",
   "log": "p1-san-pham.log",
+  "envFromUser": ["NINEROUTER_API_KEY"],
   "args": [
     "--sandbox", "workspace-write",
     "-c", "sandbox_workspace_write.network_access=true",
