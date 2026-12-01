@@ -112,7 +112,34 @@ Lưu ý dữ liệu: Set Noel ấm áp chốt theo mẫu = Noel Pine + Arabica +
 | Về chúng tôi | **v2 mẫu A** — 11 section | `FOX-gioi-thieu-v2-mau-A-day-du.jpg` |
 | Quà theo mùa | **Trang kết hợp** — duyệt | `FOX-qua-theo-mua-chot-ket-hop.jpg` |
 | Yêu thích | **Chốt** mẫu A + chia sẻ | `FOX-yeu-thich-chot-A-chia-se.jpg`, `FOX-yeu-thich-chot-A-che-do-duoc-chia-se.jpg` |
-| Soạn giỏ quà | **Chốt** — chưa rõ A hay B, đã hỏi lại user | `FOX-soan-gio-qua-mau-{A,B}-*.jpg` |
+| Soạn giỏ quà | **Mẫu A** — 3 bước ngang, lưới món, giỏ dính phải, giỏ gợi ý sẵn (user chọn lại: "mẫu A") | `FOX-soan-gio-qua-mau-A-ba-buoc.jpg` |
+| Tìm kiếm (đợt 4) | **Mẫu A** — ô tìm lớn giữa, tab Sản phẩm / Bài viết / Trang (user: "mẫu A nhé") | `FOX-tim-kiem-mau-A-o-lon.jpg` |
+
+### Tổng hợp mẫu đã chọn (02.4)
+
+| Trang / khối | Mẫu chốt |
+|---|---|
+| Header, footer | A2 theo trang chủ — `FOX-trang-chu-mau-A2-chot-v4.jpg` |
+| Trang chủ | `FOX-trang-chu-mau-A2-chot-v4.jpg` (+ Mix quà `FOX-mix-qua-mau-A-chot-v3.jpg`); section: `design/sections.md` |
+| Mini cart | B — `FOX-minicart-mau-B-kinh-noi.jpg` |
+| Quick view | A — `FOX-quickview-mau-A-khung-vang.jpg` |
+| Nút liên hệ nổi | A — `FOX-lien-he-noi-mau-A-bang-kenh.jpg` |
+| Popup banner / form | B / C — `FOX-popup-banner-mau-B-anh-doc.jpg`, `FOX-popup-form-mau-C-son-mai.jpg` |
+| Thông báo đơn hàng | C — `FOX-sales-pop-mau-C-vien-xanh-thong.jpg` |
+| Danh mục | C + lọc A — `FOX-danh-muc-chot-C-loc-A.jpg` |
+| Sản phẩm | B + Set A + gallery — `FOX-san-pham-chot-B-set-A.jpg`, `FOX-san-pham-gallery-toan-man-hinh.jpg` |
+| Giỏ hàng | C — `FOX-gio-hang-mau-C-tong-son-mai.jpg` |
+| Tìm kiếm | A — `FOX-tim-kiem-mau-A-o-lon.jpg` |
+| Tài khoản | giữ bố cục base, đổi style |
+| Blog / Bài viết | C / C + sidebar — `FOX-blog-mau-C-chip-luoi.jpg`, `FOX-bai-viet-chot-C-sidebar.jpg` |
+| Liên hệ | v2 A — `FOX-lien-he-v2-mau-A-the-noi-son-mai.jpg` |
+| Về chúng tôi | v2 A — `FOX-gioi-thieu-v2-mau-A-day-du.jpg` |
+| FAQ | **chưa có lựa chọn riêng** — dùng mẫu A (cột nhóm + accordion, gần base nhất) trừ khi user đổi |
+| Hệ thống cửa hàng | C — `FOX-cua-hang-mau-C-ban-do-tran.jpg` |
+| Quà theo mùa | trang kết hợp — `FOX-qua-theo-mua-chot-ket-hop.jpg` |
+| Yêu thích | A + chia sẻ — `FOX-yeu-thich-chot-A-chia-se.jpg` |
+| 404 | C — `FOX-404-mau-C-son-mai.jpg` |
+| Soạn giỏ quà (mới) | A — `FOX-soan-gio-qua-mau-A-ba-buoc.jpg` |
 
 #### Trang Soạn giỏ quà — đặc tả tính năng (đề xuất, chốt ở U.1)
 

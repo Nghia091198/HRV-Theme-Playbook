@@ -153,20 +153,20 @@
         {
           "id": "02.2",
           "title": "Dựng 3 mẫu A / B / C cho mỗi trang / khối",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "Mẫu A/B/C cho mọi trang / khối trong design/choices.md 02.1, render bằng scripts/render-html.mjs từ design/src/ (trang-chu-a2-chot-v4.html, mix-qua-a-chot-v3.html, dot1-toan-site.html, dot3-danh-muc-san-pham.html, dot3-chot.html, dot4-trang-phu.html, art-chot.html, dot5-trang-rieng.html, dot6-bo-sung.html); danh sách file ở bảng 'Mẫu đã dựng (02.2)' của design/choices.md; commit 3267359, d1a0b86, bdc0b82, 86da9b5, 247e0dd, 3e834c6, a806bbb.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T05:52:29.566Z"
         },
         {
           "id": "02.3",
           "title": "Dựng bộ mẫu bắt buộc: popup, sales pop",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "design/FOX-popup-banner-mau-{A,B,C}-*.jpg (3 Banner), design/FOX-popup-form-mau-{A,B,C}-*.jpg (3 Form), design/FOX-sales-pop-mau-{A,B,C}-*.jpg (3 mẫu góc trái dưới, không nhãn Đã xác thực, có bản mobile); nguồn design/src/dot1-toan-site.html; commit 3267359.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T05:52:39.523Z"
         },
         {
           "id": "02.4",
