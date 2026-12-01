@@ -896,8 +896,12 @@
         "type": "select",
         "id": "float_contact_group",
         "label": "Chọn kiểu hiển thị icon",
-        "info": "(máy tính. Gom nhóm: gom các kênh vào 1 nút, bấm vào mới hiện danh sách)",
+        "info": "(Bảng kênh: 1 nút tròn mở bảng kênh trên cả máy tính và điện thoại. Hiển thị đầy đủ / Gom nhóm: áp dụng trên máy tính)",
         "options": [
+          {
+            "value": "panel",
+            "label": "Bảng kênh (nút tròn mở bảng)"
+          },
           {
             "value": "full",
             "label": "Hiển thị đầy đủ icon"
@@ -907,7 +911,7 @@
             "label": "Gom nhóm"
           }
         ],
-        "default": "full"
+        "default": "panel"
       },
       {
         "type": "header",
@@ -930,7 +934,7 @@
         "type": "text",
         "id": "float_contact_title",
         "label": "Tiêu đề",
-        "default": "Liên hệ với chúng tôi"
+        "default": "Cần tư vấn chọn quà?"
       },
       {
         "type": "text",

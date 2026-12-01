@@ -15,16 +15,22 @@
 {%- if settings.float_contact_group == 'group' or settings.float_contact_group == true -%}
   {%- assign float_grouped = true -%}
 {%- endif -%}
+{%- assign float_panel = false -%}
+{%- if settings.float_contact_group == 'panel' -%}{%- assign float_panel = true -%}{%- endif -%}
 
 {%- assign float_desktop_card = false -%}
 {%- if float_show_dock and float_contact_count > 6 -%}
   {%- assign float_desktop_card = true -%}
   {%- assign float_show_dock = false -%}
 {%- endif -%}
+{%- if float_panel and float_show_dock -%}
+  {%- assign float_desktop_card = true -%}
+  {%- assign float_show_dock = false -%}
+{%- endif -%}
 
 {%- if float_show_dock or float_show_fab or float_desktop_card or float_show_btt -%}
 <floating-contact
-  class="fox-float{% if float_show_dock %} has-dock{% endif %}{% if float_grouped %} is-grouped{% endif %}{% if float_show_fab %} has-fab{% endif %}{% if float_desktop_card %} has-desktop-card{% endif %}{% if float_show_btt %} has-btt{% endif %}{% if settings.float_btt_mobile == false %} is-btt-desktop-only{% endif %}"
+  class="fox-float{% if float_show_dock %} has-dock{% endif %}{% if float_grouped %} is-grouped{% endif %}{% if float_panel %} is-panel{% endif %}{% if float_show_fab %} has-fab{% endif %}{% if float_desktop_card %} has-desktop-card{% endif %}{% if float_show_btt %} has-btt{% endif %}{% unless settings.float_btt_mobile %} is-btt-desktop-only{% endunless %}"
   data-state="idle"
   data-dock-open="false">
   {%- if float_show_dock -%}
@@ -45,6 +51,11 @@
   {%- if float_show_fab or float_desktop_card -%}
   {%- assign float_mobile_label = settings.float_mobile_label | default: 'Hỗ trợ' -%}
   {%- assign float_mobile_status = settings.float_mobile_status | default: 'Đang online' -%}
+  {%- if float_panel -%}
+  <button type="button" class="fox-float__fab fox-float__fab--round" data-action="open-sheet" aria-controls="fox-float-sheet" aria-haspopup="dialog" aria-label="{{ settings.float_contact_title | default: 'Liên hệ nhanh' | escape }}">
+    <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-chat"></use></svg>
+  </button>
+  {%- else -%}
   <button type="button" class="fox-float__fab" data-action="open-sheet" aria-controls="fox-float-sheet" aria-haspopup="dialog">
     <span class="fox-float__stack" aria-hidden="true">
       {%- assign float_item_variant = 'stack' -%}
@@ -56,6 +67,7 @@
       {%- if float_mobile_status != blank -%}<small><span class="fox-float__online" aria-hidden="true"></span>{{ float_mobile_status | escape }}</small>{%- endif -%}
     </span>
   </button>
+  {%- endif -%}
   <modal-component id="fox-float-sheet" class="fox-float__sheet-modal" data-state="closed">
     <dialog data-role="dialog" aria-labelledby="fox-float-sheet-title">
       <div class="fox-float__sheet" data-role="surface">

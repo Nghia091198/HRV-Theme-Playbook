@@ -578,65 +578,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map trong themes/fox-specialty/reports/units/floating-contact.md; dùng lại FAB + modal-component + bảng của base, thêm kiểu panel.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:09:15.856Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "snippets/floating-contact.liquid (kiểu panel, đọc float_btt_mobile trực tiếp); assets/floating-contact.css khối .fox-float.is-panel.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:09:15.859Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "float_contact_group thêm panel (mặc định), info mới; mặc định tiêu đề / phụ đề bảng (schema + data); settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:09:15.860Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "float_contact_title, float_contact_subtitle có sẵn setting-id; không chữ mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:09:15.861Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; không custom element / JS mới; CSS ngoài critical.css.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:09:15.862Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa thiết lập link kênh (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo trong báo cáo unit, đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:09:15.863Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-01T10:09:15.864Z"
             }
           ]
         },

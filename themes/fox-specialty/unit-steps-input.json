@@ -1,9 +1,9 @@
 [
-  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/product-card.md; giữ product-card, add-to-cart, quick view, wishlist-button, product-price-contact; ngữ cảnh story giữ nguyên." },
-  { "step": "U.2", "evidence": "snippets/product-loop.liquid (nhãn gói quà, nút Thêm nhanh, tim cạnh tên, swatch theo setting); src/critical-css/product-card.css khối A2; assets/promotion.js bộ chọn nút thêm giỏ; critical CSS build lại." },
-  { "step": "U.3", "evidence": "7. Trang Nhóm sản phẩm → Thẻ sản phẩm: product_gift_badge_show, product_gift_badge_label, product_card_swatch_show; settings-validate --write sạch." },
-  { "step": "U.4", "evidence": "Gắn tay product_gift_badge_label; product_soldout có sẵn." },
-  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; không custom element mới; build-critical-css --write 0 xung đột, 131 KB." },
-  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm demo (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo trong báo cáo unit, đo ở 07." },
+  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/floating-contact.md; dùng lại FAB + modal-component + bảng của base, thêm kiểu panel." },
+  { "step": "U.2", "evidence": "snippets/floating-contact.liquid (kiểu panel, đọc float_btt_mobile trực tiếp); assets/floating-contact.css khối .fox-float.is-panel." },
+  { "step": "U.3", "evidence": "float_contact_group thêm panel (mặc định), info mới; mặc định tiêu đề / phụ đề bảng (schema + data); settings-validate sạch." },
+  { "step": "U.4", "evidence": "float_contact_title, float_contact_subtitle có sẵn setting-id; không chữ mới." },
+  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 146 file balanced; không custom element / JS mới; CSS ngoài critical.css." },
+  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa thiết lập link kênh (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); danh sách cần đo trong báo cáo unit, đo ở 07." },
   { "step": "U.7", "evidence": "Không có bài học mới." }
 ]
