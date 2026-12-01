@@ -102,6 +102,18 @@ Mẫu chốt đã render: `FOX-danh-muc-chot-C-loc-A.jpg`, `FOX-san-pham-chot-B-
 Lưu ý dữ liệu: Set Noel ấm áp chốt theo mẫu = Noel Pine + Arabica + Mắc ca (2.120.000₫); đã sửa
 `content-prompts/01-san-pham.md` mục 8 và `04-trang-noi-dung.md` cho khớp.
 
+### Chốt đợt 5 — vòng 2
+
+> "liên hệ mẫu A, giới thiệu mẫu A, qua theo mua ok, yêu thích -> chôt, soan gio qua -> chốt"
+
+| Trang | Chốt | File |
+|---|---|---|
+| Liên hệ | **v2 mẫu A** — hero sơn mài, thẻ kênh + giờ làm việc nổi, form có chủ đề, quà doanh nghiệp, bản đồ chip cửa hàng | `FOX-lien-he-v2-mau-A-the-noi-son-mai.jpg` |
+| Về chúng tôi | **v2 mẫu A** — 11 section | `FOX-gioi-thieu-v2-mau-A-day-du.jpg` |
+| Quà theo mùa | **Trang kết hợp** — duyệt | `FOX-qua-theo-mua-chot-ket-hop.jpg` |
+| Yêu thích | **Chốt** mẫu A + chia sẻ | `FOX-yeu-thich-chot-A-chia-se.jpg`, `FOX-yeu-thich-chot-A-che-do-duoc-chia-se.jpg` |
+| Soạn giỏ quà | **Chốt** — chưa rõ A hay B, đã hỏi lại user | `FOX-soan-gio-qua-mau-{A,B}-*.jpg` |
+
 #### Trang Soạn giỏ quà — đặc tả tính năng (đề xuất, chốt ở U.1)
 
 Dùng chung lõi với section **Mix quà** trang chủ (cùng JS, cùng cách đánh dấu giỏ bằng line item properties, cùng ảnh giỏ 2 lớp).
