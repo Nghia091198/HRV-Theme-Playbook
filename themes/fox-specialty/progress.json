@@ -309,20 +309,20 @@
         {
           "id": "04.4",
           "title": "Danh sách ảnh demo đặt tên theo id setting",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "design/images/README.md: kiểm kê đủ 124 ô image_picker trong schema theo group, mỗi ô: tên file = id, kích thước xuất, vai trò theo mẫu chốt, trạng thái (tạo / upload từ brand / chờ 05 / bỏ trống). Tạo ngay 57 ảnh; upload 5 ảnh từ brand/; chờ 05: popup banner, Mix quà, 5 trang template riêng (bố cục mẫu khác base).",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:33:25.462Z"
         },
         {
           "id": "04.5",
           "title": "Gói prompt ảnh setting / banner cho Codex (content-prompts/05-banner-anh-setting.md)",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "content-prompts/05-banner-anh-setting.md: 57 ảnh trạng thái 'tạo' của design/images/README.md, mỗi ảnh có id = tên file, kích thước xuất, model (flare / sunburst), tham chiếu sản phẩm từ 01-san-pham.md, cảnh, vùng an toàn chữ / CTA theo mẫu chốt, kiểm tra cắt hiển thị; quy tắc không người không chữ; icon promotion_gift vẽ bằng code; ảnh tròn cắt sau khi tạo; thứ tự chạy (ảnh không sản phẩm chạy ngay, ảnh có sản phẩm sau P1). Ảnh 'chờ 05' sẽ bổ sung sau unit. content-prompts/README.md cập nhật trạng thái.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-01T06:34:43.108Z"
         }
       ],
       "gate": {

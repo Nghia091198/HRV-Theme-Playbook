@@ -9,7 +9,7 @@ Giao cho Codex theo thứ tự. Mỗi lần một file vùng; Codex đọc `00-c
 | `02-danh-muc.md` | sẵn sàng (sau 01) | 20 collection, 10 ảnh nguồn cho chip danh mục |
 | `03-bai-viet.md` | sẵn sàng (sau 01) | 9 bài, 27 ảnh |
 | `04-trang-noi-dung.md` | sẵn sàng (chữ); ảnh trang là ảnh setting → file 05 | 13 trang |
-| `05-banner-anh-setting.md` | chưa có — agent viết ở bước 04.5 | ảnh setting theo id |
+| `05-banner-anh-setting.md` | sẵn sàng (57 ảnh "tạo"); ảnh có sản phẩm chạy sau P1 sản phẩm; ảnh "chờ 05" agent bổ sung sau | ảnh setting theo id |
 
 Câu giao việc gợi ý cho Codex:
 
