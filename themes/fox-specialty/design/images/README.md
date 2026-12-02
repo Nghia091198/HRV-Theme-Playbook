@@ -56,7 +56,7 @@ Cột **Trạng thái**:
 | `countdown_d_image` | 6.10 Đếm ngược | JPEG 1920×1080 | nền đặt trước quà Tết, vùng giữa tối cho đồng hồ | tạo |
 | `countdown_m_image` | 6.10 | JPEG 1080×1440 (3:4) | bản mobile | tạo |
 | `iwto_1_image` … `iwto_5_image` | 6.11 Bộ sưu tập | JPEG 864×812 | 5 dịp: Tết · Noel · Tri ân doanh nghiệp · Tân gia · Sinh nhật | tạo |
-| `scroll_media_text_image` | 6.13 Quy trình | JPEG 1600×1200 | bàn gói quà: giấy kraft, ruy băng, hộp sơn mài | tạo |
+| `process_1_image` … `process_4_image` | 6.13 Quy trình | JPEG 400×400 (hiển thị tròn) | 4 bước: Tuyển chọn (vườn trà) · Thử nếm (chén trà, hạt) · Đóng gói (bàn gói quà) · Trao gửi (hộp quà thắt nơ trên bàn) | tạo (thay `scroll_media_text_image` đã bỏ khi làm lại section theo A2) |
 
 ## 4. Trang danh mục, tài khoản, bài viết
 

@@ -157,7 +157,10 @@ Lớp 1: `Landscape 1.06:1 photo`; vùng an toàn: **dưới 35%** (tiêu đề 
 
 | Id | Xuất | Model | Tham chiếu | Cảnh |
 |---|---|---|---|---|
-| `scroll_media_text_image` | JPEG 1600×1200 | sunburst | VO-SONMAI ảnh 1 + VO-KRAFT ảnh 1 | (S/H) bàn gói quà: hộp sơn mài mở chờ xếp món, cuộn giấy kraft, kéo, ruy băng đỏ, thiệp trắng, bút máy |
+| `process_1_image` | JPEG 400×400 (cắt tròn khi hiển thị, chủ thể trong vòng 80% giữa) | sunburst | — | đồi chè sáng sớm, búp chè cận |
+| `process_2_image` | JPEG 400×400 | sunburst | TRA-SEN ảnh 1 | chén trà vừa rót cạnh đĩa hạt, mặt gỗ |
+| `process_3_image` | JPEG 400×400 | sunburst | VO-SONMAI + VO-KRAFT ảnh 1 | bàn gói quà: hộp sơn mài mở, giấy kraft, ruy băng đỏ |
+| `process_4_image` | JPEG 400×400 | sunburst | HQ-ANKHANG ảnh 1 | hộp quà thắt nơ đỏ, thiệp trơn tựa bên |
 
 ### 3.14 Chip danh mục con (trang danh mục, group 7)
 

@@ -1,5 +1,3 @@
 {
-  "critical": true,
-  "prune": true,
-  "commit": "fox-specialty home rework 4 (home complete): shelf + story split headers, featured box 'Bên trong hộp quà' chips + gold frame, process rebuilt as 4 round-image steps on dashed ribbon (old scroll_media_text extras pruned), journal as lead article with glass caption + 3 side items; drop base latest-stories/blog CSS on home; critical CSS rebuilt\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fox-specialty: image inventory + setting image prompts follow home rework (process_1..4_image replace scroll_media_text_image)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
