@@ -76,8 +76,8 @@
 .page-404__btn--home .icon-svg {
   width: 20px;
   height: 20px;
-  color: var(--fox-color-gold, #B48A4B);
-  --icon-color: #fff;
+  color: #fff;
+  --icon-color: var(--fox-color-gold, #B48A4B);
 }
 
 .page-404__btn--products {
