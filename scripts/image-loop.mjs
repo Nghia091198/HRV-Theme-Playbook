@@ -29,7 +29,7 @@ const HARD_FAILS = [
   "fake-looking food: plastic nuts, paper-like tea leaves, waxy pastry, painted steam",
   "any person, hand, finger, face or body part",
   "bizarre objects, floating objects, two shadow directions",
-  "near-duplicate of an approved image of the same product (must differ in at least 3 of: backdrop, surface, angle, key prop, location, time)",
+  "near-duplicate of an image on the duplicate check sheet (see below)",
 ];
 
 const log = (entry) => {
@@ -61,10 +61,16 @@ async function toJpegDataUrl(file, size) {
   return `data:image/jpeg;base64,${buffer.toString("base64")}`;
 }
 
-async function approvedSheet(manifest, item, exceptKey) {
+const groupOf = (item) => (["HQ", "GIO"].includes(item.split("-")[0]) ? "BOX" : item.split("-")[0]);
+
+async function approvedSheet(manifest, key, scene) {
+  const isHero = scene.role === "hero";
   const files = Object.entries(manifest.scenes)
-    .filter(([key, scene]) => key !== exceptKey && scene.item_key === item && scene.qc_status === "APPROVED" && scene.path && existsSync(scene.path))
-    .map(([, scene]) => scene.path)
+    .filter(([otherKey, other]) => otherKey !== key && other.qc_status === "APPROVED" && other.path && existsSync(other.path))
+    .filter(([, other]) => (isHero
+      ? other.role === "hero" && other.item_key !== scene.item_key && groupOf(other.item_key) === groupOf(scene.item_key)
+      : other.item_key === scene.item_key && other.role !== scene.role))
+    .map(([, other]) => other.path)
     .slice(0, 8);
   if (!files.length) return null;
   const cell = { width: 200, height: 250 };
@@ -91,13 +97,13 @@ async function judge(manifest, key, scene, raw) {
       `Scene signature for this product (each scene must follow its own column): ${JSON.stringify(signature)}`,
       `Hard-fail rules (any one = REJECTED):\n- ${HARD_FAILS.join("\n- ")}`,
       "Minor issues (flat light, ordinary composition) are acceptable if the image is clean, realistic and on-brief.",
-      "Image 1 = candidate. Image 2 (if present) = packaging reference that must be matched. Image 3 (if present) = already-approved images of the same product, for the duplicate check.",
+      "Image 1 = candidate. Image 2 (if present) = packaging reference that must be matched. Image 3 (if present) = duplicate check sheet: " + (scene.role === "hero" ? "approved hero photos of OTHER products in the same group; the candidate must not look like the same set-up (differ in at least 3 of backdrop, surface, angle, key prop, location, time)." : "approved photos of OTHER scene types of this same product; the candidate must not repeat their composition.") + " Variants of the same product in the same scene role (e.g. 4-item and 6-item box heroes) intentionally share one signature and are never compared with each other.",
       'Reply with JSON only: {"verdict":"APPROVED"|"REJECTED","hard_fail":["…"],"notes":"short reason in Vietnamese","fix":"one English sentence telling the image model exactly what to change, empty if approved","ledger":{"backdrop":"","surface":"","angle":"","key_prop":"","location":"","time":""}}',
     ].join("\n\n"),
   }, { type: "image_url", image_url: { url: await toJpegDataUrl(raw, 768) } }];
   const referencePath = meta.reference?.path;
   if (referencePath && existsSync(referencePath)) content.push({ type: "image_url", image_url: { url: await toJpegDataUrl(referencePath, 384) } });
-  const sheet = await approvedSheet(manifest, scene.item_key, key);
+  const sheet = await approvedSheet(manifest, key, scene);
   if (sheet) content.push({ type: "image_url", image_url: { url: sheet } });
 
   const response = await fetch(new URL("/v1/chat/completions", apiBase), {
@@ -116,7 +122,35 @@ async function judge(manifest, key, scene, raw) {
 
 const clean = (value) => String(value || "").replace(/\s+/g, " ").trim();
 
+function resetAuto(keys) {
+  const manifest = readManifest();
+  for (const key of keys) {
+    const scene = manifest.scenes[key];
+    if (!scene) throw new Error(`Không có cảnh ${key}`);
+    const keep = scene.attempts.filter((attempt) => !String(attempt.qc_notes || "").startsWith("[auto-QC"));
+    const removed = scene.attempts.length - keep.length;
+    scene.attempts = keep;
+    if (scene.qc_status !== "APPROVED") {
+      scene.qc_status = "PLANNED";
+      scene.qc_notes = `Khôi phục ${removed} lần auto-QC chấm sai; ảnh đã tạo được chấm lại.`;
+    }
+    log({ event: "reset", key, removed });
+  }
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+  const hintsPath = join(root, "qc-hints.json");
+  if (existsSync(hintsPath)) {
+    const hints = JSON.parse(readFileSync(hintsPath, "utf8"));
+    keys.forEach((key) => delete hints[key]);
+    writeFileSync(hintsPath, JSON.stringify(hints, null, 2));
+  }
+}
+
 async function main() {
+  const resetKeys = process.argv.filter((item) => item.startsWith("--reset=")).map((item) => item.slice(8).replace(".", "/"));
+  if (resetKeys.length) {
+    resetAuto(resetKeys);
+    return;
+  }
   if (!process.env.NINEROUTER_API_KEY && !dry) throw new Error("Thiếu NINEROUTER_API_KEY");
   const blocked = new Set();
   const hints = existsSync(join(root, "qc-hints.json")) ? JSON.parse(readFileSync(join(root, "qc-hints.json"), "utf8")) : {};
