@@ -27,6 +27,7 @@
   font-size: clamp(110px, 14vw, 180px);
   font-weight: 500;
   line-height: 1;
+  margin-bottom: clamp(16px, 2.4vw, 28px);
 }
 
 .page-404__title {
@@ -51,14 +52,43 @@
   line-height: 1.6;
 }
 
+.page-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 .page-404__btn {
   min-height: 50px;
-  padding-inline: 28px;
-  border: 1px solid var(--fox-color-gold, #B48A4B);
+  padding-inline: 26px;
   border-radius: 999px;
+  font-weight: 600;
+}
+
+.page-404__btn--home {
+  gap: 10px;
+  border-color: var(--fox-color-gold, #B48A4B);
   background: var(--fox-color-gold, #B48A4B);
   color: #fff;
-  font-weight: 600;
+}
+
+.page-404__btn--home .icon-svg {
+  width: 20px;
+  height: 20px;
+  color: var(--fox-color-gold, #B48A4B);
+  --icon-color: #fff;
+}
+
+.page-404__btn--products {
+  border: 1.5px solid rgb(255 255 255 / 80%);
+  background: transparent;
+  color: #fff;
+}
+
+.page-404__btn--products:hover {
+  border-color: #fff;
+  color: #fff;
 }
 
 .page-404-picks {
