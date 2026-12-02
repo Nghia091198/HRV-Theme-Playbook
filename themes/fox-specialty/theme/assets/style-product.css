@@ -1163,7 +1163,6 @@
   }
 
   .fox-product--page .fox-product__info {
-    margin-top: 12rem;
     padding: 28px 28px 32px;
     background: color-mix(in srgb, #FBF8F1 88%, transparent);
     border: 1px solid rgb(255 255 255 / 70%);

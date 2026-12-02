@@ -1,0 +1,12 @@
+{
+  "node": "../../../../scripts/haravan-sync-products.mjs",
+  "cd": "../../../..",
+  "log": "p1-macca.log",
+  "envFromUser": [
+    "HARAVAN_ACCESS_TOKEN"
+  ],
+  "args": [
+    "--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\p1-sync.config.json",
+    "--only=mac-ca-say-nut-vo"
+  ]
+}

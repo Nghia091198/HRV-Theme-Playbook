@@ -12,6 +12,8 @@
     #trigger = null;
     #zoom = { scale: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0 };
     #touchStartX = 0;
+    #requestId = 0;
+    #loaded = new Map();
 
     connectedCallback() {
       if (this.#abort) return;
@@ -125,12 +127,20 @@
       this.#index = (index + count) % count;
       const image = this.#images[this.#index];
       const element = this.#dialog.querySelector('[data-role="image"]');
+      const requestId = ++this.#requestId;
       this.#resetZoom();
-      element.src = image.src;
       element.alt = image.alt;
-      if (!reducedMotion() && typeof element.animate === 'function') {
-        element.animate([{ opacity: 0.4, transform: 'scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+      if (element.dataset.src !== image.src) {
+        element.classList.add('is-loading');
+        this.#load(image.src).then(() => {
+          if (requestId !== this.#requestId) return;
+          element.src = image.src;
+          element.dataset.src = image.src;
+          element.classList.remove('is-loading');
+        });
       }
+      this.#load(this.#images[(this.#index + 1) % count].src);
+      this.#load(this.#images[(this.#index - 1 + count) % count].src);
       this.#dialog.querySelector('[data-role="counter"]').textContent = `${this.#index + 1} / ${count}`;
       this.#dialog.querySelectorAll('.fox-gallery-viewer__thumb').forEach((thumb, thumbIndex) => {
         const active = thumbIndex === this.#index;
@@ -138,6 +148,16 @@
         thumb.setAttribute('aria-current', active ? 'true' : 'false');
         if (active) thumb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
       });
+    }
+
+    #load(src) {
+      if (!this.#loaded.has(src)) {
+        const loader = new Image();
+        loader.decoding = 'async';
+        loader.src = src;
+        this.#loaded.set(src, loader.decode().catch(() => {}));
+      }
+      return this.#loaded.get(src);
     }
 
     #onDialogClick(event) {

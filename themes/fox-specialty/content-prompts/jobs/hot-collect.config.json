@@ -1,0 +1,5 @@
+{
+  "collection": "hot-products",
+  "log": "hot-collect.events.log",
+  "handles": ["hop-qua-an-khang", "tra-sen-tay-ho", "mut-gung-deo-hue", "hop-qua-phuc-loc", "gio-qua-sum-vay", "ca-phe-robusta-dak-lak-mat-ong", "hat-dieu-rang-muoi-binh-phuoc", "banh-pia-soc-trang"]
+}

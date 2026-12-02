@@ -25,9 +25,12 @@ html.fox-gallery-viewer-open { overflow: hidden; }
 .fox-gallery-viewer__counter { font-size: 14px; letter-spacing: .08em; }
 .fox-gallery-viewer__close, .fox-gallery-viewer__nav { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; color: #fff; background: rgb(255 255 255 / 12%); border: 0; border-radius: 50%; font-size: 26px; line-height: 1; cursor: pointer; }
 .fox-gallery-viewer__close:focus-visible, .fox-gallery-viewer__nav:focus-visible, .fox-gallery-viewer__thumb:focus-visible { outline: 2px solid #E0BF86; outline-offset: 2px; }
-.fox-gallery-viewer__stage { position: relative; display: grid; place-items: center; overflow: hidden; touch-action: pan-y; cursor: zoom-in; }
+.fox-gallery-viewer__stage { position: relative; min-height: 0; overflow: hidden; touch-action: pan-y; cursor: zoom-in; }
 .fox-gallery-viewer.is-zoomed .fox-gallery-viewer__stage { cursor: grab; touch-action: none; }
-.fox-gallery-viewer__image { max-width: min(92vw, 1100px); max-height: 100%; object-fit: contain; user-select: none; transition: transform .2s ease; }
+.fox-gallery-viewer__image { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 76px; box-sizing: border-box; object-fit: contain; user-select: none; transition: opacity .22s ease, transform .2s ease; }
+.fox-gallery-viewer__image.is-loading { opacity: .25; }
+.fox-gallery-viewer[open] { animation: fox-gallery-viewer-in .24s ease-out; }
+@keyframes fox-gallery-viewer-in { from { opacity: 0; } to { opacity: 1; } }
 .fox-gallery-viewer__nav { position: absolute; top: 50%; transform: translateY(-50%); }
 .fox-gallery-viewer__nav--prev { left: 16px; }
 .fox-gallery-viewer__nav--next { right: 16px; }
@@ -38,9 +41,11 @@ html.fox-gallery-viewer-open { overflow: hidden; }
 
 @media (max-width: 767px) {
   .fox-gallery-viewer__nav { display: none; }
+  .fox-gallery-viewer__image { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fox-gallery-grid__tile img, .fox-gallery-viewer__image { transition: none; }
+  .fox-gallery-viewer[open] { animation: none; }
   .fox-gallery-grid__tile:hover img { transform: none; }
 }
 

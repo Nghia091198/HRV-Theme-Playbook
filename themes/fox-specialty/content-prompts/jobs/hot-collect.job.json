@@ -1,0 +1,7 @@
+{
+  "node": "../../../../scripts/haravan-collect.mjs",
+  "cd": "../../../..",
+  "log": "hot-collect.log",
+  "envFromUser": ["HARAVAN_ACCESS_TOKEN"],
+  "args": ["--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\hot-collect.config.json"]
+}
