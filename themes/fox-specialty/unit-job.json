@@ -1,4 +1,3 @@
 {
-  "critical": true,
-  "commit": "fix(fox-specialty): header tách đôi gọn hơn ở 992–1279px\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "chore(fox-specialty): mâm quà chỉ hiển thị một mâm như mockup\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
