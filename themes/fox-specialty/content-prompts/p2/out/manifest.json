@@ -1,0 +1,1644 @@
+{
+  "batch_id": "batch-foxsp-v2",
+  "scenes": {
+    "SET-BOME-ANVUI/hero": {
+      "item_key": "SET-BOME-ANVUI",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BOME-ANVUI/spread": {
+      "item_key": "SET-BOME-ANVUI",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BOME-ANVUI/gift": {
+      "item_key": "SET-BOME-ANVUI",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BOME-TRUONGTHO/hero": {
+      "item_key": "SET-BOME-TRUONGTHO",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BOME-TRUONGTHO/spread": {
+      "item_key": "SET-BOME-TRUONGTHO",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BOME-TRUONGTHO/gift": {
+      "item_key": "SET-BOME-TRUONGTHO",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DOITAC-THINHDAT/hero": {
+      "item_key": "SET-DOITAC-THINHDAT",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DOITAC-THINHDAT/spread": {
+      "item_key": "SET-DOITAC-THINHDAT",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DOITAC-THINHDAT/gift": {
+      "item_key": "SET-DOITAC-THINHDAT",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DOITAC-HANHTHONG/hero": {
+      "item_key": "SET-DOITAC-HANHTHONG",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DOITAC-HANHTHONG/spread": {
+      "item_key": "SET-DOITAC-HANHTHONG",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DOITAC-HANHTHONG/gift": {
+      "item_key": "SET-DOITAC-HANHTHONG",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BANBE-VUIVE/hero": {
+      "item_key": "SET-BANBE-VUIVE",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BANBE-VUIVE/spread": {
+      "item_key": "SET-BANBE-VUIVE",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BANBE-VUIVE/gift": {
+      "item_key": "SET-BANBE-VUIVE",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BANBE-HENCAPHE/hero": {
+      "item_key": "SET-BANBE-HENCAPHE",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BANBE-HENCAPHE/spread": {
+      "item_key": "SET-BANBE-HENCAPHE",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-BANBE-HENCAPHE/gift": {
+      "item_key": "SET-BANBE-HENCAPHE",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DONGNGHIEP-GONGANG/hero": {
+      "item_key": "SET-DONGNGHIEP-GONGANG",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DONGNGHIEP-GONGANG/spread": {
+      "item_key": "SET-DONGNGHIEP-GONGANG",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DONGNGHIEP-GONGANG/gift": {
+      "item_key": "SET-DONGNGHIEP-GONGANG",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DONGNGHIEP-CAPHESANG/hero": {
+      "item_key": "SET-DONGNGHIEP-CAPHESANG",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DONGNGHIEP-CAPHESANG/spread": {
+      "item_key": "SET-DONGNGHIEP-CAPHESANG",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-DONGNGHIEP-CAPHESANG/gift": {
+      "item_key": "SET-DONGNGHIEP-CAPHESANG",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-CAOCAP-THUONGHANG/hero": {
+      "item_key": "SET-CAOCAP-THUONGHANG",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-CAOCAP-THUONGHANG/spread": {
+      "item_key": "SET-CAOCAP-THUONGHANG",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-CAOCAP-THUONGHANG/gift": {
+      "item_key": "SET-CAOCAP-THUONGHANG",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-MUTBANH-SUMVAY/hero": {
+      "item_key": "SET-MUTBANH-SUMVAY",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-MUTBANH-SUMVAY/open": {
+      "item_key": "SET-MUTBANH-SUMVAY",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SET-MUTBANH-SUMVAY/use": {
+      "item_key": "SET-MUTBANH-SUMVAY",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-HAT/hero": {
+      "item_key": "MIX-HAT",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-HAT/open": {
+      "item_key": "MIX-HAT",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-HAT/use": {
+      "item_key": "MIX-HAT",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-SAY/hero": {
+      "item_key": "MIX-SAY",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-SAY/open": {
+      "item_key": "MIX-SAY",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-SAY/use": {
+      "item_key": "MIX-SAY",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-TRA/hero": {
+      "item_key": "MIX-TRA",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-TRA/open": {
+      "item_key": "MIX-TRA",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-TRA/use": {
+      "item_key": "MIX-TRA",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-MUT/hero": {
+      "item_key": "MIX-MUT",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-MUT/open": {
+      "item_key": "MIX-MUT",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MIX-MUT/use": {
+      "item_key": "MIX-MUT",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "TRA-NHAI/hero": {
+      "item_key": "TRA-NHAI",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "TRA-NHAI/open": {
+      "item_key": "TRA-NHAI",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "TRA-NHAI/use": {
+      "item_key": "TRA-NHAI",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "CF-SETPHIN/hero": {
+      "item_key": "CF-SETPHIN",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "CF-SETPHIN/open": {
+      "item_key": "CF-SETPHIN",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "CF-SETPHIN/use": {
+      "item_key": "CF-SETPHIN",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SAY-XOAI/hero": {
+      "item_key": "SAY-XOAI",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SAY-XOAI/open": {
+      "item_key": "SAY-XOAI",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SAY-XOAI/use": {
+      "item_key": "SAY-XOAI",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SAY-HONG/hero": {
+      "item_key": "SAY-HONG",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SAY-HONG/open": {
+      "item_key": "SAY-HONG",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "SAY-HONG/use": {
+      "item_key": "SAY-HONG",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MUT-DUA/hero": {
+      "item_key": "MUT-DUA",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MUT-DUA/open": {
+      "item_key": "MUT-DUA",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "MUT-DUA/use": {
+      "item_key": "MUT-DUA",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "KEO-CUDO/hero": {
+      "item_key": "KEO-CUDO",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "KEO-CUDO/open": {
+      "item_key": "KEO-CUDO",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "KEO-CUDO/use": {
+      "item_key": "KEO-CUDO",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "HQ-NHUY/hero": {
+      "item_key": "HQ-NHUY",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "HQ-NHUY/spread": {
+      "item_key": "HQ-NHUY",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "HQ-NHUY/gift": {
+      "item_key": "HQ-NHUY",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "HQ-TRIAN/hero": {
+      "item_key": "HQ-TRIAN",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "HQ-TRIAN/spread": {
+      "item_key": "HQ-TRIAN",
+      "variant_key": "default",
+      "scene_id": "spread",
+      "role": "spread",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "HQ-TRIAN/gift": {
+      "item_key": "HQ-TRIAN",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "GIO-THINHVUONG/hero": {
+      "item_key": "GIO-THINHVUONG",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "GIO-THINHVUONG/open": {
+      "item_key": "GIO-THINHVUONG",
+      "variant_key": "default",
+      "scene_id": "open",
+      "role": "open",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "GIO-THINHVUONG/gift": {
+      "item_key": "GIO-THINHVUONG",
+      "variant_key": "default",
+      "scene_id": "gift",
+      "role": "gift",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-GIOMAY/hero": {
+      "item_key": "VO-GIOMAY",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-GIOMAY/texture": {
+      "item_key": "VO-GIOMAY",
+      "variant_key": "default",
+      "scene_id": "texture",
+      "role": "texture",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-GIOMAY/use": {
+      "item_key": "VO-GIOMAY",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-SONMAI/hero": {
+      "item_key": "VO-SONMAI",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-SONMAI/xanh-hero": {
+      "item_key": "VO-SONMAI",
+      "variant_key": "xanh",
+      "scene_id": "xanh-hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-SONMAI/texture": {
+      "item_key": "VO-SONMAI",
+      "variant_key": "default",
+      "scene_id": "texture",
+      "role": "texture",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-KRAFT/hero": {
+      "item_key": "VO-KRAFT",
+      "variant_key": "default",
+      "scene_id": "hero",
+      "role": "hero",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-KRAFT/texture": {
+      "item_key": "VO-KRAFT",
+      "variant_key": "default",
+      "scene_id": "texture",
+      "role": "texture",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    },
+    "VO-KRAFT/use": {
+      "item_key": "VO-KRAFT",
+      "variant_key": "default",
+      "scene_id": "use",
+      "role": "use",
+      "qc_status": "PLANNED",
+      "attempts": [],
+      "upload_status": "PENDING",
+      "haravan_id": null
+    }
+  },
+  "scene_signatures": {},
+  "products": [
+    {
+      "item_key": "SET-BOME-ANVUI",
+      "title": "Set quà tặng bố mẹ An Vui",
+      "handle": "set-qua-tang-bo-me-an-vui",
+      "product_type": "Set quà tặng",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 3 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 3 món",
+          "price": 650000,
+          "inventory_quantity": 28,
+          "planned_scene_id": "hero",
+          "compare_at_price": 720000,
+          "sku": "FOXSP-SET-BOME-ANVUI-HOP3MON"
+        }
+      ],
+      "seo_title": "Set quà tặng bố mẹ An Vui – Quà tặng FOX Specialty",
+      "seo_description": "Set An Vui gói trà sen, mứt gừng và hạt điều trong hộp kraft buộc ruy băng xanh thông — vừa đủ cho một buổi trà sum họp cùng bố mẹ.",
+      "body_html": "<p>Set An Vui gói trà sen, mứt gừng và hạt điều trong hộp kraft buộc ruy băng xanh thông — vừa đủ cho một buổi trà sum họp cùng bố mẹ.</p><h3>Hương vị</h3><p>Trà sen thanh, mứt gừng cay ấm và hạt điều bùi mặn nhẹ — ba vị quen thuộc người lớn tuổi đều thích.</p><h3>Trong hộp có</h3><ul><li>Trà sen Tây Hồ (lon nhỏ)</li><li>Mứt gừng dẻo Huế</li><li>Hạt điều rang muối (hũ nhỏ)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Biếu bố mẹ dịp Tết, mừng thọ hay về thăm nhà cuối tuần.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-BOME-TRUONGTHO",
+      "title": "Set quà tặng bố mẹ Trường Thọ",
+      "handle": "set-qua-tang-bo-me-truong-tho",
+      "product_type": "Set quà tặng",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 3 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 3 món",
+          "price": 890000,
+          "inventory_quantity": 22,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SET-BOME-TRUONGTHO-HOP3MON"
+        }
+      ],
+      "seo_title": "Set quà tặng bố mẹ Trường Thọ – Quà tặng FOX Specialty",
+      "seo_description": "Trường Thọ là hộp sơn mài đỏ nhỏ gọn, gửi lời chúc sức khoẻ tới bố mẹ bằng trà Shan, hồng treo gió và mắc ca.",
+      "body_html": "<p>Trường Thọ là hộp sơn mài đỏ nhỏ gọn, gửi lời chúc sức khoẻ tới bố mẹ bằng trà Shan, hồng treo gió và mắc ca.</p><h3>Hương vị</h3><p>Trà Shan đậm hậu ngọt, hồng treo gió dẻo thơm và mắc ca béo bùi.</p><h3>Trong hộp có</h3><ul><li>Trà Shan tuyết cổ thụ (túi 100g)</li><li>Hồng treo gió Đà Lạt (hộp 300g)</li><li>Mắc ca sấy nứt vỏ (hũ 250g)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Mừng thọ ông bà, bố mẹ hoặc biếu dịp đầu năm.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-DOITAC-THINHDAT",
+      "title": "Hộp quà tặng sếp & đối tác Thịnh Đạt",
+      "handle": "hop-qua-tang-sep-doi-tac-thinh-dat",
+      "product_type": "Quà doanh nghiệp",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 3 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 3 món",
+          "price": 1250000,
+          "inventory_quantity": 40,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SET-DOITAC-THINHDAT-HOP3MON"
+        }
+      ],
+      "seo_title": "Hộp quà tặng sếp & đối tác Thịnh Đạt – Quà tặng FOX Specialty",
+      "seo_description": "Thịnh Đạt là hộp sơn mài xanh thông viền vàng, trang trọng mà không phô trương — món quà cuối năm dành cho cấp trên và đối tác.",
+      "body_html": "<p>Thịnh Đạt là hộp sơn mài xanh thông viền vàng, trang trọng mà không phô trương — món quà cuối năm dành cho cấp trên và đối tác.</p><h3>Hương vị</h3><p>Trà Shan, cà phê Arabica và hạt điều — ba món dễ dùng cho cả văn phòng lẫn gia đình người nhận.</p><h3>Trong hộp có</h3><ul><li>Trà Shan tuyết cổ thụ (lon 200g)</li><li>Cà phê Arabica Cầu Đất (túi 500g)</li><li>Hạt điều rang muối (hũ 500g)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Quà Tết đối tác, tri ân khách hàng, quà tặng cấp trên. Nhận đặt số lượng và xuất hoá đơn VAT.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-DOITAC-HANHTHONG",
+      "title": "Hộp quà tặng đối tác Hanh Thông",
+      "handle": "hop-qua-tang-doi-tac-hanh-thong",
+      "product_type": "Quà doanh nghiệp",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 3 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 3 món",
+          "price": 690000,
+          "inventory_quantity": 60,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SET-DOITAC-HANHTHONG-HOP3MON"
+        }
+      ],
+      "seo_title": "Hộp quà tặng đối tác Hanh Thông – Quà tặng FOX Specialty",
+      "seo_description": "Hanh Thông là hộp kraft cứng buộc ruy băng xanh thông, gọn nhẹ để gửi số lượng lớn cho đối tác, khách hàng.",
+      "body_html": "<p>Hanh Thông là hộp kraft cứng buộc ruy băng xanh thông, gọn nhẹ để gửi số lượng lớn cho đối tác, khách hàng.</p><h3>Hương vị</h3><p>Robusta đậm, ô long dịu hương hoa và kẹo cu đơ giòn ngọt gừng.</p><h3>Trong hộp có</h3><ul><li>Cà phê Robusta Đắk Lắk (túi 250g)</li><li>Trà ô long Lâm Đồng (lon 150g)</li><li>Kẹo cu đơ Hà Tĩnh (hộp 8 thanh)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Quà tri ân đối tác, khách hàng thân thiết; in thiệp theo yêu cầu, xuất hoá đơn VAT.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-BANBE-VUIVE",
+      "title": "Set quà tặng bạn bè Vui Vẻ",
+      "handle": "set-qua-tang-ban-be-vui-ve",
+      "product_type": "Set quà tặng",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 3 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 3 món",
+          "price": 420000,
+          "inventory_quantity": 45,
+          "planned_scene_id": "hero",
+          "compare_at_price": 480000,
+          "sku": "FOXSP-SET-BANBE-VUIVE-HOP3MON"
+        }
+      ],
+      "seo_title": "Set quà tặng bạn bè Vui Vẻ – Quà tặng FOX Specialty",
+      "seo_description": "Set Vui Vẻ nhỏ xinh để mang đến buổi hẹn trà chiều cùng bạn bè.",
+      "body_html": "<p>Set Vui Vẻ nhỏ xinh để mang đến buổi hẹn trà chiều cùng bạn bè.</p><h3>Hương vị</h3><p>Ô long thơm dịu, xoài sấy chua ngọt và bánh pía bùi béo.</p><h3>Trong hộp có</h3><ul><li>Trà ô long Lâm Đồng (lon 150g)</li><li>Xoài sấy dẻo (túi 200g)</li><li>Bánh pía Sóc Trăng (hộp 4 bánh)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Tặng sinh nhật, tân gia hoặc khi ghé thăm bạn bè.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-BANBE-HENCAPHE",
+      "title": "Set quà tặng bạn bè Hẹn Cà Phê",
+      "handle": "set-qua-tang-ban-be-hen-ca-phe",
+      "product_type": "Set quà tặng",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 3 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 3 món",
+          "price": 390000,
+          "inventory_quantity": 50,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SET-BANBE-HENCAPHE-HOP3MON"
+        }
+      ],
+      "seo_title": "Set quà tặng bạn bè Hẹn Cà Phê – Quà tặng FOX Specialty",
+      "seo_description": "Hẹn Cà Phê là set nhỏ cho người bạn mê một ly phin buổi sáng.",
+      "body_html": "<p>Hẹn Cà Phê là set nhỏ cho người bạn mê một ly phin buổi sáng.</p><h3>Hương vị</h3><p>Robusta đậm vị, mứt dừa cà phê béo ngọt dùng kèm rất hợp.</p><h3>Trong hộp có</h3><ul><li>Cà phê Robusta Đắk Lắk (túi 250g)</li><li>Phin nhôm pha cà phê</li><li>Mứt dừa non vị cà phê (hộp 300g)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Tặng bạn thân, bạn cùng phòng hay người mới chuyển nhà.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-DONGNGHIEP-GONGANG",
+      "title": "Set quà tặng đồng nghiệp Gọn Gàng",
+      "handle": "set-qua-tang-dong-nghiep-gon-gang",
+      "product_type": "Set quà tặng",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 2 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 2 món",
+          "price": 290000,
+          "inventory_quantity": 80,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SET-DONGNGHIEP-GONGANG-HOP2MON"
+        }
+      ],
+      "seo_title": "Set quà tặng đồng nghiệp Gọn Gàng – Quà tặng FOX Specialty",
+      "seo_description": "Gọn Gàng là hộp kraft nhỏ, dễ chia cho cả phòng ban dịp cuối năm.",
+      "body_html": "<p>Gọn Gàng là hộp kraft nhỏ, dễ chia cho cả phòng ban dịp cuối năm.</p><h3>Hương vị</h3><p>Trà nhài thơm nhẹ và hạt điều giòn bùi — đủ cho một buổi trà chiều văn phòng.</p><h3>Trong hộp có</h3><ul><li>Trà nhài Thái Nguyên (lon 100g)</li><li>Hạt điều rang muối (hũ 250g)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Quà cuối năm cho đồng nghiệp, quà chào mừng nhân viên mới.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-DONGNGHIEP-CAPHESANG",
+      "title": "Set quà tặng đồng nghiệp Cà Phê Sáng",
+      "handle": "set-qua-tang-dong-nghiep-ca-phe-sang",
+      "product_type": "Set quà tặng",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 2 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 2 món",
+          "price": 360000,
+          "inventory_quantity": 70,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SET-DONGNGHIEP-CAPHESANG-HOP2MON"
+        }
+      ],
+      "seo_title": "Set quà tặng đồng nghiệp Cà Phê Sáng – Quà tặng FOX Specialty",
+      "seo_description": "Cà Phê Sáng gửi đến đồng nghiệp một túi Arabica và hộp mứt gừng cho những buổi sáng làm việc tỉnh táo.",
+      "body_html": "<p>Cà Phê Sáng gửi đến đồng nghiệp một túi Arabica và hộp mứt gừng cho những buổi sáng làm việc tỉnh táo.</p><h3>Hương vị</h3><p>Arabica chua thanh, mứt gừng cay ấm.</p><h3>Trong hộp có</h3><ul><li>Cà phê Arabica Cầu Đất (túi 250g)</li><li>Mứt gừng dẻo Huế (hộp 250g)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Quà cảm ơn đồng nghiệp, quà sinh nhật trong văn phòng.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-CAOCAP-THUONGHANG",
+      "title": "Hộp quà tặng cao cấp Thượng Hạng",
+      "handle": "hop-qua-tang-cao-cap-thuong-hang",
+      "product_type": "Hộp quà cao cấp",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 4 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 4 món",
+          "price": 2890000,
+          "inventory_quantity": 12,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SET-CAOCAP-THUONGHANG-HOP4MON"
+        }
+      ],
+      "seo_title": "Hộp quà tặng cao cấp Thượng Hạng – Quà tặng FOX Specialty",
+      "seo_description": "Thượng Hạng là hộp sơn mài đỏ lớn, tuyển những món ngon nhất mùa để trao người quan trọng.",
+      "body_html": "<p>Thượng Hạng là hộp sơn mài đỏ lớn, tuyển những món ngon nhất mùa để trao người quan trọng.</p><h3>Hương vị</h3><p>Hai dòng trà thượng hạng cùng mắc ca và hồng treo gió — đủ cho nhiều buổi trà đầu năm.</p><h3>Trong hộp có</h3><ul><li>Trà sen Tây Hồ (lon 100g)</li><li>Trà Shan tuyết cổ thụ (lon 200g)</li><li>Mắc ca sấy nứt vỏ (túi 500g)</li><li>Hồng treo gió Đà Lạt (hộp 500g)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Biếu lãnh đạo, đối tác chiến lược, người thân quan trọng.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SET-MUTBANH-SUMVAY",
+      "title": "Khay mứt bánh Tết Sum Vầy",
+      "handle": "khay-mut-banh-tet-sum-vay",
+      "product_type": "Mứt & bánh",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Khay 4 ngăn"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Khay 4 ngăn",
+          "price": 520000,
+          "inventory_quantity": 35,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SET-MUTBANH-SUMVAY-KHAY4NGAN"
+        }
+      ],
+      "seo_title": "Khay mứt bánh Tết Sum Vầy – Quà tặng FOX Specialty",
+      "seo_description": "Khay mứt bánh bày sẵn trong khay tròn sơn mài đỏ 4 ngăn — mở nắp là có ngay khay mời khách ngày Tết.",
+      "body_html": "<p>Khay mứt bánh bày sẵn trong khay tròn sơn mài đỏ 4 ngăn — mở nắp là có ngay khay mời khách ngày Tết.</p><h3>Hương vị</h3><p>Mứt gừng, mứt dừa, bánh pía và kẹo cu đơ — đủ vị ngọt, cay, bùi.</p><h3>Trong hộp có</h3><ul><li>Mứt gừng dẻo Huế</li><li>Mứt dừa non Bến Tre</li><li>Bánh pía Sóc Trăng (2 bánh)</li><li>Kẹo cu đơ Hà Tĩnh (4 thanh)</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Bày bàn khách ngày Tết hoặc biếu họ hàng.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "MIX-HAT",
+      "title": "Mix hạt dinh dưỡng 4 loại",
+      "handle": "mix-hat-dinh-duong-4-loai",
+      "product_type": "Hạt",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hũ 200g"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hũ 200g",
+          "price": 159000,
+          "inventory_quantity": 60,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-MIX-HAT-HU200G"
+        }
+      ],
+      "seo_title": "Mix hạt dinh dưỡng 4 loại – Quà tặng FOX Specialty",
+      "seo_description": "Mix hạt 4 loại: điều, mắc ca, hạnh nhân và hạt bí — một hũ nhỏ cho giỏ quà tự chọn.",
+      "body_html": "<p>Mix hạt 4 loại: điều, mắc ca, hạnh nhân và hạt bí — một hũ nhỏ cho giỏ quà tự chọn.</p><h3>Hương vị</h3><p>Giòn, bùi, béo nhẹ; không tẩm vị ngọt.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Thêm vào giỏ Mix quà hoặc tặng kèm trà.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "MIX-SAY",
+      "title": "Mix trái cây sấy Đà Lạt",
+      "handle": "mix-trai-cay-say-da-lat",
+      "product_type": "Trái cây sấy",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Túi 200g"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Túi 200g",
+          "price": 129000,
+          "inventory_quantity": 60,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-MIX-SAY-TUI200G"
+        }
+      ],
+      "seo_title": "Mix trái cây sấy Đà Lạt – Quà tặng FOX Specialty",
+      "seo_description": "Mix trái cây sấy dẻo: xoài, hồng, dâu và dâu tằm — ngọt tự nhiên, nhiều màu cho giỏ quà.",
+      "body_html": "<p>Mix trái cây sấy dẻo: xoài, hồng, dâu và dâu tằm — ngọt tự nhiên, nhiều màu cho giỏ quà.</p><h3>Hương vị</h3><p>Dẻo, chua ngọt, không phủ đường dày.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Thêm vào giỏ Mix quà, tặng bạn bè, đồng nghiệp.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "MIX-TRA",
+      "title": "Mix trà hoa thảo mộc",
+      "handle": "mix-tra-hoa-thao-moc",
+      "product_type": "Trà",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Lon 80g"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Lon 80g",
+          "price": 149000,
+          "inventory_quantity": 60,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-MIX-TRA-LON80G"
+        }
+      ],
+      "seo_title": "Mix trà hoa thảo mộc – Quà tặng FOX Specialty",
+      "seo_description": "Mix trà hoa: cúc, nụ hồng, nhãn sấy và kỷ tử — một lon nhỏ thơm dịu cho buổi tối thư giãn.",
+      "body_html": "<p>Mix trà hoa: cúc, nụ hồng, nhãn sấy và kỷ tử — một lon nhỏ thơm dịu cho buổi tối thư giãn.</p><h3>Hương vị</h3><p>Hương hoa nhẹ, vị ngọt thanh tự nhiên, không chứa caffeine từ trà xanh.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Thêm vào giỏ Mix quà, tặng mẹ hoặc bạn gái.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "MIX-MUT",
+      "title": "Mix mứt Tết 3 vị",
+      "handle": "mix-mut-tet-3-vi",
+      "product_type": "Mứt & bánh",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 250g"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 250g",
+          "price": 119000,
+          "inventory_quantity": 60,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-MIX-MUT-HOP250G"
+        }
+      ],
+      "seo_title": "Mix mứt Tết 3 vị – Quà tặng FOX Specialty",
+      "seo_description": "Mix mứt 3 vị: gừng, dừa và quất — gọn một hộp tròn cho giỏ quà tự chọn.",
+      "body_html": "<p>Mix mứt 3 vị: gừng, dừa và quất — gọn một hộp tròn cho giỏ quà tự chọn.</p><h3>Hương vị</h3><p>Cay ấm, béo ngọt và chua dịu xen kẽ.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Thêm vào giỏ Mix quà hoặc bày khay mứt nhỏ.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "TRA-NHAI",
+      "title": "Trà nhài Thái Nguyên",
+      "handle": "tra-nhai-thai-nguyen",
+      "product_type": "Trà",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Lon 100g"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Lon 100g",
+          "price": 195000,
+          "inventory_quantity": 50,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-TRA-NHAI-LON100G"
+        }
+      ],
+      "seo_title": "Trà nhài Thái Nguyên – Quà tặng FOX Specialty",
+      "seo_description": "Trà nhài Thái Nguyên ướp hoa nhài tươi, hương thơm dịu dễ uống.",
+      "body_html": "<p>Trà nhài Thái Nguyên ướp hoa nhài tươi, hương thơm dịu dễ uống.</p><h3>Hương vị</h3><p>Nước vàng nhạt, thơm hoa nhài, vị chát nhẹ rồi ngọt.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Tặng đồng nghiệp, bạn bè, người mới tập uống trà.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "CF-SETPHIN",
+      "title": "Bộ quà cà phê phin",
+      "handle": "bo-qua-ca-phe-phin",
+      "product_type": "Cà phê",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp phin + 2 túi 250g"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp phin + 2 túi 250g",
+          "price": 590000,
+          "inventory_quantity": 30,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-CF-SETPHIN-HOPPHIN2TUI250G"
+        }
+      ],
+      "seo_title": "Bộ quà cà phê phin – Quà tặng FOX Specialty",
+      "seo_description": "Bộ quà cà phê phin gồm phin inox, hai túi cà phê và một tách sứ, xếp trong hộp kraft lót rơm.",
+      "body_html": "<p>Bộ quà cà phê phin gồm phin inox, hai túi cà phê và một tách sứ, xếp trong hộp kraft lót rơm.</p><h3>Hương vị</h3><p>Arabica chua thanh cho buổi sáng, Robusta đậm cho buổi chiều.</p><h3>Trong hộp có</h3><ul><li>Phin inox</li><li>Cà phê Arabica Cầu Đất (túi 250g)</li><li>Cà phê Robusta Đắk Lắk (túi 250g)</li><li>Một tách sứ</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Tặng người mê cà phê phin, quà tân gia.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SAY-XOAI",
+      "title": "Xoài sấy dẻo",
+      "handle": "xoai-say-deo",
+      "product_type": "Trái cây sấy",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Túi 200g"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Túi 200g",
+          "price": 135000,
+          "inventory_quantity": 60,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SAY-XOAI-TUI200G"
+        }
+      ],
+      "seo_title": "Xoài sấy dẻo – Quà tặng FOX Specialty",
+      "seo_description": "Xoài sấy dẻo giữ vị chua ngọt tự nhiên của xoài chín.",
+      "body_html": "<p>Xoài sấy dẻo giữ vị chua ngọt tự nhiên của xoài chín.</p><h3>Hương vị</h3><p>Dẻo mềm, thơm xoài, ngọt dịu.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Quà vặt cho bạn bè, đồng nghiệp; thêm vào giỏ quà.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "SAY-HONG",
+      "title": "Hồng treo gió Đà Lạt",
+      "handle": "hong-treo-gio-da-lat",
+      "product_type": "Trái cây sấy",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 300g",
+            "Hộp 500g"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 300g",
+          "price": 260000,
+          "inventory_quantity": 40,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SAY-HONG-HOP300G"
+        },
+        {
+          "option1": "Hộp 500g",
+          "price": 410000,
+          "inventory_quantity": 30,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-SAY-HONG-HOP500G"
+        }
+      ],
+      "seo_title": "Hồng treo gió Đà Lạt – Quà tặng FOX Specialty",
+      "seo_description": "Hồng treo gió Đà Lạt phơi trong gió lạnh cao nguyên, dẻo thơm và ngọt sâu.",
+      "body_html": "<p>Hồng treo gió Đà Lạt phơi trong gió lạnh cao nguyên, dẻo thơm và ngọt sâu.</p><h3>Hương vị</h3><p>Thịt hồng dẻo, ngọt đậm, lớp phấn trắng tự nhiên.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Biếu bố mẹ, người lớn tuổi dịp Tết.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "MUT-DUA",
+      "title": "Mứt dừa non Bến Tre",
+      "handle": "mut-dua-non-ben-tre",
+      "product_type": "Mứt & bánh",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Vị",
+          "values": [
+            "Nguyên bản",
+            "Lá dứa",
+            "Cà phê"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Nguyên bản",
+          "price": 140000,
+          "inventory_quantity": 40,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-MUT-DUA-NGUYENBAN"
+        },
+        {
+          "option1": "Lá dứa",
+          "price": 140000,
+          "inventory_quantity": 35,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-MUT-DUA-LADUA"
+        },
+        {
+          "option1": "Cà phê",
+          "price": 140000,
+          "inventory_quantity": 30,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-MUT-DUA-CAPHE"
+        }
+      ],
+      "seo_title": "Mứt dừa non Bến Tre – Quà tặng FOX Specialty",
+      "seo_description": "Mứt dừa non Bến Tre dẻo mềm, ba vị nguyên bản, lá dứa và cà phê.",
+      "body_html": "<p>Mứt dừa non Bến Tre dẻo mềm, ba vị nguyên bản, lá dứa và cà phê.</p><h3>Hương vị</h3><p>Béo dừa, ngọt vừa, thơm lá dứa hoặc cà phê tuỳ vị.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Bày khay mứt Tết, tặng bạn bè miền xa.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "KEO-CUDO",
+      "title": "Kẹo cu đơ Hà Tĩnh",
+      "handle": "keo-cu-do-ha-tinh",
+      "product_type": "Mứt & bánh",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Hộp 8 thanh"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 8 thanh",
+          "price": 95000,
+          "inventory_quantity": 70,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-KEO-CUDO-HOP8THANH"
+        }
+      ],
+      "seo_title": "Kẹo cu đơ Hà Tĩnh – Quà tặng FOX Specialty",
+      "seo_description": "Kẹo cu đơ Hà Tĩnh: lạc rang và mật mía kẹp giữa hai lớp bánh đa mỏng.",
+      "body_html": "<p>Kẹo cu đơ Hà Tĩnh: lạc rang và mật mía kẹp giữa hai lớp bánh đa mỏng.</p><h3>Hương vị</h3><p>Giòn, ngọt mật, thơm gừng và lạc.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Quà quê mang làm quà, dùng kèm trà xanh.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "HQ-NHUY",
+      "title": "Hộp quà Như Ý hai tầng",
+      "handle": "hop-qua-nhu-y-hai-tang",
+      "product_type": "Hộp quà Tết",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "9 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "9 món",
+          "price": 3290000,
+          "inventory_quantity": 10,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-HQ-NHUY-9MON"
+        }
+      ],
+      "seo_title": "Hộp quà Như Ý hai tầng – Quà tặng FOX Specialty",
+      "seo_description": "Như Ý là hộp sơn mài đỏ hai tầng xếp chồng, đựng trọn 9 món đặc sản cho mùa Tết sung túc.",
+      "body_html": "<p>Như Ý là hộp sơn mài đỏ hai tầng xếp chồng, đựng trọn 9 món đặc sản cho mùa Tết sung túc.</p><h3>Hương vị</h3><p>Đủ trà, cà phê, hạt, mứt, bánh và trái cây sấy.</p><h3>Trong hộp có</h3><ul><li>Trà sen</li><li>Mứt gừng</li><li>Hạt điều</li><li>Mắc ca</li><li>Cà phê Arabica</li><li>Bánh pía</li><li>Hồng treo gió</li><li>Kẹo cu đơ</li><li>Trà ô long</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Biếu gia đình lớn, người thân quan trọng dịp Tết.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "HQ-TRIAN",
+      "title": "Hộp quà tặng đối tác Tri Ân",
+      "handle": "hop-qua-tang-doi-tac-tri-an",
+      "product_type": "Quà doanh nghiệp",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Kích cỡ hộp",
+          "values": [
+            "Hộp 3 món",
+            "Hộp 5 món"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Hộp 3 món",
+          "price": 450000,
+          "inventory_quantity": 80,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-HQ-TRIAN-HOP3MON"
+        },
+        {
+          "option1": "Hộp 5 món",
+          "price": 690000,
+          "inventory_quantity": 60,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-HQ-TRIAN-HOP5MON"
+        }
+      ],
+      "seo_title": "Hộp quà tặng đối tác Tri Ân – Quà tặng FOX Specialty",
+      "seo_description": "Tri Ân là hộp kraft cứng cho đơn quà doanh nghiệp số lượng lớn, 3 hoặc 5 món.",
+      "body_html": "<p>Tri Ân là hộp kraft cứng cho đơn quà doanh nghiệp số lượng lớn, 3 hoặc 5 món.</p><h3>Hương vị</h3><p>Trà, hạt và kẹo truyền thống; bản 5 món thêm cà phê và xoài sấy.</p><h3>Trong hộp có</h3><ul><li>Hộp 3 món: Trà nhài, Hạt điều, Kẹo cu đơ</li><li>Hộp 5 món: thêm Cà phê Robusta, Xoài sấy</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Quà tri ân khách hàng, đối tác, nhân viên cuối năm; nhận in thiệp, xuất hoá đơn VAT.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "GIO-THINHVUONG",
+      "title": "Giỏ quà Thịnh Vượng",
+      "handle": "gio-qua-thinh-vuong",
+      "product_type": "Giỏ quà cao cấp",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Giỏ nhỏ"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Giỏ nhỏ",
+          "price": 1190000,
+          "inventory_quantity": 25,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-GIO-THINHVUONG-GIONHO"
+        }
+      ],
+      "seo_title": "Giỏ quà Thịnh Vượng – Quà tặng FOX Specialty",
+      "seo_description": "Thịnh Vượng là giỏ mây nhỏ buộc ruy băng vàng, gửi lời chúc làm ăn phát đạt.",
+      "body_html": "<p>Thịnh Vượng là giỏ mây nhỏ buộc ruy băng vàng, gửi lời chúc làm ăn phát đạt.</p><h3>Hương vị</h3><p>Robusta, trà Shan, hạt điều và mứt dừa cà phê.</p><h3>Trong hộp có</h3><ul><li>Cà phê Robusta</li><li>Trà Shan tuyết (túi)</li><li>Hạt điều</li><li>Mứt dừa vị cà phê</li></ul><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Quà khai trương, mừng năm mới cho đối tác, bạn làm ăn.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "VO-GIOMAY",
+      "title": "Giỏ mây đan tay",
+      "handle": "gio-may-dan-tay",
+      "product_type": "Vỏ quà",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Kích cỡ",
+          "values": [
+            "Vừa",
+            "Lớn"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Vừa",
+          "price": 180000,
+          "inventory_quantity": 50,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-VO-GIOMAY-VUA"
+        },
+        {
+          "option1": "Lớn",
+          "price": 240000,
+          "inventory_quantity": 40,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-VO-GIOMAY-LON"
+        }
+      ],
+      "seo_title": "Giỏ mây đan tay – Quà tặng FOX Specialty",
+      "seo_description": "Giỏ mây đan tay lót vải linen, dùng làm vỏ cho giỏ quà tự chọn.",
+      "body_html": "<p>Giỏ mây đan tay lót vải linen, dùng làm vỏ cho giỏ quà tự chọn.</p><h3>Hương vị</h3><p>Mây tự nhiên, quai cong chắc chắn, có ruy băng đỏ.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Chọn làm vỏ khi Mix quà, hoặc dùng đựng đồ trang trí.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "VO-SONMAI",
+      "title": "Hộp sơn mài",
+      "handle": "hop-son-mai",
+      "product_type": "Vỏ quà",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Màu sắc",
+          "values": [
+            "Đỏ trầm",
+            "Xanh thông"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Đỏ trầm",
+          "price": 350000,
+          "inventory_quantity": 30,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-VO-SONMAI-DOTRAM"
+        },
+        {
+          "option1": "Xanh thông",
+          "price": 350000,
+          "inventory_quantity": 30,
+          "planned_scene_id": "xanh-hero",
+          "sku": "FOXSP-VO-SONMAI-XANHTHONG"
+        }
+      ],
+      "seo_title": "Hộp sơn mài – Quà tặng FOX Specialty",
+      "seo_description": "Hộp sơn mài rỗng, lót linen chia ngăn, dùng làm vỏ quà sang trọng.",
+      "body_html": "<p>Hộp sơn mài rỗng, lót linen chia ngăn, dùng làm vỏ quà sang trọng.</p><h3>Hương vị</h3><p>Sơn mài bóng mờ, viền vàng mảnh, hai màu đỏ trầm và xanh thông.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Chọn làm vỏ khi Mix quà hoặc đựng trang sức, trà.</p>",
+      "checkpoint": "PLANNED"
+    },
+    {
+      "item_key": "VO-KRAFT",
+      "title": "Hộp kraft cứng",
+      "handle": "hop-kraft-cung",
+      "product_type": "Vỏ quà",
+      "vendor": "FOX Specialty",
+      "tags": [
+        "batch-foxsp-v2"
+      ],
+      "options": [
+        {
+          "name": "Quy cách",
+          "values": [
+            "Một loại"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "option1": "Một loại",
+          "price": 90000,
+          "inventory_quantity": 80,
+          "planned_scene_id": "hero",
+          "sku": "FOXSP-VO-KRAFT-MOTLOAI"
+        }
+      ],
+      "seo_title": "Hộp kraft cứng – Quà tặng FOX Specialty",
+      "seo_description": "Hộp kraft cứng kèm rơm lót và ruy băng xanh thông, vỏ quà gọn nhẹ.",
+      "body_html": "<p>Hộp kraft cứng kèm rơm lót và ruy băng xanh thông, vỏ quà gọn nhẹ.</p><h3>Hương vị</h3><p>Giấy kraft cứng, nắp đậy khít.</p><h3>Bảo quản</h3><p>Để nơi khô ráo, tránh nắng trực tiếp; đậy kín từng món sau khi mở.</p><h3>Gợi ý tặng</h3><p>Chọn làm vỏ khi Mix quà, gửi quà số lượng lớn.</p>",
+      "checkpoint": "PLANNED"
+    }
+  ]
+}

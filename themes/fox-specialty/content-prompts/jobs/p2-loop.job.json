@@ -1,0 +1,7 @@
+{
+  "node": "../../../../scripts/image-loop.mjs",
+  "cd": "../../../..",
+  "log": "p2-loop.log",
+  "envFromUser": ["NINEROUTER_API_KEY"],
+  "args": ["--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\p2-loop.config.json"]
+}

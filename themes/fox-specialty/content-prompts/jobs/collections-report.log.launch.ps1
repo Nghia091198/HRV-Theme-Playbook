@@ -1,0 +1,4 @@
+$v = [Environment]::GetEnvironmentVariable('HARAVAN_ACCESS_TOKEN', 'User'); if (-not $v) { $v = [Environment]::GetEnvironmentVariable('HARAVAN_ACCESS_TOKEN', 'Machine') }; if ($v) { [Environment]::SetEnvironmentVariable('HARAVAN_ACCESS_TOKEN', $v, 'Process') } else { Write-Error 'Thiếu biến môi trường HARAVAN_ACCESS_TOKEN (User / Machine)'; exit 2 }
+$p = Start-Process -FilePath 'node' -ArgumentList 'D:\Haravan-Theme-Playbook\scripts\haravan-collections-report.mjs' -WorkingDirectory 'D:\Haravan-Theme-Playbook' -RedirectStandardOutput 'D:\Haravan-Theme-Playbook\themes\fox-specialty\content-prompts\jobs\collections-report.log' -RedirectStandardError 'D:\Haravan-Theme-Playbook\themes\fox-specialty\content-prompts\jobs\collections-report.log.err' -WindowStyle Hidden -PassThru
+Set-Content -Path 'D:\Haravan-Theme-Playbook\themes\fox-specialty\content-prompts\jobs\collections-report.log.pid' -Value $p.Id
+Write-Output $p.Id

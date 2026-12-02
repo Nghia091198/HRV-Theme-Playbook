@@ -1,0 +1,6 @@
+{
+  "from": "themes/fox-specialty/content-prompts/p2/out",
+  "to": "D:\\Theme by claude\\fox-images\\fox-specialty\\p2",
+  "resumeFrom": "D:\\Theme by claude\\fox-images\\fox-specialty\\p1\\_p1_resume.py",
+  "resumeName": "_p2_resume.py"
+}

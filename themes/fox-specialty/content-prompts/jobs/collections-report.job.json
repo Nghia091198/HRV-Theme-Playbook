@@ -1,0 +1,7 @@
+{
+  "node": "../../../../scripts/haravan-collections-report.mjs",
+  "cd": "../../../..",
+  "log": "collections-report.log",
+  "envFromUser": ["HARAVAN_ACCESS_TOKEN"],
+  "args": []
+}
