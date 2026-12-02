@@ -70,10 +70,10 @@ ghi: eyebrow (≤ 4 chữ), tiêu đề (≤ 10 chữ, có thể đánh dấu 1�
      đổi trả không.
 4. **Hệ thống cửa hàng**: tiêu đề trang; với mỗi cửa hàng: tên, địa chỉ, giờ, hotline, 1 câu mô tả không gian (demo);
    chữ nút "Chỉ đường", "Gọi".
-5. **Quà tặng theo mùa** (trang kết hợp, 8 khối): hero (tiêu đề + 1 câu + 2 tab Tết 2027 / Giáng sinh); 2 nửa mùa (mỗi
-   nửa: eyebrow, tiêu đề 2 dòng, 1 câu, nút); khối khoảnh khắc (tiêu đề + 3 chú thích ảnh); bảng so sánh Hộp An Khang
+5. **Quà tặng theo mùa** (trang kết hợp, 8 khối): hero (tiêu đề + 1 câu + 2 tab Tết 2027 / Quà doanh nghiệp); 2 nửa
+   (Tết yêu thương · Quà doanh nghiệp cao cấp; mỗi nửa: eyebrow, tiêu đề 2 dòng, 1 câu, nút); không nhắc Noel; khối khoảnh khắc (tiêu đề + 3 chú thích ảnh); bảng so sánh Hộp An Khang
    4 / 6 / 9 món (giá demo, hợp tặng ai, trà / cà phê có trong hộp); **2 Set quà gợi ý**: *Set Tết sum vầy* (An Khang 6
-   món + Trà sen + Mứt gừng) và *Set Noel ấm áp* (Noel Pine + Arabica + Mắc ca), mỗi set 2 câu + danh sách handle;
+   món + Trà sen + Mứt gừng) và *Set Sum vầy ấm áp* (Sum Vầy + Arabica + Mắc ca), mỗi set 2 câu + danh sách handle;
    tiêu đề lưới "Quà mùa này"; câu chuyện mùa (tiêu đề + 2 đoạn); bảo quản quà Tết (4 mẹo, mỗi mẹo tiêu đề + 1 câu).
 6. **Yêu thích**: tiêu đề trang, tiêu đề / mô tả / nút khi trống, chữ nút chia sẻ và tiêu đề hộp chia sẻ, tiêu đề chế độ
    "Danh sách được chia sẻ" + 1 câu.
@@ -85,7 +85,7 @@ ghi: eyebrow (≤ 4 chữ), tiêu đề (≤ 10 chữ, có thể đánh dấu 1�
 13. **Soạn giỏ quà**: tiêu đề + mô tả 1 câu; chữ 3 bước (tên + 1 dòng gợi ý); chữ khi giỏ đầy / chưa đủ 3 món; nhãn ô tên
    giỏ, câu báo **tên trùng**, nhãn ô lời nhắn thiệp (≤ 200 ký tự); 3 giỏ gợi ý sẵn — *Quà bố mẹ* (Trà sen 50g, Mứt gừng,
    Hạt điều 250g, Hồng treo gió 300g; giỏ mây vừa), *Văn phòng* (Arabica 250g, Xoài sấy, Mắc ca 250g; hộp kraft),
-   *Noel ấm áp* (Robusta, Mứt dừa, Kẹo cu đơ; giỏ mây vừa) — mỗi giỏ 1 câu mô tả + danh sách handle; khối "Cách hoạt
+   *Sum vầy ấm áp* (Robusta, Mứt dừa, Kẹo cu đơ; giỏ mây vừa) — mỗi giỏ 1 câu mô tả + danh sách handle; khối "Cách hoạt
    động" 4 bước, mỗi bước 1 câu.
 
 ## 4. Ảnh trang

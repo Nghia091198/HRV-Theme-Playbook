@@ -33,7 +33,7 @@ ghi ở cột "Hiển thị"; ảnh tròn thì cắt tròn ở kích thước nh
 | Id | Xuất | Model | Tham chiếu | Cảnh | Vùng an toàn |
 |---|---|---|---|---|---|
 | `newsletter_popup_form_image` | JPEG 800×1000 | sunburst | HQ-ANKHANG ảnh 1 | (T) hộp sơn mài đỏ mở hé trên mâm sơn mài, cành đào, thiệp trắng tựa hộp, ánh sáng cửa sổ trái | không cần (ảnh nằm nửa trái popup) |
-| `newsletter_popup_banner` | JPEG 800×1200 | sunburst | NOEL-PINE ảnh 1 | (N) giỏ quà Noel dọc khung, cành thông, nến; ảnh dọc tràn khung | không chữ (merchant tự làm banner có chữ nếu cần) |
+| `newsletter_popup_banner` | JPEG 800×1200 | sunburst | GIO-SUMVAY ảnh 1 | (C) giỏ quà Sum Vầy dọc khung trên khay sơn mài, hoa khô, đèn vàng ấm; ảnh dọc tràn khung | không chữ (merchant tự làm banner có chữ nếu cần) |
 | `newsletter_popup_banner_mobile` | JPEG 720×1080 | sunburst | như trên | cùng cảnh, khung gần hơn | — |
 
 ### 3.2 Icon quà app khuyến mãi (không dùng model)
@@ -54,7 +54,7 @@ Khung chung lớp 1: `Square 1:1 photo` (mega 1) hoặc `Vertical 4:5 photo` (me
 | `header_mega_1_category_3_image` | JPEG 800×800 | sunburst | CF-ARABICA ảnh 1 | túi cà phê xanh thông, phin trên tách, hạt rải |
 | `header_mega_1_category_4_image` | JPEG 800×800 | sunburst | HAT-DIEU ảnh 1 | đĩa gốm điều và mắc ca, hồng treo gió cạnh |
 | `header_mega_2_category_1_image` | JPEG 800×1000 | sunburst | HQ-ANKHANG ảnh 1 | (T) mâm quà Tết, cành mai vàng |
-| `header_mega_2_category_2_image` | JPEG 800×1000 | sunburst | NOEL-PINE ảnh 1 | (N) giỏ Noel, nến, cành thông |
+| `header_mega_2_category_2_image` | JPEG 800×1000 | sunburst | GIO-SUMVAY ảnh 1 | (C) giỏ quà Sum Vầy, khay sơn mài, hoa khô |
 | `header_mega_2_category_3_image` | JPEG 800×1000 | sunburst | HQ-PHUCLOC ảnh 1 | (O) chồng hộp quà trên bàn walnut |
 | `header_mega_2_category_4_image` | JPEG 800×1000 | sunburst | TRA-SEN ảnh 1 | (H) bàn trà gia đình, ấm đất, trà vừa rót |
 | `header_mega_2_category_5_image` | JPEG 800×1000 | sunburst | TRA-SHAN ảnh 1 | (O) lon trà thắt dây đỏ, sổ da, bút máy đóng nắp |
@@ -72,7 +72,7 @@ Mobile lớp 1: `Landscape 1.28:1 photo`; lớp 6: `subject in the centre-right,
 |---|---|---|---|---|
 | `slide_1_d_image` | JPEG 1920×800 | sunburst | HQ-ANKHANG ảnh 1 + TRA-SEN ảnh 1 | (T) bàn quà Tết sơn mài đỏ: hộp An Khang mở hé, lon trà sen, đĩa mứt gừng, cành đào hồng, ánh sáng chiều xiên |
 | `slide_1_m_image` | JPEG 767×600 | sunburst | như trên | cùng cảnh, khung gần hơn |
-| `slide_2_d_image` | JPEG 1920×800 | sunburst | NOEL-PINE ảnh 1 | (N) giỏ mây Noel trên tủ teak, nến, cành thông, ánh sáng tối ấm |
+| `slide_2_d_image` | JPEG 1920×800 | sunburst | GIO-SUMVAY ảnh 1 | (C) giỏ quà Sum Vầy trên bàn gia đình, hoa khô, đèn vàng ấm buổi tối |
 | `slide_2_m_image` | JPEG 767×600 | sunburst | như trên | cùng cảnh |
 | `slide_3_d_image` | JPEG 1920×800 | sunburst | HQ-TRIAN ảnh 1 + HQ-PHUCLOC ảnh 1 | (O) dãy hộp kraft ruy băng xanh và một hộp sơn mài xanh trên bàn walnut dài, sáng chiều |
 | `slide_3_m_image` | JPEG 767×600 | sunburst | như trên | cùng cảnh |
@@ -109,7 +109,7 @@ Info trong schema ghi 160×160: xuất 320×320 (@2x) cho màn hình mật độ
 
 | Id | Xuất | Model | Tham chiếu | Cảnh | Vùng an toàn |
 |---|---|---|---|---|---|
-| `hmb_d_image` | JPEG 1920×1080 | sunburst | NOEL-PINE ảnh 1 | (N) phòng khách tối ấm: giỏ Noel Pine trên tủ teak, cành thông, cam sấy, nến sáp ong, đèn vàng nhoè nền | nửa trái |
+| `hmb_d_image` | JPEG 1920×1080 | sunburst | GIO-SUMVAY ảnh 1 | (C) bàn sum vầy gia đình buổi tối: giỏ Sum Vầy trên tủ teak, khay sơn mài, bình hoa khô, đèn vàng nhoè nền | nửa trái |
 | `hmb_m_image` | JPEG 1080×1620 | sunburst | như trên | cùng cảnh dọc, giỏ ở nửa dưới | nửa trên |
 
 ### 3.9 Mâm quà (6.7) — ảnh có điểm chạm sản phẩm
@@ -119,7 +119,7 @@ Các món phải **tách rời, nhìn rõ từng món** để theme đặt đi�
 | Id | Xuất | Model | Tham chiếu | Cảnh |
 |---|---|---|---|---|
 | `fox_lookbook_1_image` | JPEG 1200×1500 | sunburst | HQ-ANKHANG, TRA-SEN, MUT-GUNG, HAT-DIEU (ảnh 1) | (T) top-down 45°: mâm sơn mài đỏ tròn, hộp An Khang, lon trà sen, hộp mứt gừng, hũ điều đặt cách nhau, cành đào |
-| `fox_lookbook_2_image` | JPEG 1200×1500 | sunburst | NOEL-PINE, CF-ARABICA, HAT-MACCA (ảnh 1) | (N) bàn teak: giỏ Noel, túi Arabica, hũ mắc ca tách rời, cành thông, nến |
+| `fox_lookbook_2_image` | JPEG 1200×1500 | sunburst | GIO-SUMVAY, CF-ARABICA, HAT-MACCA (ảnh 1) | (C) bàn sum vầy: giỏ Sum Vầy, túi Arabica, hũ mắc ca tách rời, khay sơn mài, hoa khô |
 
 ### 3.10 Câu chuyện nguồn gốc (6.8) — poster video 9:16, không cần sản phẩm
 
@@ -148,7 +148,7 @@ Lớp 1: `Landscape 1.06:1 photo`; vùng an toàn: **dưới 35%** (tiêu đề 
 | Id | Xuất | Model | Tham chiếu | Dịp / cảnh |
 |---|---|---|---|---|
 | `iwto_1_image` | JPEG 864×812 | sunburst | HQ-ANKHANG ảnh 1 | Tết: mâm quà, cành đào |
-| `iwto_2_image` | JPEG 864×812 | sunburst | NOEL-PINE ảnh 1 | Noel: giỏ mây, thông, nến |
+| `iwto_2_image` | JPEG 864×812 | sunburst | GIO-SUMVAY ảnh 1 | Quà tặng cao cấp: giỏ mây Sum Vầy, khay sơn mài, hoa khô |
 | `iwto_3_image` | JPEG 864×812 | sunburst | HQ-TRIAN ảnh 1 | Tri ân doanh nghiệp: chồng hộp kraft |
 | `iwto_4_image` | JPEG 864×812 | sunburst | CF-SETPHIN ảnh 1 | Tân gia: bộ phin trên kệ bếp mới, cây xanh nhỏ |
 | `iwto_5_image` | JPEG 864×812 | sunburst | BANH-PIA ảnh 1 | Sinh nhật: hộp bánh mở, nến nhỏ chưa thắp, ruy băng |

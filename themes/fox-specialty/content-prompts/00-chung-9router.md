@@ -46,7 +46,7 @@ Thứ tự khi mâu thuẫn: **skill** quyết định cách gọi công cụ / 
 |---|---|---|
 | Điều phối, viết nội dung, QC, Haravan | `cx/gpt-6-sol` | giữ nguyên model chính của Codex |
 | Ảnh chuẩn: packshot, ảnh mở hộp nhìn từ trên, ảnh làm tham chiếu | `cx/gpt-image-2.6-flare` | ảnh cần đúng bao bì, đúng màu, bố cục sạch |
-| Ảnh đời sống: bàn trà, mâm Tết, bàn làm việc, Noel, ảnh bìa bài viết — **không người** | `cx/gpt-image-2.6-sunburst` | dùng ảnh chuẩn **cùng sản phẩm / biến thể** làm `--reference` khi cảnh có sản phẩm |
+| Ảnh đời sống: bàn trà, mâm Tết, bàn làm việc, bàn sum vầy, ảnh bìa bài viết — **không người** | `cx/gpt-image-2.6-sunburst` | dùng ảnh chuẩn **cùng sản phẩm / biến thể** làm `--reference` khi cảnh có sản phẩm |
 
 Chọn model trong lệnh CLI, không đổi cấu hình. Đây là lựa chọn thẩm mỹ, không đảm bảo. Ghi **model đã yêu cầu**; API
 không trả model thực tế thì không khẳng định đã xác minh.

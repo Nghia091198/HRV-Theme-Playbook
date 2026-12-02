@@ -19,10 +19,10 @@
 | 4 | `trai-cay-say` | Trái cây sấy | tag `trai-cay-say` | Xoài sấy dẻo, hồng treo gió — ngọt tự nhiên. |
 | 5 | `mut-banh` | Mứt & bánh | tag `mut-banh` | Mứt gừng, mứt dừa, bánh pía, kẹo cu đơ cho khay Tết. |
 | 6 | `hop-qua-tet` | Hộp quà Tết | tag `hop-qua-tet` | Hộp sơn mài đỏ, xanh thông — chọn cỡ 4, 6 hoặc 9 món. |
-| 7 | `gio-qua-noel` | Giỏ quà Noel | tag `gio-qua-noel` | Giỏ mây với thông, quế, cam sấy cho mùa Giáng sinh. |
+| 7 | `gio-qua-cao-cap` | Giỏ quà cao cấp | tag `gio-qua-cao-cap` | Giỏ mây đan tay xếp sẵn món ngon cho những dịp sum vầy và biếu tặng trang trọng. |
 | 8 | `qua-doanh-nghiep` | Quà doanh nghiệp | tag `qua-doanh-nghiep` + `HQ-PHUCLOC`, `HQ-NHUY` | Hộp quà đặt số lượng, xuất hoá đơn VAT. |
 | 9 | `qua-tet-2027` | Quà Tết 2027 | tag `tet` | Bộ sưu tập quà Tết, gói tay sẵn để trao. |
-| 10 | `qua-noel` | Quà Giáng sinh | tag `noel` | Quà ấm áp cho mùa cuối năm. |
+| 10 | `qua-tang-cao-cap` | Quà tặng cao cấp | tag `cao-cap` | Hộp sơn mài, giỏ mây và những món tinh tuyển cho người quan trọng. |
 | 11 | `qua-quanh-nam` | Quà quanh năm | tag `quanh-nam` | Món ngon để tặng bất cứ dịp nào. |
 | 12 | `qua-tang-bo-me` | Quà tặng bố mẹ | tag `bo-me` | Món quen vị, dễ dùng, gói chỉn chu. |
 | 13 | `qua-tang-sep-doi-tac` | Quà tặng sếp & đối tác | tag `sep-doi-tac` | Trang trọng, có câu chuyện, không phô trương. |
@@ -32,7 +32,7 @@
 | 17 | `duoi-1-trieu` | Quà dưới 1 triệu | giá < 1.000.000₫ | Lựa chọn vừa túi cho nhiều người nhận. |
 | 18 | `mix-qua` | Món để Mix quà | tag `mix-qua` | Nguồn sản phẩm cho mục Mix quà (có thể ẩn khỏi menu). |
 | 19 | `vo-qua` | Vỏ quà | tag `vo-qua` | Giỏ mây, hộp sơn mài, hộp kraft để tự gói (có thể ẩn khỏi menu). |
-| 20 | `ban-chay` | Bán chạy | thủ công: `HQ-ANKHANG`, `TRA-SEN`, `HAT-DIEU`, `CF-ARABICA`, `NOEL-PINE`, `MUT-GUNG`, `HAT-MACCA`, `TRA-SHAN` | Những món được chọn nhiều nhất mùa này. |
+| 20 | `ban-chay` | Bán chạy | thủ công: `HQ-ANKHANG`, `TRA-SEN`, `HAT-DIEU`, `CF-ARABICA`, `GIO-SUMVAY`, `MUT-GUNG`, `HAT-MACCA`, `TRA-SHAN` | Những món được chọn nhiều nhất mùa này. |
 
 **Mô tả dài** (hiện ở cuối trang danh mục nếu theme dùng): 2 đoạn ngắn, mỗi đoạn 2–3 câu — đoạn 1 nói nhóm quà hợp ai /
 dịp nào, đoạn 2 gợi ý cách chọn (theo số người, ngân sách, kiểu gói). Không bịa số liệu.
@@ -60,7 +60,7 @@ Vì vậy file này tạo **bộ ảnh nguồn** cho 10 collection trong bảng 
 | `dm-trai-cay-say.jpg` | trai-cay-say | SAY-HONG ảnh 1 | top-down: wind-dried persimmons and mango slices on a woven bamboo tray |
 | `dm-mut-banh.jpg` | mut-banh | MUT-GUNG ảnh 1 | 45°: round ivory box open, ginger slices and one cut bánh pía on a small plate |
 | `dm-hop-qua-tet.jpg` | hop-qua-tet | HQ-ANKHANG ảnh 1 | 45°: red lacquer box closed, gold line, a peach-blossom sprig across the corner |
-| `dm-gio-qua-noel.jpg` | gio-qua-noel | NOEL-PINE ảnh 1 | 45°: rattan basket with pine sprigs, dried orange slices, warm evening light |
+| `dm-gio-qua-cao-cap.jpg` | gio-qua-cao-cap | GIO-SUMVAY ảnh 1 | 45°: rattan basket with dried flowers and a red ribbon on a family table, warm lamp light |
 | `dm-doanh-nghiep.jpg` | qua-doanh-nghiep | HQ-TRIAN ảnh 1 | 45°: three kraft boxes with pine ribbons stacked on a walnut desk |
 | `dm-duoi-1-trieu.jpg` | duoi-1-trieu | HQ-PHUCLOC ảnh 1 | 45°: pine lacquer box half open, sand linen, one tea pouch beside |
 | `dm-vo-qua.jpg` | vo-qua | VO-GIOMAY ảnh 1 | 45°: empty rattan basket, empty red lacquer box and kraft box side by side |

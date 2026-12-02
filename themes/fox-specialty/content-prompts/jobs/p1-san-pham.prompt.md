@@ -22,6 +22,8 @@ Bạn là Codex Orchestrator cho theme FOX Specialty (quà tặng đặc sản).
 
 5. Xong: viết báo cáo theo mục 9 của file 00 vào D:\Theme by claude\fox-images\fox-specialty\p1\REPORT.md (từng sản phẩm: ảnh thử / đạt / loại + lý do, model, đường dẫn ảnh đạt; prompt nào trong file 01 nên sửa), in tóm tắt ra màn hình rồi DỪNG.
 
+0. THAY ĐỔI MỚI (user, 02/12/2026): **bỏ hoàn toàn Noel / Giáng sinh**. Nội dung xoay quanh quà tặng cao cấp, quà doanh nghiệp, Tết yêu thương, sum vầy; tông màu giữ nguyên. NOEL-PINE đã đổi thành **GIO-SUMVAY "Giỏ quà Sum Vầy"** (handle `gio-qua-sum-vay`), NOEL-SPICE thành **GIO-THINHVUONG "Giỏ quà Thịnh Vượng"** (P2). Ảnh đã duyệt nào có cây thông, cành thông, cam sấy + quế kiểu Noel, nến Noel, tuyết, đồ trang trí Giáng sinh → `SUPERSEDED` và tạo lại theo file 01 mới; dữ liệu sản phẩm cũ mã NOEL-* → đổi theo mã mới trong `products.json` và manifest.
+
 6. LÀM LẠI DO TRÙNG BỐ CỤC (user phản hồi sau lượt trước: "hộp trà, hộp shan tuyết, macca, hạt điều" cùng bố cục, bối cảnh, cách trình bày):
    - Đọc mục 3, 6.2 và **6.2a (chữ ký cảnh từng sản phẩm + luật chống trùng)** mới trong file 01.
    - Với MỌI sản phẩm P1 đã có ảnh APPROVED (kể cả ảnh dùng lại từ test): so từng ảnh với chữ ký cảnh 6.2a của sản phẩm đó. Ảnh nào không đúng nền / mặt đặt / góc / đạo cụ / nơi-giờ của chữ ký → đổi trạng thái `SUPERSEDED` (giữ file, ghi lý do) và tạo lại theo 6.2a.

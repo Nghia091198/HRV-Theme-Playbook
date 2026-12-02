@@ -6,6 +6,10 @@
 >
 > Quyết định của user về ảnh: **không có người** ("chủ đề hiện tại là gift mà, là các sản phẩm quà mà ko có liên quan
 > người"); tinh thần **hiện đại Việt, ấm, tinh tế**; số ảnh đánh giá lại theo đó: 5 ảnh / sản phẩm, hộp quà và giỏ quà 6.
+>
+> **Không có Noel / Giáng sinh** (user, 02/12/2026: "không kịp để show noel nên các nội dung sẽ xoay quanh quà tặng cao
+> cấp, quà tặng doanh nghiệp, tết yêu thương, sum vầy… nội dung khi tạo sẽ không đề cập đến noel nửa"). Không cây thông,
+> cành thông, cam sấy + quế kiểu Noel, nến Noel, ông già Noel, tuyết, chữ Christmas / Noel. Tông màu giữ nguyên.
 
 ## 1. Phạm vi
 
@@ -26,13 +30,13 @@ BRAND WORLD — FOX Specialty
              (H) Hanoi home: dark teak tea table by a tall window with sheer linen curtain, handmade ceramic tea set;
              (T) Tết: low lacquer tray, a branch of pink peach blossom or yellow apricot blossom, red string, soft daylight;
              (O) office: walnut desk, linen notebook, afternoon window light, corporate gifting moment;
-             (N) Noel: pine sprigs, dried orange slices, cinnamon sticks, one beeswax candle, warm evening light
+             (C) Sum vầy: low lacquer tray on a family table, warm lamp light, red ribbon, a vase of dried flowers, evening glow
 - Light:     soft window light from camera-left, warm 4300K, gentle falloff and one soft shadow; studio: large softbox
              from camera-left with a white bounce on the right
 - People:    NONE — no people, no hands, no fingers, no faces, no body parts in any image; use is implied by objects
              (tea just poured and steaming, a lid set aside, a ribbon half-tied, a blank card leaning on the box)
 - Props:     max 2–3 per frame: handmade ceramic cups, bamboo tea scoop, sand linen napkin, red cotton string,
-             kraft paper, dried lotus pod (Tết / tea scenes), pine sprig (Noel only)
+             kraft paper, dried lotus pod (Tết / tea scenes), dried flower sprig (sum vầy scenes)
 - Camera:    full-frame; 50mm for scenes, 85mm for packshots, 100mm macro for texture; 45° or straight top-down for food
 - Grade:     natural colour, soft contrast, slightly lifted shadows, no orange or teal filter
 ```
@@ -69,7 +73,7 @@ liệu:
 | 2 | `open` — mở bao bì, thấy ruột | flare | ảnh 1 | top-down hoặc 45°: lá trà / hạt / mứt bày trong chén gốm cạnh bao bì mở |
 | 3 | `texture` — cận chất liệu | sunburst | ảnh 1 | macro 100mm: lá trà xoắn, hạt điều vỏ lụa, vân sơn mài, sợi mây |
 | 4 | `use` — đang dùng, **không người** | sunburst | ảnh 1 | trà vừa rót còn bốc hơi, phin đang nhỏ giọt, đĩa hạt / mứt đã bày mời khách; bối cảnh H |
-| 5 | `gift` — khoảnh khắc trao, **không người** | sunburst | ảnh 1 | quà đã gói ruy băng, thiệp trắng tựa vào hộp, đặt trên mâm Tết (T), bàn làm việc (O) hoặc Noel (N) |
+| 5 | `gift` — khoảnh khắc trao, **không người** | sunburst | ảnh 1 | quà đã gói ruy băng, thiệp trắng tựa vào hộp, đặt trên mâm Tết (T), bàn làm việc (O) hoặc bàn sum vầy (C) |
 | 6 | `spread` — **chỉ hộp quà / giỏ quà** | flare | ảnh 1 của cỡ đó | flat-lay từ trên: hộp / giỏ mở, toàn bộ món bày ra cạnh hộp theo hàng, đếm được |
 
 **Không có người trong bất kỳ ảnh nào** (theme quà tặng; sản phẩm là nhân vật chính). Đa dạng đến từ bối cảnh, góc máy,
@@ -109,8 +113,8 @@ viết "giá gốc", "chỉ hôm nay", % giảm trong mô tả. Tồn kho demo: 
 | `HQ-PHUCLOC` ★ | P1 | Hộp quà Phúc Lộc | Hộp quà Tết | Kích cỡ hộp: Hộp 4 món (990.000₫, so sánh 1.190.000₫), Hộp 6 món (1.390.000₫) | PK-LACQ-PINE | ảnh 1 + `open` riêng mỗi cỡ |
 | `HQ-NHUY` | P2 | Hộp quà Như Ý hai tầng | Hộp quà Tết | Một loại: 9 món (3.290.000₫) | PK-LACQ-RED hai tầng xếp chồng | — |
 | `HQ-TRIAN` | P2 | Hộp quà Tri Ân (doanh nghiệp) | Quà doanh nghiệp | Kích cỡ hộp: Hộp 3 món (450.000₫), Hộp 5 món (690.000₫) | PK-KRAFT-BOX | ảnh 1 + `open` riêng mỗi cỡ |
-| `NOEL-PINE` ★ | P1 | Giỏ quà Noel Pine | Giỏ quà Noel | Kích cỡ giỏ: Giỏ vừa (1.590.000₫, so sánh 1.790.000₫), Giỏ lớn (2.190.000₫) | PK-RATTAN + cành thông | ảnh 1 riêng mỗi cỡ |
-| `NOEL-SPICE` | P2 | Giỏ quà Winter Spice | Giỏ quà Noel | Một loại (1.190.000₫) | PK-RATTAN nhỏ | — |
+| `GIO-SUMVAY` ★ | P1 | Giỏ quà Sum Vầy | Giỏ quà cao cấp | Kích cỡ giỏ: Giỏ vừa (1.590.000₫, so sánh 1.790.000₫), Giỏ lớn (2.190.000₫) | PK-RATTAN + hoa khô | ảnh 1 riêng mỗi cỡ |
+| `GIO-THINHVUONG` | P2 | Giỏ quà Thịnh Vượng | Giỏ quà cao cấp | Một loại (1.190.000₫) | PK-RATTAN nhỏ | — |
 | `VO-GIOMAY` | P2 | Giỏ mây đan tay | Vỏ quà (Mix quà) | Kích cỡ: Vừa (180.000₫), Lớn (240.000₫) | PK-RATTAN rỗng | `size` cho Vừa |
 | `VO-SONMAI` | P2 | Hộp sơn mài | Vỏ quà (Mix quà) | Màu sắc: Đỏ trầm, Xanh thông (350.000₫) | PK-LACQ-RED / PK-LACQ-PINE rỗng | ảnh 1 riêng mỗi màu |
 | `VO-KRAFT` | P2 | Hộp kraft cứng | Vỏ quà (Mix quà) | Một loại (90.000₫) | PK-KRAFT-BOX rỗng | — |
@@ -129,8 +133,8 @@ không bán được.
 | Phúc Lộc | Trà Shan tuyết (túi), Hạt điều, Xoài sấy, Mứt dừa | + Cà phê Robusta, Bánh pía | — |
 | Tri Ân | 3 món: Trà nhài, Hạt điều, Kẹo cu đơ | 5 món: + Cà phê Robusta, Xoài sấy | — |
 | Như Ý | 9 món như An Khang 9 món, xếp hai tầng | | |
-| Noel Pine | Cà phê Arabica, Mắc ca, Hồng treo gió, Mứt gừng + cành thông, quế, cam sấy (giỏ lớn thêm Trà sen, Bánh pía) | | |
-| Winter Spice | Cà phê Robusta, Xoài sấy, Mứt dừa vị cà phê + quế, cam sấy | | |
+| Sum Vầy | Cà phê Arabica, Mắc ca, Hồng treo gió, Mứt gừng + hoa khô, ruy băng đỏ, thiệp trơn (giỏ lớn thêm Trà sen, Bánh pía) | | |
+| Thịnh Vượng | Cà phê Robusta, Trà Shan tuyết (túi), Hạt điều, Mứt dừa vị cà phê + ruy băng vàng, thiệp trơn | | |
 
 Trong ảnh, món bên trong dùng đúng bao bì của món đó (thu nhỏ nếu là "lon nhỏ / hũ nhỏ"), xếp gọn trong ngăn lót linen.
 
@@ -157,7 +161,7 @@ Ghi vào `visual-spec.json` mỗi sản phẩm / biến thể. Bất biến: bao
 | BANH-PIA | round flaky pastry, many thin layers; filling cross-section: mung bean yellow with a small durian-cream centre / taro purple with a salted egg yolk centre |
 | KEO-CUDO | peanut brittle bars between two thin rice paper sheets, golden caramel |
 | HQ-* | lacquer / kraft box, sand linen compartments, each compartment holds one item packaging from mục 4. **Hình học bắt buộc khi chụp thẳng từ trên:** nắp là bản sao đường bao ngoài của thân (cùng chiều rộng, cùng chiều sâu); lưới ngăn theo cỡ: **4 món** thân vuông, lưới 2×2 · **6 món** thân chữ nhật ngang, lưới 3×2 · **9 món** thân gần vuông, 9 ô vuông lưới 3×3 |
-| NOEL-* | rattan basket, items arranged upright, pine sprigs, dried orange slices, cinnamon sticks, red ribbon |
+| GIO-* | rattan basket, items arranged upright on sand linen, a few dried flowers tucked in, red ribbon on the handle; **không** cành thông, cam sấy, quế, nến hay vật trang trí Giáng sinh |
 | VO-* | empty container, lining visible, ready to fill |
 
 ## 6. Storyboard và prompt
@@ -168,7 +172,7 @@ Ghi vào `visual-spec.json` mỗi sản phẩm / biến thể. Bất biến: bao
 [1 Shot]    Vertical 4:5 ecommerce photo, <role framing>.
 [2 Subject] <product spec from mục 2 + 5, exact variant>, <what is visible>.
 [3 Implied]  <what just happened, shown only by objects: steam rising, lid set aside, ribbon half-tied; NO people>.
-[4 Setting] <location code S/H/T/O/N from BRAND WORLD + 1–2 concrete details>.
+[4 Setting] <location code S/H/T/O/C from BRAND WORLD + 1–2 concrete details>.
 [5 Light]   <from BRAND WORLD, plus time of day>.
 [6 Camera]  <lens, aperture, angle>, product centred with 10% clear margin on every side.
 [7 Real]    real food texture: <crumbs, natural irregular shapes, steam only from hot tea/coffee>, real paper fibres,
@@ -187,7 +191,7 @@ duplicated objects, floating objects, impossible reflections, harsh flash, clutt
 | open | top-down: open tin, leaves on a bamboo scoop, small ceramic cup — mô tả lá **đúng nguyên văn mục 5** của từng loại trà | 45°: pouch open, beans (or ground) in a ceramic bowl | top-down: product poured into a shallow ceramic dish next to the open container | top-down: lid lying flat beside the box (lid = exact copy of the box outline, same width and depth), every compartment visible and countable; **camera pulled back so the lid + box together occupy at most 75% of the frame height**, 10% clear margin top and bottom |
 | texture | macro of leaves in the scoop — dùng mô tả lá mục 5, không "rolled" (trừ ô long) | macro of beans / grounds | macro of 3–4 pieces, crumbs, skin, sugar crystals | macro of lacquer edge + gold line, or rattan weave + linen |
 | use | (H) clay teapot resting beside two ceramic cups of just-poured pale tea, thin steam, open tin behind | (H) phin dripping into a glass over ice, a long spoon resting on a sand napkin, pouch open behind | (H) shallow ceramic dish of the product on a tea tray beside two cups of tea, two or three pieces set aside on a saucer | (T) box opened on a low lacquer tray beside a peach-blossom sprig and two cups of tea |
-| gift | (O) the tin tied with a red string bow on a walnut desk, a blank sand card leaning on it | (O) the pouch with a blank kraft tag on a walnut desk beside a linen notebook, afternoon light | (T) the box on a Tết tray beside a blank red envelope and a blossom sprig | box / basket with a half-tied ribbon and a blank card on a teak sideboard; Noel set: (N) with candle and pine |
+| gift | (O) the tin tied with a red string bow on a walnut desk, a blank sand card leaning on it | (O) the pouch with a blank kraft tag on a walnut desk beside a linen notebook, afternoon light | (T) the box on a Tết tray beside a blank red envelope and a blossom sprig | box / basket with a half-tied ribbon and a blank card on a teak sideboard; premium basket: (C) with warm lamp light and dried flowers |
 | spread | — | — | — | (chỉ hộp / giỏ) top-down: container open at one side with its lid (same outline, same width and depth as the box), every item laid out in neat rows beside it, countable; camera pulled back, 10% clear margin on every side |
 
 Không lặp cùng một bàn / góc cho 2 sản phẩm liền nhau: luân phiên travertine ↔ teak board ở hero, H ↔ T ↔ O ở cảnh.
@@ -211,7 +215,7 @@ bì (mục 2). Khác nhau: **nền + mặt đặt, góc máy hero, đạo cụ c
 | CF-ROBUSTA | nền nâu đất · mặt **gỗ thô + bao bố** · chính diện thấp | gáo mật ong, mảnh sáp ong (sơ chế mật ong) | macro hạt sẫm cạnh giọt mật | bàn gỗ thấp kiểu quán vỉa hè, **chiều**, phin nhôm, ly cà phê sữa | bố · bàn trà gỗ cũ, ấm sứ, ánh vàng chiều |
 | CF-SETPHIN | nền ivory · top-down | rơm lót hộp, một tách gốm | hộp mở, rơm lót, các món xếp | quầy bếp nhà mới, **sáng**, chậu cây | tân gia · ruy băng xanh thông, thiệp trơn |
 | HAT-DIEU | nền **đỏ trầm** (giấy nhung) · đĩa gốm men trắng · 3/4 | quả điều tươi (trái đỏ vàng gắn hạt) | top-down hạt đổ trên vải linen sand | **khay mứt Tết bát giác** bày giữa bàn khách, chén trà | gia đình · phong bao đỏ trơn, cành mai vàng |
-| HAT-MACCA | nền **xanh thông** (vải linen) · thớt gỗ tròn · **góc thấp 0–5°** | cành mắc ca còn vỏ xanh + dụng cụ tách bằng đồng | 45° vỏ nứt và nhân trên khay walnut | góc đọc sách, **tối**, đèn bàn vàng, cuốn sách gập, cốc ca cao | Noel · khay gỗ, nến sáp ong, cam sấy |
+| HAT-MACCA | nền **xanh thông** (vải linen) · thớt gỗ tròn · **góc thấp 0–5°** | cành mắc ca còn vỏ xanh + dụng cụ tách bằng đồng | 45° vỏ nứt và nhân trên khay walnut | góc đọc sách, **tối**, đèn bàn vàng, cuốn sách gập, cốc ca cao | biếu sếp cuối năm · khay sơn mài xanh, thiệp trơn, ruy băng vàng |
 | SAY-XOAI | nền vàng kem · **gạch nung terracotta** · top-down | nửa quả xoài tươi cắt múi | macro lát xoài trong mờ ngược sáng | ban công nắng **trưa hè**, rổ mây, ly nước | đồng nghiệp · bàn văn phòng, sticky note trơn |
 | SAY-HONG | nền **xám sương** · vải linen xám · 3/4 | cành hồng còn lá khô | macro vỏ hồng phấn trắng tự nhiên | ô cửa gỗ Đà Lạt **sương sớm**, ấm trà nóng | ông bà · khay sơn mài, bánh trà |
 | MUT-GUNG | nền ivory · **gạch men hoa văn trơn** · top-down | củ gừng tươi, dao gốm | macro lát gừng lấp lánh đường | khay mứt Tết + ấm trà, **tối giao thừa**, đèn vàng | gia đình · giấy đỏ gói, dây cói |
@@ -222,8 +226,8 @@ bì (mục 2). Khác nhau: **nền + mặt đặt, góc máy hero, đạo cụ c
 | HQ-PHUCLOC | nền ivory · phiến **đá cẩm thạch trắng** · chính diện | cành lan hồ điệp trắng | (theo mục 5) | phòng khách hiện đại, **chiều**, bình gốm | đối tác · bàn họp walnut, thiệp trơn |
 | HQ-NHUY | nền xanh thông sẫm · **lụa đỏ** trải · 3/4 cao | đôi đèn lồng nhỏ trơn | 2 tầng mở xếp cạnh | phòng khách sang, **tối**, đèn ấm | khách VIP · bàn tiếp khách |
 | HQ-TRIAN | nền xám ấm · bàn họp · top-down | chồng 3 hộp, cây bút | các món trong khay | sảnh văn phòng, **sáng**, xe đẩy giao quà | nhân viên · bàn làm việc |
-| NOEL-PINE | nền xanh thông sẫm · tủ teak · 3/4 | cành thông, cam sấy, quế | (theo mục 5) | phòng khách **tối Noel**, đèn dây vàng mờ | Noel · dưới cây thông |
-| NOEL-SPICE | nền đỏ trầm · khay gỗ · top-down | hồi, quế, cam sấy | (theo mục 5) | bàn ăn **tối**, nến | đồng nghiệp · bàn làm việc, nến nhỏ |
+| GIO-SUMVAY | nền xanh thông sẫm · tủ teak · 3/4 | bình hoa khô, ruy băng đỏ | (theo mục 5) | bàn sum vầy gia đình **tối**, đèn vàng ấm | biếu bố mẹ · phòng khách, khay sơn mài |
+| GIO-THINHVUONG | nền ivory · bàn walnut · chính diện | sổ da, bút máy, ruy băng vàng | (theo mục 5) | sảnh tiếp khách văn phòng, **sáng** | đối tác · bàn họp, thiệp trơn |
 | VO-* | nền ivory / sand · studio · 3/4 | không | lót trong rõ | — | — |
 
 **Luật chống trùng (Codex tự kiểm khi QC):**
@@ -293,19 +297,20 @@ Avoid: people, hands, fingers, faces, arms, body parts, text, letters, logos, la
 duplicated objects, CGI render look, HDR look, orange colour cast.
 ```
 
-**NOEL-PINE · Giỏ vừa · ảnh 5 gift (sunburst, tham chiếu ảnh 1 Giỏ vừa)**
+**GIO-SUMVAY · Giỏ vừa · ảnh 5 gift (sunburst, tham chiếu ảnh 1 Giỏ vừa)**
 
 ```text
 Vertical 4:5 still-life photo, no people. The same hand-woven rattan basket with curved handle, sand linen lining and
 red ribbon as the reference sits on a teak sideboard; the red ribbon on the handle is half-tied with one loose end, a
 blank sand-coloured card leans against the basket. Inside stand a pine-green coffee pouch, a glass jar of cracked
-macadamia, a round ivory paper box with red string and a few wind-dried persimmons, tucked with pine sprigs, dried
-orange slices and cinnamon sticks. One lit beeswax candle and pine branches beside it, a softly blurred living room in
-warm evening light behind. Shot on 50mm at f/2.8, basket centred with 10% margin. Real rattan fibres, natural pine
-needles, soft candle glow on the linen. Natural colour, soft contrast, slightly lifted shadows. Keep identical to the
+macadamia, a round ivory paper box with red string and a few wind-dried persimmons, with a few dried flowers tucked
+between them. A low lacquer tray and a small ceramic vase of dried flowers beside it, a softly blurred family living
+room in warm lamp light behind. Shot on 50mm at f/2.8, basket centred with 10% margin. Real rattan fibres, linen weave,
+soft warm lamp glow on the lacquer. Natural colour, soft contrast, slightly lifted shadows. Keep identical to the
 reference: basket shape, handle, lining, ribbon.
 Avoid: people, hands, fingers, faces, arms, body parts, text, letters, logos, labels with writing, watermarks,
-Santa Claus, snowmen, glitter, plastic ornaments, duplicated objects, CGI render look, orange colour cast.
+Christmas trees, pine branches, Santa Claus, snowmen, candles, ornaments, glitter, duplicated objects, CGI render look,
+orange colour cast.
 ```
 
 **HQ-ANKHANG · Hộp 6 món · ảnh 6 spread (flare, tham chiếu ảnh 1 Hộp 6 món)**
@@ -336,8 +341,8 @@ kiểu đan, màu mây. Giỏ rỗng, lót linen cát, nơ đỏ trên quai, b�
 | CF-ARABICA, CF-ROBUSTA (2 dạng) | (1 hero + 2 open + 3) × 2 = 12 |
 | MUT-DUA (3 vị), BANH-PIA (2 nhân) | (3+3+3) + (1+2+3) = 15 |
 | HQ-ANKHANG (3 cỡ), HQ-PHUCLOC (2), HQ-TRIAN (2) | (3 hero + 3 open + 3 spread + 3) + (2+2+2+3) + (2+2+2+3) = 30 |
-| HQ-NHUY, NOEL-SPICE (một loại) | thêm 1 ảnh `spread` mỗi sản phẩm = +2 |
-| NOEL-PINE (2 cỡ), VO-SONMAI (2 màu) | (2 hero + 2 spread + 4) + (2+3) = 13 |
+| HQ-NHUY, GIO-THINHVUONG (một loại) | thêm 1 ảnh `spread` mỗi sản phẩm = +2 |
+| GIO-SUMVAY (2 cỡ), VO-SONMAI (2 màu) | (2 hero + 2 spread + 4) + (2+3) = 13 |
 | **Tổng dự kiến** | **≈ 153 ảnh** (P1 ≈ 81, P2 ≈ 72), chưa tính lần thử lại; **không ảnh nào có người** |
 
 Đây là mục tiêu có điều kiện. Ảnh không đạt sau 3 lần: bỏ cảnh đó, ghi lý do; sản phẩm vẫn tối thiểu **hero + open + 1
@@ -382,16 +387,16 @@ Giọng văn: ấm, tinh tế, ngắn gọn; xưng "bạn"; không sáo rỗng (
 | HQ-PHUCLOC | sơn mài xanh thông, trang nhã | — | đối tác, thầy cô |
 | HQ-NHUY | hai tầng, 9 món, sang trọng | — | đối tác lớn, khách VIP |
 | HQ-TRIAN | hộp kraft gọn, đặt số lượng | — | quà doanh nghiệp, nhân viên |
-| NOEL-PINE | giỏ mây, thông, quế, cam sấy | — | Giáng sinh, tân niên |
-| NOEL-SPICE | cà phê + mứt + gia vị ấm | — | đồng nghiệp, bạn bè cuối năm |
+| GIO-SUMVAY | giỏ mây đan tay, món ngon cho cả nhà | — | biếu bố mẹ, họ hàng; Tết sum vầy |
+| GIO-THINHVUONG | trà, cà phê, hạt chọn lọc, trang trọng | — | đối tác, sếp; quà doanh nghiệp cuối năm |
 | VO-GIOMAY | vỏ giỏ để tự Mix quà | chọn ở mục Mix quà | — |
 | VO-SONMAI | vỏ hộp sơn mài để tự Mix quà | chọn ở mục Mix quà | — |
 | VO-KRAFT | vỏ hộp kraft gọn | chọn ở mục Mix quà | — |
 
 ### 7.3 Tag (theme dùng để lọc / dựng section)
 
-- Nhóm: `tra`, `ca-phe`, `hat`, `trai-cay-say`, `mut-banh`, `hop-qua-tet`, `gio-qua-noel`, `qua-doanh-nghiep`, `vo-qua`.
-- Mùa: `tet`, `noel`, `quanh-nam` (mỗi sản phẩm ≥ 1).
+- Nhóm: `tra`, `ca-phe`, `hat`, `trai-cay-say`, `mut-banh`, `hop-qua-tet`, `gio-qua-cao-cap`, `qua-doanh-nghiep`, `vo-qua`.
+- Dòng quà: `tet`, `cao-cap`, `quanh-nam` (mỗi sản phẩm ≥ 1).
 - Người nhận: `bo-me`, `sep-doi-tac`, `ban-be`, `dong-nghiep` (hộp quà, giỏ quà, sản phẩm có "Gợi ý tặng" khớp).
 - Mix quà: `mix-qua` cho trà, cà phê, hạt, sấy, mứt, bánh (không gắn cho hộp quà / giỏ hoàn chỉnh); vỏ quà gắn `vo-qua`.
 - Batch: `batch-foxsp-v1` cho mọi sản phẩm.
@@ -410,8 +415,8 @@ gạch nối, **dùng đúng bảng dưới** (file 02–04 link theo các handl
 | CF-ARABICA | `ca-phe-arabica-cau-dat` | HQ-PHUCLOC | `hop-qua-phuc-loc` |
 | CF-ROBUSTA | `ca-phe-robusta-dak-lak-mat-ong` | HQ-NHUY | `hop-qua-nhu-y-hai-tang` |
 | CF-SETPHIN | `bo-qua-ca-phe-phin` | HQ-TRIAN | `hop-qua-tri-an` |
-| HAT-DIEU | `hat-dieu-rang-muoi-binh-phuoc` | NOEL-PINE | `gio-qua-noel-pine` |
-| HAT-MACCA | `mac-ca-say-nut-vo` | NOEL-SPICE | `gio-qua-winter-spice` |
+| HAT-DIEU | `hat-dieu-rang-muoi-binh-phuoc` | GIO-SUMVAY | `gio-qua-sum-vay` |
+| HAT-MACCA | `mac-ca-say-nut-vo` | GIO-THINHVUONG | `gio-qua-thinh-vuong` |
 | SAY-XOAI | `xoai-say-deo` | VO-GIOMAY | `gio-may-dan-tay` |
 | SAY-HONG | `hong-treo-gio-da-lat` | VO-SONMAI | `hop-son-mai` |
 | MUT-GUNG | `mut-gung-deo-hue` | VO-KRAFT | `hop-kraft-cung` |
@@ -419,7 +424,7 @@ gạch nối, **dùng đúng bảng dưới** (file 02–04 link theo các handl
 ## 8. Dữ liệu cho tính năng theme (ghi vào manifest, agent dùng ở giai đoạn 05–06)
 
 - **Set quà gợi ý** (trang sản phẩm): `HQ-ANKHANG` + `TRA-SEN` + `MUT-GUNG`; `CF-ARABICA` + `HAT-MACCA` + `SAY-XOAI`;
-  `TRA-SHAN` + `BANH-PIA` + `HAT-DIEU`; `NOEL-PINE` + `CF-ARABICA` + `HAT-MACCA`.
+  `TRA-SHAN` + `BANH-PIA` + `HAT-DIEU`; `GIO-SUMVAY` + `CF-ARABICA` + `HAT-MACCA`.
 - **Mix quà**: danh sách sản phẩm tag `mix-qua` + 3 vỏ quà; mỗi vỏ cần thêm 2 ảnh lớp (thân + vành trước PNG) — làm ở
   file `05-banner-anh-setting.md`, không làm ở đây.
 - **Giá so sánh demo**: 4 sản phẩm ★; nhắc agent khi lên store thật cần merchant thay.
