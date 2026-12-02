@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -148,7 +149,64 @@ function resetAuto(keys) {
   }
 }
 
+async function exportApproved(raw, dest) {
+  const meta = await sharp(raw).metadata();
+  const width = Math.min(meta.width, Math.floor(meta.height * 0.8));
+  const height = Math.floor(width * 1.25);
+  const left = Math.floor((meta.width - width) / 2);
+  const top = Math.floor((meta.height - height) / 2);
+  for (const quality of [86, 84, 82, 80, 78, 76]) {
+    const buffer = await sharp(raw).extract({ left, top, width, height })
+      .resize(1120, 1400, { kernel: "lanczos3", withoutEnlargement: true }).sharpen({ sigma: 0.5 })
+      .jpeg({ quality, progressive: true, mozjpeg: true, chromaSubsampling: "4:2:0" }).toBuffer();
+    if (buffer.length <= 512000) {
+      writeFileSync(dest, buffer);
+      return { source_width: meta.width, source_height: meta.height, jpeg_quality: quality, bytes: buffer.length };
+    }
+  }
+  throw new Error("JPEG vượt 512000 byte ở chất lượng 76");
+}
+
+const sha256 = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
+
+async function approveManual(entries) {
+  const manifest = readManifest();
+  const productsPath = join(root, "products.json");
+  for (const entry of entries) {
+    const [item, sid, tryNumber] = entry.split(".");
+    const key = `${item}/${sid}`;
+    const scene = manifest.scenes[key];
+    const raw = rawPath(item, sid, Number(tryNumber));
+    if (!scene || !existsSync(raw)) throw new Error(`Không có ${key} lần ${tryNumber}`);
+    const meta = JSON.parse(readFileSync(raw.replace(/\.png$/, ".json"), "utf8"));
+    const dest = join(root, "images", item, `${sid}-new.jpg`);
+    const info = await exportApproved(raw, dest);
+    const note = `[duyệt tay sau khi xem ảnh] chọn lần ${tryNumber}; auto-QC chấm quá chặt`;
+    Object.assign(scene, info, {
+      source_path: raw, source_sha256: sha256(raw), path: dest, width: 1120, height: 1400, sha256: sha256(dest), format: "JPEG",
+      qc_status: "APPROVED", qc_notes: note, prompt: meta.prompt, model_requested: meta.model,
+      reference_path: meta.reference?.path || null, reference_sha256: meta.reference?.sha256 || null,
+    });
+    const attempt = scene.attempts.find((item) => item.attempt === Number(tryNumber));
+    if (attempt) Object.assign(attempt, { qc_status: "APPROVED", qc_notes: note });
+    for (const product of manifest.products || []) {
+      if (product.item_key !== item) continue;
+      for (const variant of product.variants) if (variant.planned_scene_id === sid) variant.image_path = dest;
+      const related = Object.values(manifest.scenes).filter((other) => other.item_key === item);
+      product.checkpoint = related.every((other) => other.qc_status === "APPROVED") ? "IMAGES_APPROVED" : "PARTIAL";
+    }
+    log({ event: "approve-manual", key, try: Number(tryNumber), bytes: info.bytes });
+  }
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+  if (manifest.products) writeFileSync(productsPath, JSON.stringify(manifest.products, null, 2) + "\n");
+}
+
 async function main() {
+  const approveEntries = process.argv.filter((item) => item.startsWith("--approve=")).map((item) => item.slice(10));
+  if (approveEntries.length) {
+    await approveManual(approveEntries);
+    return;
+  }
   const resetKeys = process.argv.filter((item) => item.startsWith("--reset=")).map((item) => item.slice(8).replace(".", "/"));
   if (resetKeys.length) {
     resetAuto(resetKeys);

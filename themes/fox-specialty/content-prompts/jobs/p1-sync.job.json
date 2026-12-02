@@ -1,0 +1,7 @@
+{
+  "node": "../../../../scripts/haravan-sync-products.mjs",
+  "cd": "../../../..",
+  "log": "p1-sync.log",
+  "envFromUser": ["HARAVAN_ACCESS_TOKEN"],
+  "args": ["--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\p1-sync.config.json"]
+}

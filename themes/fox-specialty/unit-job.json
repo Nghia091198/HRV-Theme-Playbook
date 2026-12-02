@@ -1,3 +1,3 @@
 {
-  "commit": "chore(fox-specialty): settings trỏ đúng collection mới (ban-chay, tra, ca-phe…), bỏ ảnh người mẫu ở thanh danh mục\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(scripts): haravan-sync-products đăng/thay ảnh sản phẩm qua Admin API; image-loop thêm --approve duyệt tay\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
