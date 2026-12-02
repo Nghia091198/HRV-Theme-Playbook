@@ -1,0 +1,4 @@
+{
+  "critical": true,
+  "commit": "scripts/unit-check.mjs: one-call unit gate (settings validate+write, liquid blocks, JS syntax, critical CSS, unit progress steps, git commit)"
+}
