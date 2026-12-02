@@ -1,0 +1,13 @@
+{
+  "node": "../../../../scripts/image-loop.mjs",
+  "cd": "../../../..",
+  "log": "p1-loop.log",
+  "envFromUser": [
+    "NINEROUTER_API_KEY"
+  ],
+  "args": [
+    "--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\p1-loop.config.json",
+    "--max=1",
+    "--only=BANH-PIA/dau-xanh-open,BANH-PIA/khoai-mon-open,BANH-PIA/dau-xanh-texture"
+  ]
+}

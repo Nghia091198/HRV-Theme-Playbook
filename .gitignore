@@ -10,3 +10,4 @@ themes/*/reports/tmp/
 themes/*/output/
 themes/smoke-test/
 .env*
+themes/.preview/

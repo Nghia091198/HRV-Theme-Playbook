@@ -61,15 +61,21 @@ if (existsSync(pidFile)) {
   } catch {}
 }
 
-const promptPath = resolve(base, job.prompt);
-const execArgs = ["exec", "--json", ...(job.args || []), "--cd", resolve(base, job.cd), "-"];
+const isNodeJob = Boolean(job.node);
+const promptPath = isNodeJob ? "" : resolve(base, job.prompt);
+const execArgs = isNodeJob
+  ? [resolve(base, job.node), ...(job.args || [])]
+  : ["exec", "--json", ...(job.args || []), "--cd", resolve(base, job.cd), "-"];
+const program = isNodeJob ? "node" : "codex";
 
 if (shell) {
   const psQuote = (value) => `'${String(value).replaceAll("'", "''")}'`;
   const argumentList = execArgs.map((value) => (/[\s"]/.test(value) ? `"${value.replaceAll('"', '\\"')}"` : value)).join(" ");
   const script = [
     ...(job.envFromUser || []).map((name) => `$v = [Environment]::GetEnvironmentVariable(${psQuote(name)}, 'User'); if (-not $v) { $v = [Environment]::GetEnvironmentVariable(${psQuote(name)}, 'Machine') }; if ($v) { [Environment]::SetEnvironmentVariable(${psQuote(name)}, $v, 'Process') } else { Write-Error ${psQuote(`Thiếu biến môi trường ${name} (User / Machine)`)}; exit 2 }`),
-    `$p = Start-Process -FilePath 'codex.cmd' -ArgumentList ${psQuote(argumentList)} -RedirectStandardInput ${psQuote(promptPath)} -RedirectStandardOutput ${psQuote(log)} -RedirectStandardError ${psQuote(`${log}.err`)} -WindowStyle Hidden -PassThru`,
+    isNodeJob
+      ? `$p = Start-Process -FilePath 'node' -ArgumentList ${psQuote(argumentList)} -WorkingDirectory ${psQuote(resolve(base, job.cd || "."))} -RedirectStandardOutput ${psQuote(log)} -RedirectStandardError ${psQuote(`${log}.err`)} -WindowStyle Hidden -PassThru`
+      : `$p = Start-Process -FilePath 'codex.cmd' -ArgumentList ${psQuote(argumentList)} -RedirectStandardInput ${psQuote(promptPath)} -RedirectStandardOutput ${psQuote(log)} -RedirectStandardError ${psQuote(`${log}.err`)} -WindowStyle Hidden -PassThru`,
     `Set-Content -Path ${psQuote(pidFile)} -Value $p.Id`,
     "Write-Output $p.Id",
   ].join("\n");
@@ -80,11 +86,10 @@ if (shell) {
   process.exit(result.status ?? 1);
 }
 
-const prompt = readFileSync(promptPath, "utf8");
 const args = execArgs.map(quote);
 const out = openSync(log, "a");
-const child = spawn("codex", args, { detached: true, stdio: ["pipe", out, out], shell, windowsHide: true });
-child.stdin.end(prompt);
+const child = spawn(program, args, { detached: true, stdio: ["pipe", out, out], shell, windowsHide: true, cwd: isNodeJob ? resolve(base, job.cd || ".") : undefined });
+child.stdin.end(isNodeJob ? "" : readFileSync(promptPath, "utf8"));
 writeFileSync(pidFile, String(child.pid));
 child.unref();
 closeSync(out);

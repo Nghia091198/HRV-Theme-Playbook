@@ -1,0 +1,9 @@
+{
+  "root": "D:\\Theme by claude\\fox-images\\fox-specialty\\p1",
+  "sharp": "D:\\Theme by claude\\haravan-content-manager\\node_modules\\sharp",
+  "python": "python",
+  "promptsScript": "_p1_prompts.py",
+  "resumeScript": "_p1_resume.py",
+  "qcModel": "cx/gpt-6-sol",
+  "log": "p1-loop.events.log"
+}
