@@ -97,7 +97,19 @@
     }
 
     menuOverflow(paging) {
-      if (this.dataset.navSplit === 'true') return Math.max(0, paging.list.getBoundingClientRect().right - paging.nav.getBoundingClientRect().right, paging.pager.getBoundingClientRect().right - paging.nav.getBoundingClientRect().right);
+      if (this.dataset.navSplit === 'true') {
+        const navRect = paging.nav.getBoundingClientRect();
+        const listRect = paging.list.getBoundingClientRect();
+        const pagerRect = paging.pager.getBoundingClientRect();
+        const pagerVisible = pagerRect.width > 0;
+        return Math.max(
+          0,
+          listRect.right - navRect.right,
+          navRect.left - listRect.left,
+          pagerVisible ? pagerRect.right - navRect.right : 0,
+          pagerVisible ? navRect.left - pagerRect.left : 0,
+        );
+      }
       const actions = this.querySelector('.fox-header__actions');
       if (!actions) return 0;
       const innerRight = paging.inner.getBoundingClientRect().right - parseFloat(getComputedStyle(paging.inner).paddingRight);

@@ -1804,6 +1804,10 @@ header-component, menu-drawer { display: block; }
   .fox-header__end { display: contents; }
   .fox-header-action__label { display: none; }
 }
+@media (min-width: 992px) and (max-width: 1279px) {
+  .fox-menu__link { padding-inline: 8px; font-size: 14px; }
+  .fox-header--split .fox-header__inner { column-gap: 16px; }
+}
 
 product-card {
 	display: block;

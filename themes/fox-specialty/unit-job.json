@@ -1,3 +1,5 @@
 {
-  "commit": "fix(fox-specialty): tra sản phẩm theo handle qua collections.all thay cho all_products\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": ["theme/assets/cpn-header.js"],
+  "critical": true,
+  "commit": "fix(fox-specialty): menu tách đôi không tràn đè logo, % giảm giá hộp quà làm tròn\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
