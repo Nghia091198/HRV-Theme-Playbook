@@ -254,7 +254,8 @@
       const rowRect = row.getBoundingClientRect();
       const isRoot = list.classList.contains('fox-menu');
       const horizontalExpansion = isRoot ? 8 : 4;
-      const verticalInset = isRoot ? 14 : 1;
+      const cssInset = parseFloat(getComputedStyle(list).getPropertyValue('--fox-menu-hover-inset'));
+      const verticalInset = Number.isFinite(cssInset) ? cssInset : (isRoot ? 14 : 1);
       list.style.setProperty('--fox-menu-hover-x', `${rowRect.left - listRect.left - horizontalExpansion}px`);
       list.style.setProperty('--fox-menu-hover-y', `${rowRect.top - listRect.top + verticalInset}px`);
       list.style.setProperty('--fox-menu-hover-width', `${rowRect.width + horizontalExpansion * 2}px`);

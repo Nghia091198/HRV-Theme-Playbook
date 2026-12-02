@@ -321,7 +321,9 @@ header-component, menu-drawer { display: block; }
   .fox-header--split .fox-header__actions { flex: 0 0 auto; }
   .fox-header--split .fox-header__brand { justify-content: center; }
   .fox-header__logo img { width: auto; max-width: 150px; max-height: 46px; }
-  .fox-menu__link { padding: 14px 10px; font-size: 15px; font-weight: 500; }
+  .fox-menu__link { padding: 16px 12px; font-size: 15px; font-weight: 500; }
+  .fox-header__nav > .fox-menu { --fox-menu-hover-inset: 6; }
+  .fox-header__nav .fox-submenu { --fox-menu-hover-inset: 1; }
   .fox-header__nav .fox-menu::before, .fox-header__nav .fox-submenu::before { background: rgba(180,138,75,.16); }
   .fox-header-action--cart { min-height: 38px; margin-left: 6px; padding: 0 14px; gap: 6px; border-radius: 999px; background: var(--color-btn-bg-primary); color: var(--color-btn-text-primary); font-size: 13px; font-weight: 600; }
   .fox-header__actions .fox-header-action--cart .icon-svg { width: 18px; height: 18px; color: var(--color-btn-text-primary); }
