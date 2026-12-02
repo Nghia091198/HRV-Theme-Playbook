@@ -32,7 +32,8 @@
   .fox-collection .fox-collection__sidebar {
     position: relative;
     z-index: 5;
-    margin-bottom: 24px;
+    margin-top: 32px;
+    margin-bottom: 28px;
   }
 
   .fox-collection .fox-collection__filter-column,
@@ -59,11 +60,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    padding: 8px 10px;
+    padding: 0;
     overflow: visible;
-    background: #fff;
-    border: 1px solid var(--color-border, #DED8CA);
-    border-radius: 999px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
   }
 
   .fox-collection .fox-collection__shop {

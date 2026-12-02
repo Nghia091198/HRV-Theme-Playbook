@@ -1,3 +1,3 @@
 {
-  "commit": "fix(fox-specialty): thanh lọc collection full chiều ngang, sắp xếp ở cuối\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "style(fox-specialty): bỏ khung ngoài thanh lọc collection, giãn cách với header\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
