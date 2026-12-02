@@ -145,9 +145,22 @@ button[data-tooltip]:hover:before {
 .btn-primary:hover .btn--icon .icon-svg {
     --icon-color: var(--color-btn-bg-primary);
 }
+.btn-primary {
+    border-color: var(--color-btn-bg-primary);
+}
 .btn-secondary {
     background-color: var(--color-btn-bg-secondary);
     color: var(--color-btn-text-secondary);
+    border-color: var(--color-btn-bg-secondary);
+}
+.btn-secondary .btn--icon .icon-svg {
+    --icon-color: var(--color-btn-bg-secondary);
+}
+.btn-secondary:hover {
+    border-color: var(--color-btn-bg-secondary-hover);
+}
+.btn-primary:hover {
+    border-color: var(--color-btn-bg-primary-hover);
 }
 .btn-secondary:hover {
     background-color: var(--color-btn-bg-secondary-hover);

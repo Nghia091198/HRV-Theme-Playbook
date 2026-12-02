@@ -1,7 +1,6 @@
 .fox-home-marquee {
   overflow: hidden;
-  padding-block: clamp(2.75rem, 6vw, 0rem);
-  padding-top: 7rem;
+  padding-block: 1.4rem;
   background: var(--fox-marquee-background, #ffffff);
   color: var(--fox-marquee-color, #5c3d50);
 }
@@ -58,18 +57,20 @@ fox-marquee::-webkit-scrollbar,
 .fox-marquee__text {
   flex: 0 0 auto;
   color: var(--fox-marquee-color, #5c3d50);
-  font-size: clamp(3.75rem, 7vw, 8rem);
+  font-family: var(--base-font-title);
+  font-size: clamp(1.6rem, 1.6vw, 2rem);
+  font-style: italic;
   font-weight: 500;
   letter-spacing: 0;
-  line-height: 1.3  ;
+  line-height: 1.3;
   white-space: nowrap;
 }
 
 .fox-marquee__media {
   display: inline-flex;
   flex: 0 0 auto;
-  width: clamp(4.75rem, 7vw, 8.75rem);
-  height: clamp(4.75rem, 7vw, 8.75rem);
+  width: 3.6rem;
+  height: 3.6rem;
   overflow: hidden;
   align-items: center;
   justify-content: center;
@@ -147,20 +148,20 @@ fox-marquee::-webkit-scrollbar,
 
 @media (max-width: 767px) {
   .fox-home-marquee {
-    padding-block: clamp(2rem, 12vw, 3.5rem);
+    padding-block: 1.1rem;
   }
 
   .fox-marquee__item {
-    --fox-marquee-gap: clamp(1.5rem, 8vw, 2.5rem);
+    --fox-marquee-gap: 2rem;
   }
 
   .fox-marquee__text {
-    font-size: clamp(3rem, 15vw, 4rem);
+    font-size: 1.5rem;
   }
 
   .fox-marquee__media {
-    width: clamp(4rem, 16vw, 5.5rem);
-    height: clamp(4rem, 16vw, 5.5rem);
+    width: 3rem;
+    height: 3rem;
   }
 }
 

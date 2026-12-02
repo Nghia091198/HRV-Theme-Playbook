@@ -1,3 +1,4 @@
 {
-  "commit": "fox-specialty pages content only (user: keep layouts): seasonal (fabric_*), about, contact, cart page copy and coupons switched to gift content; comparison labels in page.fabric-lab; scripts/settings-text-dump.mjs"
+  "critical": true,
+  "commit": "fox-specialty home feedback: button border/icon colors per button set, header slimmer (72px, logo 46px), slim red marquee band (serif italic 16–20px, 36px media), marquee off content-visibility"
 }
