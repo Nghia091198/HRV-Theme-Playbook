@@ -1,4 +1,3 @@
 {
-  "js": ["theme/assets/lookbook.js", "theme/assets/gift-set.js"],
-  "commit": "fox-specialty home rework 2: Mâm quà as A2 (numbered pins, glass panel listing pin products with checkboxes, total, add whole tray via gift-set/addMany; pins highlight rows), Thiệp cảm ơn as rotated paper note cards on pine lacquer with gold eyebrow and optional score line\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fox-specialty home rework 3: countdown as red lacquer block (gold eyebrow, gold-boxed clock with Vietnamese labels, two gold-framed stacked images, offer disc), collections as arch cards with split header + link; drop base countdown / images-overlay CSS on home\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

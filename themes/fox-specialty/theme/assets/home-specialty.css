@@ -433,6 +433,223 @@
   text-align: center;
 }
 
+.fox-home-head--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: none;
+}
+
+.fox-home-link {
+  color: var(--color-btn-bg-primary, #8C343B);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fox-countdown-section--lacquer {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(56px, 8vw, 104px);
+  color: #F7F4EC;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(224 191 134 / 16%) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(135deg, color-mix(in srgb, var(--color-btn-bg-primary, #8C343B) 70%, black), var(--color-btn-bg-primary, #8C343B) 55%, color-mix(in srgb, var(--color-btn-bg-primary, #8C343B) 80%, black));
+}
+
+.fox-countdown-section--lacquer .fox-home-eyebrow,
+.fox-countdown-section--lacquer .fox-home-title em {
+  color: #E0BF86;
+}
+
+.fox-countdown-section--lacquer .fox-home-desc {
+  color: rgb(247 244 236 / 80%);
+}
+
+.fox-countdown-section__grid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.fox-countdown-section--lacquer .fox-countdown {
+  display: flex;
+  gap: 12px;
+  margin: 26px 0 28px;
+}
+
+.fox-countdown-section--lacquer .fox-countdown__item {
+  display: grid;
+  min-width: 76px;
+  padding: 12px 8px;
+  justify-items: center;
+  border: 1px solid rgb(224 191 134 / 55%);
+  border-radius: 14px;
+  background: rgb(0 0 0 / 12%);
+}
+
+.fox-countdown-section--lacquer .fox-countdown__value {
+  color: #E0BF86;
+  font-family: var(--base-font-title);
+  font-size: 3.2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.fox-countdown-section--lacquer .fox-countdown__label {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.fox-countdown-section__stack {
+  position: relative;
+  min-height: 380px;
+}
+
+.fox-countdown-section__frame {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid rgb(224 191 134 / 70%);
+  outline: 1px solid rgb(224 191 134 / 40%);
+  outline-offset: 6px;
+  box-shadow: 0 24px 50px rgb(0 0 0 / 30%);
+}
+
+.fox-countdown-section__frame :is(img, picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fox-countdown-section__frame--main {
+  top: 0;
+  left: 0;
+  width: 70%;
+  height: 300px;
+}
+
+.fox-countdown-section__frame--accent {
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  height: 220px;
+}
+
+.fox-countdown-section__offer {
+  position: absolute;
+  top: 46%;
+  left: 58%;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  place-items: center;
+  color: var(--color-btn-bg-primary, #8C343B);
+  background: #E0BF86;
+  border-radius: 50%;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 30%);
+  font-family: var(--base-font-title);
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+@media (min-width: 992px) {
+  .fox-countdown-section__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .fox-countdown-section__stack {
+    min-height: 440px;
+  }
+
+  .fox-countdown-section__frame--main {
+    height: 340px;
+  }
+
+  .fox-countdown-section__frame--accent {
+    height: 240px;
+  }
+}
+
+.fox-iwto-section--arch {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+.fox-arch-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fox-arch-card {
+  display: grid;
+  gap: 4px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.fox-arch-card__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 12px;
+  background: var(--fox-color-sand, #EDE6D6);
+  border-radius: 999px 999px 18px 18px;
+}
+
+.fox-arch-card__media :is(img, picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+
+.fox-arch-card:hover .fox-arch-card__media img {
+  transform: scale(1.04);
+}
+
+.fox-arch-card:focus-visible {
+  outline: 2px solid var(--color-btn-bg-primary, #8C343B);
+  outline-offset: 4px;
+}
+
+.fox-arch-card__title {
+  font-family: var(--base-font-title);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.fox-arch-card__desc {
+  color: rgb(52 53 47 / 65%);
+  font-size: 14px;
+}
+
+@media (min-width: 992px) {
+  .fox-arch-list {
+    grid-template-columns: repeat(var(--fox-arch-count, 4), minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fox-arch-card__media :is(img, picture) {
+    transition: none;
+  }
+
+  .fox-arch-card:hover .fox-arch-card__media img {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fox-lookbook .fox-lookbook__sidebar {
     -webkit-backdrop-filter: none;

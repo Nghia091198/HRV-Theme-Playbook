@@ -5107,14 +5107,14 @@
       {
         "type": "image_picker",
         "id": "countdown_d_image",
-        "label": "Hình ảnh máy tính",
-        "info": "(poster ngang 16:9)"
+        "label": "Ảnh chính",
+        "info": "(900 x 700px, đặt trong khung vàng)"
       },
       {
         "type": "image_picker",
         "id": "countdown_m_image",
-        "label": "Hình ảnh điện thoại",
-        "info": "(poster dọc 3:4)"
+        "label": "Ảnh phụ",
+        "info": "(600 x 520px, khung nhỏ chồng góc dưới)"
       },
       {
         "type": "text",
@@ -5129,14 +5129,15 @@
       {
         "type": "text",
         "id": "countdown_badge",
-        "label": "Nhãn nhỏ",
+        "label": "Dòng nhỏ phía trên",
         "default": "Ưu đãi có thời hạn"
       },
       {
         "type": "text",
         "id": "countdown_title",
         "label": "Tiêu đề",
-        "default": "Đừng bỏ lỡ những ưu đãi độc quyền"
+        "default": "Đừng bỏ lỡ những ưu đãi độc quyền",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
       },
       {
         "type": "textarea",
@@ -5156,6 +5157,13 @@
         "id": "countdown_btn_url",
         "label": "Đường dẫn",
         "default": "/collections/all"
+      },
+      {
+        "type": "text",
+        "id": "countdown_offer",
+        "label": "Nhãn ưu đãi trên ảnh",
+        "info": "(vd -15%; bỏ trống để ẩn)",
+        "default": "-15%"
       },
       {
         "type": "header",
@@ -5411,9 +5419,28 @@
       },
       {
         "type": "text",
+        "id": "iwto_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Bộ sưu tập"
+      },
+      {
+        "type": "text",
         "id": "iwto_title",
         "label": "Tiêu đề",
-        "default": ""
+        "default": "",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
+      },
+      {
+        "type": "text",
+        "id": "iwto_cta_label",
+        "label": "Nhãn xem tất cả",
+        "default": "Tất cả bộ sưu tập"
+      },
+      {
+        "type": "text",
+        "id": "iwto_cta_url",
+        "label": "Đường dẫn xem tất cả",
+        "default": "/collections/all"
       },
       {
         "type": "text",

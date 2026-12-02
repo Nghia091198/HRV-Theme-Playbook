@@ -1,104 +1,38 @@
 {%- if settings.countdown_show -%}
-  {%- assign countdown_image_desktop_url = settings.countdown_d_image -%}
-  {%- assign countdown_image_mobile_url = settings.countdown_m_image | default: countdown_image_desktop_url -%}
-
-  <section
-    class="fox-countdown-section"
-    data-fox-scroll-viewport="shrink"
-    data-fox-scroll-effects="clip scale"
-    data-fox-scroll-range="viewport"
-    data-fox-scroll-breakpoint="1024"
-    data-fox-scroll-media-scale-max="1.1"
-    data-fox-scroll-media-translate="3"
-    data-fox-scroll-expand
-    style="
-      --fox-scroll-clip-x: 15px;
-      --fox-scroll-shrink-radius: 28;
-      --fox-countdown-text-color: {{ settings.countdown_text_color | default: '#ffffff' | escape }};
-      --fox-countdown-overlay-opacity: {{ settings.countdown_overlay_opacity | default: 48 | times: 0.01 }};
-    "
-  >
-    <div class="fox-countdown-section__stage">
-      <div class="fox-countdown-section__inner" data-fox-scroll-inner>
-        <div class="fox-countdown-section__media" data-fox-scroll-media aria-hidden="true">
-          {%- if countdown_image_desktop_url != blank -%}
-          <picture data-fox-scroll-media-effect>
-            <source
-              media="(max-width: 767px)"
-              srcset="{{ countdown_image_mobile_url | escape }}"
-              width="720"
-              height="960">
-            <img
-              class="fox-countdown-section__image"
-              src="{{ countdown_image_desktop_url | escape }}"
-              alt="{{ settings.countdown_alt | default: shop.name | escape }}"
-              width="1600"
-              height="900"
-              loading="lazy"
-              decoding="async"
-              setting-id="countdown_d_image"
-              setting-type="image">
-          </picture>
-          {%- endif -%}
+  <section class="fox-countdown-section fox-countdown-section--lacquer">
+    <div class="container fox-countdown-section__grid">
+      <div class="fox-countdown-section__content">
+        {%- if settings.countdown_badge != blank -%}<p class="fox-home-eyebrow" setting-id="countdown_badge" setting-type="text">{{ settings.countdown_badge | escape }}</p>{%- endif -%}
+        {%- if settings.countdown_title != blank -%}<h2 class="fox-home-title" setting-id="countdown_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.countdown_title -%}</h2>{%- endif -%}
+        {%- if settings.countdown_desc != blank -%}<p class="fox-home-desc" setting-id="countdown_desc" setting-type="textarea">{{ settings.countdown_desc | escape }}</p>{%- endif -%}
+        <fox-countdown
+          class="fox-countdown"
+          data-type="{{ settings.countdown_type | default: 'deadline' | escape }}"
+          data-day="{{ settings.countdown_day | default: 31 | escape }}"
+          data-month="{{ settings.countdown_month | default: 12 | escape }}"
+          data-year="{{ settings.countdown_year | default: 2026 | escape }}"
+          data-time="{{ settings.countdown_time | default: '23:59:59' | escape }}"
+          data-state="idle">
+          <div class="fox-countdown__item"><span class="fox-countdown__value" data-countdown-value="days">00</span><span class="fox-countdown__label">Ngày</span></div>
+          <div class="fox-countdown__item"><span class="fox-countdown__value" data-countdown-value="hours">00</span><span class="fox-countdown__label">Giờ</span></div>
+          <div class="fox-countdown__item"><span class="fox-countdown__value" data-countdown-value="minutes">00</span><span class="fox-countdown__label">Phút</span></div>
+          <div class="fox-countdown__item"><span class="fox-countdown__value" data-countdown-value="seconds">00</span><span class="fox-countdown__label">Giây</span></div>
+        </fox-countdown>
+        {%- if settings.countdown_btn_title != blank and settings.countdown_btn_url != blank -%}
+        <a button-effect class="btn btn-secondary btn-effect--out" href="{{ settings.countdown_btn_url | escape }}">
+          <span class="btn__label" setting-id="countdown_btn_title" setting-type="text">{{ settings.countdown_btn_title | escape }}</span>
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </a>
+        {%- endif -%}
+      </div>
+      <div class="fox-countdown-section__stack">
+        <div class="fox-countdown-section__frame fox-countdown-section__frame--main">
+          {%- include 'render-img' with src: 'countdown_d_image', class: 'fox-countdown-section__image', alt: settings.countdown_alt, w: '900', h: '700', sizes: '(min-width: 992px) 34vw, 80vw', loading: 'lazy' -%}
         </div>
-
-        <div class="fox-countdown-section__content">
-          {%- if settings.countdown_badge != blank -%}
-            <p class="fox-countdown-section__badge" setting-id="countdown_badge" setting-type="text">
-              <span class="fox-countdown-section__badge-dot" aria-hidden="true"><span class="fox-countdown-section__badge-ring"></span></span>
-              {{ settings.countdown_badge | escape }}
-            </p>
-          {%- endif -%}
-
-          {%- if settings.countdown_title != blank -%}
-            <h2 class="fox-countdown-section__title" setting-id="countdown_title" setting-type="text">{{ settings.countdown_title | escape }}</h2>
-          {%- endif -%}
-
-          {%- if settings.countdown_desc != blank -%}
-            <p class="fox-section__desc" setting-id="countdown_desc" setting-type="textarea">{{ settings.countdown_desc | escape }}</p>
-          {%- endif -%}
-
-          <fox-countdown
-            class="fox-countdown"
-            data-type="{{ settings.countdown_type | default: 'deadline' | escape }}"
-            data-day="{{ settings.countdown_day | default: 31 | escape }}"
-            data-month="{{ settings.countdown_month | default: 12 | escape }}"
-            data-year="{{ settings.countdown_year | default: 2026 | escape }}"
-            data-time="{{ settings.countdown_time | default: '23:59:59' | escape }}"
-            data-state="idle"
-          >
-            <div class="fox-countdown__item">
-              <span class="fox-countdown__value" data-countdown-value="days">00</span>
-              <span class="fox-countdown__label">Days</span>
-            </div>
-            <div class="fox-countdown__item">
-              <span class="fox-countdown__value" data-countdown-value="hours">00</span>
-              <span class="fox-countdown__label">Hours</span>
-            </div>
-            <div class="fox-countdown__item">
-              <span class="fox-countdown__value" data-countdown-value="minutes">00</span>
-              <span class="fox-countdown__label">Minutes</span>
-            </div>
-            <div class="fox-countdown__item">
-              <span class="fox-countdown__value" data-countdown-value="seconds">00</span>
-              <span class="fox-countdown__label">Seconds</span>
-            </div>
-          </fox-countdown>
-
-          {%- if settings.countdown_btn_title != blank and settings.countdown_btn_url != blank -%}
-            <a
-              button-effect
-              class="fox-countdown-section__button btn btn-secondary"
-              href="{{ settings.countdown_btn_url | escape }}"
-              title="{{ settings.countdown_btn_title | strip | escape }}">
-              <span class="btn__label" setting-id="countdown_btn_title" setting-type="text">{{ settings.countdown_btn_title | escape }}</span>
-              <span class="btn--icon" aria-hidden="true">
-                <svg class="icon-svg"><use xlink:href="#ic-arrow-45top-r"></use></svg>
-              </span>
-              <span data-btn-effect-span aria-hidden="true"></span>
-            </a>
-          {%- endif -%}
+        <div class="fox-countdown-section__frame fox-countdown-section__frame--accent">
+          {%- include 'render-img' with src: 'countdown_m_image', class: 'fox-countdown-section__image', decorative: true, w: '600', h: '520', sizes: '(min-width: 992px) 22vw, 50vw', loading: 'lazy' -%}
         </div>
+        {%- if settings.countdown_offer != blank -%}<span class="fox-countdown-section__offer" setting-id="countdown_offer" setting-type="text">{{ settings.countdown_offer | escape }}</span>{%- endif -%}
       </div>
     </div>
   </section>
