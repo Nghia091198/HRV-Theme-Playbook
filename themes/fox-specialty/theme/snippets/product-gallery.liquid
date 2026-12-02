@@ -8,6 +8,7 @@
 {%- assign gallery_item_count = product.images.size | plus: gallery_youtube_count -%}
 {%- assign gallery_zoom_stylesheet = 'cpn-image-zoom.css' | asset_url -%} 
 <div class="fox-product__gallery" data-role="gallery">
+  {%- include 'product-gallery-grid' -%}
   <slider-component
     data-role="gallery-main"
     data-state="idle"
