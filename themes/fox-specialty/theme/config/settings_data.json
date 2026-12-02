@@ -374,8 +374,8 @@
     "hmb_mp4_url": "",
     "hmb_youtube_url": "",
     "hmb_content_position": "left",
-    "hmb_title": "Tết yêu thương, quà trao sum vầy",
-    "hmb_desc": "Giỏ mây Sum Vầy với cà phê, mắc ca và hồng treo gió cho cả nhà.",
+    "hmb_title": "Quà trao sum vầy, *trọn ân tình*",
+    "hmb_desc": "Giỏ mây Sum Vầy với trà, cà phê, mắc ca và hồng treo gió — gói sẵn cho cả nhà.",
     "hmb_btn_title": "Xem quà sum vầy",
     "hmb_btn_url": "/collections/gio-qua-cao-cap",
     "hmb_text_color": "#ffffff",
@@ -574,11 +574,11 @@
     "fox_testimonial_product_6_product_handle": "https://fox-activewear.myharavan.com/products/quan-legging-pilates-nu-dang-cao-chu-v",
     "product_tabs_show": true,
     "product_tabs_show_icon": true,
-    "product_tabs_title": "Bạn đang tặng ai?",
+    "product_tabs_title": "Bạn đang tặng *ai*?",
     "product_tabs_desc": "",
-    "product_tabs_cta_label": "",
+    "product_tabs_cta_label": "Xem tất cả quà theo người nhận",
     "product_tabs_cta_url": "",
-    "product_tabs_limit": "8",
+    "product_tabs_limit": "4",
     "product_tabs_1_show": true,
     "product_tabs_1_label": "Bố mẹ",
     "product_tabs_1_image": "https://cdn.hstatic.net/files/200001233177/file/product_tabs_1_image_3ed127b3891444ec9f8d6b9e8350fc73.png",
@@ -1476,7 +1476,10 @@
     "product_gift_wrap_values": "Giấy kraft & ruy băng;Hộp quà sơn mài;Không cần gói",
     "product_gift_message_label": "Lời nhắn trên thiệp (miễn phí)",
     "product_gift_set_title": "Set quà gợi ý",
-    "product_gift_set_button": "Thêm cả set vào giỏ"
+    "product_gift_set_button": "Thêm cả set vào giỏ",
+    "product_tabs_eyebrow": "Quà theo người nhận",
+    "hmb_eyebrow": "Tết yêu thương",
+    "hmb_ticks": "Thiệp viết tay theo lời nhắn\nGiao đúng ngày hẹn\nHộp quà dùng lại được"
   },
   "presets": {}
 }

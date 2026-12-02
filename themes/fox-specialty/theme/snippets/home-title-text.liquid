@@ -1,0 +1,5 @@
+{%- assign home_title_parts = title_text | escape | split: '*' -%}
+{%- for home_title_part in home_title_parts -%}
+  {%- assign home_title_index = forloop.index0 | modulo: 2 -%}
+  {%- if home_title_index == 1 and forloop.last == false -%}<em>{{ home_title_part }}</em>{%- else -%}{{ home_title_part }}{%- endif -%}
+{%- endfor -%}

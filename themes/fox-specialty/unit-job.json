@@ -1,4 +1,4 @@
 {
   "critical": true,
-  "commit": "fox-specialty home feedback: button border/icon colors per button set, header slimmer (72px, logo 46px), slim red marquee band (serif italic 16–20px, 36px media), marquee off content-visibility"
+  "commit": "fox-specialty home rework 1: shared section head (eyebrow + serif title with *em*), product tabs as A2 (centered head, pill tabs, 4-col grid, bottom CTA), seasonal banner rebuilt as gold-frame image + overlapping glass card with ticks; section backgrounds per A2; scripts/mockup-outline.mjs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

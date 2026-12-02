@@ -3356,9 +3356,16 @@
       },
       {
         "type": "text",
+        "id": "product_tabs_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Quà theo người nhận"
+      },
+      {
+        "type": "text",
         "id": "product_tabs_title",
         "label": "Tiêu đề",
-        "default": "Sản phẩm bán chạy"
+        "default": "Sản phẩm bán chạy",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu, vd: Bạn đang tặng *ai*?)"
       },
       {
         "type": "textarea",
@@ -3718,15 +3725,29 @@
       },
       {
         "type": "text",
+        "id": "hmb_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Tết yêu thương"
+      },
+      {
+        "type": "text",
         "id": "hmb_title",
         "label": "Tiêu đề",
-        "default": "Thiết kế cho hiệu suất, tạo nên cảm hứng"
+        "default": "Thiết kế cho hiệu suất, tạo nên cảm hứng",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu, vd: Bạn đang tặng *ai*?)"
       },
       {
         "type": "textarea",
         "id": "hmb_desc",
         "label": "Mô tả",
         "default": "Thấm hút mồ hôi, co giãn linh hoạt và phù hợp với mọi buổi tập."
+      },
+      {
+        "type": "textarea",
+        "id": "hmb_ticks",
+        "label": "Danh sách điểm nổi bật",
+        "info": "(mỗi dòng một ý, hiện dạng dấu tích)",
+        "default": "Thiệp viết tay theo lời nhắn\nGiao đúng ngày hẹn\nHộp quà dùng lại được"
       },
       {
         "type": "text",

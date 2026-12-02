@@ -77,24 +77,15 @@
   {%- if count > 0 and first_collection and first_collection.products.size > 0 -%}
 <section class="fox-product-tabs" aria-labelledby="fox-product-tabs-heading">
   <div class="container">
-    <header class="fox-product-tabs__header">
-      <div class="fox-product-tabs__heading-wrapper">
-        <h2 id="fox-product-tabs-heading" class="fox-section__title fox-product-tabs__title" setting-id="product_tabs_title" setting-type="text">{{ settings.product_tabs_title }}</h2>
-        {%- if settings.product_tabs_desc != blank -%}
-        <p class="fox-section__desc" setting-id="product_tabs_desc" setting-type="textarea">{{ settings.product_tabs_desc }}</p>
-        {%- endif -%}
-      </div>
-      {%- assign product_tabs_cta_label = settings.product_tabs_cta_label | default: 'Xem tất cả' -%}
-      {%- assign product_tabs_cta_url = settings.product_tabs_cta_url | default: first_collection.url -%}
-      {%- if product_tabs_cta_url != blank -%}
-      <a href="{{ product_tabs_cta_url }}" class="fox-product-tabs__cta fox-link-effect">
-        <span class="fox-link-effect__label" setting-id="product_tabs_cta_label" setting-type="text">{{ product_tabs_cta_label | escape }}</span>
-        <svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path>
-        </svg>
-      </a>
+    <header class="fox-home-head fox-home-head--center">
+      {%- if settings.product_tabs_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="product_tabs_eyebrow" setting-type="text">{{ settings.product_tabs_eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="fox-product-tabs-heading" class="fox-home-title" setting-id="product_tabs_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.product_tabs_title -%}</h2>
+      {%- if settings.product_tabs_desc != blank -%}
+      <p class="fox-home-desc" setting-id="product_tabs_desc" setting-type="textarea">{{ settings.product_tabs_desc | escape }}</p>
       {%- endif -%}
     </header>
+    {%- assign product_tabs_cta_label = settings.product_tabs_cta_label | default: 'Xem tất cả' -%}
+    {%- assign product_tabs_cta_url = settings.product_tabs_cta_url | default: first_collection.url -%}
 
     <tabs-component id="fox-product-tabs" class="fox-product-tabs__tabs" data-state="idle">
       {%- if count > 1 -%}<div class="fox-product-tabs__tab-bar" data-role="tab-bar">
@@ -112,6 +103,14 @@
       </div>{%- endif -%}
       {{ panels_html }}
     </tabs-component>
+    {%- if product_tabs_cta_url != blank -%}
+    <div class="fox-home-cta">
+      <a href="{{ product_tabs_cta_url }}" class="btn btn-secondary btn-effect--out" button-effect>
+        <span class="btn__label" setting-id="product_tabs_cta_label" setting-type="text">{{ product_tabs_cta_label | escape }}</span>
+        <span data-btn-effect-span aria-hidden="true"></span>
+      </a>
+    </div>
+    {%- endif -%}
   </div>
 </section>
   {%- endif -%}
