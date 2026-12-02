@@ -63,10 +63,10 @@
   --color-btn-bg-primary: var(--fox-color-gold, #B48A4B);
   --color-btn-bg-primary-hover: var(--fox-color-gold, #B48A4B);
   --color-btn-text-primary: #fff;
-  --color-btn-bg-secondary: transparent;
-  --color-btn-text-secondary: #fff;
-  --color-btn-bg-secondary-hover: #fff;
-  --color-btn-text-secondary-hover: var(--fox-color-pine, #244B3C);
+  --color-btn-bg-secondary: var(--color-bg-theme, #F7F4EC);
+  --color-btn-text-secondary: var(--fox-color-pine, #244B3C);
+  --color-btn-bg-secondary-hover: var(--fox-color-gold, #B48A4B);
+  --color-btn-text-secondary-hover: #fff;
 }
 
 .page-404__btn {
@@ -75,7 +75,7 @@
 }
 
 .page-404__btn.btn-secondary {
-  border-color: rgb(255 255 255 / 80%);
+  border-color: var(--color-btn-bg-secondary);
 }
 
 .page-404__btn--home {
