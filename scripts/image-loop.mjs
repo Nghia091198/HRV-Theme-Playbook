@@ -97,14 +97,17 @@ async function judge(manifest, key, scene, raw) {
       `Scene signature for this product (each scene must follow its own column): ${JSON.stringify(signature)}`,
       `Hard-fail rules (any one = REJECTED):\n- ${HARD_FAILS.join("\n- ")}`,
       "Minor issues (flat light, ordinary composition) are acceptable if the image is clean, realistic and on-brief.",
-      "Image 1 = candidate. Image 2 (if present) = packaging reference that must be matched. Image 3 (if present) = duplicate check sheet: " + (scene.role === "hero" ? "approved hero photos of OTHER products in the same group; the candidate must not look like the same set-up (differ in at least 3 of backdrop, surface, angle, key prop, location, time)." : "approved photos of OTHER scene types of this same product; the candidate must not repeat their composition.") + " Variants of the same product in the same scene role (e.g. 4-item and 6-item box heroes) intentionally share one signature and are never compared with each other.",
+      "Each image below is preceded by a label saying what it is. Only an image labelled PACKAGING REFERENCE defines the packaging to match; if there is none, judge packaging against the brief only.",
+      "The DUPLICATE CHECK SHEET (if any) " + (scene.role === "hero" ? "shows approved hero photos of OTHER products in the same group; it is NOT a packaging reference. The candidate must not look like the same set-up (differ in at least 3 of backdrop, surface, angle, key prop, location, time)." : "shows approved photos of OTHER scene types of this same product; the candidate must not repeat their composition.") + " Variants of the same product in the same scene role (e.g. 4-item and 6-item box heroes) intentionally share one signature and are never compared with each other.",
       'Reply with JSON only: {"verdict":"APPROVED"|"REJECTED","hard_fail":["…"],"notes":"short reason in Vietnamese","fix":"one English sentence telling the image model exactly what to change, empty if approved","ledger":{"backdrop":"","surface":"","angle":"","key_prop":"","location":"","time":""}}',
     ].join("\n\n"),
-  }, { type: "image_url", image_url: { url: await toJpegDataUrl(raw, 768) } }];
+  }, { type: "text", text: "CANDIDATE (the image to judge):" }, { type: "image_url", image_url: { url: await toJpegDataUrl(raw, 768) } }];
   const referencePath = meta.reference?.path;
-  if (referencePath && existsSync(referencePath)) content.push({ type: "image_url", image_url: { url: await toJpegDataUrl(referencePath, 384) } });
+  if (referencePath && existsSync(referencePath)) {
+    content.push({ type: "text", text: "PACKAGING REFERENCE (match packaging only, not the scene):" }, { type: "image_url", image_url: { url: await toJpegDataUrl(referencePath, 384) } });
+  }
   const sheet = await approvedSheet(manifest, key, scene);
-  if (sheet) content.push({ type: "image_url", image_url: { url: sheet } });
+  if (sheet) content.push({ type: "text", text: "DUPLICATE CHECK SHEET (not a reference):" }, { type: "image_url", image_url: { url: sheet } });
 
   const response = await fetch(new URL("/v1/chat/completions", apiBase), {
     method: "POST",

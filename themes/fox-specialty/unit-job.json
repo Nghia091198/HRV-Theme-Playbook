@@ -1,3 +1,3 @@
 {
-  "commit": "fix(scripts): image-loop kiểm trùng đúng phạm vi (hero khác sản phẩm cùng nhóm, cảnh khác loại cùng sản phẩm) + lệnh --reset\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(scripts): image-loop gắn nhãn từng ảnh gửi QC (ứng viên / tham chiếu / tấm kiểm trùng)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

@@ -6,14 +6,16 @@ const arg = (name) => process.argv.find((item) => item.startsWith(`--${name}=`))
 const config = JSON.parse(readFileSync(`themes/${arg("theme") || "fox-specialty"}/content-prompts/jobs/${arg("config") || "p1-loop"}.config.json`, "utf8"));
 const sharp = createRequire(import.meta.url)(config.sharp);
 const manifest = JSON.parse(readFileSync(join(config.root, "manifest.json"), "utf8"));
-const keys = process.argv.filter((item) => item.startsWith("--key=")).map((item) => item.slice(6).replace(".", "/"));
+const keys = process.argv.filter((item) => item.startsWith("--key=")).map((item) => item.slice(6));
 const out = `themes/.preview/${arg("name") || "qc-preview"}.jpg`;
 
-const files = keys.map((key) => {
-  const [item, sid] = key.split("/");
+const files = keys.map((entry) => {
+  const [item, sid, variant] = entry.split(".");
+  const key = `${item}/${sid}`;
   const scene = manifest.scenes[key];
   if (!scene) throw new Error(`Không có cảnh ${key}`);
-  if (arg("raw")) return join(config.root, "raw", item, `${sid}-new-try${arg("raw")}.png`);
+  if (variant === "ref") return scene.superseded_images?.at(-1)?.path || scene.reference_path;
+  if (variant) return join(config.root, "raw", item, `${sid}-new-try${variant}.png`);
   if (!scene.path) throw new Error(`${key} chưa có ảnh đạt`);
   return scene.path;
 });
