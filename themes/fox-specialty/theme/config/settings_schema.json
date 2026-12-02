@@ -6941,7 +6941,53 @@
     "settings": [
       {
         "type": "header",
-        "content": "1. Còn hàng tại cửa hàng"
+        "content": "1.1. Còn hàng tại cửa hàng – Gói quà và lời nhắn"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_gift_options_show",
+        "label": "Hiển thị chọn kiểu gói và lời nhắn?",
+        "info": "(lưu vào ghi chú từng sản phẩm trong đơn; ẩn với sản phẩm gắn tag vo-qua)",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "product_gift_wrap_label",
+        "label": "Tiêu đề kiểu gói",
+        "default": "Kiểu gói quà"
+      },
+      {
+        "type": "text",
+        "id": "product_gift_wrap_values",
+        "label": "Các kiểu gói",
+        "info": "(phân cách bằng dấu ;, kiểu đầu tiên được chọn sẵn)",
+        "default": "Giấy kraft & ruy băng;Hộp quà sơn mài;Không cần gói"
+      },
+      {
+        "type": "text",
+        "id": "product_gift_message_label",
+        "label": "Nhãn lời nhắn",
+        "default": "Lời nhắn trên thiệp (miễn phí)"
+      },
+      {
+        "type": "header",
+        "content": "2. Set quà gợi ý"
+      },
+      {
+        "type": "paragraph",
+        "content": "Gắn tag set:<handle sản phẩm> cho sản phẩm chính (mỗi món một tag, vd set:tra-sen-tay-ho). Set chỉ hiện khi bật bán hàng và hiện giá."
+      },
+      {
+        "type": "text",
+        "id": "product_gift_set_title",
+        "label": "Tiêu đề",
+        "default": "Set quà gợi ý"
+      },
+      {
+        "type": "text",
+        "id": "product_gift_set_button",
+        "label": "Nhãn nút",
+        "default": "Thêm cả set vào giỏ"
       },
       {
         "type": "paragraph",
@@ -6969,7 +7015,7 @@
       },
       {
         "type": "header",
-        "content": "2. Chia sẻ"
+        "content": "3. Chia sẻ"
       },
       {
         "type": "paragraph",
@@ -7021,7 +7067,7 @@
       },
       {
         "type": "header",
-        "content": "3. Thanh mua nhanh"
+        "content": "4. Thanh mua nhanh"
       },
       {
         "type": "checkbox",
@@ -7046,7 +7092,7 @@
       },
       {
         "type": "header",
-        "content": "4. Tab thông tin sản phẩm"
+        "content": "5. Tab thông tin sản phẩm"
       },
       {
         "type": "paragraph",
@@ -7090,7 +7136,7 @@
       },
       {
         "type": "header",
-        "content": "4.1. Tab Đánh giá"
+        "content": "5.1. Tab Đánh giá"
       },
       {
         "type": "checkbox",
@@ -7107,7 +7153,7 @@
       },
       {
         "type": "header",
-        "content": "5. Câu hỏi thường gặp (bên cạnh mô tả)"
+        "content": "6. Câu hỏi thường gặp (bên cạnh mô tả)"
       },
       {
         "type": "checkbox",
@@ -7154,7 +7200,7 @@
       },
       {
         "type": "header",
-        "content": "6. Hỗ trợ mua hàng (dưới câu hỏi thường gặp)"
+        "content": "7. Hỗ trợ mua hàng (dưới câu hỏi thường gặp)"
       },
       {
         "type": "checkbox",
@@ -7218,7 +7264,7 @@
       },
       {
         "type": "header",
-        "content": "7. Có thể bạn cũng thích"
+        "content": "8. Có thể bạn cũng thích"
       },
       {
         "type": "checkbox",
@@ -7268,7 +7314,7 @@
       },
       {
         "type": "header",
-        "content": "8. Sản phẩm đã xem"
+        "content": "9. Sản phẩm đã xem"
       },
       {
         "type": "checkbox",

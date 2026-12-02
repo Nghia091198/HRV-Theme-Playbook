@@ -83,6 +83,15 @@
             );
         }
 
+        get properties() {
+            const scope = this.closest('product-component');
+            if (!scope) return null;
+            const entries = [...scope.querySelectorAll('[data-line-property]')]
+                .filter((field) => (field.type === 'radio' || field.type === 'checkbox' ? field.checked : field.value.trim()))
+                .map((field) => [field.dataset.lineProperty, field.value.trim()]);
+            return entries.length ? Object.fromEntries(entries) : null;
+        }
+
         get quantity() {
             const raw =
                 this.querySelector('[data-role="quantity"]')?.value ?? this.dataset.quantity;
@@ -105,9 +114,9 @@
 
             try {
                 if (buyNow) {
-                    await FOX.cart.buyNow(variantId, this.quantity);
+                    await FOX.cart.buyNow(variantId, this.quantity, this.properties);
                 } else {
-                    await FOX.cart.add(variantId, this.quantity);
+                    await FOX.cart.add(variantId, this.quantity, this.properties);
                     this.dataset.state = 'idle';
                 }
             } catch (error) {

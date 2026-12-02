@@ -55,6 +55,7 @@
   {%- endif -%}
 
   {%- include 'product-swatch' -%}
+  {%- include 'product-gift-options' -%}
 
   <div class="fox-product__purchase" data-role="purchase">
     <div class="core-quantity fox-product__quantity" data-role="quantity-control">
@@ -114,6 +115,7 @@
   <promotion-offer class="fox-promotion-slot fox-promotion-slot--{{ fox_product_context | default: 'page' }}" data-product-id="{{ product.id }}" data-product-title="{{ product.title | escape }}" data-variant-ids="{{ product.variants | map: 'id' | join: ',' }}" hidden></promotion-offer>
   {%- endif -%}
   {%- if fox_product_context == 'page' -%}
+    {%- include 'product-gift-set' -%}
     {%- include 'product-store-stock' -%}
     {%- if settings.product_show_share != false -%}
     <div class="fox-product__share">

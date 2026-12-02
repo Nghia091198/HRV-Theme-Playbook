@@ -1,9 +1,9 @@
 [
-  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/collection.md; giữ markup + JS lọc / phân trang của base." },
-  { "step": "U.2", "evidence": "templates/collection.liquid (nạp collection-specialty.css, nhóm lọc đóng sẵn); assets/collection-specialty.css mới (banner sơn mài, thanh lọc ngang desktop)." },
-  { "step": "U.3", "evidence": "Không setting mới; data bộ lọc (Còn hàng, Loại quà, Ngân sách, Dịp tặng fil1, Người nhận fil2; tắt hãng / màu / size); 01-san-pham.md thêm tag fil1/fil2 + Product type; settings-validate sạch." },
-  { "step": "U.4", "evidence": "setting-id có sẵn ở tiêu đề nhóm lọc." },
-  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; không element / JS mới." },
-  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục (user thiết lập sau); danh sách đo trong báo cáo unit, đo ở 07." },
+  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/product.md; đã kiểm trình xem ảnh base (chỉ image-zoom, không có toàn màn hình) → tự dựng như user chốt." },
+  { "step": "U.2", "evidence": "Mới: product-gallery-grid.liquid, product-gallery-viewer.js/css, product-gift-options.liquid, product-gift-set.liquid, gift-set.js; sửa product-gallery.liquid, product-form.liquid, cart-add.js (properties)." },
+  { "step": "U.3", "evidence": "Group 8: Gói quà và lời nhắn (4 key) + Set quà gợi ý (2 key); settings-validate --write sạch; 01-san-pham.md thêm tag set:<handle>." },
+  { "step": "U.4", "evidence": "setting-id gắn tay cho chữ setting mới." },
+  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 150 file balanced; check-js-syntax hợp lệ 3 file; ô lời nhắn 16px." },
+  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm (user thiết lập sau); danh sách đo trong báo cáo unit, đo ở 07." },
   { "step": "U.7", "evidence": "Không có bài học mới." }
 ]

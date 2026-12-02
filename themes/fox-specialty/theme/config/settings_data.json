@@ -1470,7 +1470,13 @@
     "mix_gift_basket_front": "",
     "mix_gift_name_label": "Tên giỏ quà",
     "mix_gift_card_label": "Lời nhắn thiệp (tuỳ chọn)",
-    "mix_gift_button": "Thêm giỏ quà vào giỏ hàng"
+    "mix_gift_button": "Thêm giỏ quà vào giỏ hàng",
+    "product_gift_options_show": true,
+    "product_gift_wrap_label": "Kiểu gói quà",
+    "product_gift_wrap_values": "Giấy kraft & ruy băng;Hộp quà sơn mài;Không cần gói",
+    "product_gift_message_label": "Lời nhắn trên thiệp (miễn phí)",
+    "product_gift_set_title": "Set quà gợi ý",
+    "product_gift_set_button": "Thêm cả set vào giỏ"
   },
   "presets": {}
 }

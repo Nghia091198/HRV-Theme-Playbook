@@ -1,0 +1,66 @@
+{%- if fox_product_context == 'page' and settings.shop_buying and settings.shop_price_show -%}
+{%- assign gift_set_items = '' -%}
+{%- for tag in product.tags -%}
+  {%- if tag contains 'set:' -%}
+    {%- assign gift_set_handle = tag | remove_first: 'set:' | strip -%}
+    {%- assign gift_set_product = all_products[gift_set_handle] -%}
+    {%- if gift_set_product.available and gift_set_product.price > 0 and gift_set_product.id != product.id -%}
+      {%- assign gift_set_items = gift_set_items | append: gift_set_handle | append: ',' -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign gift_set_handles = gift_set_items | split: ',' -%}
+{%- if gift_set_handles.size > 0 and product.available -%}
+<section class="fox-gift-set" aria-labelledby="fox-gift-set-title">
+  <gift-set data-state="idle">
+    <h2 id="fox-gift-set-title" class="fox-gift-set__title" setting-id="product_gift_set_title" setting-type="text">{{ settings.product_gift_set_title | default: 'Set quà gợi ý' | escape }}</h2>
+    <ul class="fox-gift-set__list" role="list">
+      <li class="fox-gift-set__item">
+        <label>
+          <input type="checkbox" checked disabled data-set-variant="{{ product.selected_or_first_available_variant.id }}" data-set-price="{{ product.selected_or_first_available_variant.price }}">
+          <img src="{{ product.featured_image | product_img_url: 'small' }}" width="64" height="80" alt="" loading="lazy">
+          <span class="fox-gift-set__name">{{ product.title | escape }} <small>(sản phẩm này)</small></span>
+          <b>{{ product.selected_or_first_available_variant.price | money }}</b>
+        </label>
+      </li>
+      {%- for gift_set_handle in gift_set_handles -%}
+        {%- assign gift_set_product = all_products[gift_set_handle] -%}
+        {%- assign gift_set_variant = gift_set_product.selected_or_first_available_variant -%}
+      <li class="fox-gift-set__item">
+        <label>
+          <input type="checkbox" checked data-set-variant="{{ gift_set_variant.id }}" data-set-price="{{ gift_set_variant.price }}">
+          <img src="{{ gift_set_product.featured_image | product_img_url: 'small' }}" width="64" height="80" alt="" loading="lazy">
+          <a class="fox-gift-set__name" href="{{ gift_set_product.url }}">{{ gift_set_product.title | escape }}</a>
+          <b>{{ gift_set_variant.price | money }}</b>
+        </label>
+      </li>
+      {%- endfor -%}
+    </ul>
+    <div class="fox-gift-set__footer">
+      <p class="fox-gift-set__total">Tổng set: <b data-role="total"></b></p>
+      <button type="button" class="btn btn-secondary btn-effect--out" button-effect data-role="add">
+        <span class="btn__label" setting-id="product_gift_set_button" setting-type="text">{{ settings.product_gift_set_button | default: 'Thêm cả set vào giỏ' | escape }}</span>
+        <span data-btn-effect-span aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="fox-gift-set__error" data-role="error" role="alert" hidden></p>
+  </gift-set>
+</section>
+<style>
+  gift-set { display: block; }
+  .fox-gift-set { margin-top: 24px; padding: 18px; background: #fff; border: 1px solid rgb(180 138 75 / 45%); border-radius: 20px; }
+  .fox-gift-set__title { margin: 0 0 12px; font-family: var(--base-font-title); font-size: 2rem; font-weight: 600; }
+  .fox-gift-set__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .fox-gift-set__item label { display: grid; grid-template-columns: auto 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; cursor: pointer; }
+  .fox-gift-set__item img { width: 48px; height: 60px; object-fit: cover; background: var(--fox-color-sand, #EDE6D6); border-radius: 8px; }
+  .fox-gift-set__item input { width: 18px; height: 18px; accent-color: var(--fox-color-pine, #244B3C); }
+  .fox-gift-set__name { font-size: 14px; color: inherit; }
+  .fox-gift-set__item b { color: var(--color-btn-bg-primary, #8C343B); font-size: 14px; white-space: nowrap; }
+  .fox-gift-set__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--color-border, #DED8CA); }
+  .fox-gift-set__total { margin: 0; }
+  .fox-gift-set__total b { color: var(--color-btn-bg-primary, #8C343B); font-family: var(--base-font-title); font-size: 2.2rem; }
+  .fox-gift-set__error { margin: 10px 0 0; color: var(--color-btn-bg-primary, #8C343B); font-size: 13px; }
+</style>
+<script defer src="{{ 'gift-set.js' | asset_url }}"></script>
+{%- endif -%}
+{%- endif -%}
