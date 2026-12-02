@@ -2283,7 +2283,123 @@
     "settings": [
       {
         "type": "header",
-        "content": "Cài đặt chung"
+        "content": "1. Kiểu hero"
+      },
+      {
+        "type": "select",
+        "id": "hero_style",
+        "label": "Kiểu hiển thị",
+        "options": [
+          {
+            "value": "split",
+            "label": "Tách đôi – khung ảnh viền vàng"
+          },
+          {
+            "value": "slider",
+            "label": "Slider ảnh tràn"
+          }
+        ],
+        "default": "split"
+      },
+      {
+        "type": "header",
+        "content": "2. Hero tách đôi"
+      },
+      {
+        "type": "text",
+        "id": "hero_vertical",
+        "label": "Chữ dọc bên trái"
+      },
+      {
+        "type": "text",
+        "id": "hero_eyebrow",
+        "label": "Dòng nhỏ phía trên"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_title",
+        "label": "Tiêu đề",
+        "default": "",
+        "info": "Mỗi dòng là một dòng tiêu đề; bọc *chữ* để in nghiêng màu vàng"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_desc",
+        "label": "Mô tả"
+      },
+      {
+        "type": "text",
+        "id": "hero_btn_1_label",
+        "label": "Nhãn nút chính"
+      },
+      {
+        "type": "text",
+        "id": "hero_btn_1_url",
+        "label": "Đường dẫn nút chính"
+      },
+      {
+        "type": "text",
+        "id": "hero_btn_2_label",
+        "label": "Nhãn nút phụ"
+      },
+      {
+        "type": "text",
+        "id": "hero_btn_2_url",
+        "label": "Đường dẫn nút phụ"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_main_image",
+        "label": "Ảnh chính (máy tính)",
+        "info": "(860x1040px, dọc)"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_main_image_mobile",
+        "label": "Ảnh chính (điện thoại)",
+        "info": "(720x860px)"
+      },
+      {
+        "type": "text",
+        "id": "hero_main_alt",
+        "label": "Alt ảnh chính"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_accent_image",
+        "label": "Ảnh phụ",
+        "info": "(520x640px)"
+      },
+      {
+        "type": "text",
+        "id": "hero_accent_alt",
+        "label": "Alt ảnh phụ"
+      },
+      {
+        "type": "text",
+        "id": "hero_card_product",
+        "label": "Sản phẩm trên thẻ nổi",
+        "info": "Nhập handle sản phẩm, bỏ trống để ẩn thẻ"
+      },
+      {
+        "type": "text",
+        "id": "hero_card_label",
+        "label": "Nhãn thẻ nổi"
+      },
+      {
+        "type": "text",
+        "id": "hero_card_meta",
+        "label": "Ghi chú sau giá"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_seal",
+        "label": "Chữ trên con dấu tròn",
+        "info": "Xuống dòng để ngắt chữ; bỏ trống để ẩn"
+      },
+      {
+        "type": "header",
+        "content": "3. Slider – Cài đặt chung"
       },
       {
         "type": "select",
@@ -2339,7 +2455,7 @@
       },
       {
         "type": "header",
-        "content": "1. Trang trình chiếu 1 [Mặc định hiển thị]"
+        "content": "4. Trang trình chiếu 1 [Mặc định hiển thị]"
       },
       {
         "type": "select",
@@ -2363,7 +2479,7 @@
       },
       {
         "type": "header",
-        "content": "1.1. Thiết lập nội dung"
+        "content": "4.1. Thiết lập nội dung"
       },
       {
         "type": "select",
@@ -2412,7 +2528,7 @@
       },
       {
         "type": "header",
-        "content": "1.2. Thiết lập hình ảnh"
+        "content": "4.2. Thiết lập hình ảnh"
       },
       {
         "type": "image_picker",
@@ -2434,7 +2550,7 @@
       },
       {
         "type": "header",
-        "content": "1.3. Thiết lập Youtube"
+        "content": "4.3. Thiết lập Youtube"
       },
       {
         "type": "text",
@@ -2450,7 +2566,7 @@
       },
       {
         "type": "header",
-        "content": "1.4. Thiết lập MP4"
+        "content": "4.4. Thiết lập MP4"
       },
       {
         "type": "text",
@@ -2466,7 +2582,7 @@
       },
       {
         "type": "header",
-        "content": "2. Trang trình chiếu 2"
+        "content": "5. Trang trình chiếu 2"
       },
       {
         "type": "checkbox",
@@ -2496,7 +2612,7 @@
       },
       {
         "type": "header",
-        "content": "2.1. Thiết lập nội dung"
+        "content": "5.1. Thiết lập nội dung"
       },
       {
         "type": "select",
@@ -2545,7 +2661,7 @@
       },
       {
         "type": "header",
-        "content": "2.2. Thiết lập hình ảnh"
+        "content": "5.2. Thiết lập hình ảnh"
       },
       {
         "type": "image_picker",
@@ -2567,7 +2683,7 @@
       },
       {
         "type": "header",
-        "content": "2.3. Thiết lập Youtube"
+        "content": "5.3. Thiết lập Youtube"
       },
       {
         "type": "text",
@@ -2583,7 +2699,7 @@
       },
       {
         "type": "header",
-        "content": "2.4. Thiết lập MP4"
+        "content": "5.4. Thiết lập MP4"
       },
       {
         "type": "text",
@@ -2599,7 +2715,7 @@
       },
       {
         "type": "header",
-        "content": "3. Trang trình chiếu 3"
+        "content": "6. Trang trình chiếu 3"
       },
       {
         "type": "checkbox",
@@ -2629,7 +2745,7 @@
       },
       {
         "type": "header",
-        "content": "3.1. Thiết lập nội dung"
+        "content": "6.1. Thiết lập nội dung"
       },
       {
         "type": "select",
@@ -2678,7 +2794,7 @@
       },
       {
         "type": "header",
-        "content": "3.2. Thiết lập hình ảnh"
+        "content": "6.2. Thiết lập hình ảnh"
       },
       {
         "type": "image_picker",
@@ -2700,7 +2816,7 @@
       },
       {
         "type": "header",
-        "content": "3.3. Thiết lập Youtube"
+        "content": "6.3. Thiết lập Youtube"
       },
       {
         "type": "text",
@@ -2716,7 +2832,7 @@
       },
       {
         "type": "header",
-        "content": "3.4. Thiết lập MP4"
+        "content": "6.4. Thiết lập MP4"
       },
       {
         "type": "text",
@@ -2732,7 +2848,7 @@
       },
       {
         "type": "header",
-        "content": "4. Trang trình chiếu 4"
+        "content": "7. Trang trình chiếu 4"
       },
       {
         "type": "checkbox",
@@ -2762,7 +2878,7 @@
       },
       {
         "type": "header",
-        "content": "4.1. Thiết lập nội dung"
+        "content": "7.1. Thiết lập nội dung"
       },
       {
         "type": "select",
@@ -2811,7 +2927,7 @@
       },
       {
         "type": "header",
-        "content": "4.2. Thiết lập hình ảnh"
+        "content": "7.2. Thiết lập hình ảnh"
       },
       {
         "type": "image_picker",
@@ -2833,7 +2949,7 @@
       },
       {
         "type": "header",
-        "content": "4.3. Thiết lập Youtube"
+        "content": "7.3. Thiết lập Youtube"
       },
       {
         "type": "text",
@@ -2849,7 +2965,7 @@
       },
       {
         "type": "header",
-        "content": "4.4. Thiết lập MP4"
+        "content": "7.4. Thiết lập MP4"
       },
       {
         "type": "text",
@@ -2865,7 +2981,7 @@
       },
       {
         "type": "header",
-        "content": "5. Trang trình chiếu 5"
+        "content": "8. Trang trình chiếu 5"
       },
       {
         "type": "checkbox",
@@ -2895,7 +3011,7 @@
       },
       {
         "type": "header",
-        "content": "5.1. Thiết lập nội dung"
+        "content": "8.1. Thiết lập nội dung"
       },
       {
         "type": "select",
@@ -2944,7 +3060,7 @@
       },
       {
         "type": "header",
-        "content": "5.2. Thiết lập hình ảnh"
+        "content": "8.2. Thiết lập hình ảnh"
       },
       {
         "type": "image_picker",
@@ -2966,7 +3082,7 @@
       },
       {
         "type": "header",
-        "content": "5.3. Thiết lập Youtube"
+        "content": "8.3. Thiết lập Youtube"
       },
       {
         "type": "text",
@@ -2982,7 +3098,7 @@
       },
       {
         "type": "header",
-        "content": "5.4. Thiết lập MP4"
+        "content": "8.4. Thiết lập MP4"
       },
       {
         "type": "text",
@@ -3033,28 +3149,38 @@
         "default": "Bứt phá hiệu suất"
       },
       {
-        "type": "image_picker",
-        "id": "home_marquee_image_1",
-        "label": "Hình ảnh",
-        "info": "(180x180px, sau nội dung 1; bỏ trống để ẩn)"
-      },
-      {
         "type": "text",
         "id": "home_marquee_text_2",
         "label": "Nội dung 2",
         "default": "Chào mừng đến với cửa hàng"
       },
       {
-        "type": "image_picker",
-        "id": "home_marquee_image_2",
-        "label": "Hình ảnh",
-        "info": "(180x180px, sau nội dung 2; bỏ trống để ẩn)"
-      },
-      {
         "type": "text",
         "id": "home_marquee_text_3",
         "label": "Nội dung 3",
         "default": "Sẵn sàng vận động"
+      },
+      {
+        "type": "text",
+        "id": "home_marquee_text_4",
+        "label": "Nội dung 4"
+      },
+      {
+        "type": "text",
+        "id": "home_marquee_text_5",
+        "label": "Nội dung 5"
+      },
+      {
+        "type": "textarea",
+        "id": "home_marquee_sub",
+        "label": "Dòng chạy phụ",
+        "info": "Mỗi dòng một mục, hiển thị chữ in hoa chạy ngược chiều"
+      },
+      {
+        "type": "color",
+        "id": "home_marquee_sub_color",
+        "label": "Màu chữ dòng phụ",
+        "default": "#244B3C"
       },
       {
         "type": "select",
@@ -3118,25 +3244,6 @@
         "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
       },
       {
-        "type": "textarea",
-        "id": "hcs_desc",
-        "label": "Mô tả",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "hcs_btn_title",
-        "label": "Nhãn nút",
-        "info": "(bỏ trống để ẩn)",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "hcs_btn_url",
-        "label": "Đường dẫn",
-        "default": ""
-      },
-      {
         "type": "header",
         "content": "2. Danh mục 1"
       },
@@ -3154,12 +3261,6 @@
       },
       {
         "type": "text",
-        "id": "hcs_1_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
         "id": "hcs_1_url",
         "label": "Đường dẫn",
         "default": ""
@@ -3169,6 +3270,12 @@
         "id": "hcs_1_label",
         "label": "Tiêu đề",
         "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hcs_1_count",
+        "label": "Số lượng hiển thị",
+        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       },
       {
         "type": "header",
@@ -3188,12 +3295,6 @@
       },
       {
         "type": "text",
-        "id": "hcs_2_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
         "id": "hcs_2_url",
         "label": "Đường dẫn",
         "default": ""
@@ -3203,6 +3304,12 @@
         "id": "hcs_2_label",
         "label": "Tiêu đề",
         "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hcs_2_count",
+        "label": "Số lượng hiển thị",
+        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       },
       {
         "type": "header",
@@ -3222,12 +3329,6 @@
       },
       {
         "type": "text",
-        "id": "hcs_3_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
         "id": "hcs_3_url",
         "label": "Đường dẫn",
         "default": ""
@@ -3237,6 +3338,12 @@
         "id": "hcs_3_label",
         "label": "Tiêu đề",
         "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hcs_3_count",
+        "label": "Số lượng hiển thị",
+        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       },
       {
         "type": "header",
@@ -3256,12 +3363,6 @@
       },
       {
         "type": "text",
-        "id": "hcs_4_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
         "id": "hcs_4_url",
         "label": "Đường dẫn",
         "default": ""
@@ -3271,6 +3372,12 @@
         "id": "hcs_4_label",
         "label": "Tiêu đề",
         "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hcs_4_count",
+        "label": "Số lượng hiển thị",
+        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       },
       {
         "type": "header",
@@ -3290,12 +3397,6 @@
       },
       {
         "type": "text",
-        "id": "hcs_5_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
         "id": "hcs_5_url",
         "label": "Đường dẫn",
         "default": ""
@@ -3305,6 +3406,12 @@
         "id": "hcs_5_label",
         "label": "Tiêu đề",
         "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hcs_5_count",
+        "label": "Số lượng hiển thị",
+        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       },
       {
         "type": "header",
@@ -3324,12 +3431,6 @@
       },
       {
         "type": "text",
-        "id": "hcs_6_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
         "id": "hcs_6_url",
         "label": "Đường dẫn",
         "default": ""
@@ -3339,6 +3440,12 @@
         "id": "hcs_6_label",
         "label": "Tiêu đề",
         "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hcs_6_count",
+        "label": "Số lượng hiển thị",
+        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       }
     ]
   },
@@ -4201,6 +4308,22 @@
         "default": true
       },
       {
+        "type": "select",
+        "id": "fox_product_story_layout",
+        "label": "Bố cục",
+        "options": [
+          {
+            "value": "bento",
+            "label": "Lưới bento"
+          },
+          {
+            "value": "carousel",
+            "label": "Băng chạy"
+          }
+        ],
+        "default": "bento"
+      },
+      {
         "type": "text",
         "id": "fox_product_story_eyebrow",
         "label": "Dòng nhỏ phía trên",
@@ -4308,6 +4431,11 @@
         "default": true
       },
       {
+        "type": "text",
+        "id": "fox_product_story_1_title",
+        "label": "Tiêu đề thẻ"
+      },
+      {
         "type": "select",
         "id": "fox_product_story_1_media_type",
         "label": "Loại media",
@@ -4392,6 +4520,11 @@
         "id": "fox_product_story_2_show",
         "label": "Hiển thị?",
         "default": true
+      },
+      {
+        "type": "text",
+        "id": "fox_product_story_2_title",
+        "label": "Tiêu đề thẻ"
       },
       {
         "type": "select",
@@ -4480,6 +4613,11 @@
         "default": true
       },
       {
+        "type": "text",
+        "id": "fox_product_story_3_title",
+        "label": "Tiêu đề thẻ"
+      },
+      {
         "type": "select",
         "id": "fox_product_story_3_media_type",
         "label": "Loại media",
@@ -4564,6 +4702,11 @@
         "id": "fox_product_story_4_show",
         "label": "Hiển thị?",
         "default": true
+      },
+      {
+        "type": "text",
+        "id": "fox_product_story_4_title",
+        "label": "Tiêu đề thẻ"
       },
       {
         "type": "select",
@@ -4652,6 +4795,11 @@
         "default": true
       },
       {
+        "type": "text",
+        "id": "fox_product_story_5_title",
+        "label": "Tiêu đề thẻ"
+      },
+      {
         "type": "select",
         "id": "fox_product_story_5_media_type",
         "label": "Loại media",
@@ -4736,6 +4884,11 @@
         "id": "fox_product_story_6_show",
         "label": "Hiển thị?",
         "default": true
+      },
+      {
+        "type": "text",
+        "id": "fox_product_story_6_title",
+        "label": "Tiêu đề thẻ"
       },
       {
         "type": "select",
@@ -4902,7 +5055,7 @@
       {
         "type": "text",
         "id": "fox_testimonial_product_1_title",
-        "label": "Tiêu đề",
+        "label": "Nơi ở / ghi chú",
         "default": "Thoải mái trong mọi buổi tập"
       },
       {
@@ -4918,13 +5071,6 @@
         "default": "Minh Anh"
       },
       {
-        "type": "text",
-        "id": "fox_testimonial_product_1_product_handle",
-        "label": "Đường dẫn sản phẩm",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
-      },
-      {
         "type": "header",
         "content": "2. Đánh giá 2"
       },
@@ -4937,7 +5083,7 @@
       {
         "type": "text",
         "id": "fox_testimonial_product_2_title",
-        "label": "Tiêu đề",
+        "label": "Nơi ở / ghi chú",
         "default": "Ôm dáng, dễ vận động"
       },
       {
@@ -4953,13 +5099,6 @@
         "default": "Ngọc Mai"
       },
       {
-        "type": "text",
-        "id": "fox_testimonial_product_2_product_handle",
-        "label": "Đường dẫn sản phẩm",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
-      },
-      {
         "type": "header",
         "content": "3. Đánh giá 3"
       },
@@ -4972,7 +5111,7 @@
       {
         "type": "text",
         "id": "fox_testimonial_product_3_title",
-        "label": "Tiêu đề",
+        "label": "Nơi ở / ghi chú",
         "default": "Bền đẹp sau nhiều lần giặt"
       },
       {
@@ -4988,13 +5127,6 @@
         "default": "Thu Hà"
       },
       {
-        "type": "text",
-        "id": "fox_testimonial_product_3_product_handle",
-        "label": "Đường dẫn sản phẩm",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
-      },
-      {
         "type": "header",
         "content": "4. Đánh giá 4"
       },
@@ -5007,7 +5139,7 @@
       {
         "type": "text",
         "id": "fox_testimonial_product_4_title",
-        "label": "Tiêu đề",
+        "label": "Nơi ở / ghi chú",
         "default": "Tự tin hơn khi tập luyện"
       },
       {
@@ -5023,13 +5155,6 @@
         "default": "Quỳnh Trang"
       },
       {
-        "type": "text",
-        "id": "fox_testimonial_product_4_product_handle",
-        "label": "Đường dẫn sản phẩm",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
-      },
-      {
         "type": "header",
         "content": "5. Đánh giá 5"
       },
@@ -5042,7 +5167,7 @@
       {
         "type": "text",
         "id": "fox_testimonial_product_5_title",
-        "label": "Tiêu đề",
+        "label": "Nơi ở / ghi chú",
         "default": "Mềm nhẹ và thoáng khí"
       },
       {
@@ -5058,13 +5183,6 @@
         "default": "Lan Phương"
       },
       {
-        "type": "text",
-        "id": "fox_testimonial_product_5_product_handle",
-        "label": "Đường dẫn sản phẩm",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
-      },
-      {
         "type": "header",
         "content": "6. Đánh giá 6"
       },
@@ -5077,7 +5195,7 @@
       {
         "type": "text",
         "id": "fox_testimonial_product_6_title",
-        "label": "Tiêu đề",
+        "label": "Nơi ở / ghi chú",
         "default": "Đồng hành mỗi ngày"
       },
       {
@@ -5091,13 +5209,6 @@
         "id": "fox_testimonial_product_6_name",
         "label": "Tên khách hàng",
         "default": "Huyền"
-      },
-      {
-        "type": "text",
-        "id": "fox_testimonial_product_6_product_handle",
-        "label": "Đường dẫn sản phẩm",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
       }
     ]
   },
@@ -5709,6 +5820,22 @@
         "default": true
       },
       {
+        "type": "select",
+        "id": "x1_featured_layout",
+        "label": "Bố cục",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Hộp quà – khung ảnh & món bên trong"
+          },
+          {
+            "value": "product",
+            "label": "Khối trang sản phẩm đầy đủ"
+          }
+        ],
+        "default": "gift"
+      },
+      {
         "type": "text",
         "id": "x1_featured_product_handle",
         "label": "Đường dẫn sản phẩm",
@@ -5724,7 +5851,12 @@
         "type": "textarea",
         "id": "x1_featured_inbox",
         "label": "Bên trong hộp quà",
-        "info": "(mỗi dòng một món: Tên | Quy cách, vd Trà sen Tây Hồ | 100g)"
+        "info": "Mỗi dòng: Tên món | Quy cách | handle sản phẩm | Tên ngắn trên ảnh"
+      },
+      {
+        "type": "text",
+        "id": "x1_featured_note",
+        "label": "Ghi chú dưới nút"
       },
       {
         "type": "text",

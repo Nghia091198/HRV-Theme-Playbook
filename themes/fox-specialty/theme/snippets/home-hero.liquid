@@ -1,0 +1,61 @@
+{%- assign hero_card_product = all_products[settings.hero_card_product] -%}
+<section class="fox-hero" aria-labelledby="fox-hero-title">
+  <div class="fox-hero__inner container">
+    <div class="fox-hero__copy">
+      {%- if settings.hero_vertical != blank -%}
+      <p class="fox-hero__vertical" aria-hidden="true" setting-id="hero_vertical" setting-type="text">{{ settings.hero_vertical | escape }}</p>
+      {%- endif -%}
+      {%- if settings.hero_eyebrow != blank -%}
+      <p class="fox-hero__eyebrow" setting-id="hero_eyebrow" setting-type="text">{{ settings.hero_eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="fox-hero-title" class="fox-hero__title" setting-id="hero_title" setting-type="textarea">
+        {%- assign hero_title_lines = settings.hero_title | default: shop.name | newline_to_br | split: '<br />' -%}
+        {%- for hero_line in hero_title_lines -%}
+          {%- include 'home-title-text' with title_text: hero_line -%}{%- unless forloop.last -%}<br>{%- endunless -%}
+        {%- endfor -%}
+      </h2>
+      {%- if settings.hero_desc != blank -%}
+      <p class="fox-hero__desc" setting-id="hero_desc" setting-type="textarea">{{ settings.hero_desc | escape }}</p>
+      {%- endif -%}
+      <div class="fox-hero__actions">
+        {%- if settings.hero_btn_1_label != blank -%}
+        <a class="btn fox-hero__btn fox-hero__btn--gold" href="{{ settings.hero_btn_1_url | default: '/collections/all' | escape }}" button-effect>
+          <span class="btn__label" setting-id="hero_btn_1_label" setting-type="text">{{ settings.hero_btn_1_label | escape }}</span>
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </a>
+        {%- endif -%}
+        {%- if settings.hero_btn_2_label != blank -%}
+        <a class="btn fox-hero__btn fox-hero__btn--ghost" href="{{ settings.hero_btn_2_url | default: '/pages/lien-he' | escape }}">
+          <span class="btn__label" setting-id="hero_btn_2_label" setting-type="text">{{ settings.hero_btn_2_label | escape }}</span>
+        </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="fox-hero__collage">
+      <div class="fox-hero__frame fox-hero__frame--main">
+        {%- include 'render-img' with src: 'hero_main_image', src_mobile: 'hero_main_image_mobile', class: 'fox-hero__img', alt: settings.hero_main_alt, w: '860', h: '1040', loading: 'eager', decoding: 'sync', fetchpriority: 'high' -%}
+      </div>
+      <div class="fox-hero__frame fox-hero__frame--accent">
+        {%- include 'render-img' with src: 'hero_accent_image', class: 'fox-hero__img', alt: settings.hero_accent_alt, w: '520', h: '600', loading: 'eager' -%}
+      </div>
+      {%- if hero_card_product != blank and hero_card_product.id -%}
+      <a class="fox-hero__card" href="{{ hero_card_product.url }}">
+        <span class="fox-hero__card-media">
+          {%- if hero_card_product.featured_image -%}<img src="{{ hero_card_product.featured_image | product_img_url: 'small' }}" alt="" width="128" height="128" loading="eager" decoding="async">{%- endif -%}
+        </span>
+        <span class="fox-hero__card-body">
+          {%- if settings.hero_card_label != blank -%}<small setting-id="hero_card_label" setting-type="text">{{ settings.hero_card_label | escape }}</small>{%- endif -%}
+          <b>{{ hero_card_product.title | escape }}</b>
+          <span>{{ hero_card_product.price | money }}{%- if settings.hero_card_meta != blank %} · <span setting-id="hero_card_meta" setting-type="text">{{ settings.hero_card_meta | escape }}</span>{%- endif -%}</span>
+        </span>
+        <span class="fox-hero__card-add" aria-hidden="true">+</span>
+      </a>
+      {%- endif -%}
+    </div>
+
+    {%- if settings.hero_seal != blank -%}
+    <span class="fox-hero__seal" aria-hidden="true" setting-id="hero_seal" setting-type="textarea">{{ settings.hero_seal | escape | newline_to_br }}</span>
+    {%- endif -%}
+  </div>
+</section>

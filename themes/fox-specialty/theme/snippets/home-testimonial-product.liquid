@@ -16,21 +16,11 @@
                 {%- capture title_key -%}fox_testimonial_product_{{ testimonial_index }}_title{%- endcapture -%}
                 {%- capture quote_key -%}fox_testimonial_product_{{ testimonial_index }}_quote{%- endcapture -%}
                 {%- capture name_key -%}fox_testimonial_product_{{ testimonial_index }}_name{%- endcapture -%}
-                {%- capture handle_key -%}fox_testimonial_product_{{ testimonial_index }}_product_handle{%- endcapture -%}
                 <div class="swiper-slide"><article class="fox-testimonial-product__card fox-note-card">
                   <span class="fox-note-card__stamp" aria-hidden="true">✦</span>
                   <p class="fox-note-card__quote" setting-id="{{ quote_key }}" setting-type="textarea">“{{ settings[quote_key] | escape }}”</p>
                   <p class="fox-note-card__name" setting-id="{{ name_key }}" setting-type="text">{{ settings[name_key] | escape }}</p>
                   <p class="fox-note-card__meta"><span setting-id="{{ title_key }}" setting-type="text">{{ settings[title_key] | escape }}</span> <span class="fox-note-card__stars" role="img" aria-label="5 trên 5 sao">★★★★★</span></p>
-                  {%- assign testimonial_handle = settings[handle_key] | strip | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
-                  {%- if testimonial_handle != blank -%}<div class="fox-testimonial-product__product" data-product-handle="{{ testimonial_handle | escape }}">
-                    <a class="fox-testimonial-product__product-link" href="/products/{{ testimonial_handle | escape }}">{{ testimonial_handle | escape }}</a>
-                    <span class="fox-testimonial-product__product-meta" data-product-meta>
-                      <span class="fox-testimonial-product__product-price" data-product-price></span>
-                      <span class="fox-testimonial-product__product-price-original" data-product-price-original hidden></span>
-                    </span>
-                    <button type="button" class="fox-text-link fox-link-effect" data-action="quickview" data-handle="{{ testimonial_handle | escape }}" aria-label="Xem nhanh {{ testimonial_handle | escape }}"><span class="fox-link-effect__label">Xem nhanh</span><svg class="fox-link-effect__graphic" aria-hidden="true" focusable="false" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></button>
-                  </div>{%- endif -%}
                 </article></div>
               {%- endif -%}
             {%- endfor -%}

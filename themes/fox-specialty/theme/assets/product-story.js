@@ -24,7 +24,7 @@ class FoxProductStory extends HTMLElement {
     this.#productScrollbar = this.querySelector('[data-product-scrollbar]');
     this.#productScrollbarThumb = this.querySelector('[data-product-scrollbar-thumb]');
     this.#reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
-    if (!this.#cards.length || !this.#modal || !this.#modalSlider || !this.#outerSlider) {
+    if (!this.#cards.length || !this.#modal || !this.#modalSlider) {
       this.dataset.state = 'error';
       return;
     }
@@ -180,7 +180,7 @@ class FoxProductStory extends HTMLElement {
     const card = event.target.closest('[data-story-card]');
     if (!card || card.contains(event.relatedTarget)) return;
     clearTimeout(this.#resumeTimer);
-    this.#outerSlider.pause();
+    this.#outerSlider?.pause?.();
     this.#playCard(card);
   }
 
@@ -195,7 +195,7 @@ class FoxProductStory extends HTMLElement {
     const card = event.target.closest('[data-story-card]');
     if (!card || this.#reducedMotion || this.dataset.hoverPreview === 'false') return;
     clearTimeout(this.#resumeTimer);
-    this.#outerSlider.pause();
+    this.#outerSlider?.pause?.();
     this.#playCard(card);
   }
 
@@ -208,8 +208,8 @@ class FoxProductStory extends HTMLElement {
 
   async #openStory(index, trigger) {
     this.dataset.state = 'opening';
-    this.#wasPlaying = this.#outerSlider.isPlaying;
-    this.#outerSlider.pause();
+    this.#wasPlaying = Boolean(this.#outerSlider?.isPlaying);
+    this.#outerSlider?.pause?.();
     this.#pauseAll(false);
     this.#modalSlider.goTo(index);
     this.dataset.activeIndex = String(index);
@@ -233,7 +233,7 @@ class FoxProductStory extends HTMLElement {
     this.#modalOpen = false;
     this.#pauseAll(true);
     this.dataset.state = 'ready';
-    if (this.#wasPlaying && !this.#reducedMotion) this.#outerSlider.play();
+    if (this.#wasPlaying && !this.#reducedMotion) this.#outerSlider?.play?.();
     this.dispatchEvent(new CustomEvent('product-story:close', { bubbles: true, detail: { index } }));
   }
 
@@ -251,7 +251,7 @@ class FoxProductStory extends HTMLElement {
     clearTimeout(this.#resumeTimer);
     this.#resumeTimer = setTimeout(() => {
       if (!this.#modalOpen && !this.#reducedMotion && !this.matches(':hover') && !this.contains(document.activeElement)) {
-        this.#outerSlider.play();
+        this.#outerSlider?.play?.();
       }
     }, 200);
   }

@@ -1,3 +1,6 @@
 {
-  "commit": "style(fox-specialty): bỏ khung ngoài thanh lọc collection, giãn cách với header\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": ["theme/assets/home-scroll-row.js", "theme/assets/home-gift-box.js", "theme/assets/product-story.js"],
+  "critical": true,
+  "prune": true,
+  "commit": "feat(fox-specialty): trang chủ theo mockup A2 v4 — hero tách đôi, marquee 2 dòng, kệ vòm, story bento, hộp quà gọn\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

@@ -1,6 +1,6 @@
 <h1 class="d-none">{{shop.name}}</h1>
 {%- include 'link-css-preload' with css_file: 'home-specialty.css', blocking: false -%}
-{%- include 'home-slider' -%}
+{%- if settings.hero_style == 'slider' -%}{%- include 'home-slider' -%}{%- else -%}{%- include 'home-hero' -%}{%- endif -%}
 {%- include 'home-marquee' -%}
 {%- include 'home-category' -%}
 {%- include 'home-product-tabs' -%}
@@ -11,6 +11,6 @@
 {%- include 'home-testimonial-product' -%}
 {%- include 'home-countdown' -%}
 {%- include 'home-images-overlay' -%}
-{%- include 'home-featured-product' -%}
+{%- if settings.x1_featured_layout == 'product' -%}{%- include 'home-featured-product' -%}{%- else -%}{%- include 'home-gift-box' -%}{%- endif -%}
 {%- include 'home-scroll-media-text' -%}
 {%- include 'home-latest-stories' -%}

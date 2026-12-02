@@ -1,2 +1,0 @@
-2026-12-02T05:09:43.048283Z ERROR codex_core::tools::router: error=unable to locate image at `D:\Theme by claude\fox-images\fox-specialty\p1\raw\HAT-MACCA\250g-open-new-try1.png`: The system cannot find the file specified. (os error 2)
-2026-12-02T05:09:43.048383Z ERROR codex_core::tools::router: error=unable to locate image at `D:\Theme by claude\fox-images\fox-specialty\p1\raw\HAT-MACCA\250g-gift-new-try1.png`: The system cannot find the file specified. (os error 2)
