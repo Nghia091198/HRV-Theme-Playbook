@@ -3107,3 +3107,4 @@ wishlist-page:is([data-state="idle"], [data-state="loading"]) .fox-wishlist__loa
     transition: none;
   }
 }
+

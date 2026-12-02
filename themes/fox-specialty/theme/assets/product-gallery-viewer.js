@@ -203,3 +203,4 @@
 
   if (!customElements.get('product-gallery-viewer')) customElements.define('product-gallery-viewer', ProductGalleryViewer);
 })();
+

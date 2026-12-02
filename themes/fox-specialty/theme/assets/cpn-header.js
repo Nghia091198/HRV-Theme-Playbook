@@ -652,4 +652,3 @@
   if (!customElements.get('header-component')) customElements.define('header-component', HeaderComponent);
   if (!customElements.get('menu-drawer')) customElements.define('menu-drawer', MenuDrawer);
 })();
-

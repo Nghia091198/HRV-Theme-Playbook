@@ -129,3 +129,4 @@ cart-root[data-busy]::before { content: ''; position: absolute; top: 50%; left: 
   .fox-cart-progress, .fox-cart-progress span { transition: none !important; }
 }
 @keyframes fox-mini-cart-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+

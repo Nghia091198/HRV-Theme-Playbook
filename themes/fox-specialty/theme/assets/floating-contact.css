@@ -811,3 +811,4 @@ html:has(dialog[open]) :is(.fox-float__dock, .fox-float__fab, .fox-float__btt, .
 .fox-float.is-panel .fox-float__sheet-close:focus-visible {
   outline-color: var(--color-btn-bg-primary, #8C343B);
 }
+

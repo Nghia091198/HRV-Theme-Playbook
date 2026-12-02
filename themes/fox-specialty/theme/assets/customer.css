@@ -78,3 +78,4 @@
 @keyframes foxCustomerEnter { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
 @media (max-width: 767px) { .fox-customer__backdrop { background-image: linear-gradient(180deg, rgb(8 17 24 / .52), rgb(8 17 24 / .72)), var(--fox-customer-banner-mobile, none); } .fox-customer__header { margin: 14px 12px; padding: 9px 13px; } .fox-customer__logo img { width: 92px; } .fox-customer__home { font-size: 12px; } .fox-customer__layout { display: flex; padding: 18px 12px 12px; } .fox-customer__editorial { display: none; } .fox-customer__card { width: 100%; padding: 24px 20px 22px; border-radius: 20px; } .fox-customer__form-panel h2 { font-size: 27px; } .fox-customer__field-row { grid-template-columns: 1fr; gap: 0; } .fox-customer__paths path:nth-child(n + 5) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fox-customer__paths path, .fox-customer__card { animation: none; } }
+

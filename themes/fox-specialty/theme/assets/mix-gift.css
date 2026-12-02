@@ -60,3 +60,4 @@ mix-gift[data-state="loading"] .fox-mix__submit { cursor: progress; opacity: .7;
   .fox-mix__item { transition: none; }
   .fox-mix__item:hover { transform: none; }
 }
+

@@ -80,3 +80,4 @@ newsletter-popup { display: block; }
 .fox-np--banner .fox-np__dialog { width: min(46rem, calc(100vw - 2.4rem)); }
 .fox-np .fox-np__banner { border-radius: 28px; }
 .fox-np .fox-np__banner-img { aspect-ratio: 2 / 3; object-fit: cover; }
+

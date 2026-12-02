@@ -348,3 +348,4 @@
 
   document.dispatchEvent(new CustomEvent('promotion:ready', { detail: { app: APP } }));
 })();
+

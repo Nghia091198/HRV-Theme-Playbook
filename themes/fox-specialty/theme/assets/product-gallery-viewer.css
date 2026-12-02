@@ -43,3 +43,4 @@ html.fox-gallery-viewer-open { overflow: hidden; }
   .fox-gallery-grid__tile img, .fox-gallery-viewer__image { transition: none; }
   .fox-gallery-grid__tile:hover img { transform: none; }
 }
+

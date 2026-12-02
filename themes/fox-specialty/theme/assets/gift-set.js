@@ -53,3 +53,4 @@
 
   if (!customElements.get('gift-set')) customElements.define('gift-set', GiftSet);
 })();
+

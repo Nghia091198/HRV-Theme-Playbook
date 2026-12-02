@@ -143,3 +143,4 @@
         document.querySelector('mini-cart')?.open();
     });
 })(); 
+

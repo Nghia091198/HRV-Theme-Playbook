@@ -74,3 +74,4 @@ html:has(dialog[open]) .fox-ro__card { opacity: 0; visibility: hidden; pointer-e
 @media (max-width: 767px) {
   .fox-ro .fox-ro__thumb { flex-basis: 44px; height: 44px; }
 }
+

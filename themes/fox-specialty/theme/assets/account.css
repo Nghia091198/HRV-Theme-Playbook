@@ -113,3 +113,4 @@
   .fox-account-legacy--order #order_details td.total[data-label] { font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) { .fox-account *, .fox-account *::before, .fox-account *::after { animation: none !important; transition: none !important; } }
+
