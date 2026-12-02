@@ -48,17 +48,30 @@
         {%- endfor -%}
       {%- endcapture -%}
 
+      {%- assign lookbook_row_number = 0 -%}
       {%- capture lookbook_slides -%}
         {%- for pin_index in (1..3) -%}
           {%- capture pin_show_key -%}fox_lookbook_{{ look_index }}_pin_{{ pin_index }}_show{%- endcapture -%}
           {%- capture pin_handle_key -%}fox_lookbook_{{ look_index }}_pin_{{ pin_index }}_product_handle{%- endcapture -%}
           {%- capture pin_url_key -%}fox_lookbook_{{ look_index }}_pin_{{ pin_index }}_product_url{%- endcapture -%}
           {%- assign pin_product_source = settings[pin_handle_key] | default: settings[pin_url_key] | strip | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
-          {%- if settings[pin_show_key] and pin_product_source != blank -%}
-          <div class="swiper-slide fox-lookbook__product-slide" data-lookbook-product data-product-handle="{{ pin_product_source | escape }}" data-state="loading" aria-live="polite">
-            <div class="fox-lookbook__product-loading" aria-hidden="true"></div>
-            <a class="fox-lookbook__product-fallback fox-text-link" href="/products/{{ pin_product_source | escape }}">Xem sản phẩm</a>
-          </div>
+          {%- assign pin_product = all_products[pin_product_source] -%}
+          {%- if settings[pin_show_key] and pin_product != blank -%}
+          {%- assign pin_variant = pin_product.selected_or_first_available_variant -%}
+          {%- assign lookbook_row_number = lookbook_row_number | plus: 1 -%}
+          <li class="fox-lookbook__row" data-lookbook-row data-product-handle="{{ pin_product.handle | escape }}">
+            <label class="fox-lookbook__row-label">
+              <span class="fox-lookbook__row-number" aria-hidden="true">{{ lookbook_row_number }}</span>
+              <img class="fox-lookbook__row-image" src="{{ pin_product.featured_image | product_img_url: 'small' }}" width="60" height="60" alt="" loading="lazy">
+              <span class="fox-lookbook__row-text">
+                <a href="{{ pin_product.url }}">{{ pin_product.title | escape }}</a>
+                {%- if settings.shop_price_show -%}<span>{{ pin_variant.price | money }}</span>{%- endif -%}
+              </span>
+              {%- if pin_product.available and pin_variant.price > 0 and settings.shop_buying and settings.shop_price_show -%}
+              <input type="checkbox" checked data-set-variant="{{ pin_variant.id }}" data-set-price="{{ pin_variant.price }}" aria-label="Chọn {{ pin_product.title | escape }}">
+              {%- endif -%}
+            </label>
+          </li>
           {%- endif -%}
         {%- endfor -%}
       {%- endcapture -%}
@@ -73,22 +86,21 @@
         </div>
         <div class="fox-lookbook__sidebar">
           <header class="fox-lookbook__header">
-            {%- if settings.fox_lookbook_eyebrow != blank -%}<p class="fox-lookbook__eyebrow" setting-id="fox_lookbook_eyebrow" setting-type="text">{{ settings.fox_lookbook_eyebrow | escape }}</p>{%- endif -%}
-            <h2 class="fox-lookbook__title" setting-id="fox_lookbook_title" setting-type="text">{{ lookbook_title | escape }}</h2>
+            {%- if settings.fox_lookbook_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="fox_lookbook_eyebrow" setting-type="text">{{ settings.fox_lookbook_eyebrow | escape }}</p>{%- endif -%}
+            <h2 class="fox-home-title" setting-id="fox_lookbook_title" setting-type="text">{%- include 'home-title-text' with title_text: lookbook_title -%}</h2>
           </header>
-          {%- if lookbook_item_count > 0 -%}
-          <div class="fox-lookbook__products">
-            <slider-component data-preset="product" data-slides-mobile="1" data-slides-tablet="1" data-slides-desktop="1" data-space-mobile="12" data-space-tablet="0" data-space-desktop="0" data-navigation="true" data-pagination="false" data-loop="false" data-state="idle">
-              <div class="swiper" data-role="viewport"><div class="swiper-wrapper">{{ lookbook_slides }}</div></div>
-              <div class="fox-lookbook__product-controls">
-                {%- assign slider_controls_vertical = true -%}
-                {%- assign slider_controls_floating = true -%}
-                {%- assign slider_controls_label = 'Điều khiển sản phẩm lookbook' -%}
-                {%- assign slider_controls_item_count = lookbook_item_count -%}
-                {%- include 'component-slider-controls' -%}
-              </div>
-            </slider-component>
-          </div>
+          {%- if lookbook_row_number > 0 -%}
+          <gift-set class="fox-lookbook__set" data-state="idle">
+            <ul class="fox-lookbook__rows" role="list">{{ lookbook_slides }}</ul>
+            {%- if settings.shop_buying and settings.shop_price_show -%}
+            <div class="fox-lookbook__total"><span>Tổng mâm quà</span><b data-role="total"></b></div>
+            <button type="button" class="btn btn-primary btn-effect--out fox-lookbook__add" button-effect data-role="add">
+              <span class="btn__label" setting-id="fox_lookbook_button" setting-type="text">{{ settings.fox_lookbook_button | default: 'Thêm cả mâm vào giỏ' | escape }}</span>
+              <span data-btn-effect-span aria-hidden="true"></span>
+            </button>
+            <p class="fox-lookbook__error" data-role="error" role="alert" hidden></p>
+            {%- endif -%}
+          </gift-set>
           {%- endif -%}
         </div>
       </div>
@@ -112,5 +124,6 @@
       </fox-lookbook>
     </div>
   </section>
+  <script defer src="{{ 'gift-set.js' | asset_url }}"></script>
   {%- endif -%}
 {%- endif -%}

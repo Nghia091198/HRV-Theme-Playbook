@@ -216,8 +216,228 @@
   color: inherit;
 }
 
-.fox-testimonial-product :is(article, li) {
-  border-radius: 6px 24px 24px 6px;
+.fox-lookbook .fox-lookbook__image {
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.fox-lookbook .fox-lookbook__pin {
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  background: var(--color-btn-bg-primary, #8C343B);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 25%);
+  counter-increment: fox-lookbook-pin;
+}
+
+.fox-lookbook .fox-lookbook__media {
+  counter-reset: fox-lookbook-pin;
+}
+
+.fox-lookbook .fox-lookbook__pin::after {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  content: counter(fox-lookbook-pin);
+}
+
+.fox-lookbook .fox-lookbook__pin[aria-current="true"] {
+  background: var(--fox-color-pine, #244B3C);
+}
+
+.fox-lookbook .fox-lookbook__sidebar {
+  align-self: center;
+  padding: clamp(22px, 3vw, 36px);
+  background: rgb(251 247 238 / 82%);
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgb(52 53 47 / 14%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.fox-lookbook__rows {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.fox-lookbook__row-label {
+  display: grid;
+  grid-template-columns: 28px 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.fox-lookbook__row.is-active .fox-lookbook__row-label {
+  border-color: rgb(180 138 75 / 60%);
+}
+
+.fox-lookbook__row-number {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  color: #fff;
+  background: var(--color-btn-bg-primary, #8C343B);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fox-lookbook__row-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  background: var(--fox-color-sand, #EDE6D6);
+  border-radius: 10px;
+}
+
+.fox-lookbook__row-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.fox-lookbook__row-text a {
+  overflow: hidden;
+  color: inherit;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fox-lookbook__row-text span {
+  color: var(--color-btn-bg-primary, #8C343B);
+}
+
+.fox-lookbook__row-label input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--fox-color-pine, #244B3C);
+}
+
+.fox-lookbook__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border, #DED8CA);
+}
+
+.fox-lookbook__total b {
+  color: var(--color-btn-bg-primary, #8C343B);
+  font-family: var(--base-font-title);
+  font-size: 2.4rem;
+}
+
+.fox-lookbook__add.btn {
+  width: 100%;
+  min-height: 50px;
+}
+
+.fox-lookbook__error {
+  margin: 10px 0 0;
+  color: var(--color-btn-bg-primary, #8C343B);
+  font-size: 13px;
+}
+
+.fox-testimonial-product {
+  padding-block: clamp(56px, 8vw, 104px);
+}
+
+.fox-testimonial-product .fox-home-eyebrow {
+  color: #E0BF86;
+}
+
+.fox-testimonial-product .fox-home-title em {
+  color: #E0BF86;
+}
+
+.fox-testimonial-product .swiper {
+  padding: 16px 8px 28px;
+}
+
+.fox-note-card {
+  position: relative;
+  height: 100%;
+  padding: 32px 28px 26px;
+  color: var(--color-text-theme, #34352F);
+  background: #FBF7EE;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 28%);
+  transform: rotate(-2deg);
+}
+
+.swiper-slide:nth-child(even) .fox-note-card {
+  transform: rotate(2deg);
+}
+
+.swiper-slide:nth-child(3n) .fox-note-card {
+  transform: rotate(-1deg);
+}
+
+.fox-note-card__stamp {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: var(--color-btn-bg-primary, #8C343B);
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+}
+
+.fox-note-card__quote {
+  margin: 0 0 18px;
+  font-family: var(--base-font-title);
+  font-size: 1.9rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.fox-note-card__name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.fox-note-card__meta {
+  margin: 4px 0 0;
+  color: rgb(52 53 47 / 65%);
+  font-size: 13px;
+}
+
+.fox-note-card__stars {
+  color: var(--fox-color-gold, #B48A4B);
+  letter-spacing: 1px;
+}
+
+.fox-testimonial-product__score {
+  margin: 28px 0 0;
+  color: #E0BF86;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fox-lookbook .fox-lookbook__sidebar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .fox-iwto-section :is(article, .fox-iwto-card),

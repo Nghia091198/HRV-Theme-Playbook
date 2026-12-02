@@ -69,7 +69,7 @@ class FoxLookbook extends HTMLElement {
 
   #selectProduct(panel, index, moveSlider) {
     if (!panel) return;
-    const slides = [...panel.querySelectorAll('[data-lookbook-product]')];
+    const slides = [...panel.querySelectorAll('[data-lookbook-product], [data-lookbook-row]')];
     if (!slides.length) return;
     const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
     if (moveSlider) panel.querySelector('slider-component')?.goTo(safeIndex);
@@ -78,8 +78,9 @@ class FoxLookbook extends HTMLElement {
 
   #syncProductState(panel, index) {
     const pins = [...panel.querySelectorAll('[data-lookbook-pin]')];
-    const slides = [...panel.querySelectorAll('[data-lookbook-product]')];
+    const slides = [...panel.querySelectorAll('[data-lookbook-product], [data-lookbook-row]')];
     pins.forEach((pin, pinIndex) => pin.setAttribute('aria-current', String(pinIndex === index)));
+    panel.querySelectorAll('[data-lookbook-row]').forEach((row, rowIndex) => row.classList.toggle('is-active', rowIndex === index));
     panel.dataset.activeIndex = String(index);
     const handle = this.#productHandle(slides[index]?.dataset.productHandle || '');
     this.dispatchEvent(new CustomEvent('lookbook:product-change', {

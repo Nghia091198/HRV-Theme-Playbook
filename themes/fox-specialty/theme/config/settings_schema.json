@@ -3799,7 +3799,14 @@
         "type": "text",
         "id": "fox_lookbook_title",
         "label": "Tiêu đề",
-        "default": "Khám phá phong cách của bạn"
+        "default": "Khám phá phong cách của bạn",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
+      },
+      {
+        "type": "text",
+        "id": "fox_lookbook_button",
+        "label": "Nhãn nút thêm cả mâm",
+        "default": "Thêm cả mâm vào giỏ"
       },
       {
         "type": "color",
@@ -4809,15 +4816,28 @@
       },
       {
         "type": "text",
+        "id": "fox_testimonial_product_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Thiệp cảm ơn"
+      },
+      {
+        "type": "text",
         "id": "fox_testimonial_product_title",
         "label": "Tiêu đề",
-        "default": "Được yêu thích bởi cộng đồng"
+        "default": "Được yêu thích bởi cộng đồng",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
       },
       {
         "type": "textarea",
         "id": "fox_testimonial_product_desc",
         "label": "Mô tả",
         "default": "Cảm nhận thực tế từ những người đang tập luyện và vận động mỗi ngày."
+      },
+      {
+        "type": "text",
+        "id": "fox_testimonial_product_score",
+        "label": "Dòng điểm đánh giá",
+        "info": "(chỉ ghi số liệu thật của cửa hàng; bỏ trống để ẩn)"
       },
       {
         "type": "color",

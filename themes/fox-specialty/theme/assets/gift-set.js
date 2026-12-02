@@ -25,8 +25,10 @@
     }
 
     #sync() {
+      const totalElement = this.querySelector('[data-role="total"]');
+      if (!totalElement) return;
       const total = this.#checked().reduce((sum, input) => sum + (Number(input.dataset.setPrice) || 0), 0);
-      this.querySelector('[data-role="total"]').textContent = money(total);
+      totalElement.textContent = money(total);
     }
 
     async #add() {

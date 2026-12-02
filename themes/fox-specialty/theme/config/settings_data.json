@@ -394,7 +394,7 @@
     "home_marquee_pausable": true,
     "fox_lookbook_show": true,
     "fox_lookbook_eyebrow": "Mua theo mâm quà",
-    "fox_lookbook_title": "Mâm quà Tết đủ đầy",
+    "fox_lookbook_title": "Một mâm quà, *trọn vị Tết*",
     "fox_lookbook_bg": "#F7F4EC",
     "fox_lookbook_text": "#34352F",
     "fox_lookbook_padding_top": "72",
@@ -534,10 +534,10 @@
     "fox_product_story_6_product_3_handle": "",
     "fox_product_story_6_product_4_handle": "",
     "fox_testimonial_product_show": true,
-    "fox_testimonial_product_title": "Thiệp cảm ơn từ khách hàng",
-    "fox_testimonial_product_desc": "Những lời nhắn người nhận quà gửi lại cho chúng tôi.",
-    "fox_testimonial_product_bg": "#F7F4EC",
-    "fox_testimonial_product_text": "#34352F",
+    "fox_testimonial_product_title": "Những lời nhắn *gửi lại* cho chúng tôi",
+    "fox_testimonial_product_desc": "",
+    "fox_testimonial_product_bg": "#244B3C",
+    "fox_testimonial_product_text": "#F7F4EC",
     "fox_testimonial_product_rating": "#B48A4B",
     "fox_testimonial_product_autoplay_delay": "5000",
     "fox_testimonial_product_padding_top": "72",
@@ -1479,7 +1479,10 @@
     "product_gift_set_button": "Thêm cả set vào giỏ",
     "product_tabs_eyebrow": "Quà theo người nhận",
     "hmb_eyebrow": "Tết yêu thương",
-    "hmb_ticks": "Thiệp viết tay theo lời nhắn\nGiao đúng ngày hẹn\nHộp quà dùng lại được"
+    "hmb_ticks": "Thiệp viết tay theo lời nhắn\nGiao đúng ngày hẹn\nHộp quà dùng lại được",
+    "fox_lookbook_button": "Thêm cả mâm vào giỏ",
+    "fox_testimonial_product_eyebrow": "Thiệp cảm ơn",
+    "fox_testimonial_product_score": ""
   },
   "presets": {}
 }
