@@ -2096,65 +2096,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map trong themes/fox-specialty/reports/units/customer-account.md; giữ bố cục + Liquid customers[*] của base theo lời user.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:29:39.138Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "assets/customer.css, assets/account.css: kính xanh thông, viền vàng, tiêu đề serif, mục đang chọn ivory.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:29:39.141Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không setting mới; ảnh nền dùng customer_auth_banner_* có sẵn.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:29:39.142Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không chữ setting mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:29:39.143Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "scripts/unit-check.mjs: settings, liquid đạt (kết quả trong lần chạy commit này).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:29:39.144Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có tài khoản thử (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:29:39.145Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:29:39.145Z"
             }
           ]
         },

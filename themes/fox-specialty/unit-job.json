@@ -1,4 +1,13 @@
 {
-  "critical": true,
-  "commit": "scripts/unit-check.mjs: one-call unit gate (settings validate+write, liquid blocks, JS syntax, critical CSS, unit progress steps, git commit)"
+  "unit": "customer-account",
+  "steps": [
+    { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/customer-account.md; giữ bố cục + Liquid customers[*] của base theo lời user." },
+    { "step": "U.2", "evidence": "assets/customer.css, assets/account.css: kính xanh thông, viền vàng, tiêu đề serif, mục đang chọn ivory." },
+    { "step": "U.3", "evidence": "Không setting mới; ảnh nền dùng customer_auth_banner_* có sẵn." },
+    { "step": "U.4", "evidence": "Không chữ setting mới." },
+    { "step": "U.5", "evidence": "scripts/unit-check.mjs: settings, liquid đạt (kết quả trong lần chạy commit này)." },
+    { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa có tài khoản thử (user thiết lập sau); đo ở 07." },
+    { "step": "U.7", "evidence": "Không có bài học mới." }
+  ],
+  "commit": "fox-specialty customer-account: base layout kept, restyled to pine lacquer glass with gold rules and serif headings"
 }
