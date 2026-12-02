@@ -356,11 +356,11 @@
         {
           "id": "05.2",
           "title": "Hoàn tất mọi unit",
-          "status": "pending",
-          "evidence": "",
+          "status": "done",
+          "evidence": "39/39 unit đủ U.1–U.7 (reports/units/*.md). 13 trang cuối giữ bố cục base theo quyết định user ('chỉ đổi content, giao diện không đổi'), nội dung đã đổi sang quà tặng (commit 7c9a24a). Mọi U.6 ghi 'chưa kiểm tra trên store' — dồn đo ở 07.",
           "approval": "",
           "skip": null,
-          "at": null
+          "at": "2026-12-02T03:36:08.861Z"
         }
       ],
       "units": [
@@ -3057,27 +3057,27 @@
         }
       ],
       "gate": {
-        "approved": false,
-        "quote": "",
-        "at": null
+        "approved": true,
+        "quote": "duyệt gate 05",
+        "at": "2026-12-02T03:37:52.875Z"
       }
     },
     {
       "id": "06-demo",
       "reads": {
-        "guides/image-guide.md": null,
-        "tools/content-manager/skills/IMAGE-ART-DIRECTION.md": null,
-        "playbook/templates/content-prompts/README.md": null
+        "guides/image-guide.md": "2026-12-02T03:40:00.692Z",
+        "tools/content-manager/skills/IMAGE-ART-DIRECTION.md": "2026-12-02T03:40:12.281Z",
+        "playbook/templates/content-prompts/README.md": "2026-12-02T03:40:16.677Z"
       },
       "steps": [
         {
           "id": "06.1",
           "title": "Xác nhận store đích và token (user tự nhập)",
-          "status": "pending",
-          "evidence": "",
-          "approval": "",
+          "status": "done",
+          "evidence": "Token lưu bằng set-haravan-token.cmd trên máy user (không qua chat). tools/content-manager/scripts/check-connection.mjs: connected true, shop id 200001235637 'Fox Specialty', domain fox-specialty.myharavan.com, VND, GMT+07:00 — khớp org_id trong .haravan-cli_local.json.",
+          "approval": "đã lưu token, store đích là fox-specialty.myharavan.com",
           "skip": null,
-          "at": null
+          "at": "2026-12-02T03:46:21.296Z"
         },
         {
           "id": "06.2",

@@ -1,0 +1,13 @@
+{
+  "prompt": "pages.prompt.md",
+  "cd": "../..",
+  "log": "pages.log",
+  "envFromUser": ["NINEROUTER_API_KEY", "HARAVAN_ACCESS_TOKEN"],
+  "args": [
+    "--sandbox", "workspace-write",
+    "-c", "sandbox_workspace_write.network_access=true",
+    "--add-dir", "D:\\Theme by claude",
+    "--skip-git-repo-check",
+    "--output-last-message", "D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\pages.last.md"
+  ]
+}
