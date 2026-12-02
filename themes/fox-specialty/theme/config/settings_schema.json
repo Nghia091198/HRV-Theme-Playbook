@@ -3272,12 +3272,6 @@
         "default": ""
       },
       {
-        "type": "text",
-        "id": "hcs_1_count",
-        "label": "Số lượng hiển thị",
-        "info": "Bỏ trống để tự đếm sản phẩm của collection"
-      },
-      {
         "type": "header",
         "content": "3. Danh mục 2"
       },
@@ -3304,12 +3298,6 @@
         "id": "hcs_2_label",
         "label": "Tiêu đề",
         "default": ""
-      },
-      {
-        "type": "text",
-        "id": "hcs_2_count",
-        "label": "Số lượng hiển thị",
-        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       },
       {
         "type": "header",
@@ -3340,12 +3328,6 @@
         "default": ""
       },
       {
-        "type": "text",
-        "id": "hcs_3_count",
-        "label": "Số lượng hiển thị",
-        "info": "Bỏ trống để tự đếm sản phẩm của collection"
-      },
-      {
         "type": "header",
         "content": "5. Danh mục 4"
       },
@@ -3372,12 +3354,6 @@
         "id": "hcs_4_label",
         "label": "Tiêu đề",
         "default": ""
-      },
-      {
-        "type": "text",
-        "id": "hcs_4_count",
-        "label": "Số lượng hiển thị",
-        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       },
       {
         "type": "header",
@@ -3408,12 +3384,6 @@
         "default": ""
       },
       {
-        "type": "text",
-        "id": "hcs_5_count",
-        "label": "Số lượng hiển thị",
-        "info": "Bỏ trống để tự đếm sản phẩm của collection"
-      },
-      {
         "type": "header",
         "content": "7. Danh mục 6"
       },
@@ -3440,12 +3410,6 @@
         "id": "hcs_6_label",
         "label": "Tiêu đề",
         "default": ""
-      },
-      {
-        "type": "text",
-        "id": "hcs_6_count",
-        "label": "Số lượng hiển thị",
-        "info": "Bỏ trống để tự đếm sản phẩm của collection"
       }
     ]
   },

@@ -945,29 +945,29 @@ fox-gift-box { display: grid; }
 .fox-shelf__arrow { display: grid; width: 46px; height: 46px; padding: 0; border: 1px solid rgb(52 53 47 / 18%); border-radius: 50%; background: transparent; color: var(--color-text-theme, #34352F); font-size: 18px; place-items: center; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease; }
 .fox-shelf__arrow--next, .fox-shelf__arrow:not(:disabled):hover { border-color: var(--fox-color-pine, #244B3C); background: var(--fox-color-pine, #244B3C); color: #fff; }
 .fox-shelf__arrow:disabled { opacity: .45; cursor: default; }
-.fox-shelf__list { display: grid; grid-template-columns: repeat(var(--fox-shelf-count, 6), minmax(0, 1fr)); gap: 16px; margin: 0; padding: 22px 0 0; border-top: 1px solid var(--color-text-theme, #34352F); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.fox-shelf__list { --fox-shelf-line: rgb(140 52 59 / 32%); --fox-shelf-hook: 40px; display: grid; grid-template-columns: repeat(var(--fox-shelf-count, 6), minmax(0, 1fr)); gap: 16px; margin: 0; padding: 5px 0 0; background: linear-gradient(var(--fox-shelf-line), var(--fox-shelf-line)) left 5px / 100% 1px no-repeat; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .fox-shelf__list::-webkit-scrollbar { display: none; }
 .fox-shelf__item { scroll-snap-align: start; }
-.fox-shelf__link { display: block; color: inherit; text-decoration: none; }
-.fox-shelf__no { display: block; margin-bottom: 10px; color: var(--color-btn-bg-primary, #8C343B); font-family: var(--base-font-title); font-size: 15px; }
-.fox-shelf__media { display: block; height: 300px; overflow: hidden; border-radius: 999px 999px 18px 18px; background: var(--fox-color-sand, #EDE6D6); }
+.fox-shelf__link { display: block; color: inherit; text-align: center; text-decoration: none; }
+.fox-shelf__hook { position: relative; display: block; width: 1px; height: var(--fox-shelf-hook); margin: 0 auto; background: var(--fox-shelf-line); }
+.fox-shelf__hook::before { content: ""; position: absolute; top: -5px; left: 50%; width: 9px; height: 9px; border: 1px solid rgb(140 52 59 / 55%); border-radius: 50%; background: var(--color-bg-theme, #F7F4EC); transform: translateX(-50%); }
+.fox-shelf__hook::after { content: ""; position: absolute; bottom: -3px; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: rgb(140 52 59 / 55%); transform: translateX(-50%); }
+.fox-shelf__media { display: block; height: 300px; overflow: hidden; border-radius: 999px 999px 18px 18px; background: var(--fox-color-sand, #EDE6D6); transform-origin: 50% 0; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .fox-shelf__media picture, .fox-shelf__img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.fox-shelf__link:hover .fox-shelf__media { transform: rotate(-1.5deg); }
 .fox-shelf__link:hover .fox-shelf__img { transform: scale(1.05); }
-.fox-shelf__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.fox-shelf__cap { display: block; margin-top: 14px; }
 .fox-shelf__cap b { font-family: var(--base-font-title); font-size: 21px; font-weight: 600; line-height: 1.2; }
-.fox-shelf__cap span { flex: 0 0 auto; color: rgb(52 53 47 / 60%); font-size: 12px; }
 @media (max-width: 991px) {
   .fox-shelf__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); }
   .fox-shelf__media { height: 260px; }
 }
 @media (max-width: 575px) {
-  .fox-shelf__head { align-items: center; }
-  .fox-shelf__list { grid-auto-columns: calc((100% - 16px) / 2.2); }
+  .fox-shelf__list { --fox-shelf-hook: 28px; grid-auto-columns: calc((100% - 16px) / 2.2); }
   .fox-shelf__media { height: 220px; }
   .fox-shelf__cap b { font-size: 17px; }
-  .fox-shelf__arrow { width: 40px; height: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { .fox-shelf__img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fox-shelf__img, .fox-shelf__media { transition: none; } .fox-shelf__link:hover .fox-shelf__media { transform: none; } }
 
 .fox-testimonial-product .fox-home-title { max-width: 620px; margin-inline: auto; }
 .fox-testimonial-product .fox-home-head { max-width: none; }

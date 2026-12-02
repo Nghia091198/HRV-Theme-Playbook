@@ -1,3 +1,4 @@
 {
-  "commit": "fix(fox-specialty): kệ quà nằm trong container (fox-scroll-row display block)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "prune": true,
+  "commit": "style(fox-specialty): kệ quà dạng móc treo — bỏ số thứ tự và số món, line đỏ nhạt, ẩn mũi tên khi ≤ 6 mục\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

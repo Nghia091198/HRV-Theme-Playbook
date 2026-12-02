@@ -12,37 +12,29 @@
         {%- if settings.hcs_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="hcs_eyebrow" setting-type="text">{{ settings.hcs_eyebrow | escape }}</p>{%- endif -%}
         <h2 id="fox-shelf-title" class="fox-home-title" setting-id="hcs_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.hcs_title -%}</h2>
       </div>
+      {%- if hcs_count > 6 -%}
       <div class="fox-shelf__nav">
         <button type="button" class="fox-shelf__arrow" data-action="previous" aria-label="Danh mục trước">←</button>
         <button type="button" class="fox-shelf__arrow fox-shelf__arrow--next" data-action="next" aria-label="Danh mục tiếp theo">→</button>
       </div>
+      {%- endif -%}
     </header>
     <ul class="fox-shelf__list" role="list" data-role="track" style="--fox-shelf-count: {{ hcs_count }}">
-      {%- assign hcs_index = 0 -%}
       {%- for i in (1..6) -%}
         {%- capture k_show -%}hcs_{{ i }}_show{%- endcapture -%}
         {%- capture k_image -%}hcs_{{ i }}_image{%- endcapture -%}
         {%- capture k_url -%}hcs_{{ i }}_url{%- endcapture -%}
         {%- capture k_label -%}hcs_{{ i }}_label{%- endcapture -%}
-        {%- capture k_count -%}hcs_{{ i }}_count{%- endcapture -%}
         {%- if settings[k_show] -%}
-          {%- assign hcs_index = hcs_index | plus: 1 -%}
           {%- assign hcs_label = settings[k_label] | strip -%}
-          {%- assign hcs_count_label = settings[k_count] | strip -%}
-          {%- if hcs_count_label == blank -%}
-            {%- assign hcs_handle = settings[k_url] | split: '/collections/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
-            {%- assign hcs_collection = collections[hcs_handle] -%}
-            {%- if hcs_collection.products_count > 0 -%}{%- capture hcs_count_label -%}{{ hcs_collection.products_count }} món{%- endcapture -%}{%- endif -%}
-          {%- endif -%}
       <li class="fox-shelf__item">
         <a class="fox-shelf__link" href="{{ settings[k_url] | default: '/collections/all' | escape }}">
-          <span class="fox-shelf__no" aria-hidden="true">{% if hcs_index < 10 %}0{% endif %}{{ hcs_index }}</span>
+          <span class="fox-shelf__hook" aria-hidden="true"></span>
           <span class="fox-shelf__media">
             {%- include 'render-img' with src: k_image, class: 'fox-shelf__img', decorative: true, w: '400', h: '560', sizes: '(min-width: 992px) 16vw, 45vw' -%}
           </span>
           <span class="fox-shelf__cap">
             <b setting-id="{{ k_label }}" setting-type="text">{{ hcs_label | escape }}</b>
-            {%- if hcs_count_label != blank -%}<span setting-id="{{ k_count }}" setting-type="text">{{ hcs_count_label | escape }}</span>{%- endif -%}
           </span>
         </a>
       </li>
@@ -51,6 +43,6 @@
     </ul>
   </fox-scroll-row>
 </section>
-<script defer src="{{ 'home-scroll-row.js' | asset_url }}"></script>
+{%- if hcs_count > 6 -%}<script defer src="{{ 'home-scroll-row.js' | asset_url }}"></script>{%- endif -%}
 {%- endif -%}
 {%- endif -%}
