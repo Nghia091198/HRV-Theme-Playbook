@@ -3,7 +3,11 @@
 ## Cách làm chung (U.1–U.4)
 Giữ nguyên markup, component, JS và setting của base cho từng trang (blog, bài viết, giỏ hàng, tìm kiếm, trang nội dung, liên hệ, giới thiệu, FAQ, cửa hàng, quà theo mùa = `page.fabric-lab`, yêu thích, 404). Đổi giao diện bằng **một** stylesheet mới `assets/specialty-pages.css` (chặn hiển thị, chỉ nạp ở các template này qua `head_styles.liquid`): tiêu đề serif, banner / hero nền sơn mài xanh thông chấm vàng (blog, liên hệ, FAQ, cửa hàng, quà theo mùa), thẻ trắng viền sand bo 22px thay kính tối, chip dạng thẻ treo đỏ trầm, icon tròn xanh thông, trích dẫn bài viết khung vàng, giỏ hàng chuyển bảng màu sáng. Trang mới **Soạn giỏ quà**: `templates/page.soan-gio-qua.liquid` dùng lại nguyên section Mix quà (`home-mix-gift` + `<mix-gift>`, biến `mix_gift_page`), tiêu đề `gift_builder_title`, nội dung trang làm lời dẫn; tắt bán hàng thì báo tạm đóng.
 
-## Còn khác mẫu chốt (chưa làm — cần một lượt dựng chi tiết)
+## Quyết định user (02/12/2026)
+
+"Quà theo mùa → Giỏ hàng → Giới thiệu → Liên hệ → Soạn giỏ quà. => chỉ đổi content, giao diện không đổi nên không cần dưng" — giữ bố cục base cho các trang dưới, chỉ thay nội dung: data `fabric_*` (Quà theo mùa: lý do chọn, so sánh Hộp An Khang 4/6/9 món, set Tết sum vầy / tri ân đối tác, bảo quản quà Tết), `about_*` (Bắt đầu từ một bàn trà, quy trình 4 bước, 3 chất liệu gói, giá trị), `contact_*` (địa chỉ / giờ / chủ đề quà tặng), `cart_page_*` (mã ưu đãi demo, gợi ý mix-qua); nhãn bảng so sánh trong `page.fabric-lab.liquid` đổi chữ (Hộp quà · Giá & thành phần · Đủ đầy · Sang trọng · Hợp tặng). Bảng dưới giữ làm ghi chú, **không** còn là việc phải làm.
+
+## Khác mẫu chốt (user chấp nhận giữ bố cục base)
 
 | Trang | Mẫu chốt | Khác còn lại |
 |---|---|---|

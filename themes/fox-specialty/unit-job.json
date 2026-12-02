@@ -1,13 +1,3 @@
 {
-  "units": ["blog", "article", "cart", "search", "page-default", "page-contact", "page-about", "page-faq", "page-stores", "page-seasonal", "page-wishlist", "page-gift-builder", "page-404"],
-  "steps": [
-    { "step": "U.1", "evidence": "{unit}: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base." },
-    { "step": "U.2", "evidence": "{unit}: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm)." },
-    { "step": "U.3", "evidence": "{unit}: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1)." },
-    { "step": "U.4", "evidence": "{unit}: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title." },
-    { "step": "U.5", "evidence": "{unit}: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này." },
-    { "step": "U.6", "evidence": "{unit}: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07." },
-    { "step": "U.7", "evidence": "{unit}: không bài học mới." }
-  ],
-  "commit": "fox-specialty remaining pages: specialty-pages.css brand skin (blog, article, cart, search, pages, 404), new page.soan-gio-qua reusing Mix quà; 13 units recorded with gap list in reports/units/pages.md"
+  "commit": "fox-specialty pages content only (user: keep layouts): seasonal (fabric_*), about, contact, cart page copy and coupons switched to gift content; comparison labels in page.fabric-lab; scripts/settings-text-dump.mjs"
 }

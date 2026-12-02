@@ -57,7 +57,7 @@
       <h2 id="fox-lab-compare" class="fox-lab__title" setting-id="fabric_compare_title" setting-type="text">{{ settings.fabric_compare_title | escape }}</h2>
       <div class="fox-lab-compare" role="table" aria-labelledby="fox-lab-compare">
         <div class="fox-lab-compare__row fox-lab-compare__row--head" role="row">
-          <span role="columnheader">Dòng vải</span><span role="columnheader">Cảm giác</span><span role="columnheader">Co giãn</span><span role="columnheader">Thoáng khí</span><span role="columnheader">Hợp với</span>
+          <span role="columnheader">Hộp quà</span><span role="columnheader">Giá & thành phần</span><span role="columnheader">Đủ đầy</span><span role="columnheader">Sang trọng</span><span role="columnheader">Hợp tặng</span>
         </div>
         {%- for fabric_index in (1..10) -%}
           {%- capture fabric_show_key -%}fabric_line_{{ fabric_index }}_show{%- endcapture -%}
@@ -70,11 +70,11 @@
           {%- assign fabric_stretch = settings[fabric_stretch_key] | default: 0 | plus: 0 -%}
           {%- assign fabric_air = settings[fabric_air_key] | default: 0 | plus: 0 -%}
           <div class="fox-lab-compare__row" role="row">
-            <strong role="cell" data-label="Dòng vải" setting-id="{{ fabric_name_key }}" setting-type="text">{{ settings[fabric_name_key] | escape }}</strong>
-            <span role="cell" data-label="Cảm giác" setting-id="{{ fabric_feel_key }}" setting-type="text">{{ settings[fabric_feel_key] | escape }}</span>
-            <span role="cell" data-label="Co giãn" class="fox-lab-compare__dots" aria-label="{{ fabric_stretch }}/5">{%- for dot in (1..5) -%}<i{% if dot <= fabric_stretch %} class="is-on"{% endif %}></i>{%- endfor -%}</span>
-            <span role="cell" data-label="Thoáng khí" class="fox-lab-compare__dots" aria-label="{{ fabric_air }}/5">{%- for dot in (1..5) -%}<i{% if dot <= fabric_air %} class="is-on"{% endif %}></i>{%- endfor -%}</span>
-            <span role="cell" data-label="Hợp với"><span class="fox-lab__chip" setting-id="{{ fabric_use_key }}" setting-type="text">{{ settings[fabric_use_key] | escape }}</span></span>
+            <strong role="cell" data-label="Hộp quà" setting-id="{{ fabric_name_key }}" setting-type="text">{{ settings[fabric_name_key] | escape }}</strong>
+            <span role="cell" data-label="Giá & thành phần" setting-id="{{ fabric_feel_key }}" setting-type="text">{{ settings[fabric_feel_key] | escape }}</span>
+            <span role="cell" data-label="Đủ đầy" class="fox-lab-compare__dots" aria-label="{{ fabric_stretch }}/5">{%- for dot in (1..5) -%}<i{% if dot <= fabric_stretch %} class="is-on"{% endif %}></i>{%- endfor -%}</span>
+            <span role="cell" data-label="Sang trọng" class="fox-lab-compare__dots" aria-label="{{ fabric_air }}/5">{%- for dot in (1..5) -%}<i{% if dot <= fabric_air %} class="is-on"{% endif %}></i>{%- endfor -%}</span>
+            <span role="cell" data-label="Hợp tặng"><span class="fox-lab__chip" setting-id="{{ fabric_use_key }}" setting-type="text">{{ settings[fabric_use_key] | escape }}</span></span>
           </div>
           {%- endif -%}
         {%- endfor -%}
