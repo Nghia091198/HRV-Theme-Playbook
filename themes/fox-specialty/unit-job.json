@@ -1,4 +1,3 @@
 {
-  "prune": true,
-  "commit": "style(fox-specialty): kệ quà dạng móc treo — bỏ số thứ tự và số món, line đỏ nhạt, ẩn mũi tên khi ≤ 6 mục\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): trang 404 theo mẫu C — nền sơn mài xanh, số vàng, 4 gợi ý sản phẩm\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
