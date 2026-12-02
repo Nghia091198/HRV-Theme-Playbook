@@ -20,6 +20,7 @@
 
 {%- elsif template contains 'collection' or template contains 'search' -%} 
 <script type="text/javascript" src="{{ 'collection.js'  | asset_url }}" defer></script>
+{%- unless template contains 'search' -%}<script type="text/javascript" src="{{ 'collection-filter-bar.js' | asset_url }}" defer></script>{%- endunless -%}
 {%- endif -%} 
 
 

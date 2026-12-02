@@ -1,5 +1,4 @@
 {
-  "js": ["theme/assets/cpn-header.js"],
-  "critical": true,
-  "commit": "fix(fox-specialty): header hover pill cao hơn, thanh lọc collection ngang\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": ["theme/assets/collection-filter-bar.js"],
+  "commit": "feat(fox-specialty): thanh lọc collection mở bằng hover/click, sắp xếp cùng hàng\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

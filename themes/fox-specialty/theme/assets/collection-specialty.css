@@ -66,10 +66,46 @@
     border-radius: 999px;
   }
 
-  .fox-collection .fox-collection__filters-heading {
-    padding: 0 8px 0 10px;
-    border: 0;
-    font-weight: 600;
+  .fox-collection .fox-collection__shop {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fox-collection .fox-collection__layout {
+    display: contents;
+  }
+
+  .fox-collection .fox-collection__sidebar {
+    order: 1;
+  }
+
+  .fox-collection .fox-collection__toolbar {
+    order: 2;
+  }
+
+  .fox-collection .fox-collection__results {
+    order: 3;
+  }
+
+  .fox-collection .fox-collection__toolbar:not(:has(.fox-collection__toolbar-active:not([hidden]))) {
+    display: none;
+  }
+
+  .fox-collection .fox-collection__filter-column[data-position] .fox-collection__filters-heading {
+    display: none;
+  }
+
+  .fox-collection .fox-collection__filters-content > [data-sort] {
+    margin-left: auto;
+  }
+
+  .fox-collection .fox-collection__filter-group[open]::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 10px;
   }
 
   .fox-collection .fox-collection__filter-close {
