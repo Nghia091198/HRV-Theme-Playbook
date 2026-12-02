@@ -1,4 +1,6 @@
-{%- if settings.mix_gift_show and settings.shop_buying and settings.shop_price_show -%}
+{%- assign mix_gift_visible = settings.mix_gift_show -%}
+{%- if mix_gift_page -%}{%- assign mix_gift_visible = true -%}{%- endif -%}
+{%- if mix_gift_visible and settings.shop_buying and settings.shop_price_show -%}
 {%- assign mix_collection = collections[settings.mix_gift_collection] -%}
 {%- assign mix_limit = settings.mix_gift_limit | default: 8 | plus: 0 -%}
 {%- assign mix_max = settings.mix_gift_max | default: 6 | plus: 0 -%}

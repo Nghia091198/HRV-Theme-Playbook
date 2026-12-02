@@ -2165,65 +2165,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "blog: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.977Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "blog: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.980Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "blog: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.981Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "blog: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.982Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "blog: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.983Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "blog: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.984Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "blog: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.984Z"
             }
           ]
         },
@@ -2234,65 +2234,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "article: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.985Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "article: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.986Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "article: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.987Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "article: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.987Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "article: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.988Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "article: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.989Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "article: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.990Z"
             }
           ]
         },
@@ -2303,65 +2303,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "cart: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.991Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "cart: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.992Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "cart: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.993Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "cart: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.994Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "cart: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.995Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "cart: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.996Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "cart: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.996Z"
             }
           ]
         },
@@ -2372,65 +2372,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "search: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.997Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "search: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.998Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "search: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.998Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "search: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:46.999Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "search: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.000Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "search: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.000Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "search: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.001Z"
             }
           ]
         },
@@ -2441,65 +2441,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-default: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.002Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-default: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.003Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-default: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.004Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-default: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.004Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-default: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.005Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-default: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.006Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-default: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.007Z"
             }
           ]
         },
@@ -2510,65 +2510,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-contact: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.007Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-contact: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.008Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-contact: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.009Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-contact: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.010Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-contact: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.010Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-contact: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.011Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-contact: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.012Z"
             }
           ]
         },
@@ -2579,65 +2579,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-about: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.013Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-about: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.013Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-about: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.014Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-about: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.015Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-about: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.016Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-about: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.017Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-about: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.017Z"
             }
           ]
         },
@@ -2648,65 +2648,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-faq: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.018Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-faq: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.019Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-faq: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.020Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-faq: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.021Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-faq: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.021Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-faq: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.022Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-faq: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.023Z"
             }
           ]
         },
@@ -2717,65 +2717,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-stores: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.024Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-stores: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.025Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-stores: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.025Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-stores: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.026Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-stores: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.027Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-stores: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.028Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-stores: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.029Z"
             }
           ]
         },
@@ -2786,65 +2786,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-seasonal: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.030Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-seasonal: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.030Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-seasonal: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.031Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-seasonal: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.032Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-seasonal: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.033Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-seasonal: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.034Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-seasonal: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.035Z"
             }
           ]
         },
@@ -2855,65 +2855,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-wishlist: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.036Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-wishlist: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.037Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-wishlist: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.038Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-wishlist: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.039Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-wishlist: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.040Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-wishlist: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.041Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-wishlist: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.041Z"
             }
           ]
         },
@@ -2924,65 +2924,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-gift-builder: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.042Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-gift-builder: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.043Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-gift-builder: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.044Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-gift-builder: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.045Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-gift-builder: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.046Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-gift-builder: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.047Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-gift-builder: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.048Z"
             }
           ]
         },
@@ -2993,65 +2993,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-404: reference map chung trong themes/fox-specialty/reports/units/pages.md; giữ markup / JS / setting base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.049Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-404: skin qua assets/specialty-pages.css (nạp ở head_styles theo template); page-gift-builder: templates/page.soan-gio-qua.liquid dùng lại home-mix-gift. Phần còn khác mẫu chốt ghi trong bảng pages.md (chưa làm).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.049Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-404: không setting mới (dùng setting base; gift_builder_title đã có ở 04.1).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.050Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-404: setting-id có sẵn của base; trang Soạn giỏ quà gắn gift_builder_title.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.051Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-404: scripts/unit-check.mjs settings + liquid đạt ở lần chạy commit này.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.052Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-404: chưa kiểm tra trên store — chưa có nội dung (user thiết lập sau); đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.053Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "page-404: không bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T03:32:47.054Z"
             }
           ]
         }

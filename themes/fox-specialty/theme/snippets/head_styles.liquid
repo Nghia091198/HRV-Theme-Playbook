@@ -188,4 +188,7 @@
 {%- if template contains 'customers[account]' or template contains 'customers[addresses]' or template contains 'customers[order]' -%}{%- include 'link-css-preload' with css_file: 'account.css', blocking: true -%}{%- endif -%}
 {%- if template contains 'customers[account]' -%}{%- include 'link-css-preload' with css_file: 'flatpickr.min.css', blocking: true -%}{%- endif -%}
 {%- endif -%}
+{%- if template contains 'blog' or template contains 'article' or template contains 'page' or template contains 'cart' or template contains 'search' or template == '404' -%}
+{%- include 'link-css-preload' with css_file: 'specialty-pages.css', blocking: true -%}
+{%- endif -%}
 

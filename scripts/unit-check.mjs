@@ -79,12 +79,15 @@ if (job.critical) {
 }
 
 if (report.ok && Array.isArray(job.steps) && job.steps.length) {
-  if (!job.unit) fail("progress", "steps cần unit");
+  const units = Array.isArray(job.units) && job.units.length ? job.units : [job.unit].filter(Boolean);
+  if (!units.length) fail("progress", "steps cần unit hoặc units");
   else {
     const manifest = await readManifest();
     let progress = await readProgress(slug);
-    for (const { step, evidence } of job.steps) {
-      progress = applyAction(progress, manifest, { type: "done", phase: job.phase || "05-build", unit: job.unit, step, evidence, at: new Date().toISOString() });
+    for (const unit of units) {
+      for (const { step, evidence } of job.steps) {
+        progress = applyAction(progress, manifest, { type: "done", phase: job.phase || "05-build", unit, step, evidence: evidence.replaceAll("{unit}", unit), at: new Date().toISOString() });
+      }
     }
     const violations = validateProgress(progress, manifest);
     if (violations.length) fail("progress", violations);

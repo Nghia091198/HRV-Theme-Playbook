@@ -1,0 +1,22 @@
+<div class="fox-gift-builder">
+  <div class="container">
+    {%- include 'component-breadcrumb' with container: false -%}
+    <header class="fox-gift-builder__header">
+      <h1 class="fox-gift-builder__title" setting-id="gift_builder_title" setting-type="text">{{ settings.gift_builder_title | default: page.title | escape }}</h1>
+      {%- if page.content != blank -%}<div class="fox-gift-builder__intro rte">{{ page.content }}</div>{%- endif -%}
+    </header>
+  </div>
+  {%- assign mix_gift_page = true -%}
+  {%- include 'home-mix-gift' -%}
+  {%- assign mix_gift_page = false -%}
+  {%- unless settings.shop_buying and settings.shop_price_show -%}
+  <div class="container"><p class="fox-gift-builder__closed">Tính năng soạn giỏ quà đang tạm đóng. Vui lòng liên hệ hotline để được tư vấn.</p></div>
+  {%- endunless -%}
+</div>
+<style>
+  .fox-gift-builder__header { max-width: 720px; margin: 24px auto 0; text-align: center; }
+  .fox-gift-builder__title { font-family: var(--base-font-title); font-size: clamp(3.2rem, 4.6vw, 5.2rem); font-weight: 600; }
+  .fox-gift-builder__closed { margin: 40px 0; text-align: center; }
+  .fox-gift-builder .fox-mix { margin-top: 24px; }
+  .fox-gift-builder .fox-mix__head { display: none; }
+</style>
