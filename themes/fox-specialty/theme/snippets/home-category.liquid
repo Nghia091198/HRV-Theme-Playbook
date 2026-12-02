@@ -10,7 +10,8 @@
     {%- if settings.hcs_title != blank or settings.hcs_desc != blank or settings.hcs_btn_title != blank -%}
     <header class="fox-hcb__head">
       <div class="fox-hcb__intro">
-        {%- if settings.hcs_title != blank -%}<h2 id="fox-hcb-title" class="fox-hcb__title" setting-id="hcs_title" setting-type="text">{{ settings.hcs_title | escape }}</h2>{%- endif -%}
+        {%- if settings.hcs_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="hcs_eyebrow" setting-type="text">{{ settings.hcs_eyebrow | escape }}</p>{%- endif -%}
+{%- if settings.hcs_title != blank -%}<h2 id="fox-hcb-title" class="fox-hcb__title fox-home-title" setting-id="hcs_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.hcs_title -%}</h2>{%- endif -%}
         {%- if settings.hcs_desc != blank -%}<p class="fox-hcb__desc" setting-id="hcs_desc" setting-type="textarea">{{ settings.hcs_desc | escape }}</p>{%- endif -%}
       </div>
       {%- if settings.hcs_btn_title != blank -%}

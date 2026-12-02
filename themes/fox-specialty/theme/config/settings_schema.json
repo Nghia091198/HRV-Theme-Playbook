@@ -3106,9 +3106,16 @@
       },
       {
         "type": "text",
+        "id": "hcs_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Kệ quà"
+      },
+      {
+        "type": "text",
         "id": "hcs_title",
         "label": "Tiêu đề",
-        "default": ""
+        "default": "",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
       },
       {
         "type": "textarea",
@@ -4195,9 +4202,16 @@
       },
       {
         "type": "text",
+        "id": "fox_product_story_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Câu chuyện nguồn gốc"
+      },
+      {
+        "type": "text",
         "id": "fox_product_story_title",
         "label": "Tiêu đề",
-        "default": "Mua sắm qua câu chuyện"
+        "default": "Mua sắm qua câu chuyện",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
       },
       {
         "type": "textarea",
@@ -5702,6 +5716,18 @@
       },
       {
         "type": "text",
+        "id": "x1_featured_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Bên trong hộp quà"
+      },
+      {
+        "type": "textarea",
+        "id": "x1_featured_inbox",
+        "label": "Bên trong hộp quà",
+        "info": "(mỗi dòng một món: Tên | Quy cách, vd Trà sen Tây Hồ | 100g)"
+      },
+      {
+        "type": "text",
         "id": "x1_featured_product_padding_top_mobile",
         "label": "Padding trên mobile",
         "info": "Đơn vị px",
@@ -5781,30 +5807,17 @@
         "default": true
       },
       {
-        "type": "header",
-        "content": "1. Hình ảnh"
-      },
-      {
-        "type": "image_picker",
-        "id": "scroll_media_text_image",
-        "label": "Hình ảnh",
-        "info": "(1600 x 1200px; nằm bên phải nội dung, trên điện thoại hiển thị phía trên)"
-      },
-      {
         "type": "text",
-        "id": "scroll_media_text_alt",
-        "label": "Alt",
-        "default": "Người phụ nữ giãn cơ trong trang phục thể thao màu kem"
-      },
-      {
-        "type": "header",
-        "content": "2. Nội dung"
+        "id": "process_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Cách chúng tôi làm"
       },
       {
         "type": "text",
         "id": "scroll_media_text_title",
         "label": "Tiêu đề",
-        "default": "Sinh ra để chuyển động, thiết kế để truyền cảm hứng"
+        "default": "Sinh ra để chuyển động, thiết kế để truyền cảm hứng",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
       },
       {
         "type": "textarea",
@@ -5813,40 +5826,8 @@
         "default": "Sứ mệnh của chúng tôi là tiếp thêm sức mạnh cho bạn bằng trang phục thể thao hiệu suất cao, kết hợp phong cách, sự thoải mái và đổi mới."
       },
       {
-        "type": "header",
-        "content": "3. Điểm nổi bật"
-      },
-      {
         "type": "paragraph",
         "content": "Hiển thị thành các thẻ đánh số 01, 02, 03 dưới mô tả. Bỏ trống để ẩn thẻ."
-      },
-      {
-        "type": "text",
-        "id": "scroll_media_text_text_1",
-        "label": "Điểm nổi bật 1",
-        "default": "Linh hoạt"
-      },
-      {
-        "type": "text",
-        "id": "scroll_media_text_text_2",
-        "label": "Điểm nổi bật 2",
-        "default": "Tự tin"
-      },
-      {
-        "type": "text",
-        "id": "scroll_media_text_text_3",
-        "label": "Điểm nổi bật 3",
-        "default": "Mỗi ngày"
-      },
-      {
-        "type": "color",
-        "id": "scroll_media_text_marquee_color",
-        "label": "Màu số thứ tự",
-        "default": "#1B2631"
-      },
-      {
-        "type": "header",
-        "content": "4. Nút"
       },
       {
         "type": "text",
@@ -5860,6 +5841,90 @@
         "id": "scroll_media_text_btn_url",
         "label": "Đường dẫn",
         "default": "/collections"
+      },
+      {
+        "type": "header",
+        "content": "1. Bước 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "process_1_image",
+        "label": "Ảnh tròn",
+        "info": "(400 x 400px)"
+      },
+      {
+        "type": "text",
+        "id": "process_1_title",
+        "label": "Tên bước",
+        "info": "(bỏ trống để ẩn bước)"
+      },
+      {
+        "type": "textarea",
+        "id": "process_1_desc",
+        "label": "Mô tả"
+      },
+      {
+        "type": "header",
+        "content": "2. Bước 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "process_2_image",
+        "label": "Ảnh tròn",
+        "info": "(400 x 400px)"
+      },
+      {
+        "type": "text",
+        "id": "process_2_title",
+        "label": "Tên bước",
+        "info": "(bỏ trống để ẩn bước)"
+      },
+      {
+        "type": "textarea",
+        "id": "process_2_desc",
+        "label": "Mô tả"
+      },
+      {
+        "type": "header",
+        "content": "3. Bước 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "process_3_image",
+        "label": "Ảnh tròn",
+        "info": "(400 x 400px)"
+      },
+      {
+        "type": "text",
+        "id": "process_3_title",
+        "label": "Tên bước",
+        "info": "(bỏ trống để ẩn bước)"
+      },
+      {
+        "type": "textarea",
+        "id": "process_3_desc",
+        "label": "Mô tả"
+      },
+      {
+        "type": "header",
+        "content": "4. Bước 4"
+      },
+      {
+        "type": "image_picker",
+        "id": "process_4_image",
+        "label": "Ảnh tròn",
+        "info": "(400 x 400px)"
+      },
+      {
+        "type": "text",
+        "id": "process_4_title",
+        "label": "Tên bước",
+        "info": "(bỏ trống để ẩn bước)"
+      },
+      {
+        "type": "textarea",
+        "id": "process_4_desc",
+        "label": "Mô tả"
       }
     ]
   },
@@ -5879,9 +5944,16 @@
       },
       {
         "type": "text",
+        "id": "latest_stories_eyebrow",
+        "label": "Dòng nhỏ phía trên",
+        "default": "Cẩm nang"
+      },
+      {
+        "type": "text",
         "id": "latest_stories_title",
         "label": "Tiêu đề",
-        "default": "Câu chuyện mới nhất"
+        "default": "Câu chuyện mới nhất",
+        "info": "(đặt chữ giữa hai dấu * để in nghiêng nhấn màu)"
       },
       {
         "type": "textarea",

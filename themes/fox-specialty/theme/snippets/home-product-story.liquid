@@ -56,9 +56,13 @@
 <section class="fox-product-story" button-color style="--fox-product-story-bg: {{ settings[story_bg_key] | default: '#f3eee8' }}; --fox-product-story-color: {{ settings[story_text_key] | default: '#1b2631' }}; --fox-product-story-pt: {{ settings[story_pt_key] | default: 60 }}px; --fox-product-story-pb: {{ settings[story_pb_key] | default: 60 }}px; --fox-product-story-pt-mobile: {{ settings[story_pt_mobile_key] | default: 36 }}px; --fox-product-story-pb-mobile: {{ settings[story_pb_mobile_key] | default: 36 }}px;" aria-labelledby="{{ story_dom_id }}-heading">
   <fox-product-story data-state="idle" data-hover-preview="{{ settings[story_hover_key] }}" data-mobile-preview="{{ settings[story_mobile_key] }}">
     <div class="container-fluid">
-      <header class="fox-product-story__header">
-        <h2 class="fox-section__title" id="{{ story_dom_id }}-heading">{{ story_heading | escape }}</h2>
-        {%- if settings[story_desc_key] != blank -%}<p class="fox-section__desc">{{ settings[story_desc_key] | escape }}</p>{%- endif -%}
+      {%- capture story_eyebrow_key -%}{{ story_prefix }}_eyebrow{%- endcapture -%}
+      <header class="fox-home-head fox-home-head--split fox-product-story__header">
+        <div>
+          {%- if settings[story_eyebrow_key] != blank -%}<p class="fox-home-eyebrow" setting-id="{{ story_eyebrow_key }}" setting-type="text">{{ settings[story_eyebrow_key] | escape }}</p>{%- endif -%}
+          <h2 class="fox-home-title" id="{{ story_dom_id }}-heading" setting-id="{{ story_title_key }}" setting-type="text">{%- include 'home-title-text' with title_text: story_heading -%}</h2>
+        </div>
+        {%- if settings[story_desc_key] != blank -%}<p class="fox-home-desc fox-product-story__desc" setting-id="{{ story_desc_key }}" setting-type="textarea">{{ settings[story_desc_key] | escape }}</p>{%- endif -%}
       </header>
       <slider-component class="fox-product-story__slider" data-preset="story" data-state="idle" data-autoplay="true" data-autoplay-delay="0" data-transition-duration="6500" data-pause-on-hover="{{ settings[story_pause_key] }}" data-free-mode="false" data-loop="true" data-marquee="true" data-navigation="false" data-slides-mobile="1" data-slides-tablet="3" data-slides-desktop="5" data-space-mobile="15" data-space-tablet="24" data-space-desktop="24">
         <div class="swiper" data-role="viewport"><div class="swiper-wrapper">{{ story_cards }}</div></div>

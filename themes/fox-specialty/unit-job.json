@@ -1,3 +1,5 @@
 {
-  "commit": "fox-specialty home rework 3: countdown as red lacquer block (gold eyebrow, gold-boxed clock with Vietnamese labels, two gold-framed stacked images, offer disc), collections as arch cards with split header + link; drop base countdown / images-overlay CSS on home\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": true,
+  "prune": true,
+  "commit": "fox-specialty home rework 4 (home complete): shelf + story split headers, featured box 'Bên trong hộp quà' chips + gold frame, process rebuilt as 4 round-image steps on dashed ribbon (old scroll_media_text extras pruned), journal as lead article with glass caption + 3 side items; drop base latest-stories/blog CSS on home; critical CSS rebuilt\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

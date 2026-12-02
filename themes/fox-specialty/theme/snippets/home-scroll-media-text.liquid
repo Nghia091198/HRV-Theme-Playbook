@@ -1,60 +1,45 @@
 {%- if settings.scroll_media_text_show -%}
-  {%- assign hed_title = settings.scroll_media_text_title | strip -%}
-  {%- assign hed_desc = settings.scroll_media_text_desc | strip -%}
-  {%- assign hed_button = settings.scroll_media_text_btn_title | strip -%}
-  {%- assign hed_alt = settings.scroll_media_text_alt | default: hed_title | default: shop.name -%}
-  <section class="fox-hed" style="--fox-hed-accent: {{ settings.scroll_media_text_marquee_color | default: '#7e3112' | escape }};"{% if hed_title != blank %} aria-labelledby="fox-hed-title"{% endif %}>
-    <div class="container fox-hed__inner">
-      <div class="fox-hed__content">
-        {%- if hed_title != blank -%}<h2 id="fox-hed-title" class="fox-hed__title" setting-id="scroll_media_text_title" setting-type="text">{{ hed_title | escape }}</h2>{%- endif -%}
-        {%- if hed_desc != blank -%}<p class="fox-hed__desc" setting-id="scroll_media_text_desc" setting-type="textarea">{{ hed_desc | escape }}</p>{%- endif -%}
-        {%- assign hed_value_count = 0 -%}
-        {%- capture hed_values -%}
-          {%- for i in (1..3) -%}
-            {%- capture hed_key -%}scroll_media_text_text_{{ i }}{%- endcapture -%}
-            {%- assign hed_value = settings[hed_key] | strip -%}
-            {%- if hed_value != blank -%}
-              {%- assign hed_value_count = hed_value_count | plus: 1 -%}
-              <li class="fox-hed__value"><span class="fox-hed__value-no">{% if hed_value_count < 10 %}0{% endif %}{{ hed_value_count }}</span><span class="fox-hed__value-text" setting-id="{{ hed_key }}" setting-type="text">{{ hed_value | escape }}</span></li>
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endcapture -%}
-        {%- if hed_value_count > 0 -%}<ul class="fox-hed__values" role="list" style="--fox-hed-values: {{ hed_value_count }}">{{ hed_values }}</ul>{%- endif -%}
-        {%- if hed_button != blank and settings.scroll_media_text_btn_url != blank -%}
-        <a button-effect class="btn btn-primary fox-hed__button" href="{{ settings.scroll_media_text_btn_url | escape }}">
-          <span class="btn__label" setting-id="scroll_media_text_btn_title" setting-type="text">{{ hed_button | escape }}</span>
-          <span class="btn--icon" aria-hidden="true"><svg class="icon-svg"><use xlink:href="#ic-arrow-45top-r"></use></svg></span>
+  {%- assign process_step_count = 0 -%}
+  {%- for process_index in (1..4) -%}
+    {%- capture process_title_key -%}process_{{ process_index }}_title{%- endcapture -%}
+    {%- if settings[process_title_key] != blank -%}{%- assign process_step_count = process_step_count | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if process_step_count > 0 -%}
+  <section class="fox-hed fox-process" aria-labelledby="fox-process-title">
+    <div class="container">
+      <header class="fox-home-head fox-home-head--center">
+        {%- if settings.process_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="process_eyebrow" setting-type="text">{{ settings.process_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-process-title" class="fox-home-title" setting-id="scroll_media_text_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.scroll_media_text_title -%}</h2>
+        {%- if settings.scroll_media_text_desc != blank -%}<p class="fox-home-desc" setting-id="scroll_media_text_desc" setting-type="textarea">{{ settings.scroll_media_text_desc | escape }}</p>{%- endif -%}
+      </header>
+      <ol class="fox-process__steps" role="list" style="--fox-process-count: {{ process_step_count }}">
+        {%- assign process_number = 0 -%}
+        {%- for process_index in (1..4) -%}
+          {%- capture process_title_key -%}process_{{ process_index }}_title{%- endcapture -%}
+          {%- capture process_desc_key -%}process_{{ process_index }}_desc{%- endcapture -%}
+          {%- capture process_image_key -%}process_{{ process_index }}_image{%- endcapture -%}
+          {%- if settings[process_title_key] != blank -%}
+          {%- assign process_number = process_number | plus: 1 -%}
+          <li class="fox-process__step">
+            <span class="fox-process__media">
+              {%- include 'render-img' with src: process_image_key, class: 'fox-process__image', alt: settings[process_title_key], w: '400', h: '400', sizes: '200px' -%}
+            </span>
+            <span class="fox-process__number" aria-hidden="true">{% if process_number < 10 %}0{% endif %}{{ process_number }}</span>
+            <b class="fox-process__title" setting-id="{{ process_title_key }}" setting-type="text">{{ settings[process_title_key] | escape }}</b>
+            {%- if settings[process_desc_key] != blank -%}<p class="fox-process__desc" setting-id="{{ process_desc_key }}" setting-type="textarea">{{ settings[process_desc_key] | escape }}</p>{%- endif -%}
+          </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+      {%- if settings.scroll_media_text_btn_title != blank and settings.scroll_media_text_btn_url != blank -%}
+      <div class="fox-home-cta">
+        <a button-effect class="btn btn-secondary btn-effect--out" href="{{ settings.scroll_media_text_btn_url | escape }}">
+          <span class="btn__label" setting-id="scroll_media_text_btn_title" setting-type="text">{{ settings.scroll_media_text_btn_title | escape }}</span>
           <span data-btn-effect-span aria-hidden="true"></span>
         </a>
-        {%- endif -%}
       </div>
-      <div class="fox-hed__media">
-        {%- include 'render-img' with src: 'scroll_media_text_image', class: 'fox-hed__img', alt: hed_alt, w: '1600', h: '1200', sizes: '(min-width: 992px) 52vw, 100vw' -%}
-      </div>
+      {%- endif -%}
     </div>
   </section>
-
-<style>
-.fox-hed { padding-block: clamp(4rem, 6vw, 7.2rem); }
-.fox-hed__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2.4rem, 4vw, 4.8rem); align-items: center; }
-.fox-hed__title { margin: 0; font-size: clamp(3.2rem, 4.2vw, 5.2rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
-.fox-hed__desc { max-width: 52rem; margin: 1.8rem 0 0; color: color-mix(in srgb, currentColor 72%, transparent); font-size: 1.6rem; line-height: 1.75; }
-.fox-hed__values { display: grid; grid-template-columns: repeat(var(--fox-hed-values, 3), minmax(0, 1fr)); gap: 1.2rem; max-width: 56rem; margin: 2.8rem 0 0; padding: 0; list-style: none; }
-.fox-hed__value { display: grid; gap: 0.6rem; padding: 1.6rem; background: #fff; border: 1px solid rgb(27 38 49 / 10%); border-radius: 1.8rem; }
-.fox-hed__value-no { color: var(--fox-hed-accent); font-size: 1.3rem; font-weight: 800; }
-.fox-hed__value-text { font-size: 1.8rem; font-weight: 800; line-height: 1.25; }
-.fox-hed__button { margin-top: 2.8rem; }
-.fox-hed__media { overflow: hidden; min-height: 60rem; border-radius: 3.2rem; background: #ece7df; }
-.fox-hed__img { display: block; width: 100%; height: 100%; min-height: inherit; object-fit: cover; }
-@media (max-width: 991px) {
-  .fox-hed__inner { grid-template-columns: minmax(0, 1fr); }
-  .fox-hed__media { order: -1; min-height: 38rem; border-radius: 2.4rem; }
-}
-@media (max-width: 767px) {
-  .fox-hed__desc { font-size: 1.5rem; }
-  .fox-hed__values { gap: 0.8rem; }
-  .fox-hed__value { padding: 1.2rem 1rem; border-radius: 1.4rem; }
-  .fox-hed__value-text { font-size: 1.5rem; }
-}
-</style>
+  {%- endif -%}
 {%- endif -%}
