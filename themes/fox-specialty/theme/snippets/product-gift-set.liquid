@@ -3,7 +3,7 @@
 {%- for tag in product.tags -%}
   {%- if tag contains 'set:' -%}
     {%- assign gift_set_handle = tag | remove_first: 'set:' | strip -%}
-    {%- assign gift_set_product = all_products[gift_set_handle] -%}
+    {%- include 'find-product' with find_handle: gift_set_handle -%}{%- assign gift_set_product = found_product -%}
     {%- if gift_set_product.available and gift_set_product.price > 0 and gift_set_product.id != product.id -%}
       {%- assign gift_set_items = gift_set_items | append: gift_set_handle | append: ',' -%}
     {%- endif -%}
@@ -24,7 +24,7 @@
         </label>
       </li>
       {%- for gift_set_handle in gift_set_handles -%}
-        {%- assign gift_set_product = all_products[gift_set_handle] -%}
+        {%- include 'find-product' with find_handle: gift_set_handle -%}{%- assign gift_set_product = found_product -%}
         {%- assign gift_set_variant = gift_set_product.selected_or_first_available_variant -%}
       <li class="fox-gift-set__item">
         <label>

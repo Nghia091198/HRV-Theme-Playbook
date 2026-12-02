@@ -55,7 +55,7 @@
           {%- capture pin_handle_key -%}fox_lookbook_{{ look_index }}_pin_{{ pin_index }}_product_handle{%- endcapture -%}
           {%- capture pin_url_key -%}fox_lookbook_{{ look_index }}_pin_{{ pin_index }}_product_url{%- endcapture -%}
           {%- assign pin_product_source = settings[pin_handle_key] | default: settings[pin_url_key] | strip | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
-          {%- assign pin_product = all_products[pin_product_source] -%}
+          {%- include 'find-product' with find_handle: pin_product_source -%}{%- assign pin_product = found_product -%}
           {%- if settings[pin_show_key] and pin_product != blank -%}
           {%- assign pin_variant = pin_product.selected_or_first_available_variant -%}
           {%- assign lookbook_row_number = lookbook_row_number | plus: 1 -%}

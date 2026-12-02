@@ -5,7 +5,7 @@
 {%- assign mix_limit = settings.mix_gift_limit | default: 8 | plus: 0 -%}
 {%- assign mix_max = settings.mix_gift_max | default: 6 | plus: 0 -%}
 {%- assign mix_container_handle = settings.mix_gift_container | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
-{%- assign mix_container = all_products[mix_container_handle] -%}
+{%- include 'find-product' with find_handle: mix_container_handle -%}{%- assign mix_container = found_product -%}
 {%- if mix_collection.products.size > 0 -%}
 {%- include 'link-css-preload' with css_file: 'mix-gift.css', blocking: false -%}
 <section class="fox-mix" aria-labelledby="fox-mix-title">

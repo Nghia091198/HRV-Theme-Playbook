@@ -1,4 +1,4 @@
-{%- assign hero_card_product = all_products[settings.hero_card_product] -%}
+{%- include 'find-product' with find_handle: settings.hero_card_product -%}{%- assign hero_card_product = found_product -%}
 <section class="fox-hero" aria-labelledby="fox-hero-title">
   <div class="fox-hero__inner container">
     <div class="fox-hero__copy">

@@ -12,7 +12,7 @@
 {%- capture story_title_item_key -%}{{ story_prefix }}_{{ story_index }}_title{%- endcapture -%}
 {%- capture story_first_product_key -%}{{ story_prefix }}_{{ story_index }}_product_1_handle{%- endcapture -%}
 {%- assign story_first_handle = settings[story_first_product_key] | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
-{%- assign story_first_product = all_products[story_first_handle] -%}
+{%- include 'find-product' with find_handle: story_first_handle -%}{%- assign story_first_product = found_product -%}
 
 {%- if story_mode == 'card' -%}
 <article class="fox-product-story__card" data-story-card data-story-index="{{ story_render_index }}">

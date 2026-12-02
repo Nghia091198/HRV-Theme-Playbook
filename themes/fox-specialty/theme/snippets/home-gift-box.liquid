@@ -1,5 +1,5 @@
 {%- assign gift_box_handle = settings.x1_featured_product_handle | strip | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' -%}
-{%- assign gift_box = all_products[gift_box_handle] -%}
+{%- include 'find-product' with find_handle: gift_box_handle -%}{%- assign gift_box = found_product -%}
 {%- if settings.x1_featured_product_show and gift_box != blank and gift_box.id -%}
 {%- assign gift_box_variant = gift_box.selected_or_first_available_variant -%}
 {%- assign gift_box_lines = settings.x1_featured_inbox | newline_to_br | split: '<br />' -%}
@@ -18,7 +18,7 @@
         {%- assign gift_box_chip_handle = gift_box_parts[2] | strip -%}
         {%- if gift_box_chip_name != blank and gift_box_chip < 4 -%}
           {%- assign gift_box_chip = gift_box_chip | plus: 1 -%}
-          {%- assign gift_box_chip_product = all_products[gift_box_chip_handle] -%}
+          {%- include 'find-product' with find_handle: gift_box_chip_handle -%}{%- assign gift_box_chip_product = found_product -%}
           <span class="fox-gift-box__chip fox-gift-box__chip--{{ gift_box_chip }}" aria-hidden="true">
             <span class="fox-gift-box__chip-media">{%- if gift_box_chip_product.featured_image -%}<img src="{{ gift_box_chip_product.featured_image | product_img_url: 'small' }}" alt="" width="92" height="92" loading="lazy" decoding="async">{%- endif -%}</span>
             <b>{{ gift_box_chip_name | escape }}</b>
