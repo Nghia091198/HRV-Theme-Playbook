@@ -1958,65 +1958,65 @@
             {
               "id": "U.1",
               "title": "Pattern discovery + reference map",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Reference map trong themes/fox-specialty/reports/units/collection.md; giữ markup + JS lọc / phân trang của base.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T02:49:19.173Z"
             },
             {
               "id": "U.2",
               "title": "Code theo mẫu đã duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "templates/collection.liquid (nạp collection-specialty.css, nhóm lọc đóng sẵn); assets/collection-specialty.css mới (banner sơn mài, thanh lọc ngang desktop).",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T02:49:19.176Z"
             },
             {
               "id": "U.3",
               "title": "Settings của unit + giá trị mặc định",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không setting mới; data bộ lọc (Còn hàng, Loại quà, Ngân sách, Dịp tặng fil1, Người nhận fil2; tắt hãng / màu / size); 01-san-pham.md thêm tag fil1/fil2 + Product type; settings-validate sạch.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T02:49:19.176Z"
             },
             {
               "id": "U.4",
               "title": "Gắn setting-id (annotate + gắn tay)",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "setting-id có sẵn ở tiêu đề nhóm lọc.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T02:49:19.178Z"
             },
             {
               "id": "U.5",
               "title": "Kiểm tra tự động",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; không element / JS mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T02:49:19.179Z"
             },
             {
               "id": "U.6",
               "title": "Kiểm tra trên trình duyệt",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục (user thiết lập sau); danh sách đo trong báo cáo unit, đo ở 07.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T02:49:19.180Z"
             },
             {
               "id": "U.7",
               "title": "Ghi bài học mới",
-              "status": "pending",
-              "evidence": "",
+              "status": "done",
+              "evidence": "Không có bài học mới.",
               "approval": "",
               "skip": null,
-              "at": null
+              "at": "2026-12-02T02:49:19.180Z"
             }
           ]
         },

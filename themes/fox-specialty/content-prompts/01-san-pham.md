@@ -400,6 +400,11 @@ Giọng văn: ấm, tinh tế, ngắn gọn; xưng "bạn"; không sáo rỗng (
 - Người nhận: `bo-me`, `sep-doi-tac`, `ban-be`, `dong-nghiep` (hộp quà, giỏ quà, sản phẩm có "Gợi ý tặng" khớp).
 - Mix quà: `mix-qua` cho trà, cà phê, hạt, sấy, mứt, bánh (không gắn cho hộp quà / giỏ hoàn chỉnh); vỏ quà gắn `vo-qua`.
 - Batch: `batch-foxsp-v1` cho mọi sản phẩm.
+- **Tag bộ lọc danh mục** (theme lọc theo `tag contains fil1:` / `fil2:`, viết đúng chữ có dấu):
+  - Dịp tặng: `fil1:Tết`, `fil1:Doanh nghiệp`, `fil1:Sum vầy`, `fil1:Quanh năm` (≥ 1 mỗi sản phẩm, khớp dòng quà ở trên).
+  - Người nhận: `fil2:Bố mẹ`, `fil2:Sếp & đối tác`, `fil2:Bạn bè`, `fil2:Đồng nghiệp` (khớp "Gợi ý tặng" mục 7.2).
+  - **Loại quà** dùng trường Product type: `Trà`, `Cà phê`, `Hạt`, `Trái cây sấy`, `Mứt & bánh`, `Hộp quà`, `Giỏ quà`,
+    `Vỏ quà`.
 
 ### 7.4 SEO
 

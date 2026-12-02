@@ -7,6 +7,8 @@
 {%- endif -%}
 {%- assign fox_collection_url = collection.url | default: '/collections/all' -%}
 {%- assign fox_collection_filter_enabled = settings.show_collection_filter -%}
+{%- assign filter_groups_collapsed = true -%}
+{%- include 'link-css-preload' with css_file: 'collection-specialty.css', blocking: true -%}
 {%- assign fox_collection_banner = blank -%}
 
 {%- if settings.collection_image_show -%}

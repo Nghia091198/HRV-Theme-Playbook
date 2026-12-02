@@ -1,9 +1,9 @@
 [
-  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/home.md mục home-slider; giữ markup + hành vi home-slider.liquid." },
-  { "step": "U.2", "evidence": "src/critical-css/style-index.css skin hero A2; data 3 slide ảnh, màu nút; critical-index-style.liquid build lại." },
-  { "step": "U.3", "evidence": "Không setting mới; data slide_* đổi sang nội dung quà tặng; settings-validate sạch." },
-  { "step": "U.4", "evidence": "setting-id slide_* có sẵn." },
-  { "step": "U.5", "evidence": "build-critical-css --write 0 xung đột, drift false, inline trang chủ 7 KB; check-liquid-blocks 147 file balanced." },
-  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chờ ảnh slide từ Codex và user thiết lập (user: \"phần nội dung cần set-up tôi sẽ thiết lập sau\"); đo ở 07." },
+  { "step": "U.1", "evidence": "Reference map trong themes/fox-specialty/reports/units/collection.md; giữ markup + JS lọc / phân trang của base." },
+  { "step": "U.2", "evidence": "templates/collection.liquid (nạp collection-specialty.css, nhóm lọc đóng sẵn); assets/collection-specialty.css mới (banner sơn mài, thanh lọc ngang desktop)." },
+  { "step": "U.3", "evidence": "Không setting mới; data bộ lọc (Còn hàng, Loại quà, Ngân sách, Dịp tặng fil1, Người nhận fil2; tắt hãng / màu / size); 01-san-pham.md thêm tag fil1/fil2 + Product type; settings-validate sạch." },
+  { "step": "U.4", "evidence": "setting-id có sẵn ở tiêu đề nhóm lọc." },
+  { "step": "U.5", "evidence": "settings-validate sạch; check-liquid-blocks 147 file balanced; không element / JS mới." },
+  { "step": "U.6", "evidence": "Chưa kiểm tra trên store — chưa có sản phẩm / danh mục (user thiết lập sau); danh sách đo trong báo cáo unit, đo ở 07." },
   { "step": "U.7", "evidence": "Không có bài học mới." }
 ]
