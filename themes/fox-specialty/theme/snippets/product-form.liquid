@@ -16,7 +16,9 @@
   {%- if fox_product_context == 'featured' and settings.x1_featured_product_show_vendor != false and product.vendor != blank -%}
   <p class="fox-product__vendor" data-role="vendor">{{ product.vendor | escape }}</p>
   {%- endif -%}
-  {%- if settings.product_show_type and product.type != blank -%}
+  {%- if fox_product_context == 'page' -%}
+  <p class="fox-product__eyebrow">{{ product.type | default: product.vendor | escape }}<span data-role="eyebrow-sku"{% if selected_variant.sku == blank %} hidden{% endif %}> · Mã {{ selected_variant.sku | escape }}</span></p>
+  {%- elsif settings.product_show_type and product.type != blank -%}
   <p class="fox-product__type">{{ product.type | escape }}</p>
   {%- endif -%}
   {%- if fox_product_context == 'featured' -%}
@@ -115,7 +117,7 @@
   <promotion-offer class="fox-promotion-slot fox-promotion-slot--{{ fox_product_context | default: 'page' }}" data-product-id="{{ product.id }}" data-product-title="{{ product.title | escape }}" data-variant-ids="{{ product.variants | map: 'id' | join: ',' }}" hidden></promotion-offer>
   {%- endif -%}
   {%- if fox_product_context == 'page' -%}
-    {%- include 'product-gift-set' -%}
+    {%- include 'product-service-notes' -%}
     {%- include 'product-store-stock' -%}
     {%- if settings.product_show_share != false -%}
     <div class="fox-product__share">

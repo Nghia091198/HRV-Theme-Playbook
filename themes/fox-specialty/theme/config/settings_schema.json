@@ -7203,7 +7203,35 @@
         "type": "text",
         "id": "product_gift_message_label",
         "label": "Nhãn lời nhắn",
-        "default": "Lời nhắn trên thiệp (miễn phí)"
+        "default": "Thêm lời nhắn thiệp viết tay (miễn phí)"
+      },
+      {
+        "type": "header",
+        "content": "1.2. Ô dịch vụ dưới nút mua"
+      },
+      {
+        "type": "text",
+        "id": "product_service_1_title",
+        "label": "Ô 1 – Tiêu đề",
+        "default": "Giao nội thành 4 giờ"
+      },
+      {
+        "type": "text",
+        "id": "product_service_1_desc",
+        "label": "Ô 1 – Mô tả",
+        "default": "Đặt trước 16:00 hôm nay"
+      },
+      {
+        "type": "text",
+        "id": "product_service_2_title",
+        "label": "Ô 2 – Tiêu đề",
+        "default": "Hoá đơn VAT"
+      },
+      {
+        "type": "text",
+        "id": "product_service_2_desc",
+        "label": "Ô 2 – Mô tả",
+        "default": "Xuất cho doanh nghiệp"
       },
       {
         "type": "header",
@@ -7211,7 +7239,33 @@
       },
       {
         "type": "paragraph",
-        "content": "Gắn tag set:<handle sản phẩm> cho sản phẩm chính (mỗi món một tag, vd set:tra-sen-tay-ho). Set chỉ hiện khi bật bán hàng và hiện giá."
+        "content": "Set gồm sản phẩm đang xem và các món đầu tiên còn hàng trong nhóm bên dưới. Set chỉ hiện khi bật bán hàng và hiện giá."
+      },
+      {
+        "type": "collection",
+        "id": "product_gift_set_collection",
+        "label": "Nhóm sản phẩm ghép set",
+        "info": "(để trống sẽ lấy nhóm của mục gợi ý cuối trang)"
+      },
+      {
+        "type": "select",
+        "id": "product_gift_set_limit",
+        "label": "Số món ghép thêm",
+        "options": [
+          {
+            "value": "1",
+            "label": "1"
+          },
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          }
+        ],
+        "default": "2"
       },
       {
         "type": "text",
@@ -7507,6 +7561,12 @@
         "id": "product_related_show",
         "label": "Hiển thị?",
         "default": true
+      },
+      {
+        "type": "text",
+        "id": "product_related_eyebrow",
+        "label": "Dòng nhỏ trên tiêu đề",
+        "default": "Có thể bạn cũng thích"
       },
       {
         "type": "text",

@@ -114,8 +114,21 @@
 }
 
 @media (max-width: 991px) {
+  .page-404 {
+        min-height: clamp(360px, 37vh, 680px);
+    padding-block: clamp(30px, 9vw, 120px);
+  }
   .page-404-picks__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+  }
+  .page-404-picks {
+    padding-block: 30px 30px;
+  }
+  .page-404__code {
+    font-size: clamp(50px, 14vw, 180px);
+  }
+  .page-404__title {
+    font-size: clamp(26px, 3.6vw, 44px);
   }
 }

@@ -42,7 +42,10 @@
         data-space-tablet="16"
         data-space-desktop="16">
         <header class="fox-product-carousel__header">
-          <h2 id="fox-product-related-heading" class="fox-section__title fox-product-carousel__title" setting-id="product_related_title" setting-type="text">{{ title | escape }}</h2>
+          <div class="fox-product-carousel__heading">
+            {%- if settings.product_related_eyebrow != blank -%}<p class="fox-product-carousel__eyebrow" setting-id="product_related_eyebrow" setting-type="text">{{ settings.product_related_eyebrow | escape }}</p>{%- endif -%}
+            <h2 id="fox-product-related-heading" class="fox-section__title fox-product-carousel__title" setting-id="product_related_title" setting-type="text">{%- include 'home-title-text' with title_text: title -%}</h2>
+          </div>
           <div class="fox-product-carousel__actions">
             <a class="fox-product-carousel__link fox-text-link" href="{{ related_collection.url }}">Xem tất cả</a>
             {%- assign slider_controls_vertical = false -%}

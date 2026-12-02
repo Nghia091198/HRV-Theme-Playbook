@@ -362,6 +362,11 @@
         sku.textContent = variant?.sku ? `SKU: ${variant.sku}` : '';
         sku.hidden = !variant?.sku;
       }
+      const eyebrowSku = this.querySelector('[data-role="eyebrow-sku"]');
+      if (eyebrowSku) {
+        eyebrowSku.textContent = variant?.sku ? ` · Mã ${variant.sku}` : '';
+        eyebrowSku.hidden = !variant?.sku;
+      }
     }
 
     #syncActions(variant) {

@@ -13,7 +13,7 @@
   };
 
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const money = (cents) => window.FOX?.cart?.formatMoney?.(cents) ?? String(cents);
+  const money = (cents) => window.FOX?.cart?.formatMoney?.(cents) ?? (typeof window.ShopMoney === 'function' ? String(window.ShopMoney(cents)).replace(/^(?!.*(\u20ab|VND)).*$/i, (value) => `${value}\u20ab`) : `${Math.round(cents / 100).toLocaleString('en-US')}\u20ab`);
 
   class MixGift extends HTMLElement {
     #abort = null;

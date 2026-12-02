@@ -1,3 +1,3 @@
 {
-  "commit": "fix(fox-specialty): nút Xem sản phẩm trang 404 có nền ngà, hover loang vàng\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): trang sản phẩm theo mẫu B + set quà A\n\nLưới ảnh 1 lớn + 4 ô, khung mua kính dính khi cuộn, nút đỏ/viền, ô dịch vụ, dải set quà dạng phép cộng, tab gạch chân, sửa định dạng tiền ở set quà và mix quà.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
