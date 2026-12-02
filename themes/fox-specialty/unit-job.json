@@ -1,3 +1,3 @@
 {
-  "commit": "feat(fox-specialty): đợt P2 + set quà theo người nhận (26 sản phẩm), settings trỏ theo nhóm hiện có trên store\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): kệ quà nằm trong container (fox-scroll-row display block)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

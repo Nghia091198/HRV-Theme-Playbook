@@ -1,0 +1,4 @@
+$v = [Environment]::GetEnvironmentVariable('NINEROUTER_API_KEY', 'User'); if (-not $v) { $v = [Environment]::GetEnvironmentVariable('NINEROUTER_API_KEY', 'Machine') }; if ($v) { [Environment]::SetEnvironmentVariable('NINEROUTER_API_KEY', $v, 'Process') } else { Write-Error 'Thiếu biến môi trường NINEROUTER_API_KEY (User / Machine)'; exit 2 }
+$p = Start-Process -FilePath 'node' -ArgumentList 'D:\Haravan-Theme-Playbook\scripts\image-loop.mjs --config=D:\Haravan-Theme-Playbook\themes\fox-specialty\content-prompts\jobs\p2-loop.config.json' -WorkingDirectory 'D:\Haravan-Theme-Playbook' -RedirectStandardOutput 'D:\Haravan-Theme-Playbook\themes\fox-specialty\content-prompts\jobs\p2-loop.log' -RedirectStandardError 'D:\Haravan-Theme-Playbook\themes\fox-specialty\content-prompts\jobs\p2-loop.log.err' -WindowStyle Hidden -PassThru
+Set-Content -Path 'D:\Haravan-Theme-Playbook\themes\fox-specialty\content-prompts\jobs\p2-loop.log.pid' -Value $p.Id
+Write-Output $p.Id

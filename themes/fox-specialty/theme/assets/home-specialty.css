@@ -938,6 +938,8 @@
 .fox-countdown-section .fox-home-eyebrow { color: #E0BF86; }
 
 .fox-shelf { padding-block: clamp(56px, 7vw, 96px); }
+fox-scroll-row { display: block; }
+fox-gift-box { display: grid; }
 .fox-shelf__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
 .fox-shelf__nav { display: flex; gap: 10px; }
 .fox-shelf__arrow { display: grid; width: 46px; height: 46px; padding: 0; border: 1px solid rgb(52 53 47 / 18%); border-radius: 50%; background: transparent; color: var(--color-text-theme, #34352F); font-size: 18px; place-items: center; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease; }
