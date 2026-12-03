@@ -10,7 +10,7 @@
       {%- assign gift_ms_handle = gift_ms_parts[2] -%}
       {%- assign gift_ms_collection = collections[gift_ms_handle] -%}
       {"index": {{ gift_ms_parts[0] }}, "price": {{ gift_ms_parts[1] }}, "label": {{ gift_ms_parts[1] | plus: 0 | money | json }}, "ids": [
-        {%- for gift_ms_product in gift_ms_collection.products limit: 24 -%}{%- for gift_ms_variant in gift_ms_product.variants -%}{{ gift_ms_variant.id }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+        {%- assign gift_ms_json_ids = '' -%}{%- for gift_ms_product in gift_ms_collection.products limit: 24 -%}{%- for gift_ms_variant in gift_ms_product.variants -%}{%- if gift_ms_variant.price == 0 -%}{%- assign gift_ms_json_ids = gift_ms_json_ids | append: gift_ms_variant.id | append: ',' -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{{ gift_ms_json_ids | append: '#' | remove: ',#' | remove: '#' }}
       ]}{%- unless forloop.last -%},{%- endunless -%}
     {%- endfor -%}
   ]
@@ -37,8 +37,17 @@
           {%- assign gift_ms_collection = collections[gift_ms_handle] -%}
           <ul class="fox-gift-popup__list" role="list" data-gift-group="{{ gift_ms_parts[0] }}" hidden>
             {%- for gift_ms_product in gift_ms_collection.products limit: 24 -%}
-              {%- assign gift_ms_first = gift_ms_product.first_available_variant | default: gift_ms_product.variants.first -%}
-              <li class="fox-gift-popup__item{% unless gift_ms_product.available %} is-sold-out{% endunless %}" data-gift-item>
+              {%- if gift_ms_product.price_min == 0 -%}
+              {%- assign gift_ms_first = nil -%}
+              {%- for gift_ms_variant in gift_ms_product.variants -%}
+                {%- if gift_ms_variant.price == 0 and gift_ms_variant.available and gift_ms_first == nil -%}{%- assign gift_ms_first = gift_ms_variant -%}{%- endif -%}
+              {%- endfor -%}
+              {%- if gift_ms_first == nil -%}
+                {%- for gift_ms_variant in gift_ms_product.variants -%}
+                  {%- if gift_ms_variant.price == 0 and gift_ms_first == nil -%}{%- assign gift_ms_first = gift_ms_variant -%}{%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+              <li class="fox-gift-popup__item{% unless gift_ms_first.available %} is-sold-out{% endunless %}" data-gift-item>
                 <span class="fox-gift-popup__image">
                   {%- if gift_ms_product.featured_image -%}<img src="{{ gift_ms_product.featured_image | img_url: 'small' }}" alt="" width="72" height="72" loading="lazy" decoding="async">{%- endif -%}
                 </span>
@@ -47,17 +56,20 @@
                   {%- if gift_ms_product.variants.size > 1 -%}
                     <select class="fox-gift-popup__select" data-gift-variant aria-label="Chọn loại {{ gift_ms_product.title | escape }}">
                       {%- for gift_ms_variant in gift_ms_product.variants -%}
+                        {%- if gift_ms_variant.price == 0 -%}
                         <option value="{{ gift_ms_variant.id }}"{% if gift_ms_variant.id == gift_ms_first.id %} selected{% endif %}{% unless gift_ms_variant.available %} disabled{% endunless %}>{{ gift_ms_variant.title | escape }}{% unless gift_ms_variant.available %} (hết quà){% endunless %}</option>
+                        {%- endif -%}
                       {%- endfor -%}
                     </select>
                   {%- else -%}
                     <span class="fox-gift-popup__free">Miễn phí</span>
                   {%- endif -%}
                 </span>
-                <button type="button" class="fox-gift-popup__pick" data-gift-pick data-variant-id="{{ gift_ms_first.id }}"{% unless gift_ms_product.available %} disabled{% endunless %}>
-                  {%- if gift_ms_product.available -%}Chọn{%- else -%}Hết quà{%- endif -%}
+                <button type="button" class="fox-gift-popup__pick" data-gift-pick data-variant-id="{{ gift_ms_first.id }}"{% unless gift_ms_first.available %} disabled{% endunless %}>
+                  {%- if gift_ms_first.available -%}Chọn{%- else -%}Hết quà{%- endif -%}
                 </button>
               </li>
+              {%- endif -%}
             {%- endfor -%}
           </ul>
         {%- endfor -%}

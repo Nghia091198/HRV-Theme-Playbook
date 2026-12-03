@@ -73,7 +73,7 @@
     const gifts = [];
     let total = 0;
     (cart.items || []).forEach((item) => {
-      if (isGift(item.variant_id)) gifts.push({ variantId: Number(item.variant_id), quantity: Number(item.quantity) });
+      if (isGift(item.variant_id) && Number(item.price) === 0) gifts.push({ variantId: Number(item.variant_id), quantity: Number(item.quantity) });
       else total += Number(item.line_price) || 0;
     });
     const reached = milestones.filter((milestone) => total >= milestone.price);

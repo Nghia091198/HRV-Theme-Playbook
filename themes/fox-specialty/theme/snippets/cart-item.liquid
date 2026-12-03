@@ -16,7 +16,7 @@
 {%- endif -%}
 {%- capture cart_item_gift_token -%}|{{ item.variant_id }}|{%- endcapture -%}
 {%- assign cart_item_gift = false -%}
-{%- if gift_ms_ids contains cart_item_gift_token -%}{%- assign cart_item_gift = true -%}{%- assign cart_item_locked = true -%}{%- endif -%}
+{%- if gift_ms_ids contains cart_item_gift_token and item.price == 0 -%}{%- assign cart_item_gift = true -%}{%- assign cart_item_locked = true -%}{%- endif -%}
 
 <div class="fox-mini-cart__item{% if cart_item_combo != '' %} is-combo{% endif %}{% if cart_item_locked %} is-locked{% endif %}{% if cart_item_gift %} is-gift{% endif %}" data-role="item"
   data-line="{{ cart_item_line }}"

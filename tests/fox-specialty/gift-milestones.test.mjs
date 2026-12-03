@@ -25,7 +25,7 @@ const PRICES = new Map([
 
 const CONFIG = {
   milestones: [
-    { index: 2, price: 100000000, label: "1.000.000₫", ids: [GIFT_M2] },
+    { index: 2, price: 100000000, label: "1.000.000₫", ids: [GIFT_M2, PRODUCT_A] },
     { index: 1, price: 50000000, label: "500.000₫", ids: [GIFT_M1, GIFT_M1_ALT] },
     { index: 3, price: 150000000, label: "1.500.000₫", ids: [GIFT_M3, GIFT_M3_SOLD_OUT] },
   ],
@@ -64,7 +64,7 @@ function createHaravanCart() {
   }
 
   const snapshot = () => ({
-    items: state.items.map((item) => ({ ...item, line_price: PRICES.get(item.variant_id) * item.quantity })),
+    items: state.items.map((item) => ({ ...item, price: PRICES.get(item.variant_id), line_price: PRICES.get(item.variant_id) * item.quantity })),
   });
 
   const respond = ({ ok, status, body }) => ({ ok, status, json: async () => JSON.parse(JSON.stringify(body)) });
@@ -105,7 +105,7 @@ test("tính tổng không gồm quà và xác định mốc cao nhất (mốc nh
   cart.put(PRODUCT_A, 2);
   cart.put(PRODUCT_B, 1);
   cart.put(GIFT_M2, 1);
-  const state = api.evaluate({ items: cart.state.items.map((item) => ({ ...item, line_price: PRICES.get(item.variant_id) * item.quantity })) });
+  const state = api.evaluate({ items: cart.state.items.map((item) => ({ ...item, price: PRICES.get(item.variant_id), line_price: PRICES.get(item.variant_id) * item.quantity })) });
   assert.equal(state.total, 140000000);
   assert.equal(state.highest.index, 2);
   assert.equal(state.next.index, 3);
@@ -252,4 +252,16 @@ test("cấu hình rỗng hoặc mốc không có quà: tắt hẳn, không gọi
   cart.state.requests = 0;
   assert.equal(await api.validate(), 0);
   assert.equal(cart.state.requests, 0);
+});
+
+test("sản phẩm có giá lỡ nằm trong nhóm quà: vẫn tính tiền, không bao giờ bị xoá hay khoá", async () => {
+  const { api, cart } = setup();
+  cart.put(PRODUCT_A, 1);
+  assert.equal(await api.validate(), 0);
+  assert.equal(cart.line(PRODUCT_A).quantity, 1);
+  cart.line(PRODUCT_A).quantity = 4;
+  cart.put(GIFT_M2, 1);
+  await api.validate();
+  assert.equal(cart.line(PRODUCT_A).quantity, 4);
+  assert.equal(cart.line(GIFT_M2).quantity, 1);
 });

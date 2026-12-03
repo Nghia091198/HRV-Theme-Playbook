@@ -4,7 +4,7 @@
   {%- assign gift_ms_chosen = '' -%}
   {%- for gift_ms_item in cart.items -%}
     {%- capture gift_ms_token -%}|{{ gift_ms_item.variant_id }}|{%- endcapture -%}
-    {%- if gift_ms_ids contains gift_ms_token -%}
+    {%- if gift_ms_ids contains gift_ms_token and gift_ms_item.price == 0 -%}
       {%- assign gift_ms_chosen = gift_ms_item.product.title -%}
     {%- else -%}
       {%- assign gift_ms_total = gift_ms_total | plus: gift_ms_item.line_price -%}
