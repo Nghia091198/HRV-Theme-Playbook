@@ -119,3 +119,6 @@ mini-cart .fox-mini-cart__body .fox-mini-cart__footer { position: sticky; bottom
 @media (max-width: 480px) {
   mini-cart .fox-mini-cart__body > .fox-mini-cart__view { margin-inline: -16px; padding-inline: 12px; }
 }
+
+.fox-mini-cart .fox-mini-cart__quantity.is-locked { display: inline-grid; grid-template-columns: 1fr; width: 52px; min-width: 0; padding: 0; place-items: center; background: var(--fox-color-ivory, #F7F4EC); border-color: transparent; }
+.fox-mini-cart .fox-mini-cart__quantity.is-locked input { width: 100%; max-width: none; text-align: center; }

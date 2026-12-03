@@ -12,12 +12,14 @@
         {%- assign coupon_row = coupon_count | modulo: 2 -%}
         {%- if coupon_row == 1 -%}<div class="swiper-slide fox-coupon-slide">{%- endif -%}
         <div class="fox-coupon">
+          <span class="fox-coupon__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="m9.5 14.5 5-5"/><circle cx="9.5" cy="9.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".6" fill="currentColor"/></svg></span>
           <div class="fox-coupon__info">
             {%- if settings[coupon_title_key] != blank -%}<strong class="fox-coupon__title" setting-id="{{ coupon_title_key }}" setting-type="text">{{ settings[coupon_title_key] | escape }}</strong>{%- endif -%}
             {%- if settings[coupon_desc_key] != blank -%}<span class="fox-coupon__desc" setting-id="{{ coupon_desc_key }}" setting-type="text">{{ settings[coupon_desc_key] | escape }}</span>{%- endif -%}
             <code class="fox-coupon__code">{{ coupon_code | escape }}</code>
           </div>
           <button type="button" class="fox-coupon__copy" data-coupon-copy="{{ coupon_code | escape }}" aria-label="Sao chép mã {{ coupon_code | escape }}">
+            <svg class="fox-coupon__copy-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
             <span data-role="copy-label">Sao chép</span>
           </button>
         </div>

@@ -344,9 +344,29 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
 
+  .fox-gift-ms__head {
+    align-items: start;
+  }
+
   .fox-gift-ms__choose {
     grid-column: 2;
     justify-self: start;
+    height: auto;
+    margin-top: -4px;
+    padding: 0;
+    color: var(--fox-gift-ms-red);
+    background: none;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .fox-gift-ms__choose::after {
+    content: ' ›';
+  }
+
+  .fox-gift-ms__choose:is(:hover, :focus-visible) {
+    background: none;
   }
 
   .fox-gift-popup__dialog {
