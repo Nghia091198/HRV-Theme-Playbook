@@ -1,0 +1,7 @@
+{
+  "node": "../../../../scripts/haravan-settings-pull.mjs",
+  "cd": "../../../..",
+  "log": "settings-pull.log",
+  "envFromUser": ["HARAVAN_ACCESS_TOKEN"],
+  "args": ["--theme=1001532489", "--out=D:\\Haravan-Theme-Playbook\\themes\\.preview\\store-settings_data.json"]
+}
