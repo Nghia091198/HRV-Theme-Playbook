@@ -7,11 +7,10 @@
 
 <div class="fox-contact" data-contact-page>
   <section class="fox-contact__hero">
-    <div class="fox-contact__orbs" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="container fox-contact__hero-inner">
-      {%- include 'component-breadcrumb' with container: false -%}
+      {%- include 'component-breadcrumb' with container: false, bgColor: 'transparent', textColor: '#ffffff' -%}
       <p class="fox-contact__eyebrow" setting-id="contact_eyebrow" setting-type="text">{{ settings.contact_eyebrow | default: 'Liên hệ' | escape }}</p>
-      <h1 class="fox-contact__title" setting-id="contact_title" setting-type="text">{{ settings.contact_title | default: page.title | escape }}</h1>
+      <h1 class="fox-contact__title" setting-id="contact_title" setting-type="text">{%- assign contact_title_text = settings.contact_title | default: page.title -%}{%- include 'home-title-text' with title_text: contact_title_text -%}</h1>
       {%- if settings.contact_desc != blank -%}<p class="fox-contact__desc" setting-id="contact_desc" setting-type="textarea">{{ settings.contact_desc | escape }}</p>{%- endif -%}
     </div>
   </section>
@@ -20,82 +19,56 @@
     <div class="fox-contact__cards">
       {%- if settings.contact_address_show -%}
       <article class="fox-contact__card fox-contact__card--address">
-        <div class="fox-contact__card-head">
-          <span class="fox-contact__bubble" aria-hidden="true"><svg class="icon-svg" focusable="false"><use xlink:href="#ic-map"></use></svg></span>
-          {%- if settings.contact_address_note != blank -%}<span class="fox-contact__badge" setting-id="contact_address_note" setting-type="text">{{ settings.contact_address_note | escape }}</span>{%- endif -%}
-        </div>
+        <span class="fox-contact__bubble" aria-hidden="true"><svg class="icon-svg" focusable="false"><use xlink:href="#ic-map"></use></svg></span>
         <h2 class="fox-contact__card-title" setting-id="contact_address_title" setting-type="text">{{ settings.contact_address_title | default: 'Địa chỉ' | escape }}</h2>
-        <p class="fox-contact__card-value" setting-id="contact_address" setting-type="text">{{ contact_address | escape }}</p>
-        <a class="fox-contact__card-link" href="{{ contact_map_href }}" target="_blank" rel="noopener noreferrer">
-          <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-arrow"></use></svg>
-          <span class="fox-link-effect"><span class="fox-link-effect__label" setting-id="contact_address_cta" setting-type="text">
-            {{ settings.contact_address_cta | default: 'Chỉ đường' | escape }}
-          </span><svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></span>
-        </a>
+        <p class="fox-contact__card-value"><span setting-id="contact_address" setting-type="text">{{ contact_address | escape }}</span>{%- if settings.contact_address_note != blank -%} · <span setting-id="contact_address_note" setting-type="text">{{ settings.contact_address_note | escape }}</span>{%- endif -%}</p>
+        <a class="fox-contact__card-link" href="{{ contact_map_href | escape }}{{ contact_address | url_encode }}" target="_blank" rel="noopener noreferrer"><span class="fox-link-effect"><span class="fox-link-effect__label" setting-id="contact_address_cta" setting-type="text">{{ settings.contact_address_cta | default: 'Chỉ đường' | escape }}</span><svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></span></a>
       </article>
       {%- endif -%}
-
       {%- if settings.contact_phone_show -%}
       <article class="fox-contact__card fox-contact__card--phone">
-        {%- assign contact_phone_note = settings.contact_phone_note | default: settings.float_phone_desc -%}
-        <div class="fox-contact__card-head">
-          <span class="fox-contact__bubble" aria-hidden="true"><svg class="icon-svg" focusable="false"><use xlink:href="#ic-fox-support-call"></use></svg></span>
-          {%- if contact_phone_note != blank -%}<span class="fox-contact__badge" setting-id="contact_phone_note" setting-type="text">{{ contact_phone_note | escape }}</span>{%- endif -%}
-        </div>
+        <span class="fox-contact__bubble" aria-hidden="true"><svg class="icon-svg" focusable="false"><use xlink:href="#ic-fox-support-call"></use></svg></span>
         <h2 class="fox-contact__card-title" setting-id="contact_phone_title" setting-type="text">{{ settings.contact_phone_title | default: 'Hotline' | escape }}</h2>
-        <p class="fox-contact__card-value" setting-id="contact_phone" setting-type="text">{{ contact_phone | escape }}</p>
-        <a class="fox-contact__card-link" href="{{ contact_phone_href | escape }}">
-          <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-call"></use></svg>
-          <span class="fox-link-effect"><span class="fox-link-effect__label" setting-id="contact_phone_cta" setting-type="text">{{ settings.contact_phone_cta | default: 'Gọi ngay' | escape }}</span><svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></span>
-        </a>
+        <p class="fox-contact__card-value"><span setting-id="contact_phone" setting-type="text">{{ contact_phone | escape }}</span>{%- if settings.contact_phone_note != blank -%} · <span setting-id="contact_phone_note" setting-type="text">{{ settings.contact_phone_note | escape }}</span>{%- endif -%}</p>
+        <a class="fox-contact__card-link" href="{{ contact_phone_href | escape }}"><span class="fox-link-effect"><span class="fox-link-effect__label" setting-id="contact_phone_cta" setting-type="text">{{ settings.contact_phone_cta | default: 'Gọi ngay' | escape }}</span><svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></span></a>
       </article>
       {%- endif -%}
-
       {%- if settings.contact_email_show -%}
       <article class="fox-contact__card fox-contact__card--email">
-        <div class="fox-contact__card-head">
-          <span class="fox-contact__bubble" aria-hidden="true"><svg class="icon-svg" focusable="false"><use xlink:href="#ic-mail"></use></svg></span>
-          {%- if settings.contact_email_note != blank -%}<span class="fox-contact__badge" setting-id="contact_email_note" setting-type="text">{{ settings.contact_email_note | escape }}</span>{%- endif -%}
-        </div>
+        <span class="fox-contact__bubble" aria-hidden="true"><svg class="icon-svg" focusable="false"><use xlink:href="#ic-mail"></use></svg></span>
         <h2 class="fox-contact__card-title" setting-id="contact_email_title" setting-type="text">{{ settings.contact_email_title | default: 'Email' | escape }}</h2>
-        <p class="fox-contact__card-value" setting-id="contact_email" setting-type="text">{{ contact_email | remove: 'mailto:' | escape }}</p>
-        <a class="fox-contact__card-link" href="mailto:{{ contact_email | remove: 'mailto:' | escape }}">
-          <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-mail"></use></svg>
-          <span class="fox-link-effect"><span class="fox-link-effect__label" setting-id="contact_email_cta" setting-type="text">{{ settings.contact_email_cta | default: 'Gửi email' | escape }}</span><svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></span>
-        </a>
+        <p class="fox-contact__card-value"><span setting-id="contact_email" setting-type="text">{{ contact_email | remove: 'mailto:' | escape }}</span>{%- if settings.contact_email_note != blank -%} · <span setting-id="contact_email_note" setting-type="text">{{ settings.contact_email_note | escape }}</span>{%- endif -%}</p>
+        <a class="fox-contact__card-link" href="mailto:{{ contact_email | remove: 'mailto:' | escape }}"><span class="fox-link-effect"><span class="fox-link-effect__label" setting-id="contact_email_cta" setting-type="text">{{ settings.contact_email_cta | default: 'Gửi email' | escape }}</span><svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></span></a>
       </article>
       {%- endif -%}
-
       {%- if settings.contact_stores_show == true -%}
       <a class="fox-contact__card fox-contact__card--stores" href="{{ settings.contact_stores_url | escape }}">
-        <div class="fox-contact__card-head">
-          <span class="fox-contact__bubble" aria-hidden="true"><svg class="icon-svg" focusable="false"><use xlink:href="#ic-store"></use></svg></span>
-          {%- if settings.contact_stores_note != blank -%}<span class="fox-contact__badge" setting-id="contact_stores_note" setting-type="text">{{ settings.contact_stores_note | escape }}</span>{%- endif -%}
-        </div>
-        <h2 class="fox-contact__card-title" setting-id="contact_stores_title" setting-type="text">{{ settings.contact_stores_title | default: 'Hệ thống cửa hàng' | escape }}</h2>
-        <p class="fox-contact__card-value" setting-id="contact_stores_value" setting-type="text">{{ settings.contact_stores_value | default: 'Xem tất cả cửa hàng' | escape }}</p>
-        <span class="fox-contact__card-link">
-          <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-arrow"></use></svg>
-          <span class="fox-link-effect"><span class="fox-link-effect__label" setting-id="contact_stores_cta" setting-type="text">{{ settings.contact_stores_cta | default: 'Xem cửa hàng' | escape }}</span><svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></span>
-        </span>
+        <span class="fox-contact__bubble" aria-hidden="true"><svg class="icon-svg" focusable="false"><use xlink:href="#ic-store"></use></svg></span>
+        <h2 class="fox-contact__card-title" setting-id="contact_stores_title" setting-type="text">{{ settings.contact_stores_title | default: 'Cửa hàng' | escape }}</h2>
+        <p class="fox-contact__card-value"><span setting-id="contact_stores_value" setting-type="text">{{ settings.contact_stores_value | default: 'Xem tất cả cửa hàng' | escape }}</span>{%- if settings.contact_stores_note != blank -%} · <span setting-id="contact_stores_note" setting-type="text">{{ settings.contact_stores_note | escape }}</span>{%- endif -%}</p>
+        <span class="fox-contact__card-link"><span class="fox-link-effect"><span class="fox-link-effect__label" setting-id="contact_stores_cta" setting-type="text">{{ settings.contact_stores_cta | default: 'Xem cửa hàng' | escape }}</span><svg class="fox-link-effect__graphic" width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0"></path></svg></span></span>
       </a>
       {%- endif -%}
-
       {%- if settings.contact_hours_show == true -%}
       <div class="fox-contact__hours">
-        <p class="fox-contact__hours-title" setting-id="contact_hours_title" setting-type="text">
-          <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-blog-clock"></use></svg>
-          {{ settings.contact_hours_title | default: 'Giờ làm việc' | escape }}
-        </p>
-        {%- if settings.contact_hours_1_label != blank -%}<p setting-id="contact_hours_1_label" setting-type="text">{{ settings.contact_hours_1_label | escape }} <strong setting-id="contact_hours_1_value" setting-type="text">{{ settings.contact_hours_1_value | escape }}</strong></p>{%- endif -%}
-        {%- if settings.contact_hours_2_label != blank -%}<p setting-id="contact_hours_2_label" setting-type="text">{{ settings.contact_hours_2_label | escape }} <strong setting-id="contact_hours_2_value" setting-type="text">{{ settings.contact_hours_2_value | escape }}</strong></p>{%- endif -%}
+        <h2 class="fox-contact__hours-title" setting-id="contact_hours_title" setting-type="text">{{ settings.contact_hours_title | default: 'Giờ làm việc' | escape }}</h2>
+        <dl class="fox-contact__hours-list">
+          {%- for hours_index in (1..3) -%}
+            {%- capture hours_label_key -%}contact_hours_{{ hours_index }}_label{%- endcapture -%}
+            {%- capture hours_value_key -%}contact_hours_{{ hours_index }}_value{%- endcapture -%}
+            {%- if settings[hours_label_key] != blank -%}
+            <div class="fox-contact__hours-row"><dt setting-id="{{ hours_label_key }}" setting-type="text">{{ settings[hours_label_key] | escape }}</dt><dd setting-id="{{ hours_value_key }}" setting-type="text">{{ settings[hours_value_key] | escape }}</dd></div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
       </div>
       {%- endif -%}
     </div>
 
+    <div class="fox-contact__main">
     {% if settings.contact_form_show == true %}
     <section class="fox-contact__form-card" aria-labelledby="fox-contact-form-title">
-      <h2 id="fox-contact-form-title" class="fox-contact__form-title" setting-id="contact_form_title" setting-type="text">{{ settings.contact_form_title | default: 'Gửi lời nhắn cho chúng tôi' | escape }}</h2>
+      <h2 id="fox-contact-form-title" class="fox-contact__form-title" setting-id="contact_form_title" setting-type="text">{%- assign contact_form_title_text = settings.contact_form_title | default: 'Gửi *lời nhắn*' -%}{%- include 'home-title-text' with title_text: contact_form_title_text -%}</h2>
       {%- if settings.contact_form_desc != blank -%}<p class="fox-contact__form-desc" setting-id="contact_form_desc" setting-type="text">{{ settings.contact_form_desc | escape }}</p>{%- endif -%}
       {%- capture recaptcha_form_html -%}{%- form 'contact' -%}
         {%- if form.posted_successfully? -%}
@@ -131,7 +104,7 @@
           </label>
           <label class="fox-contact__field fox-contact__field--full">
             <span class="fox-contact__sr">Nội dung</span>
-            <textarea name="contact[body]" rows="5" placeholder="Nội dung cần hỗ trợ…" required data-role="body"></textarea>
+            <textarea name="contact[body]" rows="5" placeholder="{{ settings.contact_body_placeholder | default: 'Ngân sách, số người nhận, ngày cần giao…' | escape }}" required data-role="body"></textarea>
           </label>
         </div>
         <button type="submit" class="fox-contact__submit btn btn-secondary" button-effect>
@@ -143,20 +116,70 @@
       {%- if page.content != blank -%}<div class="fox-contact__content reset-style">{{ page.content }}</div>{%- endif -%}
     </section>
     {% endif %}
+
+    <aside class="fox-contact__aside">
+      {%- if settings.contact_b2b_show != false -%}
+      {%- assign contact_b2b_image = settings.contact_b2b_image -%}
+      {%- if contact_b2b_image == blank -%}
+        {%- assign contact_b2b_product = collections['qua-tang-sep-doi-tac'].products.first -%}
+        {%- if contact_b2b_product.featured_image -%}{%- assign contact_b2b_image = contact_b2b_product.featured_image.src | product_img_url: 'large' -%}{%- endif -%}
+      {%- endif -%}
+      <article class="fox-contact__b2b">
+        {%- if contact_b2b_image != blank -%}
+        <div class="fox-contact__b2b-media"><img src="{{ contact_b2b_image }}" alt="" width="900" height="420" loading="lazy" decoding="async"{% if settings.contact_b2b_image != blank %} setting-id="contact_b2b_image" setting-type="image"{% endif %}></div>
+        {%- endif -%}
+        <div class="fox-contact__b2b-body">
+          <p class="fox-contact__b2b-eyebrow" setting-id="contact_b2b_eyebrow" setting-type="text">{{ settings.contact_b2b_eyebrow | default: 'Quà doanh nghiệp' | escape }}</p>
+          <h2 class="fox-contact__b2b-title" setting-id="contact_b2b_title" setting-type="text">{{ settings.contact_b2b_title | default: 'Đặt từ 20 hộp, in thiệp tên riêng' | escape }}</h2>
+          {%- if settings.contact_b2b_desc != blank -%}<p class="fox-contact__b2b-desc" setting-id="contact_b2b_desc" setting-type="textarea">{{ settings.contact_b2b_desc | escape }}</p>{%- endif -%}
+          <a class="fox-contact__b2b-cta btn btn-primary" button-effect href="{{ settings.contact_b2b_url | default: '/pages/qua-doanh-nghiep' | escape }}"><span class="btn__label" setting-id="contact_b2b_cta" setting-type="text">{{ settings.contact_b2b_cta | default: 'Nhận báo giá' | escape }}</span><span data-btn-effect-span aria-hidden="true"></span></a>
+        </div>
+      </article>
+      {%- endif -%}
+      <ul class="fox-contact__quick" role="list">
+        {%- for quick_index in (1..3) -%}
+          {%- capture quick_title_key -%}contact_quick_{{ quick_index }}_title{%- endcapture -%}
+          {%- capture quick_url_key -%}contact_quick_{{ quick_index }}_url{%- endcapture -%}
+          {%- if settings[quick_title_key] != blank -%}
+          <li><a class="fox-contact__quick-link" href="{{ settings[quick_url_key] | default: '/pages/cau-hoi-thuong-gap' | escape }}"><span setting-id="{{ quick_title_key }}" setting-type="text">{{ settings[quick_title_key] | escape }}</span><span aria-hidden="true">→</span></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </aside>
+    </div>
   </div>
-  
+
   {%- if settings.contact_map_show == true -%}
+  {%- assign contact_map_stores = settings.contact_map_stores | newline_to_br | split: '<br />' -%}
+  {%- assign contact_map_first = contact_address -%}
   <section class="container fox-contact__map-section" aria-labelledby="fox-contact-map-title">
     <div class="fox-contact__map-head">
-      <h2 id="fox-contact-map-title" class="fox-contact__map-title" setting-id="contact_map_title" setting-type="text">{{ settings.contact_map_title | default: 'Tìm đường đến cửa hàng' | escape }}</h2>
-      <a class="fox-contact__map-link btn btn-secondary" button-effect href="{{ settings.contact_map_url | escape }}" target="_blank" rel="noopener noreferrer">
+      <h2 id="fox-contact-map-title" class="fox-contact__map-title" setting-id="contact_map_title" setting-type="text">{%- assign contact_map_title_text = settings.contact_map_title | default: 'Tìm đường *đến cửa hàng*' -%}{%- include 'home-title-text' with title_text: contact_map_title_text -%}</h2>
+      <a class="fox-contact__map-link btn btn-secondary" button-effect href="{{ settings.contact_map_url | default: settings.contact_stores_url | escape }}">
         <span class="btn__label" setting-id="contact_map_cta" setting-type="text">{{ settings.contact_map_cta | default: 'Xem bản đồ' | escape }}</span>
-        <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-arrow"></use></svg>
         <span data-btn-effect-span aria-hidden="true"></span>
       </a>
     </div>
-    <div class="fox-contact__map" setting-id="contact_map_embed" setting-type="textarea">
-      {{ settings.contact_map_embed}}
+    <div class="fox-contact__map" data-role="map">
+      {%- capture contact_map_chips -%}
+        {%- for contact_map_line in contact_map_stores -%}
+          {%- assign contact_map_parts = contact_map_line | strip_newlines | split: '|' -%}
+          {%- assign contact_map_name = contact_map_parts[0] | strip -%}
+          {%- assign contact_map_address = contact_map_parts[1] | strip -%}
+          {%- if contact_map_name != blank and contact_map_address != blank -%}
+            {%- if forloop.first -%}{%- assign contact_map_first = contact_map_address -%}{%- endif -%}
+            <button type="button" class="fox-contact__map-chip" data-map-address="{{ contact_map_address | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ contact_map_name | escape }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if contact_map_chips != blank -%}<div class="fox-contact__map-chips" setting-id="contact_map_stores" setting-type="textarea">{{ contact_map_chips }}</div>{%- endif -%}
+      {%- assign contact_map_embed = settings.contact_map_embed | strip -%}
+      {%- if contact_map_embed contains '<iframe' -%}
+        {{ contact_map_embed }}
+      {%- else -%}
+        {%- if contact_map_embed == blank -%}{%- capture contact_map_embed -%}https://maps.google.com/maps?q={{ contact_map_first | url_encode }}&z=15&output=embed{%- endcapture -%}{%- endif -%}
+        <iframe class="fox-contact__map-frame" data-role="map-frame" src="{{ contact_map_embed | escape }}" title="Bản đồ cửa hàng" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      {%- endif -%}
     </div>
   </section>
   {%- endif -%}

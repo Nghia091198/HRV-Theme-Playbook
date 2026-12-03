@@ -8767,7 +8767,7 @@
         "type": "text",
         "id": "contact_title",
         "label": "Tiêu đề",
-        "info": "(bỏ trống dùng tên trang)",
+        "info": "(bọc chữ trong *…* để in nghiêng màu vàng)",
         "default": "Chúng tôi luôn sẵn sàng hỗ trợ bạn"
       },
       {
@@ -8804,7 +8804,8 @@
         "type": "text",
         "id": "contact_address_note",
         "label": "Ghi chú",
-        "default": "Showroom & văn phòng"
+        "default": "Showroom & văn phòng",
+        "info": "(hiện sau giá trị, cách bằng dấu ·; để trống để ẩn)"
       },
       {
         "type": "text",
@@ -8849,7 +8850,7 @@
         "type": "text",
         "id": "contact_phone_note",
         "label": "Ghi chú",
-        "info": "(bỏ trống: lấy mô tả hotline của Liên hệ nhanh)",
+        "info": "(hiện sau giá trị, cách bằng dấu ·; để trống để ẩn)",
         "default": ""
       },
       {
@@ -8889,7 +8890,8 @@
         "type": "text",
         "id": "contact_email_note",
         "label": "Ghi chú",
-        "default": "Phản hồi trong 24 giờ làm việc"
+        "default": "Phản hồi trong 24 giờ làm việc",
+        "info": "(hiện sau giá trị, cách bằng dấu ·; để trống để ẩn)"
       },
       {
         "type": "header",
@@ -8927,7 +8929,8 @@
         "type": "text",
         "id": "contact_stores_note",
         "label": "Ghi chú",
-        "default": "Tìm cửa hàng gần bạn nhất"
+        "default": "Tìm cửa hàng gần bạn nhất",
+        "info": "(hiện sau giá trị, cách bằng dấu ·; để trống để ẩn)"
       },
       {
         "type": "text",
@@ -8987,6 +8990,18 @@
         "default": "9:00 – 21:30"
       },
       {
+        "type": "text",
+        "id": "contact_hours_3_label",
+        "label": "Dòng 3 – Nhãn",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "contact_hours_3_value",
+        "label": "Dòng 3 – Giờ",
+        "default": ""
+      },
+      {
         "type": "header",
         "content": "3. Form liên hệ"
       },
@@ -9000,7 +9015,8 @@
         "type": "text",
         "id": "contact_form_title",
         "label": "Tiêu đề",
-        "default": "Gửi lời nhắn cho chúng tôi"
+        "default": "Gửi lời nhắn cho chúng tôi",
+        "info": "(bọc chữ trong *…* để in nghiêng)"
       },
       {
         "type": "text",
@@ -9023,6 +9039,12 @@
       },
       {
         "type": "text",
+        "id": "contact_body_placeholder",
+        "label": "Gợi ý trong ô nội dung",
+        "default": "Ngân sách, số người nhận, ngày cần giao…"
+      },
+      {
+        "type": "text",
         "id": "contact_submit_label",
         "label": "Nhãn nút gửi",
         "default": "Gửi lời nhắn"
@@ -9032,6 +9054,92 @@
         "id": "contact_success",
         "label": "Thông báo gửi thành công",
         "default": "Cảm ơn bạn! Chúng tôi đã nhận được lời nhắn và sẽ phản hồi sớm nhất."
+      },
+      {
+        "type": "header",
+        "content": "3.1. Quà doanh nghiệp (cột phải)"
+      },
+      {
+        "type": "checkbox",
+        "id": "contact_b2b_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "contact_b2b_image",
+        "label": "Hình ảnh",
+        "info": "(900x380px; để trống dùng ảnh sản phẩm đầu tiên của nhóm quà tặng sếp & đối tác)"
+      },
+      {
+        "type": "text",
+        "id": "contact_b2b_eyebrow",
+        "label": "Dòng nhỏ",
+        "default": "Quà doanh nghiệp"
+      },
+      {
+        "type": "text",
+        "id": "contact_b2b_title",
+        "label": "Tiêu đề",
+        "default": "Đặt từ 20 hộp, in thiệp tên riêng"
+      },
+      {
+        "type": "textarea",
+        "id": "contact_b2b_desc",
+        "label": "Mô tả",
+        "default": "Báo giá trong 24 giờ, xuất hoá đơn VAT, giao theo danh sách."
+      },
+      {
+        "type": "text",
+        "id": "contact_b2b_cta",
+        "label": "Nhãn nút",
+        "default": "Nhận báo giá"
+      },
+      {
+        "type": "text",
+        "id": "contact_b2b_url",
+        "label": "Đường dẫn nút",
+        "default": "/pages/qua-doanh-nghiep"
+      },
+      {
+        "type": "header",
+        "content": "3.2. Hỏi nhanh (cột phải)"
+      },
+      {
+        "type": "text",
+        "id": "contact_quick_1_title",
+        "label": "Câu 1",
+        "default": "Giao nội thành 4 giờ áp dụng khi nào?"
+      },
+      {
+        "type": "text",
+        "id": "contact_quick_1_url",
+        "label": "Link 1",
+        "default": "/pages/cau-hoi-thuong-gap"
+      },
+      {
+        "type": "text",
+        "id": "contact_quick_2_title",
+        "label": "Câu 2",
+        "default": "Mix quà và đặt tên giỏ quà"
+      },
+      {
+        "type": "text",
+        "id": "contact_quick_2_url",
+        "label": "Link 2",
+        "default": "/pages/cau-hoi-thuong-gap"
+      },
+      {
+        "type": "text",
+        "id": "contact_quick_3_title",
+        "label": "Câu 3",
+        "default": "Chính sách đổi trả"
+      },
+      {
+        "type": "text",
+        "id": "contact_quick_3_url",
+        "label": "Link 3",
+        "default": "/pages/chinh-sach-doi-tra"
       },
       {
         "type": "header",
@@ -9047,14 +9155,22 @@
         "type": "text",
         "id": "contact_map_title",
         "label": "Tiêu đề",
-        "default": "Tìm đường đến cửa hàng"
+        "default": "Tìm đường đến cửa hàng",
+        "info": "(bọc chữ trong *…* để in nghiêng)"
       },
       {
         "type": "textarea",
         "id": "contact_map_embed",
         "label": "Link nhúng bản đồ",
-        "info": "(Google Maps → Chia sẻ → Nhúng bản đồ → chỉ dán phần link trong src=\"…\"; bỏ trống: tự tạo bản đồ từ địa chỉ)",
+        "info": "(bỏ trống: bản đồ lấy theo cửa hàng đầu tiên trong danh sách bên dưới, hoặc địa chỉ ở thẻ Địa chỉ)",
         "default": ""
+      },
+      {
+        "type": "textarea",
+        "id": "contact_map_stores",
+        "label": "Chip cửa hàng trên bản đồ",
+        "info": "(mỗi dòng: Tên | Địa chỉ; bấm chip để đổi bản đồ)",
+        "default": "Hoàn Kiếm | 18 phố Hàng Bè, Hoàn Kiếm, Hà Nội"
       },
       {
         "type": "header",
