@@ -153,6 +153,34 @@
         ).join(' | ');
     }
 
+    function lineBasketLabel(baskets, item) {
+        const variantId = Number(item.variant_id);
+        const parts = [];
+        let allocated = 0;
+        baskets.forEach((entries, name) => {
+            const quantity = entries.get(variantId) || 0;
+            if (!quantity) return;
+            allocated += quantity;
+            parts.push(`${name} ×${quantity}`);
+        });
+        if (parts.length && Number(item.quantity) > allocated) parts.push(`Lẻ ×${Number(item.quantity) - allocated}`);
+        return parts.join(', ');
+    }
+
+    // /cart/change.js của Haravan bỏ qua properties; /cart/add.js với quantity 0 ghi properties mà không đổi số lượng.
+    async function writeLineBasketLabels(baskets, items) {
+        for (const item of items) {
+            const label = lineBasketLabel(baskets, item);
+            const properties = { ...(item.properties || {}) };
+            if ((properties[BASKET_ATTRIBUTE] || '') === label) continue;
+            if (label) properties[BASKET_ATTRIBUTE] = label;
+            else delete properties[BASKET_ATTRIBUTE];
+            const body = new URLSearchParams({ id: String(item.variant_id), quantity: '0' });
+            Object.entries(properties).forEach(([key, value]) => body.append(`properties[${key}]`, String(value ?? '')));
+            await fetch(CART_ROUTES.add, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json' }, body });
+        }
+    }
+
     async function saveBaskets(edit = null) {
         const current = await fetchCart();
         const stored = current.attributes?.[BASKET_ATTRIBUTE] || '';
@@ -169,6 +197,7 @@
                 [`attributes[${BASKET_SUMMARY_ATTRIBUTE}]`]: describeBaskets(baskets, current.items || []),
             },
         });
+        await writeLineBasketLabels(baskets, current.items || []);
     }
 
     async function setLineQuantity(line, quantity) {

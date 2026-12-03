@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/mix-gift.js"],
-  "commit": "fix(fox-specialty): đổi phân loại trong giỏ quà giữ nguyên vị trí món\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): ghi thuộc tính Giỏ quà trên từng dòng dạng nối (Quà bố mẹ ×1, Quà sếp ×1) để đơn hàng hiển thị đúng\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
