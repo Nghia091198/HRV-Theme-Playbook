@@ -158,6 +158,7 @@
       <h2 id="fox-contact-map-title" class="fox-contact__map-title" setting-id="contact_map_title" setting-type="text">{%- assign contact_map_title_text = settings.contact_map_title | default: 'Tìm đường *đến cửa hàng*' -%}{%- include 'home-title-text' with title_text: contact_map_title_text -%}</h2>
       <a class="fox-contact__map-link btn btn-secondary" button-effect href="{{ settings.contact_map_url | default: settings.contact_stores_url | escape }}">
         <span class="btn__label" setting-id="contact_map_cta" setting-type="text">{{ settings.contact_map_cta | default: 'Xem bản đồ' | escape }}</span>
+        <svg class="icon-svg fox-contact__map-link-icon" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-support-arrow"></use></svg>
         <span data-btn-effect-span aria-hidden="true"></span>
       </a>
     </div>
