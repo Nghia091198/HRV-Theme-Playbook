@@ -1096,3 +1096,22 @@ fox-gift-box { display: grid; }
 .fox-product-story__bento .fox-product-story__cell:nth-child(6n + 5) .fox-product-story__card { background: radial-gradient(120% 90% at 30% 20%, #E2C48D 0%, #A27A3E 100%); }
 .fox-product-story__bento .fox-product-story__cell:nth-child(6n) .fox-product-story__card { background: radial-gradient(120% 90% at 30% 20%, #F1E8D6 0%, #CDBB98 100%); }
 
+
+main {
+  --fox-home-space: clamp(36px, 4.6vw, 64px);
+}
+
+body main > :is(section.fox-shelf, section.fox-product-tabs, section.fox-mix, section.fox-hmb, section.fox-lookbook, section.fox-product-story, section.fox-testimonial-product, section.fox-countdown-section, section.fox-iwto-section, section.fox-gift-box, section.fox-hed, section.fox-latest-stories) {
+  padding-block: var(--fox-home-space);
+}
+
+body main > :is(section.fox-shelf, section.fox-product-tabs, section.fox-hmb, section.fox-iwto-section, section.fox-hed, section.fox-latest-stories) + :is(section.fox-shelf, section.fox-product-tabs, section.fox-hmb, section.fox-iwto-section, section.fox-hed, section.fox-latest-stories),
+body main > :is(section.fox-mix, section.fox-lookbook, section.fox-product-story, section.fox-gift-box) + :is(section.fox-mix, section.fox-lookbook, section.fox-product-story, section.fox-gift-box) {
+  padding-top: 0;
+}
+
+@media (max-width: 767px) {
+  main {
+    --fox-home-space: 36px;
+  }
+}

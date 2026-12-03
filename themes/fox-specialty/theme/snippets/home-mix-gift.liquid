@@ -36,7 +36,11 @@
         <div class="fox-mix__basket" data-role="basket">
           {%- include 'render-img' with src: 'mix_gift_basket_back', class: 'fox-mix__basket-back', decorative: true, w: '520', h: '520', loading: 'lazy' -%}
           <div class="fox-mix__basket-items" data-role="basket-items"></div>
+          {%- if settings.mix_gift_basket_front != blank -%}
           {%- include 'render-img' with src: 'mix_gift_basket_front', class: 'fox-mix__basket-front', decorative: true, w: '520', h: '520', loading: 'lazy' -%}
+          {%- else -%}
+          {%- include 'render-img' with src: 'mix_gift_basket_back', class: 'fox-mix__basket-front fox-mix__basket-front--auto', decorative: true, w: '520', h: '520', loading: 'lazy' -%}
+          {%- endif -%}
           <span class="fox-mix__basket-count" data-role="count" aria-hidden="true">0</span>
         </div>
         <p class="fox-mix__status" data-role="status" aria-live="polite">Chọn từ 3 đến {{ mix_max }} món.</p>

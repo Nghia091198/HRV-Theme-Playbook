@@ -363,13 +363,17 @@
     applyState(root, { values, sort });
   }
 
-  function setLoading(root, loading) {
+  function setLoading(root, loading, append = false) {
     const results = root.querySelector('[data-role="results"]');
     const skeleton = root.querySelector('[data-role="loading"]');
     if (loading) root.dataset.state = 'loading';
     else if (root.dataset.state === 'loading') root.dataset.state = 'ready';
     if (results) results.setAttribute('aria-busy', String(loading));
-    if (skeleton) skeleton.hidden = !loading;
+    if (skeleton) skeleton.hidden = !loading || append;
+    root.querySelectorAll('[data-pagination-load-more]').forEach((button) => {
+      button.toggleAttribute('data-loading', loading && append);
+      button.disabled = loading && append;
+    });
   }
 
   function replaceResults(root, nextContent, append) {
@@ -386,7 +390,18 @@
     const currentGrid = currentContent.querySelector('[data-role="product-grid"]');
     const nextGrid = nextContent.querySelector('[data-role="product-grid"]');
     if (!currentGrid || !nextGrid) throw new Error('Collection product grid is missing.');
-    nextGrid.querySelectorAll(':scope > *').forEach((item) => currentGrid.append(item));
+    [...nextGrid.children].forEach((item, index) => {
+      item.classList.add('is-entering');
+      item.style.setProperty('--fox-enter-index', String(index));
+      const finishEntering = (event) => {
+        if (event.target !== item) return;
+        item.classList.remove('is-entering');
+        item.style.removeProperty('--fox-enter-index');
+        item.removeEventListener('animationend', finishEntering);
+      };
+      item.addEventListener('animationend', finishEntering);
+      currentGrid.append(item);
+    });
     currentContent.querySelector('[data-role="pagination"]')?.remove();
     const nextPagination = nextContent.querySelector('[data-role="pagination"]');
     if (nextPagination) currentContent.append(nextPagination);
@@ -407,7 +422,7 @@
     const append = options.append === true;
     const requestUrl = buildRequestUrl(root, sourceUrl);
 
-    setLoading(root, true);
+    setLoading(root, true, append);
     setStatus(root, 'Đang tải sản phẩm…');
 
     try {
@@ -451,7 +466,7 @@
       window.clearTimeout(timeout);
       if (root._foxCollectionRequest === controller) {
         root._foxCollectionRequest = null;
-        setLoading(root, false);
+        setLoading(root, false, append);
       }
     }
   }
