@@ -1,6 +1,3 @@
-{%- include 'gift-basket-config' -%}
-{%- assign product_loop_id = product.id | append: '' -%}
-{%- unless product_loop_id == gift_basket_product_id -%}
 {% assign on_sale = false %}
 {%- assign price_contact = false -%}
 {%- if product.variants[0].price == 0 -%}{%- assign price_contact = true -%}{%- endif -%}
@@ -162,4 +159,5 @@
 	</div>
 </div>
 </product-card>
-{%- endunless -%}
+
+

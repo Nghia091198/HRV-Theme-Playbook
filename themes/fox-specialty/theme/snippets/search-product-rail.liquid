@@ -1,4 +1,3 @@
-{%- include 'gift-basket-config' -%}
 {%- assign search_rail_per_page = 4 -%}
 {%- assign search_rail_count = 0 -%}
 {%- for rail_item in rail_items limit: rail_limit -%}
@@ -35,7 +34,7 @@
     <div class="swiper fox-search__viewport" data-role="viewport" id="{{ rail_id }}">
       <div class="swiper-wrapper">
         {%- for product in rail_items limit: rail_limit -%}
-          {%- assign rail_product_id = product.id | append: '' -%}{%- if product.variants != blank and rail_product_id != gift_basket_product_id -%}
+          {%- if product.variants != blank -%}
           <div class="swiper-slide fox-search__slide">
             {%- assign product_card_context = 'search' -%}
             {%- include 'product-loop' with grid: '' -%}
@@ -49,7 +48,7 @@
   <div class="fox-search__rail-head">{{ search_rail_head }}</div>
   <div class="fox-search__grid fox-search__grid--results" id="{{ rail_id }}">
     {%- for product in rail_items limit: rail_limit -%}
-      {%- assign rail_product_id = product.id | append: '' -%}{%- if product.variants != blank and rail_product_id != gift_basket_product_id -%}
+      {%- if product.variants != blank -%}
         {%- assign product_card_context = 'search' -%}
         {%- include 'product-loop' with grid: '' -%}
       {%- endif -%}

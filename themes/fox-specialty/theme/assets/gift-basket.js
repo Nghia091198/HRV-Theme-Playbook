@@ -1,30 +1,30 @@
 (() => {
   const FOX = (window.FOX = window.FOX || {});
-  const PROPERTY = {
-    name: 'Tên giỏ',
-    items: 'Gồm',
-    data: '_items',
-    card: 'Thiệp',
+  const KEY = {
+    label: 'Giỏ quà - ',
+    data: '_gb ',
+    card: '_gbc ',
   };
-  const ROUTES = {
-    cart: '/cart.js',
-    search: '/search.js',
-    add: '/cart/add.js',
-    change: '/cart/change.js',
-  };
-  // Đo trên store: mỗi dòng tối đa 9 properties, mỗi giá trị tối đa 500 ký tự; vượt là Haravan bỏ hết properties.
+  // Đo trên store: giá trị cart attribute bị cắt ở 500 ký tự.
   const LIMITS = {
     value: 500,
     name: 30,
     card: 200,
   };
+  const ROUTES = {
+    cart: '/cart.js',
+    add: '/cart/add.js',
+    change: '/cart/change.js',
+    update: '/cart/update.js',
+  };
   const MESSAGES = {
-    noSlot: 'Giỏ hàng đã đủ số giỏ quà tối đa. Vui lòng đặt đơn này trước.',
-    notConfigured: 'Chưa cấu hình sản phẩm giỏ quà. Vui lòng liên hệ cửa hàng.',
     missing: 'Không tìm thấy giỏ quà trong giỏ hàng. Vui lòng tải lại trang.',
     failed: 'Không cập nhật được giỏ quà. Vui lòng thử lại.',
     notSaved: 'Không lưu được thông tin giỏ quà. Vui lòng thử lại.',
+    nameMissing: 'Nhập tên giỏ quà để phân biệt trong giỏ hàng.',
+    nameTaken: (name) => `Tên "${name}" đã có trong giỏ hàng, hãy chọn tên khác.`,
   };
+  const NAME_UNSAFE = /[[\]\r\n]/g;
 
   const http = {
     json: (url, options) => {
@@ -33,24 +33,13 @@
     },
   };
 
+  const clip = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+  const basketName = (name) => clip(String(name || '').replace(NAME_UNSAFE, ' ').replace(/\s+/g, ' ').trim(), LIMITS.name);
+
   async function readCart() {
     const response = await fetch(ROUTES.cart, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(MESSAGES.failed);
     return response.json();
-  }
-
-  async function readSlots(productId) {
-    const id = Number(productId);
-    if (!(id > 0)) return [];
-    const query = `filter=(((id:product in ${id})))`;
-    const response = await fetch(`${ROUTES.search}?q=${encodeURIComponent(query)}&page=1&limit=1`, {
-      credentials: 'same-origin',
-      headers: { Accept: 'application/json' },
-    });
-    if (!response.ok) throw new Error(MESSAGES.failed);
-    const data = await response.json();
-    const product = (data?.products || []).find((item) => Number(item.id) === id);
-    return (product?.variants || []).filter((variant) => variant.available !== false).map((variant) => Number(variant.id));
   }
 
   const findLine = (cart, variantId) => {
@@ -58,13 +47,8 @@
     return index < 0 ? null : { line: index + 1, item: cart.items[index] };
   };
 
-  function addLine(variantId, quantity, properties = null) {
-    const body = { id: variantId, quantity };
-    Object.entries(properties || {}).forEach(([key, value]) => {
-      body[`properties[${key}]`] = value;
-    });
-    return http.json(ROUTES.add, { method: 'POST', body });
-  }
+  const addLine = (variantId, quantity) =>
+    http.json(ROUTES.add, { method: 'POST', body: { id: variantId, quantity } });
 
   const changeLine = (line, quantity) =>
     http.json(ROUTES.change, { method: 'POST', body: { line, quantity: Math.max(0, quantity) } });
@@ -90,58 +74,80 @@
 
   const formatItems = (items) => Array.from(items, ([variantId, quantity]) => `${variantId}:${quantity}`).join(',');
 
-  const clip = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+  function readBaskets(cart) {
+    const attributes = cart.attributes || {};
+    const baskets = [];
+    Object.entries(attributes).forEach(([key, value]) => {
+      if (!key.startsWith(KEY.data) || !value) return;
+      const name = key.slice(KEY.data.length);
+      baskets.push({ name, items: parseItems(value), card: attributes[`${KEY.card}${name}`] || '' });
+    });
+    return baskets;
+  }
 
-  function describeItems(items, cart) {
-    const describe = (withVariant) => Array.from(items, ([variantId, quantity]) => {
+  function readBasket(cart, name) {
+    const basket = readBaskets(cart).find((item) => item.name === name);
+    if (!basket) throw new Error(MESSAGES.missing);
+    return basket;
+  }
+
+  function describe(basket, cart) {
+    const list = (withVariant) => Array.from(basket.items, ([variantId, quantity]) => {
       const item = cart.items.find((line) => Number(line.variant_id) === variantId);
       const parts = item ? [item.title, withVariant ? item.variant_title : ''] : [String(variantId)];
       const title = parts.filter((part) => part && part !== 'Default Title').join(' - ');
       return `${title} ×${quantity}`;
     }).join(', ');
-    const full = describe(true);
+    const card = basket.card ? ` · Thiệp: “${basket.card}”` : '';
+    const full = `${list(true)}${card}`;
     if (full.length <= LIMITS.value) return full;
-    return clip(describe(false), LIMITS.value);
+    return clip(`${list(false)}${card}`, LIMITS.value);
   }
 
-  function readBasket(cart, slotId) {
-    const found = findLine(cart, slotId);
-    if (!found) throw new Error(MESSAGES.missing);
-    const properties = found.item.properties || {};
-    return {
-      slotId: Number(slotId),
-      name: properties[PROPERTY.name] || '',
-      card: properties[PROPERTY.card] || '',
-      items: parseItems(properties[PROPERTY.data]),
-    };
-  }
-
-  function basketProperties(basket, cart) {
-    const properties = {
-      [PROPERTY.name]: clip(String(basket.name || '').trim(), LIMITS.name),
-      [PROPERTY.items]: describeItems(basket.items, cart),
-      [PROPERTY.data]: formatItems(basket.items),
-    };
-    const card = clip(String(basket.card || '').trim(), LIMITS.card);
-    if (card) properties[PROPERTY.card] = card;
-    return properties;
-  }
-
-  async function writeBasket(basket) {
-    const before = await readCart();
-    const current = findLine(before, basket.slotId);
+  function basketAttributes(basket, cart) {
     if (!basket.items.size) {
-      if (current) await changeLine(current.line, 0);
-      return;
+      return { [`${KEY.label}${basket.name}`]: '', [`${KEY.data}${basket.name}`]: '', [`${KEY.card}${basket.name}`]: '' };
     }
-    const properties = basketProperties(basket, before);
-    await addLine(basket.slotId, 1, properties);
-    const after = await readCart();
-    const written = findLine(after, basket.slotId);
-    if (!written || (written.item.properties || {})[PROPERTY.data] !== properties[PROPERTY.data]) {
-      throw new Error(MESSAGES.notSaved);
-    }
-    if (written.item.quantity !== 1) await changeLine(written.line, 1);
+    return {
+      [`${KEY.label}${basket.name}`]: describe(basket, cart),
+      [`${KEY.data}${basket.name}`]: formatItems(basket.items),
+      [`${KEY.card}${basket.name}`]: basket.card,
+    };
+  }
+
+  async function writeBaskets(baskets) {
+    if (!baskets.length) return;
+    const cart = await readCart();
+    const attributes = Object.assign({}, ...baskets.map((basket) => basketAttributes(basket, cart)));
+    const body = {};
+    Object.entries(attributes).forEach(([key, value]) => {
+      body[`attributes[${key}]`] = value;
+    });
+    await http.json(ROUTES.update, { method: 'POST', body });
+    const saved = (await readCart()).attributes || {};
+    const lost = Object.entries(attributes).some(([key, value]) => (saved[key] || '') !== value);
+    if (lost) throw new Error(MESSAGES.notSaved);
+  }
+
+  function fitToLines(baskets, cart) {
+    const available = new Map();
+    cart.items.forEach((item) => {
+      const id = Number(item.variant_id);
+      available.set(id, (available.get(id) || 0) + Number(item.quantity));
+    });
+    return baskets.filter((basket) => {
+      let changed = false;
+      basket.items.forEach((quantity, variantId) => {
+        const left = available.get(variantId) || 0;
+        const kept = Math.min(quantity, left);
+        available.set(variantId, left - kept);
+        if (kept === quantity) return;
+        changed = true;
+        if (kept > 0) basket.items.set(variantId, kept);
+        else basket.items.delete(variantId);
+      });
+      return changed;
+    });
   }
 
   async function withRefresh(task) {
@@ -152,51 +158,51 @@
     }
   }
 
-  async function update(slotId, change) {
-    return withRefresh(async () => {
-      const basket = readBasket(await readCart(), slotId);
+  const update = (name, change) =>
+    withRefresh(async () => {
+      const basket = readBasket(await readCart(), name);
       await change(basket);
-      await writeBasket(basket);
+      await writeBaskets([basket]);
     });
+
+  async function reconcile() {
+    const cart = await readCart();
+    const changed = fitToLines(readBaskets(cart), cart);
+    await writeBaskets(changed);
+    return changed.length;
   }
 
   FOX.giftBasket = {
-    property: PROPERTY,
+    keys: KEY,
+    basketName,
+    reconcile,
 
     async names() {
-      const cart = await readCart();
-      return cart.items
-        .map((item) => (item.properties || {})[PROPERTY.name])
-        .filter(Boolean);
+      return readBaskets(await readCart()).map((basket) => basket.name);
     },
 
-    slots: readSlots,
-
-    create({ name, card = '', items, productId }) {
+    create({ name, card = '', items }) {
       return withRefresh(async () => {
-        const slots = await readSlots(productId);
-        if (!slots.length) throw new Error(MESSAGES.notConfigured);
-        const cart = await readCart();
-        const used = new Set(cart.items.map((item) => Number(item.variant_id)));
-        const slotId = slots.find((id) => id > 0 && !used.has(id));
-        if (!slotId) throw new Error(MESSAGES.noSlot);
-        const basketItems = new Map();
+        const key = basketName(name);
+        if (!key) throw new Error(MESSAGES.nameMissing);
+        if (readBaskets(await readCart()).some((basket) => basket.name === key)) throw new Error(MESSAGES.nameTaken(key));
+        const added = new Map();
         try {
           for (const { variantId, quantity } of items) {
             await addLine(variantId, quantity);
-            basketItems.set(Number(variantId), (basketItems.get(Number(variantId)) || 0) + quantity);
+            added.set(Number(variantId), (added.get(Number(variantId)) || 0) + quantity);
           }
-          await writeBasket({ slotId, name, card, items: basketItems });
+          await writeBaskets([{ name: key, card: clip(String(card || '').trim(), LIMITS.card), items: added }]);
         } catch (error) {
-          for (const [variantId, quantity] of basketItems) await adjustVariant(variantId, -quantity).catch(() => {});
+          for (const [variantId, quantity] of added) await adjustVariant(variantId, -quantity).catch(() => {});
           throw error;
         }
-        return slotId;
+        return key;
       });
     },
 
-    setItem: (slotId, variantId, quantity) =>
-      update(slotId, async (basket) => {
+    setItem: (name, variantId, quantity) =>
+      update(name, async (basket) => {
         const id = Number(variantId);
         const next = Math.max(0, quantity);
         await adjustVariant(id, next - (basket.items.get(id) || 0));
@@ -204,29 +210,39 @@
         else basket.items.delete(id);
       }),
 
-    swapItem: (slotId, fromId, toId) =>
-      update(slotId, async (basket) => {
+    swapItem: (name, fromId, toId) =>
+      update(name, async (basket) => {
         const quantity = basket.items.get(Number(fromId)) || 0;
         if (!quantity) return;
         await adjustVariant(Number(fromId), -quantity);
         await addLine(Number(toId), quantity);
         const next = new Map();
         basket.items.forEach((current, variantId) => {
-          if (variantId === Number(fromId)) next.set(Number(toId), (next.get(Number(toId)) || 0) + quantity);
-          else next.set(variantId, (next.get(variantId) || 0) + current);
+          const id = variantId === Number(fromId) ? Number(toId) : variantId;
+          next.set(id, (next.get(id) || 0) + (variantId === Number(fromId) ? quantity : current));
         });
         basket.items = next;
       }),
 
-    setCard: (slotId, card) =>
-      update(slotId, async (basket) => {
-        basket.card = String(card || '').trim();
+    setCard: (name, card) =>
+      update(name, async (basket) => {
+        basket.card = clip(String(card || '').trim(), LIMITS.card);
       }),
 
-    remove: (slotId) =>
-      update(slotId, async (basket) => {
+    remove: (name) =>
+      update(name, async (basket) => {
         for (const [variantId, quantity] of basket.items) await adjustVariant(variantId, -quantity);
         basket.items.clear();
       }),
   };
+
+  function reconcileOnCartPage() {
+    if (!document.querySelector('[data-gift-baskets]')) return;
+    reconcile()
+      .then((changed) => (changed ? FOX.cart?.refresh?.() : null))
+      .catch((error) => console.warn('[gift-basket] Không khớp lại được giỏ quà.', error?.message));
+  }
+
+  if (document.readyState === 'complete') reconcileOnCartPage();
+  else window.addEventListener('load', reconcileOnCartPage, { once: true });
 })();

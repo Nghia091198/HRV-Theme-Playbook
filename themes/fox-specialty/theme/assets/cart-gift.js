@@ -46,8 +46,8 @@
       const role = button?.dataset.role;
       if (role === 'toggle') this.#setOpen(this.#form.hidden);
       else if (role === 'cancel') this.#setOpen(false);
-      else if (role === 'save') this.#run(button, () => this.#basket.setCard(this.dataset.slot, this.#input.value));
-      else if (role === 'remove-basket') this.#run(button, () => this.#basket.remove(this.dataset.slot));
+      else if (role === 'save') this.#run(button, () => this.#basket.setCard(this.dataset.basket, this.#input.value));
+      else if (role === 'remove-basket') this.#run(button, () => this.#basket.remove(this.dataset.basket));
     }
   }
 

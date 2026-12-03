@@ -1,5 +1,0 @@
-{%- assign gift_basket = '' -%}
-{%- for gift_basket_property in item.properties -%}
-  {%- assign gift_basket_property_key = gift_basket_property.first | append: '' | strip -%}
-  {%- if gift_basket_property_key == gift_basket_key -%}{%- assign gift_basket = gift_basket_property.last | append: '' | strip -%}{%- endif -%}
-{%- endfor -%}

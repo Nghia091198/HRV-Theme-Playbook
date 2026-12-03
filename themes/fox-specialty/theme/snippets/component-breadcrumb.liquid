@@ -1,4 +1,3 @@
-{%- include 'cart-display-count' -%}
 {%assign container = container%}{%assign center = center%}
 {%- capture breadcrumb_separator -%} <svg class="icon-svg breadcrumb__separator" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-breadcrumb-arrow"></use></svg>{%- endcapture -%}
 <div class="breadcrumb-shop" style="--bg-color:{{bgColor}};--text-color:{{textColor}};">
@@ -96,7 +95,7 @@
 			</li>
 			{% elsif template contains 'cart' %}
 			<li class="active" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" >{{ breadcrumb_separator }}
-				<span itemprop="item" content="{{shop.url}}/cart"><strong itemprop="name">Giỏ hàng ({{ cart_display_count }})</strong></span>
+				<span itemprop="item" content="{{shop.url}}/cart"><strong itemprop="name">Giỏ hàng ({{ cart.item_count }})</strong></span>
 				<meta itemprop="position" content="2" />
 			</li>
 			{% elsif template contains "404" %}

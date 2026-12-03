@@ -8,10 +8,8 @@
 {%- if cart_free_shipping_enabled == blank -%}{%- assign cart_free_shipping_enabled = true -%}{%- endif -%}
 {%- assign cart_shipping_threshold = settings.cart_free_shipping_threshold | default: 500000 | times: 100 -%}
 
-{%- include 'cart-display-count' -%}
-
 <div class="fox-mini-cart__view" data-role="cart-view" 
-  data-item-count="{{ cart_display_count }}"
+  data-item-count="{{ cart.item_count | default: 0 }}"
   data-total-price="{{ cart.total_price | default: 0 }}"
   data-state="{% if cart.items.size > 0 %}ready{% else %}empty{% endif %}">
 
@@ -27,7 +25,18 @@
  
   <div class="fox-mini-cart__list" data-role="list" aria-live="polite">
     {%- if cart.items.size > 0 -%}
-      {%- if gift_basket_slots == blank -%}
+      {%- assign gift_basket_names = '' -%}
+      {%- assign gift_basket_all_pairs = '' -%}
+      {%- for cart_attribute in cart.attributes -%}
+        {%- assign cart_attribute_key = cart_attribute.first | append: '' -%}
+        {%- assign cart_attribute_prefix = cart_attribute_key | slice: 0, 4 -%}
+        {%- assign cart_attribute_value = cart_attribute.last | append: '' | strip -%}
+        {%- if cart_attribute_prefix == '_gb ' and cart_attribute_value != blank -%}
+          {%- assign gift_basket_names = gift_basket_names | append: cart_attribute_key | append: '|' -%}
+          {%- assign gift_basket_all_pairs = gift_basket_all_pairs | append: cart_attribute_value | append: ',' -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if gift_basket_names == blank -%}
         {%- for item in cart.items -%}
           {%- assign cart_item_line = forloop.index -%}
           {%- assign cart_item_quantity = item.quantity -%}
@@ -35,21 +44,19 @@
           {%- include 'cart-item' -%}
         {%- endfor -%}
       {%- else -%}
-        {%- assign gift_basket_data_all = '' -%}
-        {%- for gift_anchor in cart.items -%}
-          {%- assign gift_anchor_product_id = gift_anchor.product_id | append: '' -%}
-          {%- if gift_anchor_product_id == gift_basket_product_id -%}
-          {%- assign gift_basket_name = '' -%}
+        <span hidden data-gift-baskets></span>
+        {%- assign gift_basket_keys = gift_basket_names | split: '|' -%}
+        {%- for gift_basket_key in gift_basket_keys -%}
+          {%- if gift_basket_key != blank -%}
+          {%- assign gift_basket_name = gift_basket_key | remove_first: '_gb ' -%}
+          {%- capture gift_card_key -%}_gbc {{ gift_basket_name }}{%- endcapture -%}
           {%- assign gift_basket_data = '' -%}
           {%- assign gift_card_message = '' -%}
-          {%- for gift_anchor_property in gift_anchor.properties -%}
-            {%- assign gift_anchor_key = gift_anchor_property.first | append: '' | strip -%}
-            {%- if gift_anchor_key == 'Tên giỏ' -%}{%- assign gift_basket_name = gift_anchor_property.last | append: '' | strip -%}{%- endif -%}
-            {%- if gift_anchor_key == '_items' -%}{%- assign gift_basket_data = gift_anchor_property.last | append: '' | strip -%}{%- endif -%}
-            {%- if gift_anchor_key == 'Thiệp' -%}{%- assign gift_card_message = gift_anchor_property.last | append: '' | strip -%}{%- endif -%}
+          {%- for cart_attribute in cart.attributes -%}
+            {%- assign cart_attribute_key = cart_attribute.first | append: '' -%}
+            {%- if cart_attribute_key == gift_basket_key -%}{%- assign gift_basket_data = cart_attribute.last | append: '' | strip -%}{%- endif -%}
+            {%- if cart_attribute_key == gift_card_key -%}{%- assign gift_card_message = cart_attribute.last | append: '' | strip -%}{%- endif -%}
           {%- endfor -%}
-          {%- assign gift_basket_data_all = gift_basket_data_all | append: gift_basket_data | append: ',' -%}
-          {%- assign gift_basket_slot = gift_anchor.variant_id -%}
           {%- assign gift_basket_pairs = gift_basket_data | split: ',' -%}
           {%- assign gift_basket_count = 0 -%}
           {%- capture gift_basket_rows -%}
@@ -62,19 +69,20 @@
                   {%- assign cart_item_line = forloop.index -%}
                   {%- assign cart_item_quantity = gift_pair_quantity -%}
                   {%- if cart_item_quantity > item.quantity -%}{%- assign cart_item_quantity = item.quantity -%}{%- endif -%}
-                  {%- assign cart_item_basket = gift_basket_slot -%}
+                  {%- assign cart_item_basket = gift_basket_name -%}
                   {%- assign gift_basket_count = gift_basket_count | plus: cart_item_quantity -%}
                   {%- include 'cart-item' -%}
                 {%- endif -%}
               {%- endfor -%}
             {%- endfor -%}
           {%- endcapture -%}
+          {%- if gift_basket_count > 0 -%}
           <section class="fox-mini-cart__group fox-mini-cart__group--basket" aria-label="Giỏ quà {{ gift_basket_name | escape }}">
             <header class="fox-mini-cart__group-head">
               <span class="fox-mini-cart__group-tag">Giỏ quà</span>
-              <b>{{ gift_basket_name | default: 'Giỏ quà' | escape }}</b>
+              <b>{{ gift_basket_name | escape }}</b>
               <span class="fox-mini-cart__group-count">{{ gift_basket_count }} món</span>
-              <cart-gift-note class="fox-mini-cart__gift-note" data-slot="{{ gift_basket_slot }}">
+              <cart-gift-note class="fox-mini-cart__gift-note" data-basket="{{ gift_basket_name | escape }}">
                 <button type="button" class="fox-mini-cart__gift-note-toggle" data-role="toggle" aria-expanded="false">{% if gift_card_message != blank %}Sửa lời nhắn{% else %}Thêm lời nhắn{% endif %}</button>
                 <button type="button" class="fox-mini-cart__gift-remove" data-role="remove-basket">Xoá giỏ</button>
                 <div class="fox-mini-cart__gift-note-form" data-role="form" hidden>
@@ -90,8 +98,9 @@
             {{ gift_basket_rows }}
           </section>
           {%- endif -%}
+          {%- endif -%}
         {%- endfor -%}
-        {%- assign gift_all_pairs = gift_basket_data_all | split: ',' -%}
+        {%- assign gift_all_pairs = gift_basket_all_pairs | split: ',' -%}
         {%- capture gift_loose_items -%}
           {%- for item in cart.items -%}
             {%- assign cart_item_line = forloop.index -%}
@@ -105,8 +114,6 @@
               {%- endif -%}
             {%- endfor -%}
             {%- assign cart_item_quantity = item.quantity | minus: gift_allocated -%}
-            {%- assign cart_item_product_key = item.product_id | append: '' -%}
-            {%- if cart_item_product_key == gift_basket_product_id -%}{%- assign cart_item_quantity = 0 -%}{%- endif -%}
             {%- if cart_item_quantity > 0 -%}
               {%- assign cart_item_basket = '' -%}
               {%- include 'cart-item' -%}

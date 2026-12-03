@@ -1,9 +1,8 @@
-{%- include 'gift-basket-config' -%}
 <div class="fox-collection__results-content" data-role="results-content" data-result-count="{{ search.results_count | default: paginate.items | default: search.results.size }}" data-result-page="{{ paginate.current_page | default: 1 }}">
   <div class="fox-collection__grid" data-role="product-grid">
     {%- assign fox_search_products_rendered = 0 -%}
     {%- for result in search.results -%}
-      {%- assign result_product_id = result.id | append: '' -%}{%- if result.variants != blank and result_product_id != gift_basket_product_id -%}
+      {%- if result.variants != blank -%}
         {%- assign product = result -%}
         {%- assign product_card_context = 'collection' -%}
         {%- include 'product-loop' with grid: '' -%}

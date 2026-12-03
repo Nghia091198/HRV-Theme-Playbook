@@ -8,7 +8,7 @@
     nameMissing: 'Nhập tên giỏ quà để phân biệt trong giỏ hàng.',
     nameTaken: (name) => `Tên "${name}" đã có trong giỏ hàng, hãy chọn tên khác.`,
     addFailed: 'Không thêm được giỏ quà. Vui lòng thử lại.',
-    notReady: 'Chưa cấu hình sản phẩm giỏ quà. Vui lòng liên hệ cửa hàng.',
+    notReady: 'Tính năng giỏ quà chưa sẵn sàng, vui lòng tải lại trang.',
   };
 
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -191,14 +191,13 @@
 
     async #addToCart() {
       const basket = window.FOX?.giftBasket;
-      const productId = Number(this.dataset.basketProduct) || 0;
-      const name = this.nameInput.value.trim();
+      const name = basket?.basketName ? basket.basketName(this.nameInput.value) : this.nameInput.value.trim();
       if (!name) {
         this.#setError(MESSAGES.nameMissing);
         this.nameInput.focus();
         return;
       }
-      if (!basket || !productId) {
+      if (!basket) {
         this.#setError(MESSAGES.notReady);
         return;
       }
@@ -213,7 +212,7 @@
         }
         const items = Array.from(this.#selected.values(), (item) => ({ variantId: Number(item.id), quantity: item.quantity }));
         if (this.dataset.containerVariant) items.unshift({ variantId: Number(this.dataset.containerVariant), quantity: 1 });
-        await basket.create({ name, card: this.cardInput?.value.trim() || '', items, productId });
+        await basket.create({ name, card: this.cardInput?.value.trim() || '', items });
         this.#reset();
         document.querySelector('mini-cart')?.open?.(this.submit);
       } catch (error) {
