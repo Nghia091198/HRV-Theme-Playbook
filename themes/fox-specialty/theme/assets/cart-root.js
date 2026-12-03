@@ -346,12 +346,9 @@
         }
 
         #properties(item) {
-            try {
-                const properties = JSON.parse(item.dataset.properties || '{}');
-                return Object.keys(properties).length ? properties : null;
-            } catch {
-                return null;
-            }
+            const fields = item.querySelectorAll('[data-role="line-property"]');
+            if (!fields.length) return null;
+            return Object.fromEntries(Array.from(fields, (field) => [field.dataset.key, field.value]));
         }
 
         #variantMap(item) {
