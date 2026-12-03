@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const SOURCE = readFileSync(new URL("../../themes/fox-specialty/theme/assets/gift-basket.js", import.meta.url), "utf8");
+const ASSETS = new URL("../../themes/fox-specialty/theme/assets/", import.meta.url);
+const CART_SOURCE = readFileSync(new URL("cart.js", ASSETS), "utf8");
+const SOURCE = readFileSync(new URL("gift-basket.js", ASSETS), "utf8");
 
 const TEA = 101;
 const TEA_BIG = 102;
@@ -44,6 +46,7 @@ function createHaravanCart() {
   }
 
   function update(body) {
+    if (Object.keys(body).some((key) => key.startsWith("attributes["))) state.attributes = {};
     Object.entries(body).forEach(([key, value]) => {
       const match = /^attributes\[(.*)\]$/.exec(key);
       if (match) state.attributes[match[1]] = String(value).slice(0, 500);
@@ -75,13 +78,26 @@ function createHaravanCart() {
 function setup() {
   const cart = createHaravanCart();
   let refreshes = 0;
-  const window = {
-    FOX: { http: cart.http, cart: { refresh: async () => { refreshes += 1; } } },
-    addEventListener: () => {},
+  const http = {
+    json: (url, options) => cart.http.json(url, options),
+    html: async () => {
+      refreshes += 1;
+      return { querySelector: () => null };
+    },
   };
-  const document = { readyState: "loading", querySelector: () => null };
-  vm.runInNewContext(SOURCE, { window, document, fetch: cart.fetch, console });
-  return { basket: window.FOX.giftBasket, cart, refreshes: () => refreshes };
+  const window = { FOX: { http }, addEventListener: () => {} };
+  const document = {
+    readyState: "loading",
+    body: null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+    dispatchEvent: () => {},
+  };
+  const context = vm.createContext({ window, document, fetch: cart.fetch, console, setTimeout, CustomEvent: class {} });
+  vm.runInContext(CART_SOURCE, context);
+  vm.runInContext(SOURCE, context);
+  return { basket: window.FOX.giftBasket, foxCart: window.FOX.cart, cart, refreshes: () => refreshes };
 }
 
 const quantityOf = (cart, id) => cart.snapshot().items.find((item) => item.variant_id === id)?.quantity ?? 0;
@@ -261,4 +277,40 @@ test("mọi thao tác đều làm mới giỏ hàng, kể cả khi lỗi", async
   await ctx.basket.setItem("Quà bố mẹ", TEA, 3);
   await assert.rejects(ctx.basket.setItem("Không có", TEA, 1), /Không tìm thấy/);
   assert.equal(ctx.refreshes(), before + 2);
+});
+
+test("Haravan thay toàn bộ attributes: giỏ quà không xoá giờ giao, hoá đơn và ngược lại", async () => {
+  const ctx = setup();
+  await ctx.foxCart.setAttributes({ "Delivery Time": "05/12 08:00-10:00", invoice: "yes", bill_order_company: "Fox" });
+  await ctx.basket.create({ name: "A", items: [{ variantId: TEA, quantity: 1 }] });
+  await ctx.basket.create({ name: "B", items: [{ variantId: TEA, quantity: 1 }] });
+  await ctx.foxCart.setAttributes({ "Delivery Time": "06/12 14:00-16:00" });
+  await ctx.basket.setCard("A", "Thiệp A");
+  const attributes = ctx.cart.snapshot().attributes;
+  assert.equal(attributes["Delivery Time"], "06/12 14:00-16:00");
+  assert.equal(attributes.invoice, "yes");
+  assert.equal(attributes.bill_order_company, "Fox");
+  assert.equal(attributes["_gb A"], "101:1");
+  assert.equal(attributes["_gb B"], "101:1");
+  assert.equal(attributes["_gbc A"], "Thiệp A");
+});
+
+test("ghi attributes cùng lúc (giờ giao + thiệp) không mất cái nào", async () => {
+  const ctx = await twoBaskets();
+  await Promise.all([
+    ctx.foxCart.setAttributes({ "Delivery Time": "asap" }),
+    ctx.basket.setCard("Quà sếp", "Cảm ơn sếp"),
+    ctx.foxCart.setAttributes({ invoice: "no" }),
+  ]);
+  const attributes = ctx.cart.snapshot().attributes;
+  assert.equal(attributes["Delivery Time"], "asap");
+  assert.equal(attributes.invoice, "no");
+  assert.equal(attributes["_gbc Quà sếp"], "Cảm ơn sếp");
+  assert.equal(attributes["_gb Quà bố mẹ"], "101:2,201:1,301:1");
+});
+
+test("xoá giỏ không để lại mục trống trong thông tin đơn hàng", async () => {
+  const ctx = await twoBaskets();
+  await ctx.basket.remove("Quà sếp");
+  assert.deepEqual(Object.keys(ctx.cart.snapshot().attributes).filter((key) => key.includes("Quà sếp")), []);
 });

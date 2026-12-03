@@ -53,3 +53,4 @@
 
   if (!customElements.get('cart-gift-note')) customElements.define('cart-gift-note', CartGiftNote);
 })();
+

@@ -15,7 +15,6 @@
     cart: '/cart.js',
     add: '/cart/add.js',
     change: '/cart/change.js',
-    update: '/cart/update.js',
   };
   const MESSAGES = {
     missing: 'Không tìm thấy giỏ quà trong giỏ hàng. Vui lòng tải lại trang.',
@@ -119,11 +118,8 @@
     if (!baskets.length) return;
     const cart = await readCart();
     const attributes = Object.assign({}, ...baskets.map((basket) => basketAttributes(basket, cart)));
-    const body = {};
-    Object.entries(attributes).forEach(([key, value]) => {
-      body[`attributes[${key}]`] = value;
-    });
-    await http.json(ROUTES.update, { method: 'POST', body });
+    if (!FOX.cart?.setAttributes) throw new Error(MESSAGES.failed);
+    await FOX.cart.setAttributes(attributes);
     const saved = (await readCart()).attributes || {};
     const lost = Object.entries(attributes).some(([key, value]) => (saved[key] || '') !== value);
     if (lost) throw new Error(MESSAGES.notSaved);
@@ -236,9 +232,17 @@
       }),
   };
 
+  async function whenCartReady(tries = 25) {
+    for (let attempt = 0; attempt < tries && !FOX.cart?.setAttributes; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    }
+    return Boolean(FOX.cart?.setAttributes);
+  }
+
   function reconcileOnCartPage() {
     if (!document.querySelector('[data-gift-baskets]')) return;
-    reconcile()
+    whenCartReady()
+      .then((ready) => (ready ? reconcile() : 0))
       .then((changed) => (changed ? FOX.cart?.refresh?.() : null))
       .catch((error) => console.warn('[gift-basket] Không khớp lại được giỏ quà.', error?.message));
   }
@@ -246,3 +250,4 @@
   if (document.readyState === 'complete') reconcileOnCartPage();
   else window.addEventListener('load', reconcileOnCartPage, { once: true });
 })();
+

@@ -68,6 +68,30 @@
         return next;
     }
 
+    let attributesQueue = Promise.resolve();
+
+    // /cart/update.js của Haravan thay TOÀN BỘ attributes bằng danh sách gửi lên, nên luôn gộp với attributes hiện có và ghi lần lượt.
+    function writeAttributes(changes) {
+        const run = async () => {
+            const response = await fetch('/cart.js', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error('Không tải được giỏ hàng. Vui lòng thử lại.');
+            const current = await response.json();
+            const merged = { ...(current.attributes || {}), ...changes };
+            const body = {};
+            Object.entries(merged).forEach(([key, value]) => {
+                const text = String(value ?? '');
+                if (text) body[`attributes[${key}]`] = text;
+            });
+            if (!Object.keys(body).length) {
+                Object.keys(changes).forEach((key) => { body[`attributes[${key}]`] = ''; });
+            }
+            return http.json(CART_ROUTES.update, { method: 'POST', body });
+        };
+        const next = attributesQueue.then(run, run);
+        attributesQueue = next.catch(() => {});
+        return next;
+    }
+
     const BUYING_OFF_CLASS = 'fox-buying-off';
     const BUYING_OFF_MESSAGE = 'Tính năng mua hàng đang tạm tắt.';
 
@@ -279,13 +303,7 @@
         setNote: (note) =>
             http.json(CART_ROUTES.update, { method: 'POST', body: { note: String(note || '') } }),
 
-        setAttributes: (attributes) =>
-            http.json(CART_ROUTES.update, {
-                method: 'POST',
-                body: Object.fromEntries(
-                    Object.entries(attributes).map(([key, value]) => [`attributes[${key}]`, String(value ?? '')])
-                ),
-            }),
+        setAttributes: writeAttributes,
 
         formatMoney,
     };
@@ -318,3 +336,4 @@
         });
     });
 })();
+
