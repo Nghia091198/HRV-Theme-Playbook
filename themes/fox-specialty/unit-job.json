@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/gift-milestones.js","theme/assets/gift-basket.js"],
-  "commit": "fix(fox-specialty): thẻ mã khuyến mãi — nút Sao chép không xuống dòng\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): nút tăng giảm — bấm tiếp khi đang lưu không bị bỏ qua (gom số lượng cuối, lưu ngay sau lượt trước), khoá theo từng dòng hiển thị\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

@@ -34,6 +34,8 @@
         #abort = null;
         #timers = new Map();
         #queuedQuantity = null;
+        #deferredQuantity = null;
+        #activeKey = null;
         #pendingLine = null;
         #mutationPromise = null;
         #navigationPending = false;
@@ -104,6 +106,8 @@
             this.#timers.forEach((id) => clearTimeout(id));
             this.#timers.clear();
             this.#queuedQuantity = null;
+            this.#deferredQuantity = null;
+            this.#activeKey = null;
             this.#pendingLine = null;
         }
 
@@ -248,44 +252,52 @@
             cart.preview(this.querySelector('[data-role="cart-view"]'));
         }
 
-        #syncControls(line = null, sending = false) {
+        #rowKey(item) {
+            return `${item?.dataset.variantId || ''}|${item?.dataset.basket || ''}`;
+        }
+
+        #findRow(key) {
+            return Array.from(this.querySelectorAll('[data-role="item"]')).find((item) => this.#rowKey(item) === key) || null;
+        }
+
+        #syncControls(key = null) {
             this.querySelectorAll('[data-role="item"]').forEach((item) => {
-                const quantityLocked = sending || (line !== null && this.#line(item) !== line);
+                const quantityLocked = key !== null && this.#rowKey(item) !== key;
                 item.querySelectorAll('.fox-mini-cart__quantity button, [data-role="quantity"]')
                     .forEach((control) => { control.disabled = quantityLocked; });
                 item.querySelectorAll('[data-action="remove"], [data-role="variant-option"]')
-                    .forEach((control) => { control.disabled = sending || line !== null; });
+                    .forEach((control) => { control.disabled = key !== null; });
             });
         }
 
         #queueQuantity(item, quantity) {
             const line = this.#line(item);
             if (!line) return;
-            if (this.#pendingLine !== null && this.#pendingLine !== line) {
+            const key = this.#rowKey(item);
+            if (this.#activeKey !== null && this.#activeKey !== key) {
                 item.querySelector('[data-role="quantity"]').value = item.dataset.quantity;
                 return;
             }
+            this.#activeKey = key;
+            this.#syncQuantityDisplay();
             if (this.#mutationPromise) {
-                item.querySelector('[data-role="quantity"]').value = item.dataset.quantity;
+                this.#deferredQuantity = { key, quantity };
                 return;
             }
 
-            clearTimeout(this.#timers.get(line));
-            this.#syncQuantityDisplay();
+            clearTimeout(this.#timers.get(key));
             if (quantity === Number(item.dataset.quantity)) {
-                this.#timers.delete(line);
+                this.#timers.delete(key);
                 this.#queuedQuantity = null;
+                this.#activeKey = null;
                 this.#pendingLine = null;
                 this.#syncControls();
                 return;
             }
-            this.#queuedQuantity = { item, line, quantity };
+            this.#queuedQuantity = { item, key, line, quantity };
             this.#pendingLine = line;
-            this.#syncControls(line);
-            this.#timers.set(
-                line,
-                setTimeout(() => this.#flushQuantity(), QUANTITY_DELAY)
-            );
+            this.#syncControls(key);
+            this.#timers.set(key, setTimeout(() => this.#flushQuantity(), QUANTITY_DELAY));
         }
 
         async #flushQuantity() {
@@ -293,8 +305,8 @@
             const queued = this.#queuedQuantity;
             if (!queued) return true;
 
-            clearTimeout(this.#timers.get(queued.line));
-            this.#timers.delete(queued.line);
+            clearTimeout(this.#timers.get(queued.key));
+            this.#timers.delete(queued.key);
             this.#queuedQuantity = null;
             return this.#startMutation(
                 queued.item,
@@ -304,16 +316,38 @@
             );
         }
 
+        async #settle() {
+            for (let round = 0; round < 10; round += 1) {
+                if (!this.#mutationPromise && !this.#queuedQuantity && !this.#deferredQuantity) return true;
+                const ok = await this.#flushQuantity();
+                if (ok === false) return false;
+                await new Promise((resolve) => setTimeout(resolve, 0));
+            }
+            return !this.#mutationPromise && !this.#queuedQuantity;
+        }
+
         #startMutation(item, line, action, fallbackMessage) {
             if (this.#mutationPromise) return this.#mutationPromise;
+            const key = this.#rowKey(item);
             this.#pendingLine = line;
-            this.#syncControls(line, true);
+            this.#activeKey = key;
+            this.#syncControls(key);
             const request = this.#run(item, action, fallbackMessage);
             this.#mutationPromise = request;
             request.finally(() => {
                 if (this.#mutationPromise !== request) return;
                 this.#mutationPromise = null;
                 this.#pendingLine = null;
+                this.#activeKey = null;
+                const deferred = this.#deferredQuantity;
+                this.#deferredQuantity = null;
+                const row = deferred ? this.#findRow(deferred.key) : null;
+                if (row) {
+                    const input = row.querySelector('[data-role="quantity"]');
+                    if (input) input.value = deferred.quantity;
+                    this.#queueQuantity(row, deferred.quantity);
+                    return;
+                }
                 this.#syncControls();
             });
             return request;
@@ -325,7 +359,7 @@
             const button = this.querySelector('[data-role="checkout"]');
             if (button) button.disabled = true;
             try {
-                if (await this.#flushQuantity()) {
+                if (await this.#settle()) {
                     if (new URL(url, window.location.href).pathname === CART_ROUTES.checkout) await cart.runBeforeCheckout?.();
                     window.location.assign(url);
                 }
@@ -339,8 +373,8 @@
         #remove(item) {
             const line = this.#line(item);
             if (!line || this.#pendingLine !== null) return;
-            clearTimeout(this.#timers.get(line));
-            this.#timers.delete(line);
+            clearTimeout(this.#timers.get(this.#rowKey(item)));
+            this.#timers.delete(this.#rowKey(item));
             item.dataset.state = 'removing';
             this.#startMutation(item, line, () => this.#setRowQuantity(item, 0), MESSAGES.removeFailed);
         }
@@ -371,8 +405,8 @@
             }
             if (match.id === Number(item.dataset.variantId)) return;
 
-            clearTimeout(this.#timers.get(from));
-            this.#timers.delete(from);
+            clearTimeout(this.#timers.get(this.#rowKey(item)));
+            this.#timers.delete(this.#rowKey(item));
             const quantity = Number.parseInt(item.querySelector('[data-role="quantity"]')?.value, 10) || 1;
             this.#startMutation(
                 item,
