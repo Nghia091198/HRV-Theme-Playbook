@@ -548,13 +548,10 @@
 }
 
 .fox-contact__map-chips {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 14px;
 }
 
 .fox-contact__map-chip {
@@ -562,18 +559,22 @@
   padding: 0 14px;
   color: var(--fox-ct-ink);
   background: #fff;
-  border: 0;
+  border: 1px solid var(--fox-ct-line);
   border-radius: 999px;
-  box-shadow: 0 6px 16px rgb(52 53 47 / 16%);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: color .2s ease, background-color .2s ease;
 }
 
+.fox-contact__map-chip:hover {
+  border-color: var(--fox-ct-red);
+}
+
 .fox-contact__map-chip[aria-pressed="true"] {
   color: #fff;
   background: var(--fox-ct-red);
+  border-color: var(--fox-ct-red);
 }
 
 .fox-contact__map-chip:focus-visible {

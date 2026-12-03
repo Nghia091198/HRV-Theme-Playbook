@@ -161,7 +161,6 @@
         <span data-btn-effect-span aria-hidden="true"></span>
       </a>
     </div>
-    <div class="fox-contact__map" data-role="map">
       {%- capture contact_map_chips -%}
         {%- for contact_map_line in contact_map_stores -%}
           {%- assign contact_map_parts = contact_map_line | strip_newlines | split: '|' -%}
@@ -174,6 +173,7 @@
         {%- endfor -%}
       {%- endcapture -%}
       {%- if contact_map_chips != blank -%}<div class="fox-contact__map-chips" setting-id="contact_map_stores" setting-type="textarea">{{ contact_map_chips }}</div>{%- endif -%}
+    <div class="fox-contact__map" data-role="map">
       {%- assign contact_map_embed = settings.contact_map_embed | strip -%}
       {%- if contact_map_embed contains '<iframe' -%}
         {{ contact_map_embed }}
