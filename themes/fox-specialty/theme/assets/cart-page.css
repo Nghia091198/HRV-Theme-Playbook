@@ -706,15 +706,15 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
   background: var(--fox-color-ivory, #F7F4EC);
   border: 0;
   border-radius: 14px;
-  -webkit-mask: radial-gradient(circle 8px at calc(100% - 104px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at calc(100% - 104px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-  mask: radial-gradient(circle 8px at calc(100% - 104px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at calc(100% - 104px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  -webkit-mask: radial-gradient(circle 8px at calc(100% - 115px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at calc(100% - 115px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 8px at calc(100% - 115px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at calc(100% - 115px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
 }
 
 .fox-cart-page .fox-coupon::after {
   position: absolute;
   top: 10px;
   bottom: 10px;
-  right: 104px;
+  right: 115px;
   border-left: 1.5px dashed rgb(180 138 75 / 55%);
   content: '';
 }
@@ -761,10 +761,11 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
   align-items: center;
   justify-content: center;
   gap: 5px;
-  width: 88px;
+  width: 92px;
   min-height: 34px;
-  margin-left: 8px;
-  padding: 0 10px;
+  margin-left: 9px;
+  padding: 0 8px;
+  white-space: nowrap;
   color: var(--fox-cart-pine);
   background: transparent;
   border: 1.5px solid var(--fox-cart-pine);
