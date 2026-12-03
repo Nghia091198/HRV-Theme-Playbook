@@ -74,7 +74,7 @@
         {%- if form.posted_successfully? -%}
         <p class="fox-contact__notice fox-contact__notice--success" role="status" setting-id="contact_success" setting-type="text">{{ settings.contact_success | default: 'Cảm ơn bạn! Chúng tôi đã nhận được lời nhắn và sẽ phản hồi sớm nhất.' | escape }}</p>
         {%- endif -%}
-        {%- if form.errors -%}
+        {%- if form.errors != blank -%}
         <div class="fox-contact__notice fox-contact__notice--error" role="alert">{{ form.errors | default_errors }}</div>
         {%- endif -%}
         {%- if settings.contact_topics != blank -%}
@@ -113,7 +113,6 @@
           <span data-btn-effect-span aria-hidden="true"></span>
         </button>
       {%- endform -%}{%- endcapture -%}{%- include 'recaptcha-defer' -%}
-      {%- if page.content != blank -%}<div class="fox-contact__content reset-style">{{ page.content }}</div>{%- endif -%}
     </section>
     {% endif %}
 
