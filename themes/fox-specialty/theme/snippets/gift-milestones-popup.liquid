@@ -23,6 +23,7 @@
         <div>
           <p class="fox-gift-popup__eyebrow" data-role="milestone-label"></p>
           <h3 id="FoxGiftMilestonesTitle" setting-id="gift_milestone_title" setting-type="text">{{ settings.gift_milestone_title | default: 'Chọn quà tặng' | escape }}</h3>
+          <p class="fox-gift-popup__status" data-role="milestone-status" hidden></p>
           <p class="fox-gift-popup__note" setting-id="gift_milestone_note" setting-type="text">{{ settings.gift_milestone_note | default: 'Mỗi đơn hàng được chọn 01 quà tặng ở mốc cao nhất đã đạt.' | escape }}</p>
         </div>
         <button type="button" class="fox-cart-invoice__close" data-action="close" aria-label="Đóng">

@@ -68,11 +68,7 @@
           data-gift-ms-open="{{ gift_ms_index }}"
           aria-label="Mốc {{ gift_ms_price | money }}{% if gift_ms_total >= gift_ms_price %} — đã đạt{% else %} — còn thiếu {{ gift_ms_price | minus: gift_ms_total | money }}{% endif %}">
           <span class="fox-gift-ms__dot" aria-hidden="true">
-            {%- if gift_ms_total >= gift_ms_price -%}
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
-            {%- else -%}
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/></svg>
-            {%- endif -%}
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg>
           </span>
           <span class="fox-gift-ms__label">{{ gift_ms_short | strip }}</span>
         </button>

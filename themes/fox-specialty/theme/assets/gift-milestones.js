@@ -16,11 +16,12 @@
     pick: '[data-gift-pick]',
     variant: '[data-gift-variant]',
     label: '[data-role="milestone-label"]',
+    status: '[data-role="milestone-status"]',
   };
   const MESSAGES = {
     failed: 'Không cập nhật được quà tặng. Vui lòng thử lại.',
-    notReached: (amount) => `Mua thêm ${amount} để nhận quà ở mốc này.`,
-    higherReached: (label) => `Bạn đã đạt mốc ${label}, hãy chọn quà ở mốc cao nhất.`,
+    notReached: (amount) => `Mua thêm ${amount} để mở quà ở mốc này.`,
+    higherReached: (label) => `Bạn đã đạt mốc ${label} — quà được chọn ở mốc cao nhất.`,
     notAllowed: 'Quà này không thuộc mốc bạn đang đạt.',
     removedAll: 'Đơn hàng chưa đạt mốc quà tặng, quà đã được bỏ khỏi giỏ.',
     changedMilestone: 'Mốc quà tặng đã thay đổi, vui lòng chọn lại quà.',
@@ -184,7 +185,9 @@
       if (picked && select) select.value = String(picked);
       if (picked) button.dataset.variantId = String(picked);
       item.classList.toggle('is-picked', Boolean(picked));
-      if (!button.disabled || picked) button.textContent = picked ? MESSAGES.picked_label : MESSAGES.pick;
+      if (item.classList.contains('is-sold-out')) return;
+      button.disabled = modal.classList.contains('is-locked') && !picked;
+      button.textContent = picked ? MESSAGES.picked_label : MESSAGES.pick;
     });
   }
 
@@ -200,14 +203,15 @@
     }
     const target = milestones.find((milestone) => milestone.index === Number(index));
     if (!target) return;
-    if (state.total < target.price) {
-      FOX.toast?.info?.(MESSAGES.notReached(money(target.price - state.total)));
-      return;
+    let blocked = '';
+    if (state.total < target.price) blocked = MESSAGES.notReached(money(target.price - state.total));
+    else if (state.highest && state.highest.index !== target.index) blocked = MESSAGES.higherReached(state.highest.label);
+    const status = modal.querySelector(SELECTORS.status);
+    if (status) {
+      status.textContent = blocked;
+      status.hidden = !blocked;
     }
-    if (state.highest && state.highest.index !== target.index) {
-      FOX.toast?.info?.(MESSAGES.higherReached(state.highest.label));
-      return;
-    }
+    modal.classList.toggle('is-locked', Boolean(blocked));
     modal.querySelectorAll(SELECTORS.group).forEach((group) => {
       group.hidden = Number(group.dataset.giftGroup) !== target.index;
     });
