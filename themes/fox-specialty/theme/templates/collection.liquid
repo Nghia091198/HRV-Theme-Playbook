@@ -1,5 +1,4 @@
-{%- assign fox_collection_limit = settings.pagination_limit | default: 12 | plus: 0 -%}
-{%- if fox_collection_limit < 1 -%}{%- assign fox_collection_limit = 12 -%}{%- endif -%}
+{%- include 'collection-page-size' -%}
 {%- assign pagination_show_progress = false -%}
 {%- assign fox_collection_base_query = '(collectionid:product>0)' -%}
 {%- if collection.handle != 'all' -%}

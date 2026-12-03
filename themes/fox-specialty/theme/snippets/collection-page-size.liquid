@@ -1,0 +1,6 @@
+{%- assign fox_collection_limit = settings.pagination_limit | default: 12 | plus: 0 -%}
+{%- if fox_collection_limit < 1 -%}{%- assign fox_collection_limit = 12 -%}{%- endif -%}
+{%- if settings.collection_editorial_show != false -%}
+  {%- assign fox_collection_row_gap = fox_collection_limit | plus: 2 | modulo: 4 -%}
+  {%- if fox_collection_row_gap != 0 -%}{%- assign fox_collection_limit = fox_collection_limit | plus: 4 | minus: fox_collection_row_gap -%}{%- endif -%}
+{%- endif -%}

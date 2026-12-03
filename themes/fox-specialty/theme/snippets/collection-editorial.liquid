@@ -2,8 +2,8 @@
 {%- assign fox_editorial_blog_handle = settings.collection_editorial_blog | default: settings.latest_stories_blog_handle -%}
 {%- assign fox_editorial_article = blogs[fox_editorial_blog_handle].articles.first -%}
 {%- if fox_editorial_article != blank -%}
-{%- assign fox_editorial_words = fox_editorial_article.content | strip_html | split: ' ' | size -%}
-{%- assign fox_editorial_minutes = fox_editorial_words | divided_by: 200 -%}
+{%- assign fox_editorial_chars = fox_editorial_article.content | strip_html | size -%}
+{%- assign fox_editorial_minutes = fox_editorial_chars | divided_by: 1000 -%}
 {%- if fox_editorial_minutes < 1 -%}{%- assign fox_editorial_minutes = 1 -%}{%- endif -%}
 <article class="fox-collection__editorial">
   {%- if fox_editorial_article.image -%}

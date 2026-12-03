@@ -1,4 +1,3 @@
 {
-  "js": ["theme/assets/collection-filter-bar.js"],
-  "commit": "feat(fox-specialty): trang danh mục theo mẫu C — banner sơn mài giữa, chip tròn, ô cẩm nang, xem thêm, cam kết dạng thẻ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): danh mục — tiêu đề giữa, số sản phẩm mỗi trang lấp đủ hàng khi có ô cẩm nang\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
