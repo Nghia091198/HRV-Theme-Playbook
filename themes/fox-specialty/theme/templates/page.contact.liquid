@@ -74,7 +74,9 @@
         {%- if form.posted_successfully? -%}
         <p class="fox-contact__notice fox-contact__notice--success" role="status" setting-id="contact_success" setting-type="text">{{ settings.contact_success | default: 'Cảm ơn bạn! Chúng tôi đã nhận được lời nhắn và sẽ phản hồi sớm nhất.' | escape }}</p>
         {%- endif -%}
-        {%- if form.errors != blank -%}
+                {%- assign contact_form_submitted = false -%}
+        {%- if form.email != blank or form.body != blank -%}{%- assign contact_form_submitted = true -%}{%- endif -%}
+        {%- if contact_form_submitted and form.errors != blank -%}
         <div class="fox-contact__notice fox-contact__notice--error" role="alert">{{ form.errors | default_errors }}</div>
         {%- endif -%}
         {%- if settings.contact_topics != blank -%}
