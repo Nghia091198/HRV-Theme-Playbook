@@ -8225,7 +8225,43 @@
       },
       {
         "type": "header",
-        "content": "2.1. Trang giỏ hàng – Thời gian giao hàng"
+        "content": "2. Tiêu đề trang & tổng đơn"
+      },
+      {
+        "type": "text",
+        "id": "cart_page_heading",
+        "label": "Tiêu đề trang",
+        "info": "(bọc chữ trong *…* để in nghiêng)",
+        "default": "Túi quà *của bạn*"
+      },
+      {
+        "type": "text",
+        "id": "cart_page_summary_title",
+        "label": "Tiêu đề khối tổng",
+        "default": "Tổng đơn"
+      },
+      {
+        "type": "text",
+        "id": "cart_page_wrap_label",
+        "label": "Dòng phí gói quà – nhãn",
+        "default": "Gói quà & thiệp"
+      },
+      {
+        "type": "text",
+        "id": "cart_page_wrap_value",
+        "label": "Dòng phí gói quà – giá trị",
+        "default": "Miễn phí"
+      },
+      {
+        "type": "text",
+        "id": "cart_page_discount_placeholder",
+        "label": "Ô mã giảm giá – gợi ý",
+        "info": "(mã được chuyển sang trang thanh toán)",
+        "default": "Mã giảm giá"
+      },
+      {
+        "type": "header",
+        "content": "3.1. Trang giỏ hàng – Thời gian giao hàng"
       },
       {
         "type": "checkbox",
@@ -8262,7 +8298,7 @@
       },
       {
         "type": "header",
-        "content": "2.2. Khuyến mãi dành cho bạn"
+        "content": "3.2. Khuyến mãi dành cho bạn"
       },
       {
         "type": "checkbox",
@@ -8278,7 +8314,7 @@
       },
       {
         "type": "header",
-        "content": "2.2.1. Mã 1"
+        "content": "3.2.1. Mã 1"
       },
       {
         "type": "checkbox",
@@ -8309,7 +8345,7 @@
       },
       {
         "type": "header",
-        "content": "2.2.2. Mã 2"
+        "content": "3.2.2. Mã 2"
       },
       {
         "type": "checkbox",
@@ -8340,7 +8376,7 @@
       },
       {
         "type": "header",
-        "content": "2.2.3. Mã 3"
+        "content": "3.2.3. Mã 3"
       },
       {
         "type": "checkbox",
@@ -8371,7 +8407,7 @@
       },
       {
         "type": "header",
-        "content": "2.2.4. Mã 4"
+        "content": "3.2.4. Mã 4"
       },
       {
         "type": "checkbox",
@@ -8402,7 +8438,7 @@
       },
       {
         "type": "header",
-        "content": "2.2.5. Mã 5"
+        "content": "3.2.5. Mã 5"
       },
       {
         "type": "checkbox",
@@ -8433,7 +8469,7 @@
       },
       {
         "type": "header",
-        "content": "2.3. Ghi chú & xuất hoá đơn"
+        "content": "3.3. Ghi chú & xuất hoá đơn"
       },
       {
         "type": "text",
@@ -8455,7 +8491,7 @@
       },
       {
         "type": "header",
-        "content": "2.4. Có thể bạn sẽ thích"
+        "content": "3.4. Có thể bạn sẽ thích"
       },
       {
         "type": "checkbox",
@@ -8465,9 +8501,16 @@
       },
       {
         "type": "text",
+        "id": "cart_page_recommend_eyebrow",
+        "label": "Dòng nhỏ trên tiêu đề",
+        "default": "Thêm vào túi quà"
+      },
+      {
+        "type": "text",
         "id": "cart_page_recommend_title",
         "label": "Tiêu đề",
-        "default": "Có thể bạn sẽ thích"
+        "default": "Có thể bạn sẽ thích",
+        "info": "(bọc chữ trong *…* để in nghiêng)"
       },
       {
         "type": "collection",
@@ -8483,7 +8526,7 @@
       },
       {
         "type": "header",
-        "content": "2.5. Cam kết mua sắm"
+        "content": "3.5. Cam kết mua sắm"
       },
       {
         "type": "checkbox",

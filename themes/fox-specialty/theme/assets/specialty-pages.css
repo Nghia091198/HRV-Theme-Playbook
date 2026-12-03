@@ -11,7 +11,7 @@
   background:
     radial-gradient(circle at 20% 30%, rgb(180 138 75 / 18%) 0 2px, transparent 3px) 0 0 / 46px 46px,
     linear-gradient(135deg, color-mix(in srgb, var(--fox-color-pine, #244B3C) 78%, black), var(--fox-color-pine, #244B3C) 55%, color-mix(in srgb, var(--fox-color-pine, #244B3C) 86%, black));
-  border-radius: 28px;
+  border-radius: 0 0 28px 28px;
 }
 
 :is(.fox-contact__hero, .fox-faq__hero, .fox-stores__hero, .fox-lab-hero, .fox-blog__header) :is(h1, h2, p, span, a) {

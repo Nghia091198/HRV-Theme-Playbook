@@ -868,11 +868,11 @@
     "cart_page_coupon_5_title": "",
     "cart_page_coupon_5_desc": "",
     "cart_page_note_title": "Ghi chú đơn hàng",
-    "cart_page_note_placeholder": "Ví dụ: giao trước 10:00 sáng, ghi tên người nhận trên thiệp…",
+    "cart_page_note_placeholder": "Ghi chú: giờ giao, tên người nhận…",
     "cart_page_invoice_show": true,
     "cart_page_recommend_show": true,
-    "cart_page_recommend_title": "Thêm món nhỏ cho trọn giỏ quà",
-    "cart_page_recommend_collection": "mon-de-mix-qua",
+    "cart_page_recommend_title": "Thường mua *kèm*",
+    "cart_page_recommend_collection": "hot-products",
     "cart_page_recommend_limit": "8",
     "cart_page_policy_show": true,
     "smartsearch_title": "Tìm kiếm",
@@ -1544,7 +1544,13 @@
     "contact_quick_2_url": "/pages/cau-hoi-thuong-gap",
     "contact_quick_3_title": "Chính sách đổi trả",
     "contact_quick_3_url": "/pages/chinh-sach-doi-tra",
-    "contact_map_stores": "Hoàn Kiếm | 18 phố Hàng Bè, Hoàn Kiếm, Hà Nội\nQuận 1 | 42 Lê Thánh Tôn, Quận 1, TP. Hồ Chí Minh\nHải Châu | 25 Bạch Đằng, Hải Châu, Đà Nẵng"
+    "contact_map_stores": "Hoàn Kiếm | 18 phố Hàng Bè, Hoàn Kiếm, Hà Nội\nQuận 1 | 42 Lê Thánh Tôn, Quận 1, TP. Hồ Chí Minh\nHải Châu | 25 Bạch Đằng, Hải Châu, Đà Nẵng",
+    "cart_page_heading": "Túi quà *của bạn*",
+    "cart_page_summary_title": "Tổng đơn",
+    "cart_page_wrap_label": "Gói quà & thiệp",
+    "cart_page_wrap_value": "Miễn phí",
+    "cart_page_discount_placeholder": "Mã giảm giá",
+    "cart_page_recommend_eyebrow": "Thêm vào túi quà"
   },
   "presets": {}
 }

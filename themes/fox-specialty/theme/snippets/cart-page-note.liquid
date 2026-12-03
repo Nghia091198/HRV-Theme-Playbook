@@ -1,9 +1,8 @@
 {%- assign invoice_saved = false -%}
 {%- if cart.attributes.invoice == 'yes' and cart.attributes.bill_order_company != blank -%}{%- assign invoice_saved = true -%}{%- endif -%}
-<section class="fox-cart-page__glass fox-cart-note" aria-labelledby="fox-cart-note-title">
-  <h2 id="fox-cart-note-title" class="fox-cart-page__title" setting-id="cart_page_note_title" setting-type="text">{{ settings.cart_page_note_title | default: 'Ghi chú đơn hàng' | escape }}</h2>
+<div class="fox-cart-note">
   <label class="fox-mini-cart__sr" for="fox-cart-page-note" setting-id="cart_page_note_title" setting-type="text">{{ settings.cart_page_note_title | default: 'Ghi chú đơn hàng' | escape }}</label>
-  <textarea id="fox-cart-page-note" class="fox-cart-field__control fox-cart-note__input" data-role="note-input" rows="3" maxlength="500" placeholder="{{ settings.cart_page_note_placeholder | default: 'Ví dụ: giao giờ hành chính, gói quà…' | escape }}">{{ cart.note }}</textarea>
+  <textarea id="fox-cart-page-note" class="fox-cart-field__control fox-cart-note__input" data-role="note-input" rows="2" maxlength="500" placeholder="{{ settings.cart_page_note_placeholder | default: 'Ví dụ: giao giờ hành chính, gói quà…' | escape }}">{{ cart.note }}</textarea>
 
   {%- if settings.cart_page_invoice_show -%}
   <cart-invoice class="fox-cart-invoice" data-saved="{{ invoice_saved }}">
@@ -11,7 +10,7 @@
       <label class="fox-cart-check">
         <input type="checkbox" data-role="invoice-toggle" aria-haspopup="dialog" aria-controls="fox-cart-invoice-modal"{% if invoice_saved %} checked{% endif %}>
         <span class="fox-cart-check__mark" aria-hidden="true"></span>
-        <span class="fox-cart-check__label">Xuất hoá đơn cho đơn hàng</span>
+        <span class="fox-cart-check__label">Xuất hoá đơn VAT</span>
       </label>
       <button type="button" class="fox-cart-invoice__edit" data-role="invoice-edit"{% unless invoice_saved %} hidden{% endunless %}>Sửa thông tin</button>
     </div>
@@ -67,4 +66,4 @@
     </modal-component>
   </cart-invoice>
   {%- endif -%}
-</section>
+</div>

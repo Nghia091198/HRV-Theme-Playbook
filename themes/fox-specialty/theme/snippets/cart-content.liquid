@@ -28,7 +28,7 @@
       {%- assign gift_basket_key = 'Giỏ quà' -%}
       {%- assign gift_baskets = '' -%}
       {%- for item in cart.items -%}
-        {%- assign gift_basket = item.properties[gift_basket_key] | strip -%}
+        {%- include 'cart-item-basket' -%}
         {%- if gift_basket != blank -%}
           {%- capture gift_basket_token -%}|{{ gift_basket }}|{%- endcapture -%}
           {%- unless gift_baskets contains gift_basket_token -%}{%- assign gift_baskets = gift_baskets | append: gift_basket_token -%}{%- endunless -%}
@@ -45,19 +45,34 @@
           {%- if gift_basket_name != blank -%}
             {%- assign gift_basket_count = 0 -%}
             {%- for item in cart.items -%}
-              {%- assign gift_basket = item.properties[gift_basket_key] | strip -%}
+              {%- include 'cart-item-basket' -%}
               {%- if gift_basket == gift_basket_name -%}{%- assign gift_basket_count = gift_basket_count | plus: item.quantity -%}{%- endif -%}
             {%- endfor -%}
             {%- capture gift_card_key -%}Thiệp - {{ gift_basket_name }}{%- endcapture -%}
+            {%- assign gift_card_message = '' -%}
+            {%- for gift_card_attribute in cart.attributes -%}
+              {%- assign gift_card_attribute_key = gift_card_attribute.first | append: '' | strip -%}
+              {%- if gift_card_attribute_key == gift_card_key -%}{%- assign gift_card_message = gift_card_attribute.last -%}{%- endif -%}
+            {%- endfor -%}
             <section class="fox-mini-cart__group fox-mini-cart__group--basket" aria-label="Giỏ quà {{ gift_basket_name | escape }}">
               <header class="fox-mini-cart__group-head">
                 <span class="fox-mini-cart__group-tag">Giỏ quà</span>
                 <b>{{ gift_basket_name | escape }}</b>
                 <span class="fox-mini-cart__group-count">{{ gift_basket_count }} món</span>
+                <cart-gift-note class="fox-mini-cart__gift-note" data-key="{{ gift_card_key | escape }}">
+                  <button type="button" class="fox-mini-cart__gift-note-toggle" data-role="toggle" aria-expanded="false">{% if gift_card_message != blank %}Sửa lời nhắn{% else %}Thêm lời nhắn{% endif %}</button>
+                  <div class="fox-mini-cart__gift-note-form" data-role="form" hidden>
+                    <textarea data-role="input" rows="2" maxlength="200" aria-label="Lời nhắn thiệp cho giỏ {{ gift_basket_name | escape }}" placeholder="Lời nhắn viết tay trên thiệp">{{ gift_card_message | escape }}</textarea>
+                    <div class="fox-mini-cart__gift-note-actions">
+                      <button type="button" data-role="cancel">Huỷ</button>
+                      <button type="button" data-role="save">Lưu lời nhắn</button>
+                    </div>
+                  </div>
+                </cart-gift-note>
               </header>
-              {%- if cart.attributes[gift_card_key] != blank -%}<p class="fox-mini-cart__group-card">Thiệp: “{{ cart.attributes[gift_card_key] | escape }}”</p>{%- endif -%}
+              <p class="fox-mini-cart__group-card" data-role="gift-card"{% if gift_card_message == blank %} hidden{% endif %}>Thiệp: “<span data-role="gift-card-text">{{ gift_card_message | escape }}</span>”</p>
               {%- for item in cart.items -%}
-                {%- assign gift_basket = item.properties[gift_basket_key] | strip -%}
+                {%- include 'cart-item-basket' -%}
                 {%- if gift_basket == gift_basket_name -%}
                   {%- assign cart_item_line = forloop.index -%}
                   {%- include 'cart-item' -%}
@@ -68,7 +83,7 @@
         {%- endfor -%}
         {%- capture gift_loose_items -%}
           {%- for item in cart.items -%}
-            {%- assign gift_basket = item.properties[gift_basket_key] | strip -%}
+            {%- include 'cart-item-basket' -%}
             {%- if gift_basket == blank -%}
               {%- assign cart_item_line = forloop.index -%}
               {%- include 'cart-item' -%}

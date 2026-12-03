@@ -1,6 +1,11 @@
 {%- assign delivery_value = cart.attributes['Delivery Time'] -%}
-<section class="fox-cart-page__glass fox-cart-summary" aria-labelledby="fox-cart-summary-title">
-  <h2 id="fox-cart-summary-title" class="fox-cart-page__title">Thông tin đơn hàng</h2>
+<section class="fox-cart-summary" aria-labelledby="fox-cart-summary-title">
+  <h2 id="fox-cart-summary-title" class="fox-cart-summary__title" setting-id="cart_page_summary_title" setting-type="text">{{ settings.cart_page_summary_title | default: 'Tổng đơn' | escape }}</h2>
+  <dl class="fox-cart-summary__rows">
+    <div class="fox-cart-summary__row"><dt>Tạm tính</dt><dd data-role="side-total">{{ cart.total_price | money }}</dd></div>
+    {%- assign cart_wrap_label = settings.cart_page_wrap_label | default: 'Gói quà & thiệp' -%}
+    <div class="fox-cart-summary__row"><dt setting-id="cart_page_wrap_label" setting-type="text">{{ cart_wrap_label | escape }}</dt><dd setting-id="cart_page_wrap_value" setting-type="text">{{ settings.cart_page_wrap_value | default: 'Miễn phí' | escape }}</dd></div>
+  </dl>
 
   {%- if settings.cart_page_delivery_show -%}
   <cart-delivery class="fox-cart-delivery"
@@ -40,15 +45,17 @@
   </cart-delivery>
   {%- endif -%}
 
+  <cart-discount class="fox-cart-discount">
+    <label class="fox-mini-cart__sr" for="fox-cart-discount">Mã giảm giá</label>
+    <input id="fox-cart-discount" class="fox-cart-field__control" type="text" data-role="discount-input" placeholder="{{ settings.cart_page_discount_placeholder | default: 'Mã giảm giá' | escape }}" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  </cart-discount>
+  {%- include 'cart-page-note' -%}
   <div class="fox-cart-summary__total">
-    <span>Tổng tiền</span>
+    <span>Tổng</span>
     <strong data-role="side-total">{{ cart.total_price | money }}</strong>
   </div>
-  <ul class="fox-cart-summary__notes">
-    <li>Phí vận chuyển sẽ được tính ở trang thanh toán.</li>
-    <li>Bạn cũng có thể nhập mã giảm giá ở trang thanh toán.</li>
-  </ul>
-  <a href="/checkout" class="btn btn-primary fox-cart-summary__checkout" button-effect>
+  <p class="fox-cart-summary__notes">Phí vận chuyển được tính ở bước thanh toán.</p>
+  <a href="/checkout" class="btn btn-primary fox-cart-summary__checkout" button-effect data-role="summary-checkout">
     <span class="btn__label">Thanh toán</span>
     <span data-btn-effect-span aria-hidden="true"></span>
   </a>

@@ -47,7 +47,7 @@
         {%- for property in item.properties -%}
           {%- assign cart_property_key = property.first | append: '' -%}
           {%- assign cart_property_hidden = false -%}
-          {%- if cart_property_key == 'Combo' or cart_property_key == 'BuyXGetY' -%}{%- assign cart_property_hidden = true -%}{%- endif -%}
+          {%- if cart_property_key == 'Combo' or cart_property_key == 'BuyXGetY' or cart_property_key == gift_basket_key -%}{%- assign cart_property_hidden = true -%}{%- endif -%}
           {%- assign cart_property_first = cart_property_key | slice: 0 -%}
           {%- if cart_property_first == '_' -%}{%- assign cart_property_hidden = true -%}{%- endif -%}
           {%- if property.last != blank and cart_property_hidden == false -%}<span>{{ property.first | escape }}: {{ property.last | escape }}</span>{%- endif -%}

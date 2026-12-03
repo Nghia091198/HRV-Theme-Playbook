@@ -1,3 +1,4 @@
 {
-  "commit": "feat(fox-specialty): nút Xem bản đồ có mũi tên chéo 45°\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": ["theme/assets/cart-gift.js"],
+  "commit": "feat(fox-specialty): giỏ hàng theo mẫu C — Túi quà của bạn, nhóm giỏ quà có sửa lời nhắn, dòng gọn, khối tổng sơn mài xanh có mã giảm giá, Thường mua kèm\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
