@@ -6,6 +6,7 @@ import vm from "node:vm";
 const SOURCE = readFileSync(new URL("../../themes/fox-specialty/theme/assets/gift-basket.js", import.meta.url), "utf8");
 
 const SLOTS = [9001, 9002, 9003];
+const VIRTUAL_PRODUCT = 7000;
 const TEA = 101;
 const TEA_BIG = 102;
 const CASHEW = 201;
@@ -30,7 +31,7 @@ class HaravanError extends Error {
   }
 }
 
-function createHaravanCart({ failAddFor = new Set() } = {}) {
+function createHaravanCart({ failAddFor = new Set(), slots = SLOTS, unavailableSlots = new Set() } = {}) {
   const state = { items: [], requests: 0 };
 
   function readProperties(body) {
@@ -82,8 +83,16 @@ function createHaravanCart({ failAddFor = new Set() } = {}) {
     snapshot,
     fetch: async (url) => {
       state.requests += 1;
-      if (url !== "/cart.js") throw new Error(`fetch không mong đợi: ${url}`);
-      return { ok: true, json: async () => snapshot() };
+      if (url === "/cart.js") return { ok: true, json: async () => snapshot() };
+      if (url.startsWith("/search.js?")) {
+        const query = decodeURIComponent(new URL(url, "https://shop.test").searchParams.get("q"));
+        const id = Number(/id:product in (\d+)/.exec(query)?.[1]);
+        const products = id === VIRTUAL_PRODUCT
+          ? [{ id, variants: slots.map((slot) => ({ id: slot, available: !unavailableSlots.has(slot) })) }]
+          : [];
+        return { ok: true, json: async () => ({ products, total: products.length }) };
+      }
+      throw new Error(`fetch không mong đợi: ${url}`);
     },
     http: {
       json: async (url, { body }) => {
@@ -105,7 +114,7 @@ function setup(options) {
   const window = {
     FOX: { http: cart.http, cart: { refresh: async () => { refreshes += 1; } } },
   };
-  vm.runInNewContext(SOURCE, { window, fetch: cart.fetch, console, Map, Set, Number, String, Array, Object, Error, JSON, Math, Promise });
+  vm.runInNewContext(SOURCE, { window, fetch: cart.fetch, console, encodeURIComponent });
   return { basket: window.FOX.giftBasket, cart, refreshes: () => refreshes };
 }
 
@@ -115,10 +124,10 @@ const anchorOf = (cart, slot) => lineOf(cart, slot)?.properties ?? null;
 
 async function twoBaskets() {
   const ctx = setup();
-  await ctx.basket.create({ name: "Quà bố mẹ", card: "Chúc bố mẹ an khang", slots: SLOTS, items: [
+  await ctx.basket.create({ name: "Quà bố mẹ", card: "Chúc bố mẹ an khang", productId: VIRTUAL_PRODUCT, items: [
     { variantId: TEA, quantity: 2 }, { variantId: CASHEW, quantity: 1 }, { variantId: MACADAMIA, quantity: 1 },
   ] });
-  await ctx.basket.create({ name: "Quà sếp", slots: SLOTS, items: [
+  await ctx.basket.create({ name: "Quà sếp", productId: VIRTUAL_PRODUCT, items: [
     { variantId: TEA, quantity: 1 }, { variantId: CASHEW, quantity: 1 },
   ] });
   return ctx;
@@ -219,18 +228,32 @@ test("sửa lời nhắn chỉ đổi Thiệp, không đổi món và không nh�
 });
 
 test("hết ô giỏ: báo lỗi và không thêm món nào", async () => {
-  const ctx = setup();
+  const ctx = setup({ slots: [9001] });
   const items = [{ variantId: TEA, quantity: 1 }];
-  await ctx.basket.create({ name: "A", slots: [9001], items });
+  await ctx.basket.create({ name: "A", productId: VIRTUAL_PRODUCT, items });
   const before = ctx.cart.snapshot();
-  await assert.rejects(ctx.basket.create({ name: "B", slots: [9001], items }), /tối đa/);
+  await assert.rejects(ctx.basket.create({ name: "B", productId: VIRTUAL_PRODUCT, items }), /tối đa/);
   assert.deepEqual(ctx.cart.snapshot(), before);
+});
+
+test("ô giỏ hết hàng / bị tắt thì bỏ qua, dùng ô kế tiếp", async () => {
+  const ctx = setup({ unavailableSlots: new Set([9001]) });
+  const slot = await ctx.basket.create({ name: "A", productId: VIRTUAL_PRODUCT, items: [{ variantId: TEA, quantity: 1 }] });
+  assert.equal(slot, 9002);
+  assert.equal(lineOf(ctx.cart, 9001), undefined);
+});
+
+test("ID sản phẩm ảo sai hoặc trống: báo lỗi, giỏ hàng không đổi", async () => {
+  const ctx = setup();
+  await assert.rejects(ctx.basket.create({ name: "A", productId: 123, items: [{ variantId: TEA, quantity: 1 }] }), /Chưa cấu hình/);
+  await assert.rejects(ctx.basket.create({ name: "A", productId: "", items: [{ variantId: TEA, quantity: 1 }] }), /Chưa cấu hình/);
+  assert.equal(ctx.cart.snapshot().items.length, 0);
 });
 
 test("một món hết hàng khi tạo giỏ: hoàn lại các món đã thêm, không để rác", async () => {
   const ctx = setup();
   await ctx.cart.http.json("/cart/add.js", { body: { id: TEA, quantity: 1 } });
-  await assert.rejects(ctx.basket.create({ name: "Lỗi", slots: SLOTS, items: [
+  await assert.rejects(ctx.basket.create({ name: "Lỗi", productId: VIRTUAL_PRODUCT, items: [
     { variantId: TEA, quantity: 2 }, { variantId: CASHEW, quantity: 1 }, { variantId: SOLD_OUT, quantity: 1 },
   ] }), /không còn hàng/);
   assert.equal(quantityOf(ctx.cart, TEA), 1);
@@ -270,7 +293,7 @@ test("giới hạn Haravan: Gồm ≤ 500 ký tự, tên ≤ 30, thiệp ≤ 200
   CATALOG.set(778, { title: "Bộ trà thượng hạng tuyển chọn từ các vùng chè nổi tiếng".repeat(2), variant_title: "Hộp gỗ", price: 1 });
   CATALOG.set(779, { title: "Set hạt dinh dưỡng nhập khẩu kèm mứt thủ công".repeat(2), variant_title: "Túi 1kg", price: 1 });
   const ctx = setup();
-  await ctx.basket.create({ name: "N".repeat(50), card: "C".repeat(300), slots: SLOTS, items: [
+  await ctx.basket.create({ name: "N".repeat(50), card: "C".repeat(300), productId: VIRTUAL_PRODUCT, items: [
     { variantId: 777, quantity: 1 }, { variantId: 778, quantity: 1 }, { variantId: 779, quantity: 1 },
     { variantId: TEA, quantity: 1 }, { variantId: CASHEW, quantity: 1 }, { variantId: MACADAMIA, quantity: 1 },
   ] });
@@ -297,10 +320,10 @@ test("mỗi thao tác đều làm mới giỏ hàng, kể cả khi lỗi", async
 
 test("giỏ có vỏ quà: vỏ được tính như một món của giỏ", async () => {
   const ctx = setup();
-  await ctx.basket.create({ name: "Có vỏ", slots: SLOTS, items: [
+  await ctx.basket.create({ name: "Có vỏ", productId: VIRTUAL_PRODUCT, items: [
     { variantId: BASKET_SHELL, quantity: 1 }, { variantId: TEA, quantity: 1 },
   ] });
-  await ctx.basket.create({ name: "Có vỏ 2", slots: SLOTS, items: [
+  await ctx.basket.create({ name: "Có vỏ 2", productId: VIRTUAL_PRODUCT, items: [
     { variantId: BASKET_SHELL, quantity: 1 }, { variantId: TEA, quantity: 1 },
   ] });
   assert.equal(quantityOf(ctx.cart, BASKET_SHELL), 2);

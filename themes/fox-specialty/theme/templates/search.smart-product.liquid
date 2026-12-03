@@ -1,4 +1,5 @@
 {% layout none %}
+{%- include 'gift-basket-config' -%}
 {%- assign smart_limit = settings.smartsearch_result_limit | default: 12 | plus: 0 -%}
 {%- if smart_limit < 1 -%}{%- assign smart_limit = 12 -%}{%- endif -%}
 {%- assign smart_rows = settings.smartsearch_result_rows | default: 2 | plus: 0 -%}
@@ -7,7 +8,7 @@
 {%- paginate search.results by smart_limit -%}
 {%- assign smart_loaded = 0 -%}
 {%- for smart_item in search.results -%}
-  {%- if smart_item.variants != blank -%}{%- assign smart_loaded = smart_loaded | plus: 1 -%}{%- endif -%}
+  {%- assign smart_item_id = smart_item.id | append: '' -%}{%- if smart_item.variants != blank and smart_item_id != gift_basket_product_id -%}{%- assign smart_loaded = smart_loaded | plus: 1 -%}{%- endif -%}
 {%- endfor -%}
 {%- assign smart_total = search.results_count | default: paginate.items | default: smart_loaded -%}
 {%- capture smart_title -%}{{ smart_loaded }} / {{ smart_total }} sản phẩm{%- endcapture -%}
@@ -15,7 +16,7 @@
   <ul data-role="smart-suggest">
     {%- assign smart_suggest_count = 0 -%}
     {%- for smart_item in search.results -%}
-      {%- if smart_item.variants != blank and smart_suggest_count < 4 -%}
+      {%- assign smart_item_id = smart_item.id | append: '' -%}{%- if smart_item.variants != blank and smart_suggest_count < 4 and smart_item_id != gift_basket_product_id -%}
         {%- assign smart_suggest_count = smart_suggest_count | plus: 1 -%}
         <li><a class="fox-search__suggest-link" href="{{ smart_item.url }}" data-role="highlight">{{ smart_item.title | escape }}</a></li>
       {%- endif -%}
@@ -51,7 +52,7 @@
         <div class="swiper-wrapper">
           {%- assign smart_index = 0 -%}
           {%- for smart_item in search.results -%}
-            {%- if smart_item.variants != blank -%}
+            {%- assign smart_item_id = smart_item.id | append: '' -%}{%- if smart_item.variants != blank and smart_item_id != gift_basket_product_id -%}
               {%- assign smart_index = smart_index | plus: 1 -%}
               {%- assign smart_row = smart_index | modulo: smart_rows -%}
               {%- if smart_row == 1 -%}<div class="swiper-slide fox-search__slide fox-search__slide--stack">{%- endif -%}
@@ -70,7 +71,7 @@
     </div>
     <div class="fox-search__grid fox-search__grid--results" id="fox-search-result-products">
       {%- for smart_item in search.results -%}
-        {%- if smart_item.variants != blank -%}
+        {%- assign smart_item_id = smart_item.id | append: '' -%}{%- if smart_item.variants != blank and smart_item_id != gift_basket_product_id -%}
           {%- assign product = smart_item -%}
           {%- assign product_card_context = 'search' -%}
           {%- include 'product-loop' with grid: '' -%}

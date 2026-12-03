@@ -6,12 +6,11 @@
 {%- assign mix_max = settings.mix_gift_max | default: 6 | plus: 0 -%}
 {%- assign mix_container_handle = settings.mix_gift_container | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
 {%- include 'find-product' with find_handle: mix_container_handle -%}{%- assign mix_container = found_product -%}
-{%- include 'find-product' with find_handle: settings.mix_gift_basket_product -%}{%- assign mix_basket_product = found_product -%}
-{%- capture mix_basket_slots -%}{%- for mix_basket_variant in mix_basket_product.variants -%}{{ mix_basket_variant.id }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- include 'gift-basket-config' -%}
 {%- if mix_collection.products.size > 0 -%}
 {%- include 'link-css-preload' with css_file: 'mix-gift.css', blocking: false -%}
 <section class="fox-mix" aria-labelledby="fox-mix-title">
-  <mix-gift class="fox-mix__inner container" data-state="idle" data-min="3" data-max="{{ mix_max }}" data-basket-slots="{{ mix_basket_slots | strip }}"{% if mix_container.available %} data-container-variant="{{ mix_container.variants.first.id }}" data-container-price="{{ mix_container.variants.first.price }}"{% endif %}>
+  <mix-gift class="fox-mix__inner container" data-state="idle" data-min="3" data-max="{{ mix_max }}" data-basket-product="{{ gift_basket_product_id }}"{% if mix_container.available %} data-container-variant="{{ mix_container.variants.first.id }}" data-container-price="{{ mix_container.variants.first.price }}"{% endif %}>
     <header class="fox-mix__head">
       {%- if settings.mix_gift_eyebrow != blank -%}<p class="fox-mix__eyebrow" setting-id="mix_gift_eyebrow" setting-type="text">{{ settings.mix_gift_eyebrow | escape }}</p>{%- endif -%}
       <h2 id="fox-mix-title" class="fox-mix__title" setting-id="mix_gift_title" setting-type="text">{{ settings.mix_gift_title | default: 'Tự tay mix giỏ quà' | escape }}</h2>

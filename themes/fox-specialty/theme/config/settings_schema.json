@@ -3672,9 +3672,9 @@
       },
       {
         "type": "text",
-        "id": "mix_gift_basket_product",
-        "label": "Đường dẫn sản phẩm ảo giỏ quà",
-        "info": "(sản phẩm 0đ, mỗi phân loại là 1 ô giỏ: Giỏ 1, Giỏ 2…; mỗi giỏ khách tạo chiếm 1 ô và ghi tên giỏ, các món, lời nhắn thiệp vào đơn hàng)"
+        "id": "mix_gift_basket_product_id",
+        "label": "ID sản phẩm ảo giỏ quà",
+        "info": "(ID số của sản phẩm 0đ, mỗi phân loại là 1 ô giỏ: Giỏ 1, Giỏ 2…; sản phẩm này tự ẩn khỏi danh sách, tìm kiếm và trang chi tiết)"
       },
       {
         "type": "header",

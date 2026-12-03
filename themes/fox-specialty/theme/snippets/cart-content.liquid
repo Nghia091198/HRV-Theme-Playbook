@@ -37,7 +37,8 @@
       {%- else -%}
         {%- assign gift_basket_data_all = '' -%}
         {%- for gift_anchor in cart.items -%}
-          {%- if gift_anchor.product.handle == gift_basket_handle -%}
+          {%- assign gift_anchor_product_id = gift_anchor.product_id | append: '' -%}
+          {%- if gift_anchor_product_id == gift_basket_product_id -%}
           {%- assign gift_basket_name = '' -%}
           {%- assign gift_basket_data = '' -%}
           {%- assign gift_card_message = '' -%}
@@ -104,7 +105,8 @@
               {%- endif -%}
             {%- endfor -%}
             {%- assign cart_item_quantity = item.quantity | minus: gift_allocated -%}
-            {%- if item.product.handle == gift_basket_handle -%}{%- assign cart_item_quantity = 0 -%}{%- endif -%}
+            {%- assign cart_item_product_key = item.product_id | append: '' -%}
+            {%- if cart_item_product_key == gift_basket_product_id -%}{%- assign cart_item_quantity = 0 -%}{%- endif -%}
             {%- if cart_item_quantity > 0 -%}
               {%- assign cart_item_basket = '' -%}
               {%- include 'cart-item' -%}

@@ -191,14 +191,14 @@
 
     async #addToCart() {
       const basket = window.FOX?.giftBasket;
-      const slots = String(this.dataset.basketSlots || '').split(',').filter(Boolean);
+      const productId = Number(this.dataset.basketProduct) || 0;
       const name = this.nameInput.value.trim();
       if (!name) {
         this.#setError(MESSAGES.nameMissing);
         this.nameInput.focus();
         return;
       }
-      if (!basket || !slots.length) {
+      if (!basket || !productId) {
         this.#setError(MESSAGES.notReady);
         return;
       }
@@ -213,7 +213,7 @@
         }
         const items = Array.from(this.#selected.values(), (item) => ({ variantId: Number(item.id), quantity: item.quantity }));
         if (this.dataset.containerVariant) items.unshift({ variantId: Number(this.dataset.containerVariant), quantity: 1 });
-        await basket.create({ name, card: this.cardInput?.value.trim() || '', items, slots });
+        await basket.create({ name, card: this.cardInput?.value.trim() || '', items, productId });
         this.#reset();
         document.querySelector('mini-cart')?.open?.(this.submit);
       } catch (error) {

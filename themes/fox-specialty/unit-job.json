@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/mix-gift.js","theme/assets/gift-basket.js","theme/assets/cart-gift.js"],
-  "commit": "feat(fox-specialty): gift-basket — ghi phiếu an toàn (thêm trước rồi thu về 1, kiểm tra lại), cắt theo giới hạn properties Haravan, hoàn món khi tạo giỏ lỗi; 17 unit test mô phỏng giỏ Haravan\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): sản phẩm ảo giỏ quà cấu hình theo ID, lấy ô giỏ qua search.js, ẩn khỏi danh sách / tìm kiếm / trang chi tiết; thêm test ô giỏ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

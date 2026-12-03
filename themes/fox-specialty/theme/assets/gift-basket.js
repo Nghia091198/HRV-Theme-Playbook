@@ -8,6 +8,7 @@
   };
   const ROUTES = {
     cart: '/cart.js',
+    search: '/search.js',
     add: '/cart/add.js',
     change: '/cart/change.js',
   };
@@ -19,6 +20,7 @@
   };
   const MESSAGES = {
     noSlot: 'Giỏ hàng đã đủ số giỏ quà tối đa. Vui lòng đặt đơn này trước.',
+    notConfigured: 'Chưa cấu hình sản phẩm giỏ quà. Vui lòng liên hệ cửa hàng.',
     missing: 'Không tìm thấy giỏ quà trong giỏ hàng. Vui lòng tải lại trang.',
     failed: 'Không cập nhật được giỏ quà. Vui lòng thử lại.',
     notSaved: 'Không lưu được thông tin giỏ quà. Vui lòng thử lại.',
@@ -35,6 +37,20 @@
     const response = await fetch(ROUTES.cart, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(MESSAGES.failed);
     return response.json();
+  }
+
+  async function readSlots(productId) {
+    const id = Number(productId);
+    if (!(id > 0)) return [];
+    const query = `filter=(((id:product in ${id})))`;
+    const response = await fetch(`${ROUTES.search}?q=${encodeURIComponent(query)}&page=1&limit=1`, {
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error(MESSAGES.failed);
+    const data = await response.json();
+    const product = (data?.products || []).find((item) => Number(item.id) === id);
+    return (product?.variants || []).filter((variant) => variant.available !== false).map((variant) => Number(variant.id));
   }
 
   const findLine = (cart, variantId) => {
@@ -154,11 +170,15 @@
         .filter(Boolean);
     },
 
-    create({ name, card = '', items, slots }) {
+    slots: readSlots,
+
+    create({ name, card = '', items, productId }) {
       return withRefresh(async () => {
+        const slots = await readSlots(productId);
+        if (!slots.length) throw new Error(MESSAGES.notConfigured);
         const cart = await readCart();
         const used = new Set(cart.items.map((item) => Number(item.variant_id)));
-        const slotId = slots.map(Number).find((id) => id > 0 && !used.has(id));
+        const slotId = slots.find((id) => id > 0 && !used.has(id));
         if (!slotId) throw new Error(MESSAGES.noSlot);
         const basketItems = new Map();
         try {
