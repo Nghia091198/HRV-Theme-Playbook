@@ -441,7 +441,9 @@
       if (!nextContent) throw new Error('Empty collection response.');
       if (root._foxCollectionRequest !== controller) return;
 
+      const keepScrollY = append ? window.scrollY : null;
       replaceResults(root, nextContent, append);
+      if (keepScrollY !== null && Math.abs(window.scrollY - keepScrollY) > 1) window.scrollTo({ top: keepScrollY, behavior: 'instant' });
       root.dataset.query = buildQuery(root);
       root.dataset.state = 'ready';
       root._foxCollectionConfirmedState = readState(root);
