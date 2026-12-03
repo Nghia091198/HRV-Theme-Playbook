@@ -111,9 +111,11 @@ cart-root { position: relative; display: block; min-height: 0; }
 .fox-cart-progress[data-state="running"] span { transform: scaleX(.85); transition: transform 2.4s cubic-bezier(.2, .8, .3, 1); }
 .fox-cart-progress[data-state="done"] span { transform: scaleX(1); transition: transform 180ms ease-out; }
 
-cart-root[data-busy]::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: auto; background: rgb(20 16 18 / 22%); backdrop-filter: blur(1px); }
-cart-root[data-busy]::before { content: ''; position: absolute; top: 50%; left: 50%; z-index: 6; display: block; width: 28px; height: 28px; border: 3px solid rgb(255 255 255 / 28%); border-top-color: #fff; border-radius: 50%; transform: translate(-50%, -50%); animation: fox-mini-cart-spin .7s linear infinite; }
-.fox-mini-cart [data-role="item"][data-state="updating"], .fox-mini-cart [data-role="item"][data-state="removing"] { opacity: .5; }
+.fox-mini-cart [data-role="item"] { transition: opacity .25s ease; }
+.fox-mini-cart [data-role="item"][data-state="updating"] { opacity: .72; }
+.fox-mini-cart [data-role="item"][data-state="removing"] { opacity: .4; }
+.fox-mini-cart [data-role="item"]:is([data-state="updating"], [data-state="removing"]) :is(.fox-mini-cart__price-sale, .fox-mini-cart__quantity input) { animation: fox-mini-cart-pulse 1s ease-in-out infinite; }
+@keyframes fox-mini-cart-pulse { 50% { opacity: .35; } }
 
 .fox-mini-cart:focus-visible, .fox-mini-cart button:focus-visible, .fox-mini-cart a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .fox-mini-cart__item-meta select:focus,
@@ -125,7 +127,7 @@ cart-root[data-busy]::before { content: ''; position: absolute; top: 50%; left: 
 @media (prefers-reduced-motion: reduce) {
   .fox-mini-cart__shipping-track span, .fox-mini-cart .fox-mini-cart__recommendation-dots .swiper-pagination-bullet,
   .fox-mini-cart__remove, .fox-mini-cart .product-horizontal .btn-quickview { transition: none; }
-  cart-root[data-busy]::before { animation: none; }
+  .fox-mini-cart [data-role="item"] :is(.fox-mini-cart__price-sale, .fox-mini-cart__quantity input) { animation: none !important; }
   .fox-cart-progress, .fox-cart-progress span { transition: none !important; }
 }
 @keyframes fox-mini-cart-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }

@@ -9,6 +9,7 @@
   {%- assign cart_item_combo_id = cart_item_combo | split: '-' | first -%}
   {%- assign cart_item_combo_name = cart_item_combo | remove_first: cart_item_combo_id | remove_first: '-' | strip -%}
 {%- endif -%}
+{%- capture cart_item_properties -%}{%- for cart_item_property in item.properties -%}{%- unless forloop.first -%},{%- endunless -%}{{ cart_item_property.first | append: '' | json }}:{{ cart_item_property.last | append: '' | json }}{%- endfor -%}{%- endcapture -%}
 {%- assign cart_item_buyxgety = item.properties.BuyXGetY | append: '' -%}
 {%- assign cart_item_locked = false -%}
 {%- if settings.promotion_app_show and settings.promotion_app != 'none' and settings.promotion_app != blank -%}
@@ -18,6 +19,7 @@
 <div class="fox-mini-cart__item{% if cart_item_combo != '' %} is-combo{% endif %}{% if cart_item_locked %} is-locked{% endif %}" data-role="item"
   data-line="{{ cart_item_line }}"
   data-variant-id="{{ item.variant_id }}"
+  data-properties="{{ '{' }}{{ cart_item_properties | escape }}{{ '}' }}"
   data-quantity="{{ item.quantity }}"
   data-unit-price="{{ item.price }}"
   data-line-price="{{ item.line_price }}"
@@ -108,9 +110,9 @@
       </div>
 
       <div class="core-quantity fox-mini-cart__quantity{% if cart_item_locked %} is-locked{% endif %}">
-        {%- unless cart_item_locked -%}<button type="button" data-action="decrease" aria-label="Giảm số lượng"><span aria-hidden="true">−</span></button>{%- endunless -%}
+        {%- unless cart_item_locked -%}<button type="button" data-action="decrease" aria-label="Giảm số lượng"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 8h9"/></svg></button>{%- endunless -%}
         <input type="number" data-role="quantity" min="1"{% if cart_item_max != blank %} max="{{ cart_item_max }}"{% endif %} inputmode="numeric" aria-label="Số lượng" value="{{ item.quantity }}"{% if cart_item_locked %} readonly tabindex="-1"{% endif %}>
-        {%- unless cart_item_locked -%}<button type="button" data-action="increase" aria-label="Tăng số lượng"><span aria-hidden="true">+</span></button>{%- endunless -%}
+        {%- unless cart_item_locked -%}<button type="button" data-action="increase" aria-label="Tăng số lượng"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 8h9M8 3.5v9"/></svg></button>{%- endunless -%}
       </div>
     </div>
   </div>

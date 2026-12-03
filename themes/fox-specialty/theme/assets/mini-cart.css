@@ -103,8 +103,6 @@ mini-cart { display: block; }
 .fox-mini-cart .fox-mini-cart__note textarea:focus { border-color: var(--fox-color-gold, #B48A4B); }
 .fox-mini-cart .fox-mini-cart__view-btn { border-color: var(--fox-cart-text); }
 .fox-mini-cart .fox-mini-cart__view-btn:hover { background: var(--fox-color-sand, #EDE6D6); border-color: var(--fox-cart-text); }
-.fox-mini-cart cart-root[data-busy]::after { background: rgb(247 244 236 / 50%); }
-.fox-mini-cart cart-root[data-busy]::before { border-color: rgb(52 53 47 / 20%); border-top-color: var(--color-btn-bg-primary, #8C343B); }
 @media (max-width: 480px) {
   .fox-mini-cart .fox-mini-cart__panel { inset-block: 6px; right: 6px; border-radius: 22px; }
   .fox-mini-cart .fox-mini-cart__body { padding-inline: 16px; }

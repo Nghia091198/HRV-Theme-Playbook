@@ -268,10 +268,10 @@
 
         remove: (line) => mutate('remove', () => change(line, 0)),
 
-        swapVariant: (fromLine, toId, quantity = 1) =>
+        swapVariant: (fromLine, toId, quantity = 1, properties = null) =>
             mutate('variant', async () => {
                 await change(fromLine, 0);
-                await rawAdd(toId, quantity, null);
+                await rawAdd(toId, quantity, properties);
             }),
 
         refresh: () => mutate('refresh', async () => {}),

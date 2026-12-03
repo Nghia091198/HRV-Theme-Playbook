@@ -340,9 +340,18 @@
             this.#startMutation(
                 item,
                 from,
-                () => cart.swapVariant(from, match.id, quantity),
+                () => cart.swapVariant(from, match.id, quantity, this.#properties(item)),
                 MESSAGES.variantFailed
             );
+        }
+
+        #properties(item) {
+            try {
+                const properties = JSON.parse(item.dataset.properties || '{}');
+                return Object.keys(properties).length ? properties : null;
+            } catch {
+                return null;
+            }
         }
 
         #variantMap(item) {

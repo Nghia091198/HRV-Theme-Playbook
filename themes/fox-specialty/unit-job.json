@@ -1,4 +1,4 @@
 {
-  "js": ["theme/assets/cart-gift.js"],
-  "commit": "fix(fox-specialty): popup xuất hoá đơn — nền ngà, nút đóng tròn mới, bố cục Tên công ty / MST + Email / Địa chỉ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/cart-gift.js"],
+  "commit": "fix(fox-specialty): giỏ hàng — ô số lượng cân lại, bỏ lớp phủ khi cập nhật, đổi phân loại giữ thuộc tính giỏ quà\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
