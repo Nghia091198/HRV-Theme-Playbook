@@ -532,9 +532,10 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(64px, 1fr);
     justify-content: stretch;
-    gap: 8px;
+    gap: 6px;
     margin-inline: 0;
-    padding: 10px 0 6px;
+    padding: 10px 16px 6px;
+    scroll-padding-inline: 16px;
   }
 
   .fox-collection .fox-collection__chip {
@@ -550,8 +551,8 @@
   }
 
   .fox-collection__chip-media {
-    width: min(58px, 15vw);
-    height: min(58px, 15vw);
+    width: min(56px, 14vw);
+    height: min(56px, 14vw);
   }
 
   .fox-collection .fox-collection__grid {
