@@ -52,6 +52,9 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    {%- if pagination_load_more and paginate.next == blank -%}
+      <p class="fox-pagination__end" data-pagination-load-more hidden>Bạn đã xem hết {{ paginate.items }} {{ pagination_item_label | default: 'mục' | escape }}</p>
+    {%- endif -%}
     {%- if paginate.next and pagination_load_more -%}
       {%- assign fox_pagination_seen_now = paginate.current_page | times: fox_pagination_page_size -%}
       {%- assign fox_pagination_left = paginate.items | minus: fox_pagination_seen_now -%}

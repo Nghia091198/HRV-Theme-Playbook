@@ -236,8 +236,8 @@
 .fox-collection .fox-collection__chips {
   justify-content: center;
   gap: 22px;
-  margin-top: 30px;
-  padding: 4px 0 6px;
+  margin-top: 22px;
+  padding: 12px 8px 8px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -424,8 +424,19 @@
   outline-offset: 3px;
 }
 
-.fox-collection[data-pagination-mode="load-more"] .fox-pagination:has([data-pagination-load-more]) > :not([data-pagination-load-more]) {
+.fox-collection[data-pagination-mode="load-more"] .fox-pagination > :not([data-pagination-load-more]) {
   display: none;
+}
+
+.fox-collection[data-pagination-mode="load-more"] .fox-pagination:not(:has([data-pagination-load-more])) {
+  display: none;
+}
+
+.fox-collection .fox-pagination__end {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-text-theme, #34352F) 60%, transparent);
+  font-size: 14px;
+  animation: fox-collection-enter .5s cubic-bezier(.16, 1, .3, 1) both;
 }
 
 .fox-collection .fox-pagination:has([data-pagination-load-more]) {
