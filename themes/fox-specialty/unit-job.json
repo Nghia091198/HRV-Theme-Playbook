@@ -1,3 +1,4 @@
 {
-  "commit": "playbook: gom mẫu đã chốt vào design-confirmed/ (design-confirm.mjs, 02.4), áp dụng cho fox-specialty\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": ["theme/assets/collection-filter-bar.js"],
+  "commit": "feat(fox-specialty): trang danh mục theo mẫu C — banner sơn mài giữa, chip tròn, ô cẩm nang, xem thêm, cam kết dạng thẻ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

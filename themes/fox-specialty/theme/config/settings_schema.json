@@ -6080,13 +6080,19 @@
         "content": "1. Banner header"
       },
       {
+        "type": "text",
+        "id": "collection_eyebrow",
+        "label": "Dòng nhỏ trên tên nhóm",
+        "default": "Bộ sưu tập"
+      },
+      {
         "type": "paragraph",
-        "content": "Ưu tiên ảnh đại diện collection; dùng ảnh này khi collection không có ảnh."
+        "content": "Mặc định nền sơn mài đỏ. Bật ảnh: ưu tiên ảnh đại diện collection; dùng ảnh bên dưới khi collection không có ảnh. Mô tả ngắn lấy từ mô tả collection."
       },
       {
         "type": "checkbox",
-        "id": "collection_image_show",
-        "label": "Hiển thị?",
+        "id": "collection_hero_image_show",
+        "label": "Dùng ảnh làm nền banner?",
         "default": false
       },
       {
@@ -7126,49 +7132,72 @@
         "type": "text",
         "id": "collection_policy_1_title",
         "label": "Tiêu đề 1",
-        "default": "Vận chuyển thuận tiện"
+        "default": "Giao nội thành 4 giờ"
       },
       {
         "type": "text",
         "id": "collection_policy_1_desc",
         "label": "Mô tả 1",
-        "default": "Thông tin giao hàng hiển thị khi thanh toán."
+        "default": "Đơn trước 16:00"
       },
       {
         "type": "text",
         "id": "collection_policy_2_title",
         "label": "Tiêu đề 2",
-        "default": "Hỗ trợ đổi trả"
+        "default": "Gói quà miễn phí"
       },
       {
         "type": "text",
         "id": "collection_policy_2_desc",
         "label": "Mô tả 2",
-        "default": "Xem điều kiện áp dụng trong chính sách cửa hàng."
+        "default": "Kèm thiệp viết tay"
       },
       {
         "type": "text",
         "id": "collection_policy_3_title",
         "label": "Tiêu đề 3",
-        "default": "Thanh toán an toàn"
+        "default": "Xuất hoá đơn VAT"
       },
       {
         "type": "text",
         "id": "collection_policy_3_desc",
         "label": "Mô tả 3",
-        "default": "Lựa chọn phương thức thanh toán phù hợp."
+        "default": "Cho doanh nghiệp"
       },
       {
         "type": "text",
         "id": "collection_policy_4_title",
         "label": "Tiêu đề 4",
-        "default": "Chăm sóc khách hàng"
+        "default": "Đổi trả 7 ngày"
       },
       {
         "type": "text",
         "id": "collection_policy_4_desc",
         "label": "Mô tả 4",
-        "default": "Liên hệ với chúng tôi khi cần hỗ trợ."
+        "default": "Sản phẩm lỗi, hư hỏng"
+      },
+      {
+        "type": "header",
+        "content": "8. Ô cẩm nang trong lưới sản phẩm"
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_editorial_show",
+        "label": "Hiển thị?",
+        "info": "(chen sau sản phẩm thứ 2 ở trang đầu, lấy bài mới nhất)",
+        "default": true
+      },
+      {
+        "type": "blog",
+        "id": "collection_editorial_blog",
+        "label": "Blog",
+        "info": "(để trống dùng blog của mục Cẩm nang trang chủ)"
+      },
+      {
+        "type": "text",
+        "id": "collection_editorial_eyebrow",
+        "label": "Dòng nhỏ",
+        "default": "Cẩm nang"
       }
     ]
   },

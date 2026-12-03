@@ -1,0 +1,19 @@
+{%- if settings.collection_editorial_show != false -%}
+{%- assign fox_editorial_blog_handle = settings.collection_editorial_blog | default: settings.latest_stories_blog_handle -%}
+{%- assign fox_editorial_article = blogs[fox_editorial_blog_handle].articles.first -%}
+{%- if fox_editorial_article != blank -%}
+{%- assign fox_editorial_words = fox_editorial_article.content | strip_html | split: ' ' | size -%}
+{%- assign fox_editorial_minutes = fox_editorial_words | divided_by: 200 -%}
+{%- if fox_editorial_minutes < 1 -%}{%- assign fox_editorial_minutes = 1 -%}{%- endif -%}
+<article class="fox-collection__editorial">
+  {%- if fox_editorial_article.image -%}
+  <img class="fox-collection__editorial-image" src="{{ fox_editorial_article.image.src | img_url: '1024x1024' }}" alt="" width="1024" height="683" loading="lazy" decoding="async">
+  {%- endif -%}
+  <div class="fox-collection__editorial-body">
+    <p class="fox-collection__editorial-eyebrow" setting-id="collection_editorial_eyebrow" setting-type="text">{{ settings.collection_editorial_eyebrow | default: 'Cẩm nang' | escape }}</p>
+    <h3 class="fox-collection__editorial-title"><a href="{{ fox_editorial_article.url }}">{{ fox_editorial_article.title | escape }}</a></h3>
+    <span class="fox-collection__editorial-link" aria-hidden="true">Đọc {{ fox_editorial_minutes }} phút →</span>
+  </div>
+</article>
+{%- endif -%}
+{%- endif -%}

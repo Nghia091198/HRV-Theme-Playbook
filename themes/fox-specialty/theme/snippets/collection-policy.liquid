@@ -15,10 +15,10 @@
       {%- assign fox_policy_desc = settings[fox_policy_desc_key] -%}
       {%- if fox_policy_title == blank -%}
         {%- case fox_policy_index -%}
-          {%- when 1 -%}{%- assign fox_policy_title = 'Vận chuyển thuận tiện' -%}{%- assign fox_policy_desc = 'Thông tin giao hàng hiển thị khi thanh toán.' -%}
-          {%- when 2 -%}{%- assign fox_policy_title = 'Hỗ trợ đổi trả' -%}{%- assign fox_policy_desc = 'Xem điều kiện áp dụng trong chính sách cửa hàng.' -%}
-          {%- when 3 -%}{%- assign fox_policy_title = 'Thanh toán an toàn' -%}{%- assign fox_policy_desc = 'Lựa chọn phương thức thanh toán phù hợp.' -%}
-          {%- when 4 -%}{%- assign fox_policy_title = 'Chăm sóc khách hàng' -%}{%- assign fox_policy_desc = 'Liên hệ với chúng tôi khi cần hỗ trợ.' -%}
+          {%- when 1 -%}{%- assign fox_policy_title = 'Giao nội thành 4 giờ' -%}{%- assign fox_policy_desc = 'Đơn trước 16:00' -%}
+          {%- when 2 -%}{%- assign fox_policy_title = 'Gói quà miễn phí' -%}{%- assign fox_policy_desc = 'Kèm thiệp viết tay' -%}
+          {%- when 3 -%}{%- assign fox_policy_title = 'Xuất hoá đơn VAT' -%}{%- assign fox_policy_desc = 'Cho doanh nghiệp' -%}
+          {%- when 4 -%}{%- assign fox_policy_title = 'Đổi trả 7 ngày' -%}{%- assign fox_policy_desc = 'Sản phẩm lỗi, hư hỏng' -%}
         {%- endcase -%}
       {%- endif -%}
       {%- if fox_policy_title != blank -%}

@@ -52,6 +52,14 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    {%- if paginate.next and pagination_load_more -%}
+      {%- assign fox_pagination_seen_now = paginate.current_page | times: fox_pagination_page_size -%}
+      {%- assign fox_pagination_left = paginate.items | minus: fox_pagination_seen_now -%}
+      <button type="button" class="fox-pagination__more btn btn-secondary" button-effect data-pagination-load-more data-pagination-url="{{ paginate.next.url | escape }}" hidden>
+        <span class="btn__label">Xem thêm {{ fox_pagination_left }} {{ pagination_item_label | default: 'mục' | escape }}</span>
+        <span data-btn-effect-span aria-hidden="true"></span>
+      </button>
+    {%- endif -%}
     {%- if paginate.next -%}
       <a
         class="fox-pagination__link fox-pagination__link--direction btn btn-secondary"

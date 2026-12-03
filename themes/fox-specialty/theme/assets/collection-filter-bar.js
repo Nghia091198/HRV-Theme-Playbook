@@ -9,6 +9,7 @@
     if (root.dataset.filterBarReady === 'true') return;
     const bar = root.querySelector('.fox-collection__filters-content');
     const sort = root.querySelector('[data-sort]');
+    const total = root.querySelector('[data-collection-total]');
     const sortHome = root.querySelector('.fox-collection__toolbar-actions');
     if (!bar) return;
     root.dataset.filterBarReady = 'true';
@@ -19,9 +20,11 @@
     const closeTimers = new WeakMap();
 
     const placeSort = () => {
-      if (!sort) return;
       const target = barMedia.matches ? bar : sortHome;
-      if (target && sort.parentElement !== target) target.append(sort);
+      if (!target) return;
+      [total, sort].forEach((element) => {
+        if (element && element.parentElement !== target) target.append(element);
+      });
     };
 
     const closeOthers = (current) => {

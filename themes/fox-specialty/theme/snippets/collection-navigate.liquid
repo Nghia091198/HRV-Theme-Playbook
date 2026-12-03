@@ -1,8 +1,5 @@
 {%- if settings.col_nav_show -%}
   <nav class="fox-collection__chips" aria-label="Danh mục sản phẩm">
-    <a class="fox-collection__chip fox-collection__chip--text fox-collection__chip--all {% if collection.handle == 'all' %} is-current{% endif %}" button-effect href="/collections/all" aria-label="Tất cả"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>
-      <span>Tất cả</span><span data-btn-effect-span aria-hidden="true"></span>
-    </a>
     {%- for i in (1..5) -%}
       {%- capture show -%}col_nav_{{ i }}_show{%- endcapture -%}
       {%- if settings[show] -%}
@@ -10,13 +7,24 @@
         {%- capture img -%}col_nav_{{ i }}_image{%- endcapture -%}
         {%- capture title -%}col_nav_{{ i }}_title{%- endcapture -%}
         {%- capture url -%}col_nav_{{ i }}_url{%- endcapture -%}
-        {%- assign nav_handle = settings[url] | split: 'collections/' | last | split: '?' |  first -%}
-          <a class="fox-collection__chip{% unless settings[show_img] %} fox-collection__chip--text{% endunless%}{% if collection.handle == nav_handle %} is-current{% endif %}" button-effect href="{{ settings[url] }}" aria-label="{{ settings[title] | escape }}"{% if collection.handle == nav_handle %} aria-current="page"{% endif %}>
-            {%- if settings[show_img] -%}
-              {%- include 'render-img' with src: img, type: 'tiny', decorative: true, w: '36', h: '36' -%}
-            {%- endif -%}
-            <span setting-id="{{ title }}" setting-type="text">{{ settings[title] }}</span><span data-btn-effect-span aria-hidden="true"></span>
-          </a>
+        {%- assign nav_handle = settings[url] | split: 'collections/' | last | split: '?' | first -%}
+        {%- assign nav_image = blank -%}
+        {%- if settings[show_img] and settings[img] != blank -%}
+          {%- assign nav_image = settings[img] -%}
+        {%- else -%}
+          {%- assign nav_collection = collections[nav_handle] -%}
+          {%- if nav_collection.image != blank -%}
+            {%- assign nav_image = nav_collection.image.src | img_url: 'medium' -%}
+          {%- elsif nav_collection.products.first.featured_image != blank -%}
+            {%- assign nav_image = nav_collection.products.first.featured_image.src | product_img_url: 'medium' -%}
+          {%- endif -%}
+        {%- endif -%}
+        <a class="fox-collection__chip{% if collection.handle == nav_handle %} is-current{% endif %}" href="{{ settings[url] }}"{% if collection.handle == nav_handle %} aria-current="page"{% endif %}>
+          <span class="fox-collection__chip-media" aria-hidden="true">
+            {%- if nav_image != blank -%}<img src="{{ nav_image }}" alt="" width="160" height="160" loading="lazy" decoding="async"{% if settings[show_img] and settings[img] != blank %} setting-id="{{ img }}" setting-type="image"{% endif %}>{%- endif -%}
+          </span>
+          <span class="fox-collection__chip-label" setting-id="{{ title }}" setting-type="text">{{ settings[title] }}</span>
+        </a>
       {%- endif -%}
     {%- endfor -%}
   </nav>

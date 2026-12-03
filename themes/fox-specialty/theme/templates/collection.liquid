@@ -11,7 +11,7 @@
 {%- include 'link-css-preload' with css_file: 'collection-specialty.css', blocking: true -%}
 {%- assign fox_collection_banner = blank -%}
 
-{%- if settings.collection_image_show -%}
+{%- if settings.collection_hero_image_show -%}
   {%- if collection.image != blank -%}
     {%- assign fox_collection_banner = collection.image.src -%}
   {%- else -%}
@@ -41,7 +41,7 @@
   data-search-template="/search?view=data"
   data-query-param="q"
   data-push-filter-params="true"
-  data-pagination-mode="links"
+  data-pagination-mode="load-more"
   data-has-filter="{% if fox_collection_filter_enabled %}true{% else %}false{% endif %}"
   data-sort-count="4"
   data-page-size="{{ fox_collection_limit }}">
@@ -93,6 +93,7 @@
           </button>
         </div>
         <div class="fox-collection__toolbar-actions">
+          <p class="fox-collection__total" data-collection-total><b data-role="result-count">{{ paginate.items }}</b> sản phẩm</p>
           {%- include 'collection-sortby' -%}
         </div>
       </div>
@@ -109,7 +110,6 @@
       {%- endif -%}
       <div class="fox-collection__results" data-role="results" aria-busy="false">
         <h2 class="fox-collection__results-heading">Danh sách sản phẩm</h2>
-        {%- if fox_collection_description_position != 'below' -%}{{ fox_collection_description }}{%- endif -%}
         {%- include 'collection-results' -%}
         <div class="fox-collection__loading" data-role="loading" hidden>
           {%- include 'component-skeleton' with type: 'default', item: 3, row: 2 -%}
