@@ -109,6 +109,18 @@
         setBasketEntry(baskets, name, variantId, current + quantity);
     }
 
+    function replaceBasketEntry(baskets, name, fromId, toId, quantity) {
+        const entries = baskets.get(name) || new Map();
+        const merged = (entries.get(Number(toId)) || 0) + quantity;
+        const next = new Map();
+        entries.forEach((current, variantId) => {
+            if (variantId === Number(fromId)) next.set(Number(toId), merged);
+            else if (variantId !== Number(toId)) next.set(variantId, current);
+        });
+        if (!next.has(Number(toId))) next.set(Number(toId), merged);
+        baskets.set(name, next);
+    }
+
     function fitBasketsToLines(baskets, items) {
         const available = new Map();
         items.forEach((item) => {
@@ -405,10 +417,7 @@
                 await change(row.line, Math.max(0, row.lineQuantity - row.shown));
                 await rawAdd(toId, row.shown, properties);
                 await saveBaskets(row.basket
-                    ? (baskets) => {
-                        setBasketEntry(baskets, row.basket, row.variantId, 0);
-                        addBasketEntry(baskets, row.basket, toId, row.shown);
-                    }
+                    ? (baskets) => replaceBasketEntry(baskets, row.basket, row.variantId, toId, row.shown)
                     : null);
             }),
 

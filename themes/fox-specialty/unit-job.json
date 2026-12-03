@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/mix-gift.js"],
-  "commit": "fix(fox-specialty): giỏ quà lưu ở cart attribute — Haravan gộp dòng cùng variant nên 2 giỏ trùng sản phẩm không còn đè nhau\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): đổi phân loại trong giỏ quà giữ nguyên vị trí món\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
