@@ -7,7 +7,7 @@
   "milestones": [
     {%- for gift_ms_entry in gift_ms_entries -%}
       {%- assign gift_ms_parts = gift_ms_entry | split: ':' -%}
-      {%- assign gift_ms_handle = gift_ms_parts[2] -%}
+      {%- assign gift_ms_handle = gift_ms_parts[3] -%}
       {%- assign gift_ms_collection = collections[gift_ms_handle] -%}
       {"index": {{ gift_ms_parts[0] }}, "price": {{ gift_ms_parts[1] }}, "label": {{ gift_ms_parts[1] | plus: 0 | money | json }}, "ids": [
         {%- assign gift_ms_json_ids = '' -%}{%- for gift_ms_product in gift_ms_collection.products limit: 24 -%}{%- for gift_ms_variant in gift_ms_product.variants -%}{%- if gift_ms_variant.price == 0 -%}{%- assign gift_ms_json_ids = gift_ms_json_ids | append: gift_ms_variant.id | append: ',' -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{{ gift_ms_json_ids | append: '#' | remove: ',#' | remove: '#' }}
@@ -33,9 +33,10 @@
       <div class="fox-gift-popup__body">
         {%- for gift_ms_entry in gift_ms_entries -%}
           {%- assign gift_ms_parts = gift_ms_entry | split: ':' -%}
-          {%- assign gift_ms_handle = gift_ms_parts[2] -%}
+          {%- assign gift_ms_handle = gift_ms_parts[3] -%}
           {%- assign gift_ms_collection = collections[gift_ms_handle] -%}
           <ul class="fox-gift-popup__list" role="list" data-gift-group="{{ gift_ms_parts[0] }}" hidden>
+            {%- if gift_ms_count == 0 -%}<li class="fox-gift-popup__empty">Mốc này chưa có quà tặng, vui lòng quay lại sau.</li>{%- endif -%}
             {%- for gift_ms_product in gift_ms_collection.products limit: 24 -%}
               {%- if gift_ms_product.price_min == 0 -%}
               {%- assign gift_ms_first = nil -%}

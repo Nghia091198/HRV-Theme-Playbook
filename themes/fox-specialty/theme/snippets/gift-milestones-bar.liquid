@@ -12,14 +12,19 @@
   {%- endfor -%}
   {%- assign gift_ms_reached = 0 -%}
   {%- assign gift_ms_reached_price = 0 -%}
+  {%- assign gift_ms_gift_price = 0 -%}
   {%- assign gift_ms_next_price = 0 -%}
   {%- assign gift_ms_entries = gift_ms_rows | split: ';' -%}
   {%- for gift_ms_entry in gift_ms_entries -%}
     {%- assign gift_ms_parts = gift_ms_entry | split: ':' -%}
     {%- assign gift_ms_price = gift_ms_parts[1] | plus: 0 -%}
+    {%- assign gift_ms_count = gift_ms_parts[2] | plus: 0 -%}
     {%- if gift_ms_total >= gift_ms_price and gift_ms_price > gift_ms_reached_price -%}
-      {%- assign gift_ms_reached = gift_ms_parts[0] | plus: 0 -%}
       {%- assign gift_ms_reached_price = gift_ms_price -%}
+    {%- endif -%}
+    {%- if gift_ms_total >= gift_ms_price and gift_ms_count > 0 and gift_ms_price > gift_ms_gift_price -%}
+      {%- assign gift_ms_reached = gift_ms_parts[0] | plus: 0 -%}
+      {%- assign gift_ms_gift_price = gift_ms_price -%}
     {%- endif -%}
     {%- if gift_ms_total < gift_ms_price -%}
       {%- if gift_ms_next_price == 0 or gift_ms_price < gift_ms_next_price -%}{%- assign gift_ms_next_price = gift_ms_price -%}{%- endif -%}
@@ -31,7 +36,7 @@
     <div class="fox-gift-ms__head">
       <span class="fox-gift-ms__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span>
       <p class="fox-gift-ms__message">
-        {%- if gift_ms_reached == 0 -%}
+        {%- if gift_ms_reached_price == 0 -%}
           Mua thêm <b>{{ gift_ms_next_price | minus: gift_ms_total | money }}</b> để nhận quà tặng
         {%- elsif gift_ms_chosen != blank -%}
           Quà của bạn: <b>{{ gift_ms_chosen | escape }}</b>

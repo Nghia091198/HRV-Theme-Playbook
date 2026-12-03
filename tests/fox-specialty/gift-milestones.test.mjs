@@ -265,3 +265,15 @@ test("sản phẩm có giá lỡ nằm trong nhóm quà: vẫn tính tiền, kh�
   assert.equal(cart.line(PRODUCT_A).quantity, 4);
   assert.equal(cart.line(GIFT_M2).quantity, 1);
 });
+
+test("mốc cao chưa có quà 0đ: vẫn giữ quà ở mốc thấp hơn có quà", async () => {
+  const { api, cart } = setup();
+  api.configure({ milestones: [
+    { index: 1, price: 50000000, label: "500.000₫", ids: [GIFT_M1] },
+    { index: 2, price: 100000000, label: "1.000.000₫", ids: [] },
+  ] });
+  cart.put(PRODUCT_B, 2);
+  await api.select(GIFT_M1);
+  assert.equal(await api.validate(), 0);
+  assert.equal(cart.line(GIFT_M1).quantity, 1);
+});

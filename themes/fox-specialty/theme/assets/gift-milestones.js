@@ -61,9 +61,9 @@
         label: String(milestone.label || money(Number(milestone.price))),
         ids: new Set((milestone.ids || []).map(Number)),
       }))
-      .filter((milestone) => milestone.price > 0 && milestone.ids.size)
+      .filter((milestone) => milestone.price > 0)
       .sort((a, b) => a.price - b.price);
-    return milestones.length;
+    return milestones.some((milestone) => milestone.ids.size) ? milestones.length : 0;
   }
 
   const giftMilestoneOf = (variantId) => milestones.find((milestone) => milestone.ids.has(Number(variantId))) || null;
@@ -76,7 +76,7 @@
       if (isGift(item.variant_id) && Number(item.price) === 0) gifts.push({ variantId: Number(item.variant_id), quantity: Number(item.quantity) });
       else total += Number(item.line_price) || 0;
     });
-    const reached = milestones.filter((milestone) => total >= milestone.price);
+    const reached = milestones.filter((milestone) => total >= milestone.price && milestone.ids.size);
     const highest = reached[reached.length - 1] || null;
     const next = milestones.find((milestone) => total < milestone.price) || null;
     return { total, gifts, highest, next };
@@ -205,6 +205,7 @@
     if (!target) return;
     let blocked = '';
     if (state.total < target.price) blocked = MESSAGES.notReached(money(target.price - state.total));
+    else if (!target.ids.size) blocked = '';
     else if (state.highest && state.highest.index !== target.index) blocked = MESSAGES.higherReached(state.highest.label);
     const status = modal.querySelector(SELECTORS.status);
     if (status) {

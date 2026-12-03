@@ -380,3 +380,12 @@
 .fox-gift-popup.is-locked .fox-gift-popup__item:not(.is-picked) {
   opacity: .6;
 }
+
+.fox-gift-popup__empty {
+  padding: 22px 16px;
+  color: var(--fox-cart-muted, #7A7568);
+  background: #fff;
+  border-radius: 16px;
+  font-size: 14px;
+  text-align: center;
+}
