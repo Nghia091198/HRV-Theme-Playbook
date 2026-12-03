@@ -11,10 +11,17 @@
     add: '/cart/add.js',
     change: '/cart/change.js',
   };
+  // Đo trên store: mỗi dòng tối đa 9 properties, mỗi giá trị tối đa 500 ký tự; vượt là Haravan bỏ hết properties.
+  const LIMITS = {
+    value: 500,
+    name: 30,
+    card: 200,
+  };
   const MESSAGES = {
     noSlot: 'Giỏ hàng đã đủ số giỏ quà tối đa. Vui lòng đặt đơn này trước.',
     missing: 'Không tìm thấy giỏ quà trong giỏ hàng. Vui lòng tải lại trang.',
     failed: 'Không cập nhật được giỏ quà. Vui lòng thử lại.',
+    notSaved: 'Không lưu được thông tin giỏ quà. Vui lòng thử lại.',
   };
 
   const http = {
@@ -67,14 +74,18 @@
 
   const formatItems = (items) => Array.from(items, ([variantId, quantity]) => `${variantId}:${quantity}`).join(',');
 
+  const clip = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+
   function describeItems(items, cart) {
-    return Array.from(items, ([variantId, quantity]) => {
+    const describe = (withVariant) => Array.from(items, ([variantId, quantity]) => {
       const item = cart.items.find((line) => Number(line.variant_id) === variantId);
-      const title = item
-        ? [item.title, item.variant_title].filter((part) => part && part !== 'Default Title').join(' - ')
-        : String(variantId);
+      const parts = item ? [item.title, withVariant ? item.variant_title : ''] : [String(variantId)];
+      const title = parts.filter((part) => part && part !== 'Default Title').join(' - ');
       return `${title} ×${quantity}`;
     }).join(', ');
+    const full = describe(true);
+    if (full.length <= LIMITS.value) return full;
+    return clip(describe(false), LIMITS.value);
   }
 
   function readBasket(cart, slotId) {
@@ -89,18 +100,32 @@
     };
   }
 
-  async function writeBasket(basket) {
-    const current = findLine(await readCart(), basket.slotId);
-    if (current) await changeLine(current.line, 0);
-    if (!basket.items.size) return;
-    const cart = await readCart();
+  function basketProperties(basket, cart) {
     const properties = {
-      [PROPERTY.name]: basket.name,
+      [PROPERTY.name]: clip(String(basket.name || '').trim(), LIMITS.name),
       [PROPERTY.items]: describeItems(basket.items, cart),
       [PROPERTY.data]: formatItems(basket.items),
     };
-    if (basket.card) properties[PROPERTY.card] = basket.card;
+    const card = clip(String(basket.card || '').trim(), LIMITS.card);
+    if (card) properties[PROPERTY.card] = card;
+    return properties;
+  }
+
+  async function writeBasket(basket) {
+    const before = await readCart();
+    const current = findLine(before, basket.slotId);
+    if (!basket.items.size) {
+      if (current) await changeLine(current.line, 0);
+      return;
+    }
+    const properties = basketProperties(basket, before);
     await addLine(basket.slotId, 1, properties);
+    const after = await readCart();
+    const written = findLine(after, basket.slotId);
+    if (!written || (written.item.properties || {})[PROPERTY.data] !== properties[PROPERTY.data]) {
+      throw new Error(MESSAGES.notSaved);
+    }
+    if (written.item.quantity !== 1) await changeLine(written.line, 1);
   }
 
   async function withRefresh(task) {
@@ -136,11 +161,16 @@
         const slotId = slots.map(Number).find((id) => id > 0 && !used.has(id));
         if (!slotId) throw new Error(MESSAGES.noSlot);
         const basketItems = new Map();
-        for (const { variantId, quantity } of items) {
-          await addLine(variantId, quantity);
-          basketItems.set(Number(variantId), (basketItems.get(Number(variantId)) || 0) + quantity);
+        try {
+          for (const { variantId, quantity } of items) {
+            await addLine(variantId, quantity);
+            basketItems.set(Number(variantId), (basketItems.get(Number(variantId)) || 0) + quantity);
+          }
+          await writeBasket({ slotId, name, card, items: basketItems });
+        } catch (error) {
+          for (const [variantId, quantity] of basketItems) await adjustVariant(variantId, -quantity).catch(() => {});
+          throw error;
         }
-        await writeBasket({ slotId, name, card, items: basketItems });
         return slotId;
       });
     },
