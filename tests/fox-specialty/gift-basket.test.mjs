@@ -55,7 +55,7 @@ function createHaravanCart() {
     });
   }
 
-  const snapshot = () => JSON.parse(JSON.stringify(state));
+  const snapshot = () => JSON.parse(JSON.stringify({ items: state.items, attributes: state.attributes }));
 
   const http = {
     json: async (url, { body }) => {
