@@ -129,6 +129,28 @@
             return Number(item?.dataset.line) || null;
         }
 
+        #row(item) {
+            return {
+                line: this.#line(item),
+                lineQuantity: Number(item.dataset.lineQuantity) || Number(item.dataset.quantity) || 0,
+                shown: Number(item.dataset.quantity) || 0,
+                basket: item.dataset.basket || '',
+                variantId: Number(item.dataset.variantId),
+            };
+        }
+
+        #isSharedLine(item) {
+            const row = this.#row(item);
+            return Boolean(row.basket) || row.lineQuantity !== row.shown;
+        }
+
+        #max(item) {
+            const stock = Number(item?.dataset.max);
+            if (!Number.isFinite(stock) || stock <= 0) return Infinity;
+            const row = this.#row(item);
+            return Math.max(1, stock - (row.lineQuantity - row.shown));
+        }
+
         #onClick(event) {
             if (event.target.closest('[data-action="close"]')) {
                 event.preventDefault();
@@ -159,7 +181,7 @@
                 const input = item?.querySelector('[data-role="quantity"]');
                 if (!item || !input) return;
 
-                const max = Number(item.dataset.max) || Infinity;
+                const max = this.#max(item);
                 const current = Number.parseInt(input.value, 10) || 1;
                 const next =
                     step.dataset.action === 'increase'
@@ -184,7 +206,7 @@
             const input = event.target.closest?.('[data-role="quantity"]');
             if (!input) return;
             const item = this.#item(input);
-            const max = Number(item?.dataset.max) || Infinity;
+            const max = this.#max(item);
             const value = Number.parseInt(input.value, 10);
             if (!item || !Number.isFinite(value) || value < 1) return;
             const quantity = Math.min(max, value);
@@ -265,7 +287,9 @@
             return this.#startMutation(
                 queued.item,
                 queued.line,
-                () => cart.setQuantity(queued.line, queued.quantity),
+                this.#isSharedLine(queued.item)
+                    ? () => cart.setRowQuantity(this.#row(queued.item), queued.quantity)
+                    : () => cart.setQuantity(queued.line, queued.quantity),
                 MESSAGES.quantityFailed
             );
         }
@@ -305,7 +329,10 @@
             clearTimeout(this.#timers.get(line));
             this.#timers.delete(line);
             item.dataset.state = 'removing';
-            this.#startMutation(item, line, () => cart.remove(line), MESSAGES.removeFailed);
+            const action = this.#isSharedLine(item)
+                ? () => cart.setRowQuantity(this.#row(item), 0)
+                : () => cart.remove(line);
+            this.#startMutation(item, line, action, MESSAGES.removeFailed);
         }
 
         #swapVariant(item) {
@@ -340,7 +367,9 @@
             this.#startMutation(
                 item,
                 from,
-                () => cart.swapVariant(from, match.id, quantity, this.#properties(item)),
+                this.#isSharedLine(item)
+                    ? () => cart.swapRowVariant(this.#row(item), match.id, this.#properties(item))
+                    : () => cart.swapVariant(from, match.id, quantity, this.#properties(item)),
                 MESSAGES.variantFailed
             );
         }

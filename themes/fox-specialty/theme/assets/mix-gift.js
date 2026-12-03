@@ -1,5 +1,4 @@
 (() => {
-  const BASKET_PROPERTY = 'Giỏ quà';
   const CARD_ATTRIBUTE_PREFIX = 'Thiệp - ';
   const FLY_DURATION = 600;
   const BOUNCE_DURATION = 300;
@@ -137,11 +136,9 @@
       error.hidden = !message;
     }
 
-    async #nameTaken(name) {
+    async #nameTaken(cart, name) {
       try {
-        const response = await fetch('/cart.js', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
-        const cart = await response.json();
-        return (cart.items || []).some((line) => (line.properties?.[BASKET_PROPERTY] || '').trim() === name);
+        return (await cart.basketNames()).includes(name);
       } catch {
         return false;
       }
@@ -149,7 +146,7 @@
 
     async #addToCart() {
       const cart = window.FOX?.cart;
-      const name = this.nameInput.value.trim();
+      const name = window.FOX?.cart?.basketName?.(this.nameInput.value) ?? this.nameInput.value.trim();
       if (!name) {
         this.#setError(MESSAGES.nameMissing);
         this.nameInput.focus();
@@ -159,15 +156,14 @@
       this.submit.disabled = true;
       this.dataset.state = 'loading';
       try {
-        if (await this.#nameTaken(name)) {
+        if (await this.#nameTaken(cart, name)) {
           this.#setError(MESSAGES.nameTaken(name));
           this.nameInput.focus();
           return;
         }
-        const properties = { [BASKET_PROPERTY]: name };
-        const lines = Array.from(this.#selected.keys()).map((variantId) => ({ variantId, quantity: 1, properties }));
-        if (this.dataset.containerVariant) lines.unshift({ variantId: this.dataset.containerVariant, quantity: 1, properties });
-        const result = await cart.addMany(lines);
+        const lines = Array.from(this.#selected.keys()).map((variantId) => ({ variantId, quantity: 1 }));
+        if (this.dataset.containerVariant) lines.unshift({ variantId: this.dataset.containerVariant, quantity: 1 });
+        const result = await cart.addBasket(name, lines);
         if (!result?.added) throw new Error(MESSAGES.addFailed);
         const message = this.cardInput?.value.trim();
         if (message) await cart.setAttributes({ [`${CARD_ATTRIBUTE_PREFIX}${name}`]: message }).then(() => cart.refresh());

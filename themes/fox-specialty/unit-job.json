@@ -1,4 +1,4 @@
 {
-  "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/cart-gift.js"],
-  "commit": "fix(fox-specialty): giỏ hàng — lưu thuộc tính dòng bằng input ẩn thay cho JSON (Haravan báo lỗi cú pháp)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/mix-gift.js"],
+  "commit": "fix(fox-specialty): giỏ quà lưu ở cart attribute — Haravan gộp dòng cùng variant nên 2 giỏ trùng sản phẩm không còn đè nhau\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

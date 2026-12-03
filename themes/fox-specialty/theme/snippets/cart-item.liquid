@@ -18,7 +18,9 @@
 <div class="fox-mini-cart__item{% if cart_item_combo != '' %} is-combo{% endif %}{% if cart_item_locked %} is-locked{% endif %}" data-role="item"
   data-line="{{ cart_item_line }}"
   data-variant-id="{{ item.variant_id }}"
-  data-quantity="{{ item.quantity }}"
+  data-quantity="{{ cart_item_quantity }}"
+  data-line-quantity="{{ item.quantity }}"
+  data-basket="{{ cart_item_basket | escape }}"
   data-unit-price="{{ item.price }}"
   data-line-price="{{ item.line_price }}"
   data-compare-at-price="{{ cart_item_variant.compare_at_price | default: 0 }}"
@@ -110,7 +112,7 @@
       {%- for cart_item_property in item.properties -%}<input type="hidden" data-role="line-property" data-key="{{ cart_item_property.first | escape }}" value="{{ cart_item_property.last | escape }}">{%- endfor -%}
       <div class="core-quantity fox-mini-cart__quantity{% if cart_item_locked %} is-locked{% endif %}">
         {%- unless cart_item_locked -%}<button type="button" data-action="decrease" aria-label="Giảm số lượng"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 8h9"/></svg></button>{%- endunless -%}
-        <input type="number" data-role="quantity" min="1"{% if cart_item_max != blank %} max="{{ cart_item_max }}"{% endif %} inputmode="numeric" aria-label="Số lượng" value="{{ item.quantity }}"{% if cart_item_locked %} readonly tabindex="-1"{% endif %}>
+        <input type="number" data-role="quantity" min="1"{% if cart_item_max != blank %} max="{{ cart_item_max }}"{% endif %} inputmode="numeric" aria-label="Số lượng" value="{{ cart_item_quantity }}"{% if cart_item_locked %} readonly tabindex="-1"{% endif %}>
         {%- unless cart_item_locked -%}<button type="button" data-action="increase" aria-label="Tăng số lượng"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 8h9M8 3.5v9"/></svg></button>{%- endunless -%}
       </div>
     </div>
