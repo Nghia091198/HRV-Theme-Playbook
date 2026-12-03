@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart-gift.js"],
-  "commit": "fix(fox-specialty): giỏ hàng — bỏ ô mã giảm giá, ghi chú + hoá đơn về dưới danh sách, checkbox nhỏ lại, nút Thanh toán có mũi tên\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): giỏ hàng — dòng sản phẩm dạng gọn dưới 1200px\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

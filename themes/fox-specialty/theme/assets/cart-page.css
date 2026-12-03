@@ -518,11 +518,7 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
   margin-top: clamp(48px, 6vw, 72px);
 }
 
-@media (max-width: 767px) {
-  .fox-cart-page .fox-cart-page__main {
-    padding: 16px 14px 8px;
-  }
-
+@media (max-width: 1199px) {
   .fox-cart-page .fox-cart-page__main .fox-mini-cart__item {
     grid-template-columns: 60px minmax(0, 1fr);
     gap: 12px;
@@ -564,5 +560,15 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
 
   .fox-cart-page .fox-mini-cart__group-head b {
     font-size: 19px;
+  }
+}
+
+@media (max-width: 767px) {
+  .fox-cart-page .fox-cart-page__main {
+    padding: 16px 14px 8px;
+  }
+
+  .fox-cart-page .fox-cart-note {
+    padding: 16px 14px;
   }
 }
