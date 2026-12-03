@@ -26,7 +26,7 @@ const CATALOG = new Map([
 class HaravanError extends Error {}
 
 function createHaravanCart() {
-  const state = { items: [], attributes: {} };
+  const state = { items: [], attributes: {}, requests: 0 };
 
   function add(body) {
     const id = Number(body.id);
@@ -39,7 +39,9 @@ function createHaravanCart() {
   }
 
   function change(body) {
-    const index = Number(body.line) - 1;
+    const index = body.id !== undefined
+      ? state.items.findIndex((item) => item.variant_id === Number(body.id))
+      : Number(body.line) - 1;
     if (!state.items[index]) throw new HaravanError("Dòng không tồn tại");
     if (Number(body.quantity) <= 0) state.items.splice(index, 1);
     else state.items[index].quantity = Number(body.quantity);
@@ -57,9 +59,13 @@ function createHaravanCart() {
 
   const http = {
     json: async (url, { body }) => {
+      state.requests += 1;
       if (url === "/cart/add.js") return add(body);
       if (url === "/cart/change.js") return change(body);
-      if (url === "/cart/update.js") return update(body);
+      if (url === "/cart/update.js") {
+        update(body);
+        return snapshot();
+      }
       throw new Error(`route không mong đợi: ${url}`);
     },
   };
@@ -69,6 +75,7 @@ function createHaravanCart() {
     snapshot,
     http,
     fetch: async (url) => {
+      state.requests += 1;
       if (url !== "/cart.js") throw new Error(`fetch không mong đợi: ${url}`);
       return { ok: true, json: async () => snapshot() };
     },
@@ -313,4 +320,11 @@ test("xoá giỏ không để lại mục trống trong thông tin đơn hàng",
   const ctx = await twoBaskets();
   await ctx.basket.remove("Quà sếp");
   assert.deepEqual(Object.keys(ctx.cart.snapshot().attributes).filter((key) => key.includes("Quà sếp")), []);
+});
+
+test("sửa một món chỉ tốn tối đa 5 request tới Haravan (không tính làm mới giao diện)", async () => {
+  const ctx = await twoBaskets();
+  ctx.cart.state.requests = 0;
+  await ctx.basket.setItem("Quà sếp", TEA, 2);
+  assert.ok(ctx.cart.state.requests <= 5, `thực tế ${ctx.cart.state.requests}`);
 });

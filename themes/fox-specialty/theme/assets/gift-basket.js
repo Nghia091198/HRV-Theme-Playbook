@@ -41,25 +41,28 @@
     return response.json();
   }
 
-  const findLine = (cart, variantId) => {
-    const index = cart.items.findIndex((item) => Number(item.variant_id) === Number(variantId));
-    return index < 0 ? null : { line: index + 1, item: cart.items[index] };
-  };
-
   const addLine = (variantId, quantity) =>
     http.json(ROUTES.add, { method: 'POST', body: { id: variantId, quantity } });
 
-  const changeLine = (line, quantity) =>
-    http.json(ROUTES.change, { method: 'POST', body: { line, quantity: Math.max(0, quantity) } });
+  const setVariantQuantity = (variantId, quantity) =>
+    http.json(ROUTES.change, { method: 'POST', body: { id: variantId, quantity: Math.max(0, quantity) } });
 
-  async function adjustVariant(variantId, delta) {
+  function lineQuantities(cart) {
+    const quantities = new Map();
+    cart.items.forEach((item) => {
+      const id = Number(item.variant_id);
+      quantities.set(id, (quantities.get(id) || 0) + Number(item.quantity));
+    });
+    return quantities;
+  }
+
+  async function adjustVariant(variantId, delta, quantities) {
+    const id = Number(variantId);
     if (!delta) return;
-    if (delta > 0) {
-      await addLine(variantId, delta);
-      return;
-    }
-    const found = findLine(await readCart(), variantId);
-    if (found) await changeLine(found.line, found.item.quantity + delta);
+    const current = quantities.get(id) || 0;
+    if (delta > 0) await addLine(id, delta);
+    else if (current) await setVariantQuantity(id, current + delta);
+    quantities.set(id, Math.max(0, current + delta));
   }
 
   function parseItems(value) {
@@ -119,8 +122,8 @@
     const cart = await readCart();
     const attributes = Object.assign({}, ...baskets.map((basket) => basketAttributes(basket, cart)));
     if (!FOX.cart?.setAttributes) throw new Error(MESSAGES.failed);
-    await FOX.cart.setAttributes(attributes);
-    const saved = (await readCart()).attributes || {};
+    const result = await FOX.cart.setAttributes(attributes);
+    const saved = (result?.attributes ? result : await readCart()).attributes || {};
     const lost = Object.entries(attributes).some(([key, value]) => (saved[key] || '') !== value);
     if (lost) throw new Error(MESSAGES.notSaved);
   }
@@ -156,8 +159,9 @@
 
   const update = (name, change) =>
     withRefresh(async () => {
-      const basket = readBasket(await readCart(), name);
-      await change(basket);
+      const cart = await readCart();
+      const basket = readBasket(cart, name);
+      await change(basket, lineQuantities(cart));
       await writeBaskets([basket]);
     });
 
@@ -181,16 +185,18 @@
       return withRefresh(async () => {
         const key = basketName(name);
         if (!key) throw new Error(MESSAGES.nameMissing);
-        if (readBaskets(await readCart()).some((basket) => basket.name === key)) throw new Error(MESSAGES.nameTaken(key));
+        const cart = await readCart();
+        if (readBaskets(cart).some((basket) => basket.name === key)) throw new Error(MESSAGES.nameTaken(key));
+        const quantities = lineQuantities(cart);
         const added = new Map();
         try {
           for (const { variantId, quantity } of items) {
-            await addLine(variantId, quantity);
+            await adjustVariant(variantId, quantity, quantities);
             added.set(Number(variantId), (added.get(Number(variantId)) || 0) + quantity);
           }
           await writeBaskets([{ name: key, card: clip(String(card || '').trim(), LIMITS.card), items: added }]);
         } catch (error) {
-          for (const [variantId, quantity] of added) await adjustVariant(variantId, -quantity).catch(() => {});
+          for (const [variantId, quantity] of added) await adjustVariant(variantId, -quantity, quantities).catch(() => {});
           throw error;
         }
         return key;
@@ -198,20 +204,20 @@
     },
 
     setItem: (name, variantId, quantity) =>
-      update(name, async (basket) => {
+      update(name, async (basket, quantities) => {
         const id = Number(variantId);
         const next = Math.max(0, quantity);
-        await adjustVariant(id, next - (basket.items.get(id) || 0));
+        await adjustVariant(id, next - (basket.items.get(id) || 0), quantities);
         if (next) basket.items.set(id, next);
         else basket.items.delete(id);
       }),
 
     swapItem: (name, fromId, toId) =>
-      update(name, async (basket) => {
+      update(name, async (basket, quantities) => {
         const quantity = basket.items.get(Number(fromId)) || 0;
         if (!quantity) return;
-        await adjustVariant(Number(fromId), -quantity);
-        await addLine(Number(toId), quantity);
+        await adjustVariant(Number(fromId), -quantity, quantities);
+        await adjustVariant(Number(toId), quantity, quantities);
         const next = new Map();
         basket.items.forEach((current, variantId) => {
           const id = variantId === Number(fromId) ? Number(toId) : variantId;
@@ -226,8 +232,8 @@
       }),
 
     remove: (name) =>
-      update(name, async (basket) => {
-        for (const [variantId, quantity] of basket.items) await adjustVariant(variantId, -quantity);
+      update(name, async (basket, quantities) => {
+        for (const [variantId, quantity] of basket.items) await adjustVariant(variantId, -quantity, quantities);
         basket.items.clear();
       }),
   };
