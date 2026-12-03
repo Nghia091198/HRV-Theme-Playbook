@@ -192,76 +192,6 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
   font-size: 22px;
 }
 
-.fox-mini-cart__gift-note {
-  display: contents;
-}
-
-.fox-mini-cart__gift-note-toggle {
-  margin-left: auto;
-  padding: 0;
-  color: var(--color-btn-bg-primary, #8C343B);
-  background: none;
-  border: 0;
-  font: inherit;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.fox-mini-cart__gift-note-form {
-  flex: 0 0 100%;
-  display: grid;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.fox-mini-cart__gift-note-form[hidden] {
-  display: none;
-}
-
-.fox-mini-cart__gift-note-form textarea {
-  width: 100%;
-  min-height: 64px;
-  padding: 10px 12px;
-  color: var(--color-text-theme, #34352F);
-  background: #fff;
-  border: 1px solid var(--color-border, #DED8CA);
-  border-radius: 10px;
-  font: inherit;
-  font-size: 14px;
-  resize: vertical;
-}
-
-.fox-mini-cart__gift-note-form textarea:focus {
-  border-color: var(--fox-color-pine, #244B3C);
-  outline: 0;
-}
-
-.fox-mini-cart__gift-note-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.fox-mini-cart__gift-note-actions button {
-  min-height: 34px;
-  padding: 0 14px;
-  color: var(--color-text-theme, #34352F);
-  background: #fff;
-  border: 1px solid var(--color-border, #DED8CA);
-  border-radius: 999px;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.fox-mini-cart__gift-note-actions [data-role="save"] {
-  color: #fff;
-  background: var(--fox-color-pine, #244B3C);
-  border-color: var(--fox-color-pine, #244B3C);
-}
-
 .fox-cart-page .fox-mini-cart__group-card {
   margin: 0 0 4px;
 }
@@ -749,3 +679,4 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
     font-size: 22px;
   }
 }
+

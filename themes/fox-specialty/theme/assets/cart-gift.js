@@ -1,5 +1,8 @@
 (() => {
-  const UPDATE_URL = '/cart/update.js';
+  const MESSAGES = {
+    saveFailed: 'Không lưu được lời nhắn. Vui lòng thử lại.',
+    removeConfirm: 'Xoá cả giỏ quà này khỏi giỏ hàng?',
+  };
 
   class CartGiftNote extends HTMLElement {
     #abort = null;
@@ -17,6 +20,7 @@
     get #toggle() { return this.querySelector('[data-role="toggle"]'); }
     get #form() { return this.querySelector('[data-role="form"]'); }
     get #input() { return this.querySelector('[data-role="input"]'); }
+    get #basket() { return window.FOX?.giftBasket; }
 
     #setOpen(open) {
       this.#form.hidden = !open;
@@ -24,41 +28,28 @@
       if (open) this.#input.focus();
     }
 
-    async #save() {
-      const save = this.querySelector('[data-role="save"]');
-      const message = this.#input.value.trim();
-      save.disabled = true;
+    async #run(button, task) {
+      if (!this.#basket) return;
+      button.disabled = true;
+      this.closest('.fox-mini-cart__group')?.setAttribute('data-state', 'updating');
       try {
-        const response = await fetch(UPDATE_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ attributes: { [this.dataset.key]: message } }),
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const group = this.closest('.fox-mini-cart__group');
-        const card = group?.querySelector('[data-role="gift-card"]');
-        const text = group?.querySelector('[data-role="gift-card-text"]');
-        if (card && text) {
-          text.textContent = message;
-          card.hidden = !message;
-        }
-        this.#toggle.textContent = message ? 'Sửa lời nhắn' : 'Thêm lời nhắn';
-        this.#setOpen(false);
+        await task();
       } catch (error) {
-        console.warn('[cart-gift-note] Không lưu được lời nhắn.', error);
-      } finally {
-        save.disabled = false;
+        window.FOX?.toast?.error?.(error?.message || MESSAGES.saveFailed);
+        this.closest('.fox-mini-cart__group')?.removeAttribute('data-state');
+        button.disabled = false;
       }
     }
 
     #onClick(event) {
-      const role = event.target.closest('[data-role]')?.dataset.role;
+      const button = event.target.closest('[data-role]');
+      const role = button?.dataset.role;
       if (role === 'toggle') this.#setOpen(this.#form.hidden);
       else if (role === 'cancel') this.#setOpen(false);
-      else if (role === 'save') this.#save();
+      else if (role === 'save') this.#run(button, () => this.#basket.setCard(this.dataset.slot, this.#input.value));
+      else if (role === 'remove-basket') this.#run(button, () => this.#basket.remove(this.dataset.slot));
     }
   }
-
 
   if (!customElements.get('cart-gift-note')) customElements.define('cart-gift-note', CartGiftNote);
 })();

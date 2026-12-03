@@ -1,5 +1,4 @@
 (() => {
-  const CARD_ATTRIBUTE_PREFIX = 'Thiệp - ';
   const FLY_DURATION = 600;
   const BOUNCE_DURATION = 300;
   const MESSAGES = {
@@ -9,6 +8,7 @@
     nameMissing: 'Nhập tên giỏ quà để phân biệt trong giỏ hàng.',
     nameTaken: (name) => `Tên "${name}" đã có trong giỏ hàng, hãy chọn tên khác.`,
     addFailed: 'Không thêm được giỏ quà. Vui lòng thử lại.',
+    notReady: 'Chưa cấu hình sản phẩm giỏ quà. Vui lòng liên hệ cửa hàng.',
   };
 
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,6 +47,11 @@
         this.#toggle(item);
         return;
       }
+      const step = event.target.closest('[data-mix-step]');
+      if (step) {
+        this.#step(step.dataset.id, Number(step.dataset.mixStep));
+        return;
+      }
       const remove = event.target.closest('[data-mix-remove]');
       if (remove) {
         const source = this.querySelector(`[data-mix-item][data-variant-id="${remove.dataset.mixRemove}"]`);
@@ -66,13 +71,35 @@
         this.#sync();
         return;
       }
-      if (this.#selected.size >= this.max) {
+      if (this.#count() >= this.max) {
         this.#setError(MESSAGES.full(this.max));
         return;
       }
-      this.#selected.set(id, { id, title: item.dataset.title, price: Number(item.dataset.price) || 0 });
+      this.#selected.set(id, { id, title: item.dataset.title, price: Number(item.dataset.price) || 0, quantity: 1 });
       item.setAttribute('aria-pressed', 'true');
       this.#placeInBasket(item, id);
+      this.#sync();
+    }
+
+    #count() {
+      return Array.from(this.#selected.values()).reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    #step(id, delta) {
+      const selected = this.#selected.get(id);
+      if (!selected) return;
+      this.#setError('');
+      if (delta > 0 && this.#count() >= this.max) {
+        this.#setError(MESSAGES.full(this.max));
+        return;
+      }
+      const next = selected.quantity + delta;
+      if (next < 1) {
+        const source = this.querySelector(`[data-mix-item][data-variant-id="${id}"]`);
+        if (source) this.#toggle(source);
+        return;
+      }
+      selected.quantity = next;
       this.#sync();
     }
 
@@ -104,10 +131,10 @@
     }
 
     #sync() {
-      const count = this.#selected.size;
+      const count = this.#count();
       const items = Array.from(this.#selected.values());
       const containerPrice = Number(this.dataset.containerPrice) || 0;
-      const total = items.reduce((sum, item) => sum + item.price, count ? containerPrice : 0);
+      const total = items.reduce((sum, item) => sum + item.price * item.quantity, count ? containerPrice : 0);
       this.querySelector('[data-role="count"]').textContent = String(count);
       this.querySelector('[data-role="total"]').textContent = money(total);
       this.querySelector('[data-role="status"]').textContent = count ? MESSAGES.count(count, this.max) : MESSAGES.pick(this.min, this.max);
@@ -116,15 +143,33 @@
         row.className = 'fox-mix__row';
         const title = document.createElement('span');
         title.textContent = item.title;
+        const stepper = document.createElement('span');
+        stepper.className = 'fox-mix__qty';
+        const minus = document.createElement('button');
+        minus.type = 'button';
+        minus.dataset.mixStep = '-1';
+        minus.dataset.id = item.id;
+        minus.setAttribute('aria-label', `Bớt ${item.title}`);
+        minus.textContent = '−';
+        const value = document.createElement('output');
+        value.textContent = String(item.quantity);
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.dataset.mixStep = '1';
+        plus.dataset.id = item.id;
+        plus.setAttribute('aria-label', `Thêm ${item.title}`);
+        plus.textContent = '+';
+        plus.disabled = count >= this.max;
+        stepper.append(minus, value, plus);
         const price = document.createElement('b');
-        price.textContent = money(item.price);
+        price.textContent = money(item.price * item.quantity);
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'fox-mix__remove';
         remove.dataset.mixRemove = item.id;
         remove.setAttribute('aria-label', `Bỏ ${item.title}`);
         remove.textContent = '×';
-        row.append(title, price, remove);
+        row.append(title, stepper, price, remove);
         return row;
       }));
       this.submit.disabled = count < this.min || !this.nameInput.value.trim();
@@ -136,37 +181,39 @@
       error.hidden = !message;
     }
 
-    async #nameTaken(cart, name) {
+    async #nameTaken(basket, name) {
       try {
-        return (await cart.basketNames()).includes(name);
+        return (await basket.names()).includes(name);
       } catch {
         return false;
       }
     }
 
     async #addToCart() {
-      const cart = window.FOX?.cart;
-      const name = window.FOX?.cart?.basketName?.(this.nameInput.value) ?? this.nameInput.value.trim();
+      const basket = window.FOX?.giftBasket;
+      const slots = String(this.dataset.basketSlots || '').split(',').filter(Boolean);
+      const name = this.nameInput.value.trim();
       if (!name) {
         this.#setError(MESSAGES.nameMissing);
         this.nameInput.focus();
         return;
       }
-      if (!cart || this.#selected.size < this.min) return;
+      if (!basket || !slots.length) {
+        this.#setError(MESSAGES.notReady);
+        return;
+      }
+      if (this.#count() < this.min) return;
       this.submit.disabled = true;
       this.dataset.state = 'loading';
       try {
-        if (await this.#nameTaken(cart, name)) {
+        if (await this.#nameTaken(basket, name)) {
           this.#setError(MESSAGES.nameTaken(name));
           this.nameInput.focus();
           return;
         }
-        const lines = Array.from(this.#selected.keys()).map((variantId) => ({ variantId, quantity: 1 }));
-        if (this.dataset.containerVariant) lines.unshift({ variantId: this.dataset.containerVariant, quantity: 1 });
-        const result = await cart.addBasket(name, lines);
-        if (!result?.added) throw new Error(MESSAGES.addFailed);
-        const message = this.cardInput?.value.trim();
-        if (message) await cart.setAttributes({ [`${CARD_ATTRIBUTE_PREFIX}${name}`]: message }).then(() => cart.refresh());
+        const items = Array.from(this.#selected.values(), (item) => ({ variantId: Number(item.id), quantity: item.quantity }));
+        if (this.dataset.containerVariant) items.unshift({ variantId: Number(this.dataset.containerVariant), quantity: 1 });
+        await basket.create({ name, card: this.cardInput?.value.trim() || '', items, slots });
         this.#reset();
         document.querySelector('mini-cart')?.open?.(this.submit);
       } catch (error) {

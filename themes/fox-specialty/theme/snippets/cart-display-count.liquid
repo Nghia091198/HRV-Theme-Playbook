@@ -1,0 +1,11 @@
+{%- assign gift_basket_handle = settings.mix_gift_basket_product | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
+{%- assign gift_basket_slots = '' -%}
+{%- assign cart_display_count = cart.item_count | default: 0 -%}
+{%- if gift_basket_handle != blank -%}
+  {%- for gift_count_item in cart.items -%}
+    {%- if gift_count_item.product.handle == gift_basket_handle -%}
+      {%- assign gift_basket_slots = gift_basket_slots | append: forloop.index | append: ',' -%}
+      {%- assign cart_display_count = cart_display_count | minus: gift_count_item.quantity -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

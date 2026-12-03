@@ -68,144 +68,6 @@
         return next;
     }
 
-    // Haravan gộp các dòng cùng variant và ghi đè properties, nên phần chia giỏ quà lưu ở cart attribute.
-    const BASKET_ATTRIBUTE = 'Giỏ quà';
-    const BASKET_SUMMARY_ATTRIBUTE = 'Chi tiết giỏ quà';
-    const BASKET_NAME_UNSAFE = /[;=,:|]/g;
-
-    const basketName = (name) => String(name || '').replace(BASKET_NAME_UNSAFE, ' ').replace(/\s+/g, ' ').trim();
-
-    async function fetchCart() {
-        const response = await fetch('/cart.js', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
-        if (!response.ok) throw new Error('Không tải được giỏ hàng. Vui lòng thử lại.');
-        return response.json();
-    }
-
-    function parseBaskets(value) {
-        const baskets = new Map();
-        String(value || '').split(';').forEach((entry) => {
-            const [rawName, list = ''] = entry.split('=');
-            const name = basketName(rawName);
-            if (!name) return;
-            const entries = baskets.get(name) || new Map();
-            list.split(',').forEach((pair) => {
-                const [variantId, quantity] = pair.split(':').map(Number);
-                if (variantId > 0 && quantity > 0) entries.set(variantId, (entries.get(variantId) || 0) + quantity);
-            });
-            baskets.set(name, entries);
-        });
-        return baskets;
-    }
-
-    function setBasketEntry(baskets, name, variantId, quantity) {
-        const entries = baskets.get(name) || new Map();
-        if (quantity > 0) entries.set(Number(variantId), quantity);
-        else entries.delete(Number(variantId));
-        baskets.set(name, entries);
-    }
-
-    function addBasketEntry(baskets, name, variantId, quantity) {
-        const current = baskets.get(name)?.get(Number(variantId)) || 0;
-        setBasketEntry(baskets, name, variantId, current + quantity);
-    }
-
-    function replaceBasketEntry(baskets, name, fromId, toId, quantity) {
-        const entries = baskets.get(name) || new Map();
-        const merged = (entries.get(Number(toId)) || 0) + quantity;
-        const next = new Map();
-        entries.forEach((current, variantId) => {
-            if (variantId === Number(fromId)) next.set(Number(toId), merged);
-            else if (variantId !== Number(toId)) next.set(variantId, current);
-        });
-        if (!next.has(Number(toId))) next.set(Number(toId), merged);
-        baskets.set(name, next);
-    }
-
-    function fitBasketsToLines(baskets, items) {
-        const available = new Map();
-        items.forEach((item) => {
-            const id = Number(item.variant_id);
-            available.set(id, (available.get(id) || 0) + Number(item.quantity));
-        });
-        baskets.forEach((entries, name) => {
-            entries.forEach((quantity, variantId) => {
-                const left = available.get(variantId) || 0;
-                const kept = Math.min(quantity, left);
-                available.set(variantId, left - kept);
-                if (kept > 0) entries.set(variantId, kept);
-                else entries.delete(variantId);
-            });
-            if (!entries.size) baskets.delete(name);
-        });
-    }
-
-    const formatBaskets = (baskets) => Array.from(baskets, ([name, entries]) =>
-        `${name}=${Array.from(entries, ([variantId, quantity]) => `${variantId}:${quantity}`).join(',')}`
-    ).join(';');
-
-    function describeBaskets(baskets, items) {
-        const titles = new Map(items.map((item) => [
-            Number(item.variant_id),
-            [item.title, item.variant_title].filter((part) => part && part !== 'Default Title').join(' - '),
-        ]));
-        return Array.from(baskets, ([name, entries]) =>
-            `${name}: ${Array.from(entries, ([variantId, quantity]) => `${titles.get(variantId) || variantId} ×${quantity}`).join(', ')}`
-        ).join(' | ');
-    }
-
-    function lineBasketLabel(baskets, item) {
-        const variantId = Number(item.variant_id);
-        const parts = [];
-        let allocated = 0;
-        baskets.forEach((entries, name) => {
-            const quantity = entries.get(variantId) || 0;
-            if (!quantity) return;
-            allocated += quantity;
-            parts.push(`${name} ×${quantity}`);
-        });
-        if (parts.length && Number(item.quantity) > allocated) parts.push(`Lẻ ×${Number(item.quantity) - allocated}`);
-        return parts.join(', ');
-    }
-
-    // /cart/change.js của Haravan bỏ qua properties; /cart/add.js với quantity 0 ghi properties mà không đổi số lượng.
-    async function writeLineBasketLabels(baskets, items) {
-        for (const item of items) {
-            const label = lineBasketLabel(baskets, item);
-            const properties = { ...(item.properties || {}) };
-            if ((properties[BASKET_ATTRIBUTE] || '') === label) continue;
-            if (label) properties[BASKET_ATTRIBUTE] = label;
-            else delete properties[BASKET_ATTRIBUTE];
-            const body = new URLSearchParams({ id: String(item.variant_id), quantity: '0' });
-            Object.entries(properties).forEach(([key, value]) => body.append(`properties[${key}]`, String(value ?? '')));
-            await fetch(CART_ROUTES.add, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json' }, body });
-        }
-    }
-
-    async function saveBaskets(edit = null) {
-        const current = await fetchCart();
-        const stored = current.attributes?.[BASKET_ATTRIBUTE] || '';
-        if (!stored && !edit) return;
-        const baskets = parseBaskets(stored);
-        edit?.(baskets);
-        fitBasketsToLines(baskets, current.items || []);
-        const value = formatBaskets(baskets);
-        if (value !== stored || edit) {
-            await http.json(CART_ROUTES.update, {
-                method: 'POST',
-                body: {
-                    [`attributes[${BASKET_ATTRIBUTE}]`]: value,
-                    [`attributes[${BASKET_SUMMARY_ATTRIBUTE}]`]: describeBaskets(baskets, current.items || []),
-                },
-            });
-        }
-        await writeLineBasketLabels(baskets, current.items || []);
-    }
-
-    async function setLineQuantity(line, quantity) {
-        if (quantity > 0) return changeQuantity(line, quantity);
-        return change(line, 0);
-    }
-
     const BUYING_OFF_CLASS = 'fox-buying-off';
     const BUYING_OFF_MESSAGE = 'Tính năng mua hàng đang tạm tắt.';
 
@@ -366,10 +228,7 @@
         },
 
         async add(variantId, quantity = 1, properties = null) {
-            const result = await mutate('add', async () => {
-                await rawAdd(variantId, quantity, properties);
-                await saveBaskets();
-            });
+            const result = await mutate('add', () => rawAdd(variantId, quantity, properties));
             emit(CART_EVENTS.added, { variantId, quantity });
             return result;
         },
@@ -389,7 +248,6 @@
             let added = 0;
             const result = await mutate('add', async () => {
                 added = await addNext(0, 0);
-                await saveBaskets();
             });
             if (added) emit(CART_EVENTS.added, { items, added });
             return { ...result, added };
@@ -399,7 +257,6 @@
             busy(1);
             try {
                 await rawAdd(variantId, quantity, properties);
-                await saveBaskets().catch(() => {});
                 window.location.assign(CART_ROUTES.checkout);
             } finally {
                 busy(-1);
@@ -411,56 +268,10 @@
 
         remove: (line) => mutate('remove', () => change(line, 0)),
 
-        basketName,
-
-        async basketNames() {
-            const current = await fetchCart();
-            return Array.from(parseBaskets(current.attributes?.[BASKET_ATTRIBUTE]).keys());
-        },
-
-        async addBasket(name, items) {
-            const key = basketName(name);
-            const added = [];
-            const result = await mutate('add', async () => {
-                for (const item of items) {
-                    try {
-                        await rawAdd(item.variantId, item.quantity || 1, null);
-                        added.push(item);
-                    } catch (error) {
-                        console.warn('[FOX.cart] Không thêm được', item.variantId, error?.message);
-                    }
-                }
-                if (added.length) {
-                    await saveBaskets((baskets) => added.forEach((item) =>
-                        addBasketEntry(baskets, key, item.variantId, item.quantity || 1)));
-                }
-            });
-            if (added.length) emit(CART_EVENTS.added, { items: added, added: added.length });
-            return { ...result, added: added.length, name: key };
-        },
-
-        setRowQuantity: (row, quantity) =>
-            mutate('quantity', async () => {
-                await setLineQuantity(row.line, Math.max(0, row.lineQuantity - row.shown + quantity));
-                await saveBaskets(row.basket
-                    ? (baskets) => setBasketEntry(baskets, row.basket, row.variantId, quantity)
-                    : null);
-            }),
-
-        swapRowVariant: (row, toId, properties = null) =>
-            mutate('variant', async () => {
-                await change(row.line, Math.max(0, row.lineQuantity - row.shown));
-                await rawAdd(toId, row.shown, properties);
-                await saveBaskets(row.basket
-                    ? (baskets) => replaceBasketEntry(baskets, row.basket, row.variantId, toId, row.shown)
-                    : null);
-            }),
-
         swapVariant: (fromLine, toId, quantity = 1, properties = null) =>
             mutate('variant', async () => {
                 await change(fromLine, 0);
                 await rawAdd(toId, quantity, properties);
-                await saveBaskets();
             }),
 
         refresh: () => mutate('refresh', async () => {}),

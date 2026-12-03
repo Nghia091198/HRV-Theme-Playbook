@@ -139,9 +139,21 @@
             };
         }
 
-        #isSharedLine(item) {
+        #setRowQuantity(item, quantity) {
             const row = this.#row(item);
-            return Boolean(row.basket) || row.lineQuantity !== row.shown;
+            if (row.basket) return FOX.giftBasket.setItem(row.basket, row.variantId, quantity);
+            const next = row.lineQuantity - row.shown + quantity;
+            return next > 0 ? cart.setQuantity(row.line, next) : cart.remove(row.line);
+        }
+
+        async #swapRowVariant(item, toId, quantity) {
+            const row = this.#row(item);
+            if (row.basket) return FOX.giftBasket.swapItem(row.basket, row.variantId, toId);
+            if (row.lineQuantity === row.shown) {
+                return cart.swapVariant(row.line, toId, quantity, this.#properties(item));
+            }
+            await cart.setQuantity(row.line, row.lineQuantity - row.shown);
+            return cart.add(toId, row.shown);
         }
 
         #max(item) {
@@ -287,9 +299,7 @@
             return this.#startMutation(
                 queued.item,
                 queued.line,
-                this.#isSharedLine(queued.item)
-                    ? () => cart.setRowQuantity(this.#row(queued.item), queued.quantity)
-                    : () => cart.setQuantity(queued.line, queued.quantity),
+                () => this.#setRowQuantity(queued.item, queued.quantity),
                 MESSAGES.quantityFailed
             );
         }
@@ -329,10 +339,7 @@
             clearTimeout(this.#timers.get(line));
             this.#timers.delete(line);
             item.dataset.state = 'removing';
-            const action = this.#isSharedLine(item)
-                ? () => cart.setRowQuantity(this.#row(item), 0)
-                : () => cart.remove(line);
-            this.#startMutation(item, line, action, MESSAGES.removeFailed);
+            this.#startMutation(item, line, () => this.#setRowQuantity(item, 0), MESSAGES.removeFailed);
         }
 
         #swapVariant(item) {
@@ -367,9 +374,7 @@
             this.#startMutation(
                 item,
                 from,
-                this.#isSharedLine(item)
-                    ? () => cart.swapRowVariant(this.#row(item), match.id, this.#properties(item))
-                    : () => cart.swapVariant(from, match.id, quantity, this.#properties(item)),
+                () => this.#swapRowVariant(item, match.id, quantity),
                 MESSAGES.variantFailed
             );
         }

@@ -71,3 +71,9 @@ mix-gift[data-state="loading"] .fox-mix__submit { cursor: progress; opacity: .7;
   .fox-mix__item:hover { transform: none; }
 }
 
+
+.fox-mix__qty { display: inline-flex; align-items: center; gap: 2px; padding: 2px; background: var(--fox-color-ivory, #F7F4EC); border-radius: 999px; }
+.fox-mix__qty button { display: grid; width: 24px; height: 24px; padding: 0; place-items: center; color: var(--fox-color-pine, #244B3C); background: transparent; border: 0; border-radius: 50%; font-size: 15px; line-height: 1; cursor: pointer; }
+.fox-mix__qty button:hover:not(:disabled) { background: #fff; }
+.fox-mix__qty button:disabled { opacity: .35; cursor: not-allowed; }
+.fox-mix__qty output { min-width: 18px; font-size: 13px; font-weight: 600; text-align: center; }

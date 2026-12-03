@@ -3671,6 +3671,12 @@
         "info": "(giỏ / hộp được thêm vào giỏ hàng cùng các món; bỏ trống nếu không bán vỏ riêng)"
       },
       {
+        "type": "text",
+        "id": "mix_gift_basket_product",
+        "label": "Đường dẫn sản phẩm ảo giỏ quà",
+        "info": "(sản phẩm 0đ, mỗi phân loại là 1 ô giỏ: Giỏ 1, Giỏ 2…; mỗi giỏ khách tạo chiếm 1 ô và ghi tên giỏ, các món, lời nhắn thiệp vào đơn hàng)"
+      },
+      {
         "type": "header",
         "content": "2. Ảnh giỏ quà"
       },

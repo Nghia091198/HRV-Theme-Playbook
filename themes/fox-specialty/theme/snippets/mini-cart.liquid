@@ -1,10 +1,11 @@
+{%- include 'cart-display-count' -%}
 {%- assign cart_title = 'Giỏ hàng' -%}
-<mini-cart id="block-cart-modal" class="core-offcanvas fox-mini-cart" data-position="right" data-state="idle" data-item-count="{{ cart.item_count | default: 0 }}" aria-hidden="true" style="--fox-cart-surface: {{ settings.theme_color | default: '#1B2631' | escape }};">
+<mini-cart id="block-cart-modal" class="core-offcanvas fox-mini-cart" data-position="right" data-state="idle" data-item-count="{{ cart_display_count }}" aria-hidden="true" style="--fox-cart-surface: {{ settings.theme_color | default: '#1B2631' | escape }};">
   <button type="button" class="core-offcanvas__overlay fox-mini-cart__overlay" data-action="close" aria-label="Đóng giỏ hàng"></button>
   <aside class="core-offcanvas__panel fox-mini-cart__panel" data-role="panel" role="dialog" aria-modal="true" aria-labelledby="fox-mini-cart-title" tabindex="-1">
     <div class="core-offcanvas__content">
       <header class="fox-mini-cart__header">
-        <h2 id="fox-mini-cart-title">{{ cart_title }} <span class="fox-mini-cart__count" data-role="cart-count"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></h2>
+        <h2 id="fox-mini-cart-title">{{ cart_title }} <span class="fox-mini-cart__count" data-role="cart-count"{% if cart_display_count == 0 %} hidden{% endif %}>{{ cart_display_count }}</span></h2>
         <button type="button" class="fox-quick-view__close fox-mini-cart__close" data-action="close" aria-label="Đóng giỏ hàng">
           <svg class="fox-quick-view__close-progress" width="90" height="90" viewBox="0 0 90 90" fill="none" aria-hidden="true" focusable="false">
             <circle class="fox-quick-view__close-track" cx="45" cy="45" r="43.5"></circle>
