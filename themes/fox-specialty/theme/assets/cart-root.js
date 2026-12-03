@@ -325,7 +325,10 @@
             const button = this.querySelector('[data-role="checkout"]');
             if (button) button.disabled = true;
             try {
-                if (await this.#flushQuantity()) window.location.assign(url);
+                if (await this.#flushQuantity()) {
+                    if (new URL(url, window.location.href).pathname === CART_ROUTES.checkout) await cart.runBeforeCheckout?.();
+                    window.location.assign(url);
+                }
             } finally {
                 this.#navigationPending = false;
                 const currentButton = this.querySelector('[data-role="checkout"]');

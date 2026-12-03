@@ -68,6 +68,18 @@
         return next;
     }
 
+    const checkoutHooks = (FOX.cartCheckoutHooks = FOX.cartCheckoutHooks || []);
+
+    async function runBeforeCheckout() {
+        for (const hook of checkoutHooks) {
+            try {
+                await hook();
+            } catch (error) {
+                console.warn('[FOX.cart] Bước kiểm tra trước thanh toán lỗi.', error?.message);
+            }
+        }
+    }
+
     let attributesQueue = Promise.resolve();
 
     // /cart/update.js của Haravan thay TOÀN BỘ attributes bằng danh sách gửi lên, nên luôn gộp với attributes hiện có và ghi lần lượt.
@@ -281,6 +293,7 @@
             busy(1);
             try {
                 await rawAdd(variantId, quantity, properties);
+                await runBeforeCheckout();
                 window.location.assign(CART_ROUTES.checkout);
             } finally {
                 busy(-1);
@@ -304,6 +317,8 @@
             http.json(CART_ROUTES.update, { method: 'POST', body: { note: String(note || '') } }),
 
         setAttributes: writeAttributes,
+
+        runBeforeCheckout,
 
         formatMoney,
     };

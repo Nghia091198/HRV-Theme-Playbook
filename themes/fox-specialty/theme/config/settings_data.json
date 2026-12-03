@@ -1549,7 +1549,25 @@
     "cart_page_summary_title": "Tổng đơn",
     "cart_page_wrap_label": "Gói quà & thiệp",
     "cart_page_wrap_value": "Miễn phí",
-    "cart_page_recommend_eyebrow": "Thêm vào túi quà"
+    "cart_page_recommend_eyebrow": "Thêm vào túi quà",
+    "gift_milestone_enable": false,
+    "gift_milestone_title": "Chọn quà tặng",
+    "gift_milestone_note": "Mỗi đơn hàng được chọn 01 quà tặng ở mốc cao nhất đã đạt.",
+    "gift_ms_1_enable": false,
+    "gift_ms_1_price": "500000",
+    "gift_ms_1_collection": "",
+    "gift_ms_2_enable": false,
+    "gift_ms_2_price": "1000000",
+    "gift_ms_2_collection": "",
+    "gift_ms_3_enable": false,
+    "gift_ms_3_price": "1500000",
+    "gift_ms_3_collection": "",
+    "gift_ms_4_enable": false,
+    "gift_ms_4_price": "2000000",
+    "gift_ms_4_collection": "",
+    "gift_ms_5_enable": false,
+    "gift_ms_5_price": "3000000",
+    "gift_ms_5_collection": ""
   },
   "presets": {}
 }

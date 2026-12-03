@@ -1,0 +1,82 @@
+{%- include 'gift-milestones-data' -%}
+{%- if gift_ms_rows != blank -%}
+  {%- assign gift_ms_total = 0 -%}
+  {%- assign gift_ms_chosen = '' -%}
+  {%- for gift_ms_item in cart.items -%}
+    {%- capture gift_ms_token -%}|{{ gift_ms_item.variant_id }}|{%- endcapture -%}
+    {%- if gift_ms_ids contains gift_ms_token -%}
+      {%- assign gift_ms_chosen = gift_ms_item.product.title -%}
+    {%- else -%}
+      {%- assign gift_ms_total = gift_ms_total | plus: gift_ms_item.line_price -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign gift_ms_reached = 0 -%}
+  {%- assign gift_ms_reached_price = 0 -%}
+  {%- assign gift_ms_next_price = 0 -%}
+  {%- assign gift_ms_entries = gift_ms_rows | split: ';' -%}
+  {%- for gift_ms_entry in gift_ms_entries -%}
+    {%- assign gift_ms_parts = gift_ms_entry | split: ':' -%}
+    {%- assign gift_ms_price = gift_ms_parts[1] | plus: 0 -%}
+    {%- if gift_ms_total >= gift_ms_price and gift_ms_price > gift_ms_reached_price -%}
+      {%- assign gift_ms_reached = gift_ms_parts[0] | plus: 0 -%}
+      {%- assign gift_ms_reached_price = gift_ms_price -%}
+    {%- endif -%}
+    {%- if gift_ms_total < gift_ms_price -%}
+      {%- if gift_ms_next_price == 0 or gift_ms_price < gift_ms_next_price -%}{%- assign gift_ms_next_price = gift_ms_price -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign gift_ms_percent = gift_ms_total | times: 100 | divided_by: gift_ms_max -%}
+  {%- if gift_ms_percent > 100 -%}{%- assign gift_ms_percent = 100 -%}{%- endif -%}
+  <div class="fox-gift-ms" data-gift-ms data-reached="{{ gift_ms_reached }}">
+    <div class="fox-gift-ms__head">
+      <span class="fox-gift-ms__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span>
+      <p class="fox-gift-ms__message">
+        {%- if gift_ms_reached == 0 -%}
+          Mua thêm <b>{{ gift_ms_next_price | minus: gift_ms_total | money }}</b> để nhận quà tặng
+        {%- elsif gift_ms_chosen != blank -%}
+          Quà của bạn: <b>{{ gift_ms_chosen | escape }}</b>
+          {%- if gift_ms_next_price > 0 %} · thêm <b>{{ gift_ms_next_price | minus: gift_ms_total | money }}</b> để lên mốc kế tiếp{%- endif -%}
+        {%- elsif gift_ms_next_price > 0 -%}
+          Đã đạt mốc <b>{{ gift_ms_reached_price | money }}</b> · thêm <b>{{ gift_ms_next_price | minus: gift_ms_total | money }}</b> để lên mốc kế tiếp
+        {%- else -%}
+          Bạn đã đạt mốc quà cao nhất
+        {%- endif -%}
+      </p>
+      {%- if gift_ms_reached > 0 -%}
+        <button type="button" class="fox-gift-ms__choose" data-gift-ms-open="{{ gift_ms_reached }}">{% if gift_ms_chosen != blank %}Đổi quà{% else %}Chọn quà{% endif %}</button>
+      {%- endif -%}
+    </div>
+    <div class="fox-gift-ms__track">
+      <span class="fox-gift-ms__bar" style="width: {{ gift_ms_percent }}%;"></span>
+      {%- for gift_ms_entry in gift_ms_entries -%}
+        {%- assign gift_ms_parts = gift_ms_entry | split: ':' -%}
+        {%- assign gift_ms_index = gift_ms_parts[0] | plus: 0 -%}
+        {%- assign gift_ms_price = gift_ms_parts[1] | plus: 0 -%}
+        {%- assign gift_ms_position = gift_ms_price | times: 100 | divided_by: gift_ms_max -%}
+        {%- assign gift_ms_tenths = gift_ms_price | divided_by: 10000000 -%}
+        {%- capture gift_ms_short -%}
+          {%- if gift_ms_price >= 100000000 -%}
+            {%- assign gift_ms_whole = gift_ms_tenths | divided_by: 10 -%}{%- assign gift_ms_decimal = gift_ms_tenths | modulo: 10 -%}
+            {{ gift_ms_whole }}{% if gift_ms_decimal > 0 %},{{ gift_ms_decimal }}{% endif %}tr
+          {%- else -%}
+            {{ gift_ms_price | divided_by: 100000 }}K
+          {%- endif -%}
+        {%- endcapture -%}
+        <button type="button"
+          class="fox-gift-ms__point{% if gift_ms_total >= gift_ms_price %} is-reached{% endif %}{% if gift_ms_index == gift_ms_reached %} is-current{% endif %}"
+          style="--fox-gift-ms-pos: {{ gift_ms_position }}%;"
+          data-gift-ms-open="{{ gift_ms_index }}"
+          aria-label="Mốc {{ gift_ms_price | money }}{% if gift_ms_total >= gift_ms_price %} — đã đạt{% else %} — còn thiếu {{ gift_ms_price | minus: gift_ms_total | money }}{% endif %}">
+          <span class="fox-gift-ms__dot" aria-hidden="true">
+            {%- if gift_ms_total >= gift_ms_price -%}
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            {%- else -%}
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/></svg>
+            {%- endif -%}
+          </span>
+          <span class="fox-gift-ms__label">{{ gift_ms_short | strip }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

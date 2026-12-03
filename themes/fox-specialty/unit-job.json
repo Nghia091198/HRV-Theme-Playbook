@@ -1,4 +1,4 @@
 {
-  "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/mix-gift.js","theme/assets/gift-basket.js","theme/assets/cart-gift.js"],
-  "commit": "fix(fox-specialty): mini cart cuộn cả danh sách + Mua kèm, chân giỏ dính đáy — danh sách không còn bị ép trên điện thoại\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/gift-milestones.js","theme/assets/gift-basket.js"],
+  "commit": "feat(fox-specialty): quà tặng theo mốc — 5 mốc trong setting, thanh tiến trình ở giỏ + minicart, popup chọn quà, kiểm tra sau mọi thay đổi và trước checkout; 17 unit test\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

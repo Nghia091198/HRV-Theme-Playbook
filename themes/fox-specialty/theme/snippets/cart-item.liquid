@@ -14,8 +14,11 @@
 {%- if settings.promotion_app_show and settings.promotion_app != 'none' and settings.promotion_app != blank -%}
   {%- if item.price == 0 -%}{%- assign cart_item_locked = true -%}{%- endif -%}
 {%- endif -%}
+{%- capture cart_item_gift_token -%}|{{ item.variant_id }}|{%- endcapture -%}
+{%- assign cart_item_gift = false -%}
+{%- if gift_ms_ids contains cart_item_gift_token -%}{%- assign cart_item_gift = true -%}{%- assign cart_item_locked = true -%}{%- endif -%}
 
-<div class="fox-mini-cart__item{% if cart_item_combo != '' %} is-combo{% endif %}{% if cart_item_locked %} is-locked{% endif %}" data-role="item"
+<div class="fox-mini-cart__item{% if cart_item_combo != '' %} is-combo{% endif %}{% if cart_item_locked %} is-locked{% endif %}{% if cart_item_gift %} is-gift{% endif %}" data-role="item"
   data-line="{{ cart_item_line }}"
   data-variant-id="{{ item.variant_id }}"
   data-quantity="{{ cart_item_quantity }}"
@@ -40,6 +43,15 @@
       <svg class="icon-svg" aria-hidden="true"><use xlink:href="#ic-trash"></use></svg>
     </button>
 
+    {%- if cart_item_gift -%}
+      {%- assign cart_item_gift_label = '' -%}
+      {%- for cart_item_property in item.properties -%}
+        {%- assign cart_item_property_key = cart_item_property.first | append: '' | strip -%}
+        {%- if cart_item_property_key == 'Quà tặng' -%}{%- assign cart_item_gift_label = cart_item_property.last -%}{%- endif -%}
+      {%- endfor -%}
+      <p class="fox-mini-cart__item-promo fox-mini-cart__item-promo--gift"><span>Quà tặng</span> {{ cart_item_gift_label | escape }}</p>
+    {%- endif -%}
+
     {%- if cart_item_combo_name != '' -%}
       <p class="fox-mini-cart__item-promo"><span>Combo</span> {{ cart_item_combo_name | escape }}</p>
     {%- endif -%}
@@ -49,7 +61,7 @@
         {%- for property in item.properties -%}
           {%- assign cart_property_key = property.first | append: '' -%}
           {%- assign cart_property_hidden = false -%}
-          {%- if cart_property_key == 'Combo' or cart_property_key == 'BuyXGetY' or cart_property_key == gift_basket_key -%}{%- assign cart_property_hidden = true -%}{%- endif -%}
+          {%- if cart_property_key == 'Combo' or cart_property_key == 'BuyXGetY' or cart_property_key == 'Quà tặng' -%}{%- assign cart_property_hidden = true -%}{%- endif -%}
           {%- assign cart_property_first = cart_property_key | slice: 0 -%}
           {%- if cart_property_first == '_' -%}{%- assign cart_property_hidden = true -%}{%- endif -%}
           {%- if property.last != blank and cart_property_hidden == false -%}<span>{{ property.first | escape }}: {{ property.last | escape }}</span>{%- endif -%}
