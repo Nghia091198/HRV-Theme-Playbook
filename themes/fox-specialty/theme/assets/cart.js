@@ -189,14 +189,15 @@
         edit?.(baskets);
         fitBasketsToLines(baskets, current.items || []);
         const value = formatBaskets(baskets);
-        if (value === stored && !edit) return;
-        await http.json(CART_ROUTES.update, {
-            method: 'POST',
-            body: {
-                [`attributes[${BASKET_ATTRIBUTE}]`]: value,
-                [`attributes[${BASKET_SUMMARY_ATTRIBUTE}]`]: describeBaskets(baskets, current.items || []),
-            },
-        });
+        if (value !== stored || edit) {
+            await http.json(CART_ROUTES.update, {
+                method: 'POST',
+                body: {
+                    [`attributes[${BASKET_ATTRIBUTE}]`]: value,
+                    [`attributes[${BASKET_SUMMARY_ATTRIBUTE}]`]: describeBaskets(baskets, current.items || []),
+                },
+            });
+        }
         await writeLineBasketLabels(baskets, current.items || []);
     }
 
@@ -365,7 +366,10 @@
         },
 
         async add(variantId, quantity = 1, properties = null) {
-            const result = await mutate('add', () => rawAdd(variantId, quantity, properties));
+            const result = await mutate('add', async () => {
+                await rawAdd(variantId, quantity, properties);
+                await saveBaskets();
+            });
             emit(CART_EVENTS.added, { variantId, quantity });
             return result;
         },
@@ -385,6 +389,7 @@
             let added = 0;
             const result = await mutate('add', async () => {
                 added = await addNext(0, 0);
+                await saveBaskets();
             });
             if (added) emit(CART_EVENTS.added, { items, added });
             return { ...result, added };
@@ -394,6 +399,7 @@
             busy(1);
             try {
                 await rawAdd(variantId, quantity, properties);
+                await saveBaskets().catch(() => {});
                 window.location.assign(CART_ROUTES.checkout);
             } finally {
                 busy(-1);
@@ -454,6 +460,7 @@
             mutate('variant', async () => {
                 await change(fromLine, 0);
                 await rawAdd(toId, quantity, properties);
+                await saveBaskets();
             }),
 
         refresh: () => mutate('refresh', async () => {}),
