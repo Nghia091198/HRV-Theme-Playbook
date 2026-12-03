@@ -1,0 +1,27 @@
+{
+  "items": [
+    { "slug": "trang-chu", "page": "Trang chủ (kèm header, footer)", "choice": "A2 chốt v4", "files": ["FOX-trang-chu-mau-A2-chot-v4.jpg"], "note": "Danh sách section: design/sections.md" },
+    { "slug": "mix-qua", "page": "Section Mix quà (trang chủ)", "choice": "A chốt v3", "files": ["FOX-mix-qua-mau-A-chot-v3.jpg"], "note": "Ảnh giỏ thật 2 lớp, hiệu ứng đặt quà vào giỏ" },
+    { "slug": "mini-cart", "page": "Mini cart", "choice": "B", "files": ["FOX-minicart-mau-B-kinh-noi.jpg"] },
+    { "slug": "quick-view", "page": "Quick view", "choice": "A", "files": ["FOX-quickview-mau-A-khung-vang.jpg"] },
+    { "slug": "lien-he-noi", "page": "Nút liên hệ nổi", "choice": "A", "files": ["FOX-lien-he-noi-mau-A-bang-kenh.jpg"] },
+    { "slug": "popup-banner", "page": "Popup banner", "choice": "B", "files": ["FOX-popup-banner-mau-B-anh-doc.jpg"] },
+    { "slug": "popup-form", "page": "Popup form đăng ký", "choice": "C", "files": ["FOX-popup-form-mau-C-son-mai.jpg"] },
+    { "slug": "sales-pop", "page": "Thông báo đơn hàng", "choice": "C", "files": ["FOX-sales-pop-mau-C-vien-xanh-thong.jpg"] },
+    { "slug": "danh-muc", "page": "Trang danh mục", "choice": "C + thanh lọc A", "files": ["FOX-danh-muc-chot-C-loc-A.jpg"] },
+    { "slug": "san-pham", "page": "Trang sản phẩm", "choice": "B + Set quà A + gallery", "files": ["FOX-san-pham-chot-B-set-A.jpg", "FOX-san-pham-gallery-toan-man-hinh.jpg"] },
+    { "slug": "gio-hang", "page": "Giỏ hàng", "choice": "C", "files": ["FOX-gio-hang-mau-C-tong-son-mai.jpg"] },
+    { "slug": "tim-kiem", "page": "Tìm kiếm", "choice": "A", "files": ["FOX-tim-kiem-mau-A-o-lon.jpg"] },
+    { "slug": "blog", "page": "Blog", "choice": "C", "files": ["FOX-blog-mau-C-chip-luoi.jpg"] },
+    { "slug": "bai-viet", "page": "Bài viết", "choice": "C + sidebar phải", "files": ["FOX-bai-viet-chot-C-sidebar.jpg"] },
+    { "slug": "lien-he", "page": "Liên hệ", "choice": "v2 A", "files": ["FOX-lien-he-v2-mau-A-the-noi-son-mai.jpg"] },
+    { "slug": "gioi-thieu", "page": "Về chúng tôi", "choice": "v2 A", "files": ["FOX-gioi-thieu-v2-mau-A-day-du.jpg"] },
+    { "slug": "faq", "page": "FAQ", "choice": "C", "files": ["FOX-faq-mau-C-luoi-nhom.jpg"] },
+    { "slug": "cua-hang", "page": "Hệ thống cửa hàng", "choice": "C", "files": ["FOX-cua-hang-mau-C-ban-do-tran.jpg"] },
+    { "slug": "qua-theo-mua", "page": "Quà theo mùa", "choice": "Kết hợp A + B + C", "files": ["FOX-qua-theo-mua-chot-ket-hop.jpg"] },
+    { "slug": "yeu-thich", "page": "Yêu thích", "choice": "A + chia sẻ", "files": ["FOX-yeu-thich-chot-A-chia-se.jpg", "FOX-yeu-thich-chot-A-che-do-duoc-chia-se.jpg"] },
+    { "slug": "404", "page": "Trang 404", "choice": "C", "files": ["FOX-404-mau-C-son-mai.jpg"] },
+    { "slug": "soan-gio-qua", "page": "Soạn giỏ quà", "choice": "A", "files": ["FOX-soan-gio-qua-mau-A-ba-buoc.jpg"] },
+    { "slug": "tai-khoan", "page": "Tài khoản", "choice": "Giữ bố cục base, đổi style", "files": [] }
+  ]
+}

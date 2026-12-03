@@ -1,6 +1,6 @@
 # 05 — Dựng trang và section
 
-**Đầu vào:** theme nền, khung settings, `design/choices.md`, `design/sections.md`.
+**Đầu vào:** theme nền, khung settings, `design/choices.md`, `design/sections.md`, ảnh mẫu chốt `design-confirmed/`.
 **Đầu ra:** mọi trang / section theo mẫu đã duyệt, settings đầy đủ, `setting-id` đầy đủ, đã kiểm tra.
 **Gate:** user duyệt toàn bộ trang đã dựng.
 

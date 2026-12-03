@@ -1,5 +1,8 @@
 # Thiết kế — FOX Specialty
 
+> Ảnh mẫu đã chốt: `../design-confirmed/` (xem `README.md` trong đó). Mẫu không chọn: `archive/`. Tên file nhắc trong
+> tài liệu này là tên gốc; bảng trong `design-confirmed/README.md` ghi tên mới tương ứng.
+
 > 02.1: danh sách trang / khối cần mẫu, theo thứ tự dựng ở `05-build.md` 05.1. Cột "Base" đối chiếu `base-theme/`
 > (FOX ActiveWear v2.000): **biến thể** = base đã có, mẫu chỉ đổi giao diện; **mới** = base chưa có; **bỏ** = không dựng.
 > Cột "Mẫu đã chọn" điền ở 02.4.

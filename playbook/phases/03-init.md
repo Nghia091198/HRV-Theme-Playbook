@@ -1,7 +1,7 @@
 # 03 — Khởi tạo theme từ base
 
 **Đầu vào:** `themes/<slug>/theme/` (bản sao `base-theme/` do `playbook-init` tạo), `brief.md`, bộ logo, `design/choices.md`,
-`design/sections.md`.
+`design/sections.md`, ảnh mẫu chốt `design-confirmed/`.
 **Đầu ra:** theme nền mang thương hiệu mới, chưa dựng giao diện từng trang.
 **Gate:** user duyệt theme nền sau khi áp thương hiệu.
 

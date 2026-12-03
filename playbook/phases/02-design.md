@@ -1,7 +1,8 @@
 # 02 — Hướng thiết kế
 
 **Đầu vào:** `brief.md`, bộ logo, token màu.
-**Đầu ra:** mẫu trong `themes/<slug>/design/`, `design/choices.md` (mẫu đã chọn), `design/sections.md` (danh sách section).
+**Đầu ra:** mẫu trong `themes/<slug>/design/`, `design/choices.md` (mẫu đã chọn), `design/sections.md` (danh sách section),
+`themes/<slug>/design-confirmed/` (chỉ ảnh mẫu đã chốt, đánh số + `README.md`).
 **Gate:** user duyệt bộ mẫu đã chọn và danh sách section.
 
 ### 02.1 Lập danh sách trang / khối cần mẫu
@@ -31,6 +32,20 @@ Bằng chứng: danh sách file.
 
 Ghi lựa chọn vào `design/choices.md` (trang / khối → mẫu → ghi chú chỉnh sửa của user). Bước duyệt: ghi nguyên văn lời
 user (có thể gộp nhiều đợt, trích đủ).
+
+**Gom mẫu đã chốt** — làm ngay sau mỗi lần user chốt (kể cả chốt từng đợt), không đợi hết 02:
+
+1. Cập nhật `design/confirmed.json`: mỗi trang / khối một mục, đúng thứ tự dựng ở 05.1
+   (`{ "slug", "page", "choice", "files": ["<ảnh trong design/>"], "note" }`; khối giữ base không có ảnh thì `files: []`).
+2. Chạy `node scripts/design-confirm.mjs --name=<slug> --archive` (thử trước bằng `--dry`):
+   - chuyển ảnh đã chốt sang `themes/<slug>/design-confirmed/`, đổi tên `NN-<slug>.jpg` (nhiều ảnh: `NN-<slug>-1.jpg`…);
+   - ghi `design-confirmed/README.md` (bảng trang → mẫu → file → tên gốc → ghi chú);
+   - `--archive` chuyển mẫu không chọn sang `design/archive/`, để `design/` chỉ còn `choices.md`, `sections.md`,
+     `confirmed.json`, `src/`, `images/`.
+3. Chạy lại được nhiều lần: ảnh đã chuyển thì bỏ qua; mẫu chốt lại (v2, v3…) thì sửa `files` rồi chạy lại.
+
+Từ đây mọi giai đoạn sau (03 init, 05 build, 07 QA) mở mẫu ở `design-confirmed/`, không tìm trong `design/`.
+Bằng chứng: `design-confirmed/README.md`.
 
 ### 02.5 Chốt danh sách section trang chủ / landing (design/sections.md)
 

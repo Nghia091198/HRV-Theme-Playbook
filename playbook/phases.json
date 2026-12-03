@@ -38,7 +38,7 @@
         { "id": "02.1", "title": "Lập danh sách trang / khối cần mẫu" },
         { "id": "02.2", "title": "Dựng 3 mẫu A / B / C cho mỗi trang / khối" },
         { "id": "02.3", "title": "Dựng bộ mẫu bắt buộc: popup, sales pop" },
-        { "id": "02.4", "title": "User chọn mẫu cho từng trang / khối", "approval": true },
+        { "id": "02.4", "title": "User chọn mẫu cho từng trang / khối, gom ảnh chốt vào design-confirmed/", "approval": true },
         { "id": "02.5", "title": "Chốt danh sách section trang chủ / landing (design/sections.md)" },
         { "id": "02.6", "title": "Gói prompt nội dung cho Codex: sản phẩm, danh mục, bài viết, trang (content-prompts/)" }
       ],
