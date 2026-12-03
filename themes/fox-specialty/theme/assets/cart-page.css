@@ -572,3 +572,131 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
     padding: 16px 14px;
   }
 }
+
+.fox-cart-invoice__modal dialog {
+  width: min(560px, calc(100vw - 32px));
+  color: var(--color-text-theme, #34352F);
+}
+
+.fox-cart-invoice__modal dialog::backdrop {
+  background: rgb(28 36 31 / 45%);
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog {
+  padding: 28px 28px 24px;
+  background: var(--fox-color-ivory, #F7F4EC);
+  border: 1px solid var(--color-border, #DED8CA);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgb(28 36 31 / 28%);
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog-head {
+  position: relative;
+  display: block;
+  margin-bottom: 22px;
+  padding-right: 48px;
+}
+
+.fox-cart-invoice__eyebrow {
+  margin: 0 0 6px;
+  color: #8C343B;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog-head h3 {
+  margin: 0 0 6px;
+  color: #244B3C;
+  font-family: var(--base-font-title);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog-desc {
+  opacity: .7;
+}
+
+.fox-cart-invoice__close {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: #244B3C;
+  background: #fff;
+  border: 1px solid var(--color-border, #DED8CA);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .3s ease;
+}
+
+.fox-cart-invoice__close:is(:hover, :focus-visible) {
+  color: #fff;
+  background: #244B3C;
+  border-color: #244B3C;
+  transform: rotate(90deg);
+  outline: 0;
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__form {
+  gap: 16px 14px;
+  margin: 0 0 24px;
+}
+
+.fox-cart-invoice__modal .fox-cart-field__label {
+  color: #244B3C;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 1;
+}
+
+.fox-cart-page .fox-cart-invoice__modal .fox-cart-field__control {
+  min-height: 46px;
+  background: #fff;
+  color-scheme: light;
+}
+
+.fox-cart-page .fox-cart-invoice__modal .fox-cart-field__control:focus {
+  box-shadow: 0 0 0 3px rgb(36 75 60 / 12%);
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog-actions {
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border, #DED8CA);
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog-actions .btn {
+  min-height: 46px;
+  border-radius: 999px;
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog-actions .btn-secondary {
+  color: #244B3C;
+  background: transparent;
+  border: 1px solid var(--color-border, #DED8CA);
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog-actions .btn-primary {
+  color: #fff;
+  background: #244B3C;
+  border-color: #244B3C;
+}
+
+.fox-cart-invoice__modal .fox-cart-invoice__dialog-actions .btn-primary [data-btn-effect-span] {
+  background: #1B3A2E;
+}
+
+@media (max-width: 767px) {
+  .fox-cart-invoice__modal .fox-cart-invoice__dialog {
+    padding: 22px 18px 18px;
+  }
+
+  .fox-cart-invoice__modal .fox-cart-invoice__dialog-head h3 {
+    font-size: 22px;
+  }
+}

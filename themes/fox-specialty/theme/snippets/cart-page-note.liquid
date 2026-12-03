@@ -24,20 +24,16 @@
         <div class="fox-cart-invoice__dialog">
           <header class="fox-cart-invoice__dialog-head">
             <div>
+              <p class="fox-cart-invoice__eyebrow">Hoá đơn VAT</p>
               <h3 id="fox-cart-invoice-title">Thông tin xuất hoá đơn</h3>
+              <p class="fox-cart-invoice__dialog-desc">Hoá đơn điện tử được gửi qua email sau khi đơn hàng hoàn tất.</p>
             </div>
-            <button type="button" class="fox-quick-view__close fox-cart-invoice__close" data-action="close" aria-label="Đóng">
-              <svg class="fox-quick-view__close-progress" width="90" height="90" viewBox="0 0 90 90" fill="none" aria-hidden="true" focusable="false">
-                <circle class="fox-quick-view__close-track" cx="45" cy="45" r="43.5"></circle>
-                <circle class="fox-quick-view__close-value" cx="45" cy="45" r="43.5" pathLength="1"></circle>
-              </svg>
-              <svg class="fox-quick-view__close-icon" aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                <path fill="currentColor" d="M6.17839 5L9.75586 1.42253C10.0814 1.09701 10.0814 0.569661 9.75586 0.244141C9.43034 -0.0813802 8.90299 -0.0813802 8.57747 0.244141L5 3.82161L1.42253 0.244141C1.09701 -0.0813802 0.569661 -0.0813802 0.244141 0.244141C-0.0813802 0.569661 -0.0813802 1.09701 0.244141 1.42253L3.82161 5L0.244141 8.57747C-0.0813802 8.90299 -0.0813802 9.43034 0.244141 9.75586C0.406901 9.91862 0.620117 10 0.833333 10C1.04655 10 1.25977 9.91862 1.42253 9.75586L5 6.17839L8.57747 9.75586C8.74023 9.91862 8.95345 10 9.16667 10C9.37988 10 9.5931 9.91862 9.75586 9.75586C10.0814 9.43034 10.0814 8.90299 9.75586 8.57747L6.17839 5Z"></path>
-              </svg>
+            <button type="button" class="fox-cart-invoice__close" data-action="close" aria-label="Đóng">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </header>
           <div class="fox-cart-invoice__form">
-            <label class="fox-cart-field">
+            <label class="fox-cart-field fox-cart-field--wide">
               <span class="fox-cart-field__label">Tên công ty</span>
               <input type="text" class="fox-cart-field__control" data-invoice="bill_order_company" placeholder="Tên công ty…" autocomplete="organization" value="{{ cart.attributes.bill_order_company | escape }}" required>
             </label>
