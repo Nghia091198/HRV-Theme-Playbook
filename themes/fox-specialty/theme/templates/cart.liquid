@@ -12,6 +12,9 @@
         <cart-root class="fox-cart-page__main fox-mini-cart">
           {% include 'cart-content' %}
         </cart-root>
+        <div class="fox-cart-page__note" data-role="cart-side-note"{% if cart.item_count == 0 %} hidden{% endif %}>
+          {%- include 'cart-page-note' -%}
+        </div>
       </div>
       <aside class="fox-cart-page__side" data-role="cart-side" aria-label="Thông tin đơn hàng"{% if cart.item_count == 0 %} hidden{% endif %}>
         {%- include 'cart-page-summary' -%}

@@ -8253,13 +8253,6 @@
         "default": "Miễn phí"
       },
       {
-        "type": "text",
-        "id": "cart_page_discount_placeholder",
-        "label": "Ô mã giảm giá – gợi ý",
-        "info": "(mã được chuyển sang trang thanh toán)",
-        "default": "Mã giảm giá"
-      },
-      {
         "type": "header",
         "content": "3.1. Trang giỏ hàng – Thời gian giao hàng"
       },

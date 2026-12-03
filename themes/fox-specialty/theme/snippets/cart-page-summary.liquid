@@ -45,18 +45,14 @@
   </cart-delivery>
   {%- endif -%}
 
-  <cart-discount class="fox-cart-discount">
-    <label class="fox-mini-cart__sr" for="fox-cart-discount">Mã giảm giá</label>
-    <input id="fox-cart-discount" class="fox-cart-field__control" type="text" data-role="discount-input" placeholder="{{ settings.cart_page_discount_placeholder | default: 'Mã giảm giá' | escape }}" autocomplete="off" autocapitalize="characters" spellcheck="false">
-  </cart-discount>
-  {%- include 'cart-page-note' -%}
   <div class="fox-cart-summary__total">
     <span>Tổng</span>
     <strong data-role="side-total">{{ cart.total_price | money }}</strong>
   </div>
   <p class="fox-cart-summary__notes">Phí vận chuyển được tính ở bước thanh toán.</p>
-  <a href="/checkout" class="btn btn-primary fox-cart-summary__checkout" button-effect data-role="summary-checkout">
+  <a href="/checkout" class="btn btn-primary fox-cart-summary__checkout" button-effect>
     <span class="btn__label">Thanh toán</span>
+    <svg class="btn--icon icon-svg" aria-hidden="true"><use xlink:href="#ic-arrow-right"></use></svg>
     <span data-btn-effect-span aria-hidden="true"></span>
   </a>
 </section>

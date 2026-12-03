@@ -1,6 +1,5 @@
 (() => {
   const UPDATE_URL = '/cart/update.js';
-  const CHECKOUT_URL = '/checkout';
 
   class CartGiftNote extends HTMLElement {
     #abort = null;
@@ -60,34 +59,6 @@
     }
   }
 
-  class CartDiscount extends HTMLElement {
-    #abort = null;
-
-    connectedCallback() {
-      this.#abort = new AbortController();
-      const { signal } = this.#abort;
-      document.addEventListener('click', (event) => {
-        const copy = event.target.closest('[data-coupon-copy]');
-        if (copy) {
-          this.#input.value = copy.dataset.couponCopy;
-          return;
-        }
-        const checkout = event.target.closest('[data-role="summary-checkout"]');
-        const code = this.#input?.value.trim();
-        if (!checkout || !code) return;
-        event.preventDefault();
-        window.location.assign(`${CHECKOUT_URL}?discount=${encodeURIComponent(code)}`);
-      }, { signal });
-    }
-
-    disconnectedCallback() {
-      this.#abort?.abort();
-      this.#abort = null;
-    }
-
-    get #input() { return this.querySelector('[data-role="discount-input"]'); }
-  }
 
   if (!customElements.get('cart-gift-note')) customElements.define('cart-gift-note', CartGiftNote);
-  if (!customElements.get('cart-discount')) customElements.define('cart-discount', CartDiscount);
 })();
