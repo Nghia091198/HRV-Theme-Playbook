@@ -119,7 +119,7 @@
 
   const validate = ({ notify = true, refresh = true } = {}) =>
     exclusive(async () => {
-      if (!milestones.length) return 0;
+      if (!milestones.some((milestone) => milestone.ids.size)) return 0;
       const { changes, reason } = plan(await readCart());
       if (!changes.length) return 0;
       await applyChanges(changes);
