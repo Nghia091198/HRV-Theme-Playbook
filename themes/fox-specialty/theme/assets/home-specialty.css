@@ -1095,3 +1095,4 @@ fox-gift-box { display: grid; }
 .fox-product-story__bento .fox-product-story__cell:nth-child(6n + 4) .fox-product-story__card { background: radial-gradient(120% 90% at 30% 20%, #3D6B58 0%, #14291F 100%); }
 .fox-product-story__bento .fox-product-story__cell:nth-child(6n + 5) .fox-product-story__card { background: radial-gradient(120% 90% at 30% 20%, #E2C48D 0%, #A27A3E 100%); }
 .fox-product-story__bento .fox-product-story__cell:nth-child(6n) .fox-product-story__card { background: radial-gradient(120% 90% at 30% 20%, #F1E8D6 0%, #CDBB98 100%); }
+

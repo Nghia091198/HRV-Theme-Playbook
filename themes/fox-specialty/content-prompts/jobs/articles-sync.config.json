@@ -1,0 +1,7 @@
+{
+  "articles": "../articles/articles.json",
+  "blogHandle": "cam-nang",
+  "blogTitle": "Cẩm nang",
+  "coversDir": "D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\upload\\article-covers",
+  "log": "articles-sync.events.log"
+}

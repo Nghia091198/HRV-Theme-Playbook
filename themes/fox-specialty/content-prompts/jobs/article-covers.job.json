@@ -1,0 +1,11 @@
+{
+  "node": "../../../../scripts/banner-loop.mjs",
+  "cd": "../../../..",
+  "log": "article-covers.log",
+  "envFromUser": [
+    "NINEROUTER_API_KEY"
+  ],
+  "args": [
+    "--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\article-covers.config.json"
+  ]
+}

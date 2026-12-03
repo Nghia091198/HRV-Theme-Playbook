@@ -1,0 +1,12 @@
+{
+  "node": "../../../../scripts/haravan-articles.mjs",
+  "cd": "../../../..",
+  "log": "articles-dry.log",
+  "envFromUser": [
+    "HARAVAN_ACCESS_TOKEN"
+  ],
+  "args": [
+    "--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\articles-sync.config.json",
+    "--dry"
+  ]
+}

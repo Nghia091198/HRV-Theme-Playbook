@@ -1,4 +1,3 @@
 {
-  "critical": true,
-  "commit": "fix(fox-specialty): tab người nhận dạng chip giữa, ảnh card khớp bo khung, thêm nút xem nhanh cạnh Thêm nhanh\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "content(fox-specialty): 8 bài cẩm nang + ảnh bìa, script banner-loop và đăng bài\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
