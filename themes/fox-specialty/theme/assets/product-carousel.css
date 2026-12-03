@@ -73,6 +73,7 @@
 }
 
 .fox-product-carousel .proloop--image {
+  --proloop-image-radius: 0;
   border-radius: 0;
   background: #f2f1f1;
 }

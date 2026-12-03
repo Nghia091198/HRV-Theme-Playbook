@@ -57,8 +57,13 @@
 }
 
 .fox-product-tabs .fox-product-tabs__tab-bar {
+  display: flex;
   justify-content: center;
   margin-bottom: 28px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .fox-product-tabs .fox-product-tabs__nav {
@@ -72,9 +77,14 @@
   gap: 10px;
 }
 
+.fox-product-tabs .fox-product-tabs__tablist > [role="tab"] {
+  margin-inline: 0;
+}
+
 .fox-product-tabs .fox-product-tabs__tablist [role="tab"].btn {
-  min-height: 42px;
-  padding: 0 20px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
   color: var(--color-text-theme, #34352F);
   background: #fff;
   border: 1px solid var(--color-border, #DED8CA);
@@ -89,6 +99,39 @@
 
 .fox-product-tabs .fox-product-tabs__tablist [role="tab"] [data-btn-effect-span] {
   display: none;
+}
+
+.fox-product-tabs .fox-product-tabs__tablist [role="tab"].btn:has(.fox-product-tabs__tab-image) {
+  padding-left: 4px;
+}
+
+.fox-product-tabs .fox-product-tabs__tablist [role="tab"].btn:not([aria-selected="true"]):hover {
+  border-color: var(--color-btn-bg-primary, #8C343B);
+  color: var(--color-btn-bg-primary, #8C343B);
+}
+
+.fox-product-tabs .fox-product-tabs__tab-image {
+  --icon-size: 38px;
+  background: var(--fox-color-sand, #EDE6D6);
+}
+
+@media (max-width: 767px) {
+  .fox-product-tabs .fox-product-tabs__tablist {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+
+  .fox-product-tabs .fox-product-tabs__tablist [role="tab"].btn {
+    min-height: 42px;
+    padding-right: 16px;
+  }
+
+  .fox-product-tabs .fox-product-tabs__tab-image {
+    --icon-size: 32px;
+  }
 }
 
 @media (min-width: 992px) {

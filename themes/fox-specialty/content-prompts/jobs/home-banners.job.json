@@ -1,0 +1,7 @@
+{
+  "node": "../../../../scripts/banner-loop.mjs",
+  "cd": "../../../..",
+  "log": "home-banners.log",
+  "envFromUser": ["NINEROUTER_API_KEY"],
+  "args": ["--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\home-banners.config.json"]
+}

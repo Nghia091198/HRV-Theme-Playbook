@@ -1,3 +1,4 @@
 {
-  "commit": "fix(fox-specialty): popup gallery hiện đủ ảnh, tải trước ảnh kề, chuyển ảnh mượt\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": true,
+  "commit": "fix(fox-specialty): tab người nhận dạng chip giữa, ảnh card khớp bo khung, thêm nút xem nhanh cạnh Thêm nhanh\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

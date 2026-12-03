@@ -116,6 +116,11 @@
 					<button type="button" class="proloop--quick-button" data-role="trigger" aria-label="Thêm {{ product.title | strip }} vào giỏ"><span aria-hidden="true">+</span> Thêm nhanh</button>
 				</add-to-cart>
 				{%- endif -%}
+				{%- unless quick_view_only -%}
+				<button type="button" class="js-open-quickview proloop--quick-view" data-action="quickview" data-product-handle="{{ product.handle }}" aria-controls="fox-quick-view-modal" aria-haspopup="dialog" aria-label="Xem nhanh {{ product.title | strip }}">
+					<svg class="icon-svg" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-card-quickview"></use></svg>
+				</button>
+				{%- endunless -%}
 			</div>
 			{%- endif -%}
 			{%- if settings.product_card_swatch_show and product.available and product.variants.size > 1 and variant_in_detail == false -%}
