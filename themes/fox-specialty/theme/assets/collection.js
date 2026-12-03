@@ -368,8 +368,8 @@
   function setLoading(root, loading, append = false) {
     const results = root.querySelector('[data-role="results"]');
     const skeleton = root.querySelector('[data-role="loading"]');
-    if (loading) root.dataset.state = 'loading';
-    else if (root.dataset.state === 'loading') root.dataset.state = 'ready';
+    if (loading) root.dataset.state = append ? 'appending' : 'loading';
+    else if (root.dataset.state === 'loading' || root.dataset.state === 'appending') root.dataset.state = 'ready';
     if (results) results.setAttribute('aria-busy', String(loading));
     if (skeleton) skeleton.hidden = !loading || append;
     root.querySelectorAll('[data-pagination-load-more]').forEach((button) => {
