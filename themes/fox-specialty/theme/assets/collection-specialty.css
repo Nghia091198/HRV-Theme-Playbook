@@ -528,20 +528,30 @@
   }
 
   .fox-collection .fox-collection__chips {
-    justify-content: flex-start;
-    gap: 14px;
-    margin-inline: -16px;
-    padding-inline: 16px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(64px, 1fr);
+    justify-content: stretch;
+    gap: 8px;
+    margin-inline: 0;
+    padding: 10px 0 6px;
   }
 
   .fox-collection .fox-collection__chip {
-    min-width: 68px;
+    min-width: 0;
+    gap: 8px;
     font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .fox-collection .fox-collection__chip-label {
+    white-space: normal;
   }
 
   .fox-collection__chip-media {
-    width: 62px;
-    height: 62px;
+    width: min(58px, 15vw);
+    height: min(58px, 15vw);
   }
 
   .fox-collection .fox-collection__grid {

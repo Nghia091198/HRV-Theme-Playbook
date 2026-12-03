@@ -1,4 +1,3 @@
 {
-  "js": ["theme/assets/collection.js"],
-  "commit": "fix(fox-specialty): chip danh mục bỏ overflow cắt ảnh; Xem thêm không nhảy trang (tắt scroll anchoring), giữ loading tối thiểu 450ms\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): chip danh mục trên mobile chia đều cột, căn giữa, vẫn cuộn ngang khi nhiều mục\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
