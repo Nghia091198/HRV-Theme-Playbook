@@ -250,6 +250,8 @@
   min-width: 88px;
   min-height: 0;
   padding: 0;
+  overflow: visible;
+  isolation: auto;
   color: #F7F4EC;
   background: none;
   border: 0;
@@ -568,6 +570,10 @@
   .fox-collection__editorial-image {
     transition: none;
   }
+}
+
+html:has(.fox-collection[data-pagination-mode="load-more"]) {
+  overflow-anchor: none;
 }
 
 .fox-collection .fox-collection__grid > .is-entering {

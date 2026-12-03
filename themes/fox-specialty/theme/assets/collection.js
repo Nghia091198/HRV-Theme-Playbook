@@ -1,6 +1,8 @@
 (() => {
   const ROOT_SELECTOR = '[data-collection-root]';
   const FILTER_CONTROL_SELECTOR = 'input[type="checkbox"][data-filter][data-filter-value], input[type="radio"][data-filter][data-filter-value]';
+  const LOAD_MORE_MIN_MS = 450;
+  const wait = (ms) => new Promise((resolve) => { window.setTimeout(resolve, ms); });
   const REQUEST_TIMEOUT = 10000;
   // Single source for the URL parameter of each filter group; formatFilterParams() is built from it.
   const FILTER_PARAMS = {
@@ -433,7 +435,7 @@
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-      const html = await response.text();
+      const [html] = await Promise.all([response.text(), append ? wait(LOAD_MORE_MIN_MS) : null]);
       const fragment = new DOMParser().parseFromString(html, 'text/html');
       const nextContent = fragment.querySelector('[data-role="results-content"]');
       if (!nextContent) throw new Error('Empty collection response.');
