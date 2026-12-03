@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/gift-milestones.js","theme/assets/gift-basket.js"],
-  "commit": "fix(fox-specialty): mốc quà — không gọi kiểm tra khi chưa mốc nào có quà\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): popup mốc quà — dòng chưa có quà chỉ hiện khi mốc thực sự trống\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

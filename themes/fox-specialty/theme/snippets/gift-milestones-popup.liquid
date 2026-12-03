@@ -34,6 +34,7 @@
         {%- for gift_ms_entry in gift_ms_entries -%}
           {%- assign gift_ms_parts = gift_ms_entry | split: ':' -%}
           {%- assign gift_ms_handle = gift_ms_parts[3] -%}
+          {%- assign gift_ms_count = gift_ms_parts[2] | plus: 0 -%}
           {%- assign gift_ms_collection = collections[gift_ms_handle] -%}
           <ul class="fox-gift-popup__list" role="list" data-gift-group="{{ gift_ms_parts[0] }}" hidden>
             {%- if gift_ms_count == 0 -%}<li class="fox-gift-popup__empty">Mốc này chưa có quà tặng, vui lòng quay lại sau.</li>{%- endif -%}
