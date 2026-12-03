@@ -47,8 +47,9 @@
         <ul class="fox-mix__list" data-role="list" role="list"></ul>
         <div class="fox-mix__total"><span>Tổng giỏ quà</span><b data-role="total">{{ 0 | money }}</b></div>
         <div class="fox-mix__fields">
-          <label class="fox-mix__label" for="FoxMixName" setting-id="mix_gift_name_label" setting-type="text">{{ settings.mix_gift_name_label | default: 'Tên giỏ quà' | escape }}</label>
-          <input id="FoxMixName" class="fox-mix__input" type="text" maxlength="30" data-role="name" placeholder="Ví dụ: Quà bố mẹ" autocomplete="off">
+          <label class="fox-mix__label" for="FoxMixName"><span setting-id="mix_gift_name_label" setting-type="text">{{ settings.mix_gift_name_label | default: 'Tên giỏ quà' | escape }}</span> <span class="fox-mix__required" aria-hidden="true">*</span></label>
+          <input id="FoxMixName" class="fox-mix__input" type="text" maxlength="30" data-role="name" placeholder="Ví dụ: Quà bố mẹ" autocomplete="off" required aria-required="true" aria-describedby="FoxMixNameNote">
+          <p id="FoxMixNameNote" class="fox-mix__note" setting-id="mix_gift_name_note" setting-type="text">{{ settings.mix_gift_name_note | default: 'Bắt buộc để chúng tôi gói đúng quà vào từng giỏ.' | escape }}</p>
           <label class="fox-mix__label" for="FoxMixCard" setting-id="mix_gift_card_label" setting-type="text">{{ settings.mix_gift_card_label | default: 'Lời nhắn thiệp (tuỳ chọn)' | escape }}</label>
           <textarea id="FoxMixCard" class="fox-mix__input fox-mix__input--area" maxlength="200" rows="2" data-role="card"></textarea>
         </div>

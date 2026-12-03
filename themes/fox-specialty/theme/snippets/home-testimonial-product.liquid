@@ -8,7 +8,7 @@
           <h2 class="fox-home-title" setting-id="fox_testimonial_product_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.fox_testimonial_product_title -%}</h2>
           {%- if settings.fox_testimonial_product_desc != blank -%}<p class="fox-home-desc" setting-id="fox_testimonial_product_desc" setting-type="textarea">{{ settings.fox_testimonial_product_desc | escape }}</p>{%- endif -%}
         </header>
-        <slider-component class="fox-testimonial-product__slider" data-preset="product" data-state="idle" data-autoplay="true" data-autoplay-delay="{{ settings.fox_testimonial_product_autoplay_delay }}" data-loop="false" data-navigation="false" data-pagination="true" data-slides-mobile="1" data-slides-tablet="2" data-slides-desktop="3" data-space-mobile="16" data-space-tablet="24" data-space-desktop="32">
+        <slider-component class="fox-testimonial-product__slider" data-preset="product" data-state="idle" data-autoplay="{% if settings.fox_testimonial_product_autoplay == false %}false{% else %}true{% endif %}" data-autoplay-delay="{{ settings.fox_testimonial_product_autoplay_delay | default: 5000 }}" data-pause-on-hover="true" data-loop="{% if settings.fox_testimonial_product_loop == false %}false{% else %}true{% endif %}" data-navigation="false" data-pagination="true" data-slides-mobile="1" data-slides-tablet="2" data-slides-desktop="{{ settings.fox_testimonial_product_slides_desktop | default: 3 }}" data-space-mobile="16" data-space-tablet="24" data-space-desktop="32">
           <div class="swiper" data-role="viewport"><div class="swiper-wrapper">
             {%- for testimonial_index in (1..6) -%}
               {%- capture show_key -%}fox_testimonial_product_{{ testimonial_index }}_show{%- endcapture -%}

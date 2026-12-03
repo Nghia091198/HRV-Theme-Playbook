@@ -45,9 +45,12 @@ mix-gift { display: block; }
 .fox-mix__row b { color: var(--color-btn-bg-primary, #8C343B); white-space: nowrap; }
 .fox-mix__remove { display: grid; width: 24px; height: 24px; padding: 0; place-items: center; color: inherit; background: var(--fox-color-sand, #EDE6D6); border: 0; border-radius: 50%; cursor: pointer; }
 .fox-mix__total { display: flex; align-items: baseline; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--color-border, #DED8CA); }
-.fox-mix__total b { color: var(--color-btn-bg-primary, #8C343B); font-family: var(--base-font-title); font-size: 2.6rem; }
+.fox-mix__total b { color: var(--color-btn-bg-primary, #8C343B); font-family: var(--base-font-title); font-size: 2.6rem; font-weight: 700; }
+.fox-mix__total > span { font-weight: 700; }
 .fox-mix__fields { display: grid; gap: 6px; margin: 14px 0 10px; }
 .fox-mix__label { font-size: 13px; font-weight: 600; }
+.fox-mix__required { color: var(--color-btn-bg-primary, #8C343B); font-weight: 700; }
+.fox-mix__note { margin: -2px 0 4px; color: color-mix(in srgb, var(--color-text-theme, #34352F) 62%, transparent); font-size: 12px; line-height: 1.4; }
 .fox-mix__input { width: 100%; min-height: 44px; padding: 10px 14px; color: inherit; background: #fff; border: 1px solid var(--color-border, #DED8CA); border-radius: 12px; font: inherit; font-size: 16px; }
 .fox-mix__input:focus { border-color: var(--fox-color-gold, #B48A4B); outline: 0; box-shadow: 0 0 0 3px rgb(180 138 75 / 20%); }
 .fox-mix__input--area { resize: vertical; }

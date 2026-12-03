@@ -3698,6 +3698,12 @@
       },
       {
         "type": "text",
+        "id": "mix_gift_name_note",
+        "label": "Ghi chú dưới ô tên giỏ",
+        "default": "Bắt buộc để chúng tôi gói đúng quà vào từng giỏ."
+      },
+      {
+        "type": "text",
         "id": "mix_gift_card_label",
         "label": "Nhãn lời nhắn",
         "default": "Lời nhắn thiệp (tuỳ chọn)"
@@ -4989,10 +4995,62 @@
         "default": "#fc9b2c"
       },
       {
-        "type": "text",
+        "type": "checkbox",
+        "id": "fox_testimonial_product_autoplay",
+        "label": "Tự động chạy?",
+        "info": "(tạm dừng khi rê chuột vào thiệp)",
+        "default": true
+      },
+      {
+        "type": "select",
         "id": "fox_testimonial_product_autoplay_delay",
-        "label": "Thời gian tự chạy (ms)",
+        "label": "Thời gian mỗi lượt",
+        "options": [
+          {
+            "value": "3000",
+            "label": "3 giây"
+          },
+          {
+            "value": "4000",
+            "label": "4 giây"
+          },
+          {
+            "value": "5000",
+            "label": "5 giây"
+          },
+          {
+            "value": "7000",
+            "label": "7 giây"
+          }
+        ],
         "default": "5000"
+      },
+      {
+        "type": "checkbox",
+        "id": "fox_testimonial_product_loop",
+        "label": "Chạy vòng lặp?",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "fox_testimonial_product_slides_desktop",
+        "label": "Số thiệp mỗi hàng (máy tính)",
+        "info": "(cần nhiều thiệp hơn số này thì mới tự chạy)",
+        "options": [
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          },
+          {
+            "value": "4",
+            "label": "4"
+          }
+        ],
+        "default": "3"
       },
       {
         "type": "text",

@@ -1,4 +1,3 @@
 {
-  "js": ["theme/assets/collection.js"],
-  "commit": "fix(fox-specialty): khoảng cách section trang chủ, quà trong giỏ Mix thật hơn, xem thêm có loading + hiệu ứng, viền ảnh nhỏ quick view\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): Mix quà — tổng đậm, tên giỏ bắt buộc có ghi chú; Thiệp cảm ơn có cài đặt tự chạy, vòng lặp, số thiệp, thêm 3 thiệp\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
