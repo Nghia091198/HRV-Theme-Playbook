@@ -79,12 +79,18 @@
           {%- if gift_basket_count > 0 -%}
           <section class="fox-mini-cart__group fox-mini-cart__group--basket" aria-label="Giỏ quà {{ gift_basket_name | escape }}">
             <header class="fox-mini-cart__group-head">
-              <span class="fox-mini-cart__group-tag">Giỏ quà</span>
-              <b>{{ gift_basket_name | escape }}</b>
-              <span class="fox-mini-cart__group-count">{{ gift_basket_count }} món</span>
+              <div class="fox-mini-cart__group-title">
+                <span class="fox-mini-cart__group-tag">Giỏ quà · {{ gift_basket_count }} món</span>
+                <b>{{ gift_basket_name | escape }}</b>
+              </div>
               <cart-gift-note class="fox-mini-cart__gift-note" data-basket="{{ gift_basket_name | escape }}">
-                <button type="button" class="fox-mini-cart__gift-note-toggle" data-role="toggle" aria-expanded="false">{% if gift_card_message != blank %}Sửa lời nhắn{% else %}Thêm lời nhắn{% endif %}</button>
-                <button type="button" class="fox-mini-cart__gift-remove" data-role="remove-basket">Xoá giỏ</button>
+                <button type="button" class="fox-mini-cart__gift-action" data-role="toggle" aria-expanded="false" title="{% if gift_card_message != blank %}Sửa lời nhắn{% else %}Thêm lời nhắn{% endif %}">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
+                  <span>{% if gift_card_message != blank %}Sửa lời nhắn{% else %}Lời nhắn{% endif %}</span>
+                </button>
+                <button type="button" class="fox-mini-cart__gift-action fox-mini-cart__gift-action--remove" data-role="remove-basket" aria-label="Xoá giỏ {{ gift_basket_name | escape }}" title="Xoá giỏ">
+                  <svg class="icon-svg" aria-hidden="true"><use xlink:href="#ic-trash"></use></svg>
+                </button>
                 <div class="fox-mini-cart__gift-note-form" data-role="form" hidden>
                   <textarea data-role="input" rows="2" maxlength="200" aria-label="Lời nhắn thiệp cho giỏ {{ gift_basket_name | escape }}" placeholder="Lời nhắn viết tay trên thiệp">{{ gift_card_message | escape }}</textarea>
                   <div class="fox-mini-cart__gift-note-actions">

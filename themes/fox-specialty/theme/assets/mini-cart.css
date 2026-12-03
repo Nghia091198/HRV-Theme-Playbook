@@ -73,8 +73,10 @@ mini-cart { display: block; }
 .fox-mini-cart .fox-mini-cart__group { padding: 12px; background: #fff; border: 1px solid var(--fox-cart-line); border-radius: 18px; }
 .fox-mini-cart .fox-mini-cart__group--basket { border-color: rgb(180 138 75 / 50%); }
 .fox-mini-cart .fox-mini-cart__group + .fox-mini-cart__group { margin-top: 2px; }
-.fox-mini-cart__group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
-.fox-mini-cart__group-head b { font-family: var(--base-font-title); font-size: 17px; font-weight: 600; }
+.fox-mini-cart__group-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 13px; }
+.fox-mini-cart__group-head > b { grid-column: 1 / -1; }
+.fox-mini-cart__group-title { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.fox-mini-cart__group-head b { min-width: 0; font-family: var(--base-font-title); font-size: 18px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
 .fox-mini-cart__group-count { color: var(--fox-cart-muted); }
 .fox-mini-cart__group-tag { position: relative; padding: 4px 10px 4px 16px; border-radius: 3px 20px 20px 3px; background: var(--color-bg-theme, #F7F4EC); color: var(--color-btn-bg-primary, #8C343B); font-size: 11px; font-weight: 600; }
 .fox-mini-cart__group-tag::before { position: absolute; top: 50%; left: 5px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ''; transform: translateY(-50%); }

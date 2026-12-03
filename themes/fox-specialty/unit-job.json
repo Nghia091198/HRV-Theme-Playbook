@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/mix-gift.js","theme/assets/gift-basket.js","theme/assets/cart-gift.js"],
-  "commit": "test(fox-specialty): snapshot giỏ giả lập bỏ bộ đếm request\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): đầu nhóm giỏ quà — tên giỏ riêng dòng, tag kèm số món, nút Lời nhắn / Xoá giỏ dạng pill-icon\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
