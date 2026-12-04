@@ -61,3 +61,14 @@ test("lưu nhanh số lượng cập nhật cả số lượng dòng (lỗi nh�
   assert.equal(server[0].quantity, 3);
   assert.equal(String(rows[0].input.value), "3");
 });
+
+test("đang lưu mà khách bấm tiếp: phản hồi lượt trước không ghi đè số khách vừa bấm", async () => {
+  const rows = [makeRow(278, 1, 15900000)];
+  const server = [{ variant_id: 278, quantity: 1, price: 15900000 }];
+  const cart = setup(rows, server);
+  rows[0].input.value = "4";
+  rows[0].dataset.deferredQuantity = "4";
+  await cart.setQuantity(1, 2);
+  assert.equal(rows[0].dataset.quantity, "2");
+  assert.equal(String(rows[0].input.value), "4");
+});

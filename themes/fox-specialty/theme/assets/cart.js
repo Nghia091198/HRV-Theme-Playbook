@@ -227,7 +227,7 @@
                 row.dataset.unitPrice = String(item.price);
                 row.dataset.state = 'idle';
                 const input = row.querySelector('[data-role="quantity"]');
-                if (input) input.value = item.quantity;
+                if (input && !row.dataset.deferredQuantity) input.value = item.quantity;
             });
             view.dataset.itemCount = String(response.item_count);
             view.dataset.totalPrice = String(response.total_price);

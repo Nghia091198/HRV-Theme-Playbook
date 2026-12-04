@@ -282,6 +282,7 @@
             this.#syncQuantityDisplay();
             if (this.#mutationPromise) {
                 this.#deferredQuantity = { key, quantity };
+                item.dataset.deferredQuantity = String(quantity);
                 return;
             }
 
@@ -343,6 +344,7 @@
                 this.#deferredQuantity = null;
                 const row = deferred ? this.#findRow(deferred.key) : null;
                 if (row) {
+                    delete row.dataset.deferredQuantity;
                     const input = row.querySelector('[data-role="quantity"]');
                     if (input) input.value = deferred.quantity;
                     this.#queueQuantity(row, deferred.quantity);
