@@ -113,7 +113,8 @@ mini-cart { display: block; }
 
 
 mini-cart .fox-mini-cart__body { padding-bottom: 0; }
-mini-cart .fox-mini-cart__body > .fox-mini-cart__view { margin-inline: -24px; padding-inline: 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(52 53 47 / 22%) transparent; }
+mini-cart .fox-mini-cart__body > .fox-mini-cart__view { margin-inline: -24px; padding-inline: 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+mini-cart .fox-mini-cart__body > .fox-mini-cart__view::-webkit-scrollbar { display: none; }
 mini-cart .fox-mini-cart__body .fox-mini-cart__list { flex: 0 0 auto; overflow: visible; }
 mini-cart .fox-mini-cart__body .fox-mini-cart__footer { position: sticky; bottom: 0; z-index: 2; margin-bottom: 0; box-shadow: 0 -12px 24px rgb(251 248 241 / 90%); }
 @media (max-width: 480px) {
