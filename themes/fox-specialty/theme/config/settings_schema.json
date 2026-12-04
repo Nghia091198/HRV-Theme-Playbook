@@ -7850,52 +7850,51 @@
             "label": "1 cột"
           }
         ],
-        "default": "2"
-      },
-      {
-        "type": "text",
-        "id": "blog_read_more_label",
-        "label": "Nhãn nút đọc thêm",
-        "info": "(nút dưới mỗi bài viết)",
-        "default": "Đọc thêm"
+        "default": "1"
       },
       {
         "type": "header",
-        "content": "1. Sidebar"
-      },
-      {
-        "type": "checkbox",
-        "id": "blog_show_sidebar",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "link_list",
-        "id": "blog_menu",
-        "label": "Chọn danh mục menu"
+        "content": "1. Banner"
       },
       {
         "type": "text",
-        "id": "blog_menu_title",
+        "id": "blog_heading",
         "label": "Tiêu đề",
-        "default": "Danh mục"
+        "default": "Chuyện *quà tặng*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu vàng. Dòng nhỏ phía trên là tên blog."
       },
       {
         "type": "header",
-        "content": "1.1. Bài viết mới nhất"
-      },
-      {
-        "type": "checkbox",
-        "id": "blog_show_recent",
-        "label": "Hiển thị?",
-        "info": "(4 bài mới nhất, không lặp lại bài đang đọc)",
-        "default": true
+        "content": "2. Chủ đề"
       },
       {
         "type": "text",
-        "id": "blog_recent_title",
-        "label": "Tiêu đề bài mới",
-        "default": "Bài mới"
+        "id": "blog_all_label",
+        "label": "Nhãn chip tất cả",
+        "default": "Tất cả"
+      },
+      {
+        "type": "text",
+        "id": "blog_topics",
+        "label": "Danh sách chủ đề",
+        "default": "",
+        "info": "Nhập tag bài viết, cách nhau dấu phẩy (vd: Cẩm nang, Văn hoá trà). Để trống sẽ lấy tag của blog."
+      },
+      {
+        "type": "text",
+        "id": "blog_topics_limit",
+        "label": "Số chủ đề tối đa",
+        "default": "6"
+      },
+      {
+        "type": "header",
+        "content": "3. Xem thêm"
+      },
+      {
+        "type": "text",
+        "id": "blog_more_label",
+        "label": "Nhãn nút xem thêm",
+        "default": "Xem thêm bài viết"
       }
     ]
   },
@@ -7904,30 +7903,24 @@
     "settings": [
       {
         "type": "header",
-        "content": "1. Banner"
-      },
-      {
-        "type": "checkbox",
-        "id": "article_banner_show",
-        "label": "Hiển thị banner?",
-        "default": false
+        "content": "1. Ảnh bìa"
       },
       {
         "type": "image_picker",
         "id": "article_banner_desktop",
-        "label": "Hình ảnh desktop",
-        "info": "[1920x1080]"
+        "label": "Ảnh bìa mặc định (desktop)",
+        "info": "Dùng khi bài viết chưa có ảnh đại diện."
       },
       {
         "type": "image_picker",
         "id": "article_banner_mobile",
-        "label": "Hình ảnh mobile",
+        "label": "Ảnh bìa mặc định (mobile)",
         "info": "[750x1000]"
       },
       {
         "type": "text",
         "id": "article_banner_overlay_opacity",
-        "label": "Độ mờ overlay (%)",
+        "label": "Độ tối phần chữ (%)",
         "info": "Từ 0 đến 80.",
         "default": "42"
       },
@@ -7966,16 +7959,11 @@
         "default": true
       },
       {
-        "type": "link_list",
-        "id": "article_menu",
-        "label": "Chọn danh mục menu",
-        "info": "(chọn menu chứa các chuyên mục blog, hỗ trợ tối đa 5 cấp, mục con mở/đóng dạng accordion; bỏ trống để ẩn)"
-      },
-      {
         "type": "text",
-        "id": "article_menu_title",
-        "label": "Tiêu đề danh mục",
-        "default": "Danh mục"
+        "id": "article_products_title",
+        "label": "Tiêu đề quà nhắc đến",
+        "default": "Quà nhắc đến trong bài",
+        "info": "Gắn tag sp:handle-san-pham cho bài viết để hiện sản phẩm ở đây."
       },
       {
         "type": "checkbox",
@@ -7989,6 +7977,12 @@
         "id": "article_recent_title",
         "label": "Tiêu đề bài mới",
         "default": "Bài mới"
+      },
+      {
+        "type": "text",
+        "id": "article_topics_title",
+        "label": "Tiêu đề chủ đề",
+        "default": "Chủ đề"
       },
       {
         "type": "header",
@@ -8005,20 +7999,14 @@
         "id": "article_related_limit",
         "label": "Số lượng bài viết",
         "info": "(hiển thị dạng slider; từ 5 bài trở lên slider chạy vòng lặp)",
-        "default": "8"
+        "default": "6"
       },
       {
         "type": "text",
         "id": "article_related_title",
         "label": "Tiêu đề",
-        "default": "Bài viết liên quan"
-      },
-      {
-        "type": "text",
-        "id": "article_read_more_label",
-        "label": "Nhãn nút đọc thêm",
-        "info": "(nút dưới mỗi bài viết liên quan)",
-        "default": "Đọc thêm"
+        "default": "Bài viết *liên quan*",
+        "info": "Bọc chữ trong dấu * để in nghiêng."
       }
     ]
   },

@@ -4,7 +4,7 @@
   letter-spacing: 0;
 }
 
-:is(.fox-contact__hero, .fox-faq__hero, .fox-stores__hero, .fox-lab-hero, .fox-blog__header) {
+:is(.fox-contact__hero, .fox-faq__hero, .fox-stores__hero, .fox-lab-hero) {
   position: relative;
   overflow: hidden;
   color: #F7F4EC;
@@ -14,13 +14,8 @@
   border-radius: 0 0 28px 28px;
 }
 
-:is(.fox-contact__hero, .fox-faq__hero, .fox-stores__hero, .fox-lab-hero, .fox-blog__header) :is(h1, h2, p, span, a) {
+:is(.fox-contact__hero, .fox-faq__hero, .fox-stores__hero, .fox-lab-hero) :is(h1, h2, p, span, a) {
   color: inherit;
-}
-
-.fox-blog__header {
-  margin-bottom: 28px;
-  padding: clamp(28px, 5vw, 56px);
 }
 
 :is(.fox-contact__orbs, .fox-faq__orbs) {

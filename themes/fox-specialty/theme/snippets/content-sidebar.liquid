@@ -1,22 +1,9 @@
-{%- assign sidebar_articles = blog.articles -%}
-{%- if sidebar_context == 'page' -%}
-  {%- assign sidebar_menu = settings.page_menu -%}
-  {%- assign sidebar_menu_title = settings.page_menu_title | default: 'Danh mục' -%}
-  {%- assign sidebar_show_recent = settings.page_show_recent -%}
-  {%- assign sidebar_recent_title = settings.page_recent_title | default: 'Bài mới' -%}
-  {%- assign sidebar_articles = blogs[settings.page_recent_blog].articles -%}
-  {%- unless settings.page_show_recent -%}{%- assign sidebar_show_recent = false -%}{%- endunless -%}
-{%- elsif template contains 'article' -%}
-  {%- assign sidebar_menu = settings.article_menu -%}
-  {%- assign sidebar_menu_title = settings.article_menu_title | default: 'Danh mục' -%}
-  {%- assign sidebar_show_recent = settings.article_show_recent -%}
-  {%- assign sidebar_recent_title = settings.article_recent_title | default: 'Bài mới' -%}
-{%- else -%}
-  {%- assign sidebar_menu = settings.blog_menu -%}
-  {%- assign sidebar_menu_title = settings.blog_menu_title | default: 'Danh mục' -%}
-  {%- assign sidebar_show_recent = settings.blog_show_recent -%}
-  {%- assign sidebar_recent_title = settings.blog_recent_title | default: 'Bài mới' -%}
-{%- endif -%}
+{%- assign sidebar_menu = settings.page_menu -%}
+{%- assign sidebar_menu_title = settings.page_menu_title | default: 'Danh mục' -%}
+{%- assign sidebar_show_recent = settings.page_show_recent -%}
+{%- assign sidebar_recent_title = settings.page_recent_title | default: 'Bài mới' -%}
+{%- assign sidebar_articles = blogs[settings.page_recent_blog].articles -%}
+{%- unless settings.page_show_recent -%}{%- assign sidebar_show_recent = false -%}{%- endunless -%}
 
 <aside class="fox-content-sidebar" aria-label="Thanh bên">
   {%- if sidebar_menu != blank and linklists[sidebar_menu].links.size > 0 -%}

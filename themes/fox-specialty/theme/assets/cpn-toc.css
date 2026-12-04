@@ -1,12 +1,8 @@
 .fox-toc {
-  --fox-toc-glass:
-    radial-gradient(circle at 85% 120%, rgb(122 58 22 / 58%), transparent 46%),
-    linear-gradient(145deg, rgb(120 116 116 / 94%) 0%, rgb(50 49 49 / 97%) 50%, rgb(8 8 9) 100%);
-  margin-bottom: 2.4rem;
-  color: #fff;
-  background: var(--fox-toc-glass);
-  border: 1px solid rgb(255 255 255 / 26%);
-  border-radius: 1.6rem;
+  --fox-toc-ink: var(--color-text-theme, #34352F);
+  --fox-toc-accent: var(--fox-color-red, #8C343B);
+  --fox-toc-line: #E6DFD1;
+  color: var(--fox-toc-ink);
 }
 
 .fox-toc[hidden] {
@@ -15,7 +11,7 @@
 
 .fox-toc a:focus-visible,
 .fox-toc__summary:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--fox-color-gold, #B48A4B);
   outline-offset: 2px;
 }
 
@@ -23,9 +19,10 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  padding: 1.4rem 1.6rem;
-  font-size: 1.4rem;
+  font-family: var(--base-font-title);
+  font-size: 2rem;
   font-weight: 600;
+  line-height: 1.3;
   list-style: none;
   cursor: pointer;
 }
@@ -35,14 +32,15 @@
 }
 
 .fox-toc__summary .icon-svg {
-  width: 1.8rem;
-  height: 1.8rem;
+  display: none;
 }
 
 .fox-toc__count {
   margin-left: auto;
+  color: rgb(52 53 47 / 55%);
+  font-family: var(--base-font-family, inherit);
+  font-size: 1.2rem;
   font-weight: 400;
-  opacity: 0.75;
 }
 
 .fox-toc__count::after {
@@ -62,12 +60,13 @@
 }
 
 .fox-toc .fox-toc__list {
-  padding: 0 1.6rem 1.2rem;
+  margin-top: 1.6rem;
+  border-left: 1px solid var(--fox-toc-line);
 }
 
 .fox-toc__sublist {
   margin: 0;
-  padding: 0 0 0 1.6rem;
+  padding: 0 0 0 1.2rem;
   list-style: none;
   counter-reset: fox-toc;
 }
@@ -79,18 +78,19 @@
 .fox-toc__list a {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0.8rem;
-  padding: 0.8rem 0;
-  color: rgb(255 255 255 / 72%);
-  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  gap: 0.6rem;
+  margin-left: -1px;
+  padding: 0.7rem 0 0.7rem 1.2rem;
+  color: rgb(52 53 47 / 68%);
+  border-left: 2px solid transparent;
   font-size: 1.35rem;
   line-height: 1.4;
   text-decoration: none;
+  transition: color 200ms ease, border-color 200ms ease;
 }
 
 .fox-toc__list a::before {
   content: counters(fox-toc, ".") ".";
-  opacity: 0.6;
 }
 
 .fox-toc__list .fox-toc__sublist a {
@@ -99,14 +99,24 @@
 
 .fox-toc__list a:hover,
 .fox-toc__list a.is-active {
-  color: #fff;
-  font-weight: 600;
+  color: var(--fox-toc-accent);
+}
+
+.fox-toc__list a.is-active {
+  border-left-color: var(--fox-toc-accent);
+}
+
+@media (min-width: 992px) {
+  .fox-toc__summary {
+    pointer-events: none;
+  }
+
+  .fox-toc__count {
+    display: none;
+  }
 }
 
 .fox-toc-anchor {
-  --fox-toc-glass:
-    radial-gradient(circle at 80% 115%, rgb(122 58 22 / 58%), transparent 45%),
-    linear-gradient(160deg, rgb(120 116 116 / 92%), rgb(50 49 49 / 96%) 55%, rgb(8 8 9));
   position: fixed;
   z-index: 55;
   top: 50%;
@@ -117,8 +127,8 @@
   padding: 0;
   place-items: center;
   color: #fff;
-  background: var(--fox-toc-glass);
-  border: 1px solid rgb(255 255 255 / 26%);
+  background: var(--fox-color-pine, #244B3C);
+  border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 50%;
   box-shadow: 0 1.4rem 3.2rem rgb(0 0 0 / 28%);
   cursor: pointer;
@@ -153,13 +163,11 @@
 .fox-toc-drawer__panel {
   display: flex;
   width: min(38rem, calc(100vw - 20px));
-  color: #fff;
-  background:
-    radial-gradient(circle at 88% 115%, rgb(122 58 22 / 58%), transparent 46%),
-    linear-gradient(145deg, rgb(120 116 116 / 95%) 0%, rgb(50 49 49 / 97%) 50%, rgb(8 8 9) 100%);
-  border: 1px solid rgb(255 255 255 / 24%);
+  color: var(--color-text-theme, #34352F);
+  background: #FBF9F4;
+  border: 1px solid #E6DFD1;
   border-radius: 22px;
-  box-shadow: 20px 0 60px rgb(0 0 0 / 35%);
+  box-shadow: 20px 0 60px rgb(0 0 0 / 18%);
   outline: none;
 }
 
@@ -181,7 +189,7 @@
   gap: 1rem;
   margin-bottom: 1.2rem;
   padding-bottom: 1.4rem;
-  border-bottom: 1px solid rgb(255 255 255 / 14%);
+  border-bottom: 1px solid #E6DFD1;
 }
 
 .fox-toc-drawer__head > .icon-svg {
@@ -193,7 +201,7 @@
 .fox-toc-drawer__title {
   flex: 1;
   margin: 0;
-  color: #fff;
+  color: inherit;
   font-size: 2rem;
 }
 
@@ -209,7 +217,7 @@
   flex: 0 0 auto;
   width: 42px;
   height: 42px;
-  background: rgb(255 255 255 / 6%);
+  background: #fff;
 }
 
 .fox-toc-drawer .fox-toc-drawer__list {
@@ -220,17 +228,16 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 28%) transparent;
+  scrollbar-color: #DED8CA transparent;
 }
 
 .fox-toc-drawer .fox-toc-drawer__list a {
-  color: rgb(255 255 255 / 82%);
+  color: rgb(52 53 47 / 75%);
 }
 
 .fox-toc-drawer .fox-toc-drawer__list a:hover,
 .fox-toc-drawer .fox-toc-drawer__list a.is-active {
-  color: #fff;
-  font-weight: 600;
+  color: var(--fox-color-red, #8C343B);
 }
 
 @media (max-width: 767px) {

@@ -1,50 +1,42 @@
 {%- assign blog_page_size = settings.blog_page_size | default: 9 | plus: 0 -%}
 {%- if blog_page_size < 2 -%}{%- assign blog_page_size = 9 -%}{%- endif -%}
-{%- assign blog_mobile_columns = settings.blog_mobile_columns | default: '2' -%}
-{%- assign blog_has_sidebar = true -%}
-{%- if settings.blog_show_sidebar == false -%}{%- assign blog_has_sidebar = false -%}{%- endif -%}
+{%- assign blog_mobile_columns = settings.blog_mobile_columns | default: '1' -%}
+{%- assign blog_heading = settings.blog_heading | default: 'Chuyện *quà tặng*' -%}
+{%- assign blog_all_label = settings.blog_all_label | default: 'Tất cả' -%}
+{%- assign blog_more_label = settings.blog_more_label | default: 'Xem thêm bài viết' -%}
 
-<div class="fox-blog">
-  <div class="container">
-    {%- include 'component-breadcrumb' with container: false, bgColor: 'transparent' -%}
-
-    <div class="fox-blog__layout{% unless blog_has_sidebar %} fox-blog__layout--full{% endunless %}">
-      <main class="fox-blog__main">
-        <header class="fox-blog__header">
-          <h1 class="fox-blog__title">{{ blog.title | escape }}</h1>
-        </header>
-
-        {%- paginate blog.articles by blog_page_size -%}
-          {%- if blog.articles.size == 0 -%}
-          <p class="fox-blog__empty">Chưa có bài viết nào trong mục này.</p>
-          {%- else -%}
-            {%- assign blog_has_featured = false -%}
-            {%- if paginate.current_page == 1 and current_tags == blank -%}{%- assign blog_has_featured = true -%}{%- endif -%}
-
-            {%- if blog_has_featured -%}
-              {%- assign blog_card_article = blog.articles.first -%}
-              {%- assign blog_card_featured = true -%}
-              {%- include 'blog-article-card' -%}
-            {%- endif -%}
-
-            <div class="fox-blog__grid fox-blog__grid--mobile-{{ blog_mobile_columns }}{% unless blog_has_sidebar %} fox-blog__grid--wide{% endunless %}">
-              {%- for blog_article in blog.articles -%}
-                {%- assign blog_skip_card = false -%}
-                {%- if blog_has_featured and forloop.first -%}{%- assign blog_skip_card = true -%}{%- endif -%}
-                {%- unless blog_skip_card -%}
-                  {%- assign blog_card_article = blog_article -%}
-                  {%- assign blog_card_featured = false -%}
-                  {%- include 'blog-article-card' -%}
-                {%- endunless -%}
-              {%- endfor -%}
-            </div>
-
-            {%- include 'pagination' with pagination_aria_label: 'Phân trang bài viết' -%}
-          {%- endif -%}
-        {%- endpaginate -%}
-      </main>
-
-      {%- if blog_has_sidebar -%}{%- include 'content-sidebar' -%}{%- endif -%}
+<div class="fox-blog fox-journal">
+  <header class="fox-journal__hero">
+    <div class="container">
+      <p class="fox-journal__eyebrow">{{ blog.title | escape }}</p>
+      <h1 class="fox-journal__title" setting-id="blog_heading" setting-type="text">{%- include 'home-title-text' with title_text: blog_heading -%}</h1>
+      <nav class="fox-journal__topics" aria-label="Chủ đề">
+        <a class="fox-journal__topic{% if current_tags == blank %} is-active{% endif %}" href="{{ blog.url | escape }}"{% if current_tags == blank %} aria-current="page"{% endif %}>{{ blog_all_label | escape }}</a>
+        {%- include 'blog-topic-links' with topic_class: 'fox-journal__topic' -%}
+      </nav>
     </div>
+  </header>
+
+  <div class="container">
+    {%- paginate blog.articles by blog_page_size -%}
+      {%- if blog.articles.size == 0 -%}
+      <p class="fox-blog__empty">Chưa có bài viết nào trong mục này.</p>
+      {%- else -%}
+      <div class="fox-journal__grid fox-journal__grid--mobile-{{ blog_mobile_columns }}" data-journal-grid>
+        {%- for blog_article in blog.articles -%}
+          {%- assign blog_card_article = blog_article -%}
+          {%- include 'blog-article-card' -%}
+        {%- endfor -%}
+      </div>
+      {%- if paginate.next -%}
+      <div class="fox-journal__more">
+        <a class="btn btn-secondary fox-journal__more-btn" button-effect href="{{ paginate.next.url | escape }}" rel="next" data-journal-more>
+          <span class="btn__label">{{ blog_more_label | escape }}</span>
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </a>
+      </div>
+      {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
   </div>
 </div>

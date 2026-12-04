@@ -12,9 +12,7 @@
         <div class="rte fox-article__content">{{ page.content }}</div>
       </main>
       {%- if page_has_sidebar -%}
-        {%- assign sidebar_context = 'page' -%}
         {%- include 'content-sidebar' -%} 
-        {%- assign sidebar_context = blank -%}
       {%- endif -%}
     </div>
 
