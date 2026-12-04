@@ -1,4 +1,4 @@
-:is(.fox-blog, .fox-article, .fox-about, .fox-contact, .fox-faq, .fox-lab, .fox-stores, .fox-wishlist, .fox-cart-page, .fox-search) :is(h1, h2, h3) {
+:is(.fox-blog, .fox-article, .fox-about, .fox-contact, .fox-faq, .fox-lab, .fox-stores, .fox-wishlist, .fox-cart-page, .fox-search) :is(h1, h2, h3):not(.fox-section__title--related) {
   font-family: var(--base-font-title);
   font-weight: 600;
   letter-spacing: 0;

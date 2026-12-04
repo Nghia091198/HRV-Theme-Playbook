@@ -91,6 +91,8 @@ hiệu năng ở `performance.md`.
   `src/critical-css/section.css`; chuẩn tham chiếu là "Sản phẩm đã xem" ở trang collection. Không đặt `font-size` /
   `font-weight` riêng cho từng trang (từng có "Thường mua kèm" ở giỏ to 42px, "Bài viết liên quan" 28px, mỗi chỗ một cỡ).
   Section mới loại này chỉ thêm modifier, không viết lại cỡ chữ.
+  Rule chung kiểu `:is(.fox-blog, .fox-cart-page …) :is(h1, h2, h3)` có độ ưu tiên cao hơn `.fox-section__title`: phải
+  loại modifier ra (`:not(.fox-section__title--related)`), và đo `font-weight` thật trên store chứ không chỉ cỡ chữ.
 
 ## 6. Hành vi và tương tác
 
