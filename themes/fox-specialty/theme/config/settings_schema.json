@@ -3634,7 +3634,8 @@
         "type": "text",
         "id": "mix_gift_title",
         "label": "Tiêu đề",
-        "default": "Tự tay mix giỏ quà"
+        "default": "Tự tay *gói một giỏ quà*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu nhấn."
       },
       {
         "type": "textarea",
@@ -3660,19 +3661,81 @@
       {
         "type": "text",
         "id": "mix_gift_max",
-        "label": "Số món tối đa trong giỏ",
+        "label": "Vỏ 1 — số món tối đa",
         "info": "(tối thiểu luôn là 3 món)",
         "default": "6"
       },
       {
         "type": "text",
+        "id": "mix_gift_container_label",
+        "label": "Vỏ 1 — tên ngắn",
+        "default": "Giỏ mây"
+      },
+      {
+        "type": "header",
+        "content": "2. Vỏ quà 2"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_2",
+        "label": "Handle sản phẩm",
+        "default": "hop-son-mai"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_2_label",
+        "label": "Tên ngắn",
+        "default": "Hộp sơn mài"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_2_max",
+        "label": "Số món tối đa",
+        "default": "6"
+      },
+      {
+        "type": "image_picker",
+        "id": "mix_gift_container_2_image",
+        "label": "Hình ảnh",
+        "info": "(640x560px)"
+      },
+      {
+        "type": "header",
+        "content": "3. Vỏ quà 3"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_3",
+        "label": "Handle sản phẩm",
+        "default": "hop-kraft-cung"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_3_label",
+        "label": "Tên ngắn",
+        "default": "Hộp kraft"
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_3_max",
+        "label": "Số món tối đa",
+        "default": "9"
+      },
+      {
+        "type": "image_picker",
+        "id": "mix_gift_container_3_image",
+        "label": "Hình ảnh",
+        "info": "(640x560px)"
+      },
+      {
+        "type": "text",
         "id": "mix_gift_container",
-        "label": "Đường dẫn sản phẩm vỏ quà",
+        "label": "Vỏ 1 — handle sản phẩm",
         "info": "(giỏ / hộp được thêm vào giỏ hàng cùng các món; bỏ trống nếu không bán vỏ riêng)"
       },
       {
         "type": "header",
-        "content": "2. Ảnh giỏ quà"
+        "content": "4. Ảnh giỏ quà"
       },
       {
         "type": "image_picker",
@@ -3688,7 +3751,7 @@
       },
       {
         "type": "header",
-        "content": "3. Nhãn"
+        "content": "5. Nhãn"
       },
       {
         "type": "text",
@@ -3700,19 +3763,25 @@
         "type": "text",
         "id": "mix_gift_name_note",
         "label": "Ghi chú dưới ô tên giỏ",
-        "default": "Bắt buộc để chúng tôi gói đúng quà vào từng giỏ."
+        "default": "Tên giúp phân biệt khi đặt nhiều giỏ quà trong một đơn. Tên sẽ in trên phiếu giao và đơn hàng."
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_name_suggestions",
+        "label": "Gợi ý tên (cách nhau dấu phẩy)",
+        "default": "Quà bố mẹ, Quà sếp, Quà đối tác, Quà bạn thân"
       },
       {
         "type": "text",
         "id": "mix_gift_card_label",
         "label": "Nhãn lời nhắn",
-        "default": "Lời nhắn thiệp (tuỳ chọn)"
+        "default": "Lời nhắn trên thiệp (không bắt buộc)"
       },
       {
         "type": "text",
         "id": "mix_gift_button",
         "label": "Nhãn nút",
-        "default": "Thêm giỏ quà vào giỏ hàng"
+        "default": "Đặt tên & thêm vào giỏ hàng"
       }
     ]
   },
@@ -12422,22 +12491,316 @@
     "name": "21. Trang soạn giỏ quà [page.soan-gio-qua]",
     "settings": [
       {
-        "type": "paragraph",
-        "content": "- Tại bước Tạo trang, phần giao diện → bạn chọn page.soan-gio-qua và nhấp Lưu."
+        "type": "header",
+        "content": "1. Tiêu đề"
       },
       {
-        "type": "header",
-        "content": "Cài đặt chung"
+        "type": "text",
+        "id": "gift_builder_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Soạn giỏ quà"
       },
       {
         "type": "text",
         "id": "gift_builder_title",
         "label": "Tiêu đề",
-        "default": "Tự tay soạn giỏ quà"
+        "default": "Tự tay *soạn giỏ quà*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu nhấn."
       },
       {
-        "type": "paragraph",
-        "content": "Cài đặt chi tiết (vỏ quà, số món tối đa, giỏ gợi ý sẵn) được bổ sung khi dựng trang."
+        "type": "text",
+        "id": "gift_builder_note",
+        "label": "Ghi chú bên phải",
+        "default": "Giỏ quà được gói tay, kèm thiệp viết tay miễn phí"
+      },
+      {
+        "type": "header",
+        "content": "2. Ba bước"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_step_1",
+        "label": "Bước 1",
+        "default": "Chọn vỏ quà"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_step_2",
+        "label": "Bước 2",
+        "default": "Chọn món"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_step_3",
+        "label": "Bước 3",
+        "default": "Tên giỏ & thiệp"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_step_3_note",
+        "label": "Mô tả bước 3",
+        "default": "Đặt tên để phân biệt trong giỏ hàng"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_next_label",
+        "label": "Nhãn nút tiếp tục",
+        "default": "Tiếp tục: Tên giỏ & thiệp →"
+      },
+      {
+        "type": "header",
+        "content": "3. Giỏ gợi ý sẵn"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_builder_presets_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_presets_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Chưa biết bắt đầu?"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_presets_title",
+        "label": "Tiêu đề",
+        "default": "Giỏ *gợi ý sẵn*"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_presets_note",
+        "label": "Ghi chú",
+        "default": "Chọn một giỏ rồi sửa tuỳ ý"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_button",
+        "label": "Nhãn nút",
+        "default": "Dùng giỏ này"
+      },
+      {
+        "type": "header",
+        "content": "3.1. Giỏ gợi ý 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift_builder_preset_1_image",
+        "label": "Hình ảnh",
+        "info": "(640x320px)"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_1_title",
+        "label": "Tiêu đề",
+        "default": "Quà bố mẹ"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_1_desc",
+        "label": "Mô tả",
+        "default": "Mứt gừng · Hạt điều · Hồng treo gió · Mắc ca (giỏ mây)"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_1_products",
+        "label": "Handle sản phẩm",
+        "default": "mut-gung-deo-hue, hat-dieu-rang-muoi-binh-phuoc, hong-treo-gio-da-lat, mac-ca-say-nut-vo",
+        "info": "Cách nhau dấu phẩy, tối đa bằng sức chứa của vỏ."
+      },
+      {
+        "type": "select",
+        "id": "gift_builder_preset_1_container",
+        "label": "Vỏ quà",
+        "default": "1",
+        "options": [
+          {
+            "value": "1",
+            "label": "Vỏ 1"
+          },
+          {
+            "value": "2",
+            "label": "Vỏ 2"
+          },
+          {
+            "value": "3",
+            "label": "Vỏ 3"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "3.2. Giỏ gợi ý 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift_builder_preset_2_image",
+        "label": "Hình ảnh",
+        "info": "(640x320px)"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_2_title",
+        "label": "Tiêu đề",
+        "default": "Văn phòng"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_2_desc",
+        "label": "Mô tả",
+        "default": "Arabica · Xoài sấy · Mắc ca (hộp kraft)"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_2_products",
+        "label": "Handle sản phẩm",
+        "default": "ca-phe-arabica-cau-dat, xoai-say-deo, mac-ca-say-nut-vo",
+        "info": "Cách nhau dấu phẩy, tối đa bằng sức chứa của vỏ."
+      },
+      {
+        "type": "select",
+        "id": "gift_builder_preset_2_container",
+        "label": "Vỏ quà",
+        "default": "3",
+        "options": [
+          {
+            "value": "1",
+            "label": "Vỏ 1"
+          },
+          {
+            "value": "2",
+            "label": "Vỏ 2"
+          },
+          {
+            "value": "3",
+            "label": "Vỏ 3"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "3.3. Giỏ gợi ý 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift_builder_preset_3_image",
+        "label": "Hình ảnh",
+        "info": "(640x320px)"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_3_title",
+        "label": "Tiêu đề",
+        "default": "Noel ấm áp"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_3_desc",
+        "label": "Mô tả",
+        "default": "Robusta · Mứt dừa · Kẹo cu đơ (hộp sơn mài)"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_preset_3_products",
+        "label": "Handle sản phẩm",
+        "default": "ca-phe-robusta-dak-lak-mat-ong, mut-dua-non-ben-tre, keo-cu-do-ha-tinh",
+        "info": "Cách nhau dấu phẩy, tối đa bằng sức chứa của vỏ."
+      },
+      {
+        "type": "select",
+        "id": "gift_builder_preset_3_container",
+        "label": "Vỏ quà",
+        "default": "2",
+        "options": [
+          {
+            "value": "1",
+            "label": "Vỏ 1"
+          },
+          {
+            "value": "2",
+            "label": "Vỏ 2"
+          },
+          {
+            "value": "3",
+            "label": "Vỏ 3"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "4. Cách hoạt động"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_builder_howto_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "4.1. Bước 1"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_howto_1_title",
+        "label": "Tiêu đề",
+        "default": "Chọn vỏ quà"
+      },
+      {
+        "type": "textarea",
+        "id": "gift_builder_howto_1_desc",
+        "label": "Mô tả",
+        "default": "Giỏ mây, hộp sơn mài hay hộp kraft; mỗi vỏ có số món tối đa."
+      },
+      {
+        "type": "header",
+        "content": "4.2. Bước 2"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_howto_2_title",
+        "label": "Tiêu đề",
+        "default": "Chọn món"
+      },
+      {
+        "type": "textarea",
+        "id": "gift_builder_howto_2_desc",
+        "label": "Mô tả",
+        "default": "Bấm + để thả món vào giỏ; bấm lại để bỏ."
+      },
+      {
+        "type": "header",
+        "content": "4.3. Bước 3"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_howto_3_title",
+        "label": "Tiêu đề",
+        "default": "Đặt tên giỏ"
+      },
+      {
+        "type": "textarea",
+        "id": "gift_builder_howto_3_desc",
+        "label": "Mô tả",
+        "default": "Tên giúp phân biệt khi bạn soạn nhiều giỏ trong một đơn."
+      },
+      {
+        "type": "header",
+        "content": "4.4. Bước 4"
+      },
+      {
+        "type": "text",
+        "id": "gift_builder_howto_4_title",
+        "label": "Tiêu đề",
+        "default": "Viết thiệp"
+      },
+      {
+        "type": "textarea",
+        "id": "gift_builder_howto_4_desc",
+        "label": "Mô tả",
+        "default": "Lời nhắn được chép tay và gửi kèm giỏ."
       }
     ]
   }

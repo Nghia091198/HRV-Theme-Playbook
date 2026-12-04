@@ -1,4 +1,6 @@
 {
-  "js": [],
-  "commit": "docs(playbook): lessons — mục 9 tích hợp app Embedify (điểm hợp đồng, nguyên tắc, test, cách tự kiểm); backport E2\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [
+    "theme/assets/mix-gift.js"
+  ],
+  "commit": "feat(fox-specialty): soạn giỏ quà theo mẫu 22 (+ section mix quà mẫu 02) — 3 bước, lọc theo loại/giá + sắp xếp, thẻ 'Trong giỏ', panel giỏ có vạch tiến độ và danh sách, 3 kiểu vỏ (giỏ mây / sơn mài / kraft), popup đặt tên + gợi ý, giỏ gợi ý sẵn, cách hoạt động\n\n- content-prompts/mix: spec 5 ảnh (vỏ sơn mài, vỏ kraft, 3 giỏ gợi ý)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

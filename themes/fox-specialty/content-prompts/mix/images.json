@@ -1,0 +1,70 @@
+[
+ {
+  "id": "stage-lacquer",
+  "setting": "mix_gift_container_2_image",
+  "w": 640,
+  "h": 560,
+  "kb": 60,
+  "size": "1536x1024",
+  "model": "flare",
+  "role": "Stage image in the gift-builder panel when the customer picks 'Hộp sơn mài'; product cards are stacked inside the open box by code.",
+  "prompt": "An open deep-red satin lacquer gift box with a thin gold border, lid leaning behind it, interior lined with sand linen, completely empty. Plain warm ivory seamless backdrop (#F1EBDD) filling the whole frame with a soft floor shadow only, so the photo blends into an ivory panel; front view slightly from above (15 degrees), container centred and empty.",
+  "layout": "Box occupies the middle 60 percent of the width, lower half of the frame; empty space above.",
+  "group": "21. Trang soạn giỏ quà",
+  "reference": "D:\\Theme by claude\\fox-images\\fox-specialty\\p1\\images\\HQ-ANKHANG\\6mon-hero-new.jpg"
+ },
+ {
+  "id": "stage-kraft",
+  "setting": "mix_gift_container_3_image",
+  "w": 640,
+  "h": 560,
+  "kb": 60,
+  "size": "1536x1024",
+  "model": "flare",
+  "role": "Stage image when the customer picks 'Hộp kraft'.",
+  "prompt": "An open plain brown kraft paper gift box with crinkle-paper lining, lid leaning behind, red cotton string loosely beside it, completely empty. Plain warm ivory seamless backdrop (#F1EBDD) filling the whole frame with a soft floor shadow only, so the photo blends into an ivory panel; front view slightly from above (15 degrees), container centred and empty.",
+  "layout": "Box occupies the middle 60 percent of the width, lower half of the frame; empty space above.",
+  "group": "21. Trang soạn giỏ quà"
+ },
+ {
+  "id": "preset-1",
+  "setting": "gift_builder_preset_1_image",
+  "w": 640,
+  "h": 320,
+  "kb": 50,
+  "size": "1536x1024",
+  "model": "flare",
+  "role": "Preset gift basket card 'Quà bố mẹ' (red theme).",
+  "prompt": "A rattan gift basket with red ribbon filled with lotus tea tins, candied ginger jar, cashews and dried persimmons, beside a deep-red lacquer wall and a sprig of apricot blossom. Deep red tones. Same series look for all three preset photos: wide still life on a wooden table, soft window light, generous calm space, no people, no hands.",
+  "layout": "Basket centred-left, wide horizontal crop.",
+  "group": "21. Trang soạn giỏ quà",
+  "reference": "D:\\Theme by claude\\fox-images\\fox-specialty\\p1\\images\\GIO-SUMVAY\\vua-hero-new.jpg"
+ },
+ {
+  "id": "preset-2",
+  "setting": "gift_builder_preset_2_image",
+  "w": 640,
+  "h": 320,
+  "kb": 50,
+  "size": "1536x1024",
+  "model": "flare",
+  "role": "Preset card 'Văn phòng' (brown kraft theme).",
+  "prompt": "A kraft gift box with Arabica coffee pouch, dried mango and macadamia jar, a notebook and pen nearby on a warm brown desk. Brown, coffee tones. Same series look for all three preset photos: wide still life on a wooden table, soft window light, generous calm space, no people, no hands.",
+  "layout": "Box centred, wide horizontal crop.",
+  "group": "21. Trang soạn giỏ quà",
+  "reference": "D:\\Theme by claude\\fox-images\\fox-specialty\\p1\\images\\CF-ARABICA\\500g-hero-new.jpg"
+ },
+ {
+  "id": "preset-3",
+  "setting": "gift_builder_preset_3_image",
+  "w": 640,
+  "h": 320,
+  "kb": 50,
+  "size": "1536x1024",
+  "model": "flare",
+  "role": "Preset card 'Noel ấm áp' (deep green theme).",
+  "prompt": "A deep pine-green gift box with gold ribbon, Robusta coffee pouch, coconut candy and peanut brittle, a cup of hot coffee, warm candle light, dark green backdrop. No Christmas tree, no pine branches, no ornaments. Same series look for all three preset photos: wide still life on a wooden table, soft window light, generous calm space, no people, no hands.",
+  "layout": "Box centred, wide horizontal crop.",
+  "group": "21. Trang soạn giỏ quà"
+ }
+]
