@@ -9403,7 +9403,7 @@
     "settings": [
       {
         "type": "header",
-        "content": "1. Hero mở đầu"
+        "content": "1. Hero"
       },
       {
         "type": "checkbox",
@@ -9412,121 +9412,33 @@
         "default": true
       },
       {
-        "type": "header",
-        "content": "1.1. Banner lớn"
-      },
-      {
         "type": "image_picker",
         "id": "about_hero_image",
         "label": "Hình ảnh",
-        "info": "(1600x1200px)"
+        "info": "(1920x900px)"
       },
       {
         "type": "text",
         "id": "about_hero_alt",
         "label": "Alt",
-        "default": "Không gian phòng tập FOX"
+        "default": "Bàn gói quà FOX Specialty"
       },
       {
         "type": "text",
         "id": "about_hero_eyebrow",
         "label": "Tiêu đề phụ",
-        "default": "Về FOX Activewear"
+        "default": "Về chúng tôi"
       },
       {
         "type": "text",
         "id": "about_hero_title",
         "label": "Tiêu đề",
-        "info": "(bỏ trống để dùng tên trang)",
-        "default": "Sinh ra để chuyển động"
-      },
-      {
-        "type": "textarea",
-        "id": "about_hero_desc",
-        "label": "Mô tả",
-        "default": "Chúng tôi may đồ tập cho những cơ thể thật, vận động thật, từ lớp Pilates buổi sáng đến buổi chạy cuối tuần."
+        "default": "Quà đặc sản, gói bằng *sự chỉn chu*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu nhấn. Bỏ trống để dùng tên trang."
       },
       {
         "type": "header",
-        "content": "1.2. CTA 1"
-      },
-      {
-        "type": "text",
-        "id": "about_hero_btn_title",
-        "label": "Tiêu đề nút",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Xem bộ sưu tập"
-      },
-      {
-        "type": "text",
-        "id": "about_hero_btn_url",
-        "label": "Đường dẫn",
-        "default": "/collections/all"
-      },
-      {
-        "type": "header",
-        "content": "1.3. CTA 2"
-      },
-      {
-        "type": "text",
-        "id": "about_hero_btn2_title",
-        "label": "Tiêu đề nút 2",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Tìm cửa hàng"
-      },
-      {
-        "type": "text",
-        "id": "about_hero_btn2_url",
-        "label": "Đường dẫn 2",
-        "default": "/pages/lien-he"
-      },
-      {
-        "type": "header",
-        "content": "1.4. Banner nhỏ 1"
-      },
-      {
-        "type": "image_picker",
-        "id": "about_hero_side_1_image",
-        "label": "Hình ảnh",
-        "info": "(800x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_hero_side_1_alt",
-        "label": "Alt",
-        "default": "Bộ đồ tập FOX"
-      },
-      {
-        "type": "text",
-        "id": "about_hero_side_1_url",
-        "label": "Đường dẫn",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "1.5. Banner nhỏ 2"
-      },
-      {
-        "type": "image_picker",
-        "id": "about_hero_side_2_image",
-        "label": "Hình ảnh",
-        "info": "(800x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_hero_side_2_alt",
-        "label": "Alt",
-        "default": "Buổi chạy bộ sáng sớm"
-      },
-      {
-        "type": "text",
-        "id": "about_hero_side_2_url",
-        "label": "Đường dẫn",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "2. Tuyên ngôn thương hiệu"
+        "content": "2. Câu giới thiệu"
       },
       {
         "type": "checkbox",
@@ -9535,57 +9447,128 @@
         "default": true
       },
       {
-        "type": "text",
-        "id": "about_statement_label",
-        "label": "Tiêu đề phụ",
-        "default": "Chúng tôi là ai"
-      },
-      {
-        "type": "header",
-        "content": "2.1. Nội dung 1"
+        "type": "paragraph",
+        "content": "Câu dài đọc liền: đoạn 1 → ảnh 1 → đoạn 2 → ảnh 2 → đoạn 3 → ảnh 3 → đoạn 4. Bọc chữ trong dấu * để in nghiêng màu nhấn."
       },
       {
         "type": "text",
         "id": "about_statement_text_1",
-        "label": "Nội dung",
-        "default": "FOX làm đồ tập"
+        "label": "Đoạn 1",
+        "default": "Chúng tôi chọn"
       },
       {
         "type": "image_picker",
         "id": "about_statement_image_1",
         "label": "Hình ảnh",
-        "info": "(240x104px, ảnh viên thuốc sau nội dung)"
-      },
-      {
-        "type": "header",
-        "content": "2.2. Nội dung 2"
+        "info": "(240x104px)"
       },
       {
         "type": "text",
         "id": "about_statement_text_2",
-        "label": "Nội dung",
-        "default": "từ vải tái chế, may tại xưởng của chính mình"
+        "label": "Đoạn 2",
+        "default": "trà,"
       },
       {
         "type": "image_picker",
         "id": "about_statement_image_2",
         "label": "Hình ảnh",
-        "info": "(240x104px, ảnh viên thuốc sau nội dung)"
-      },
-      {
-        "type": "header",
-        "content": "2.3. Nội dung 3"
+        "info": "(240x104px)"
       },
       {
         "type": "text",
         "id": "about_statement_text_3",
-        "label": "Nội dung",
-        "info": "(hiển thị màu nhạt)",
-        "default": "và thử trên những cơ thể thật trước khi đến tay bạn."
+        "label": "Đoạn 3",
+        "default": "cà phê và mứt bánh ba miền, rồi gói chúng thành *những món quà*"
+      },
+      {
+        "type": "image_picker",
+        "id": "about_statement_image_3",
+        "label": "Hình ảnh",
+        "info": "(240x104px)"
+      },
+      {
+        "type": "text",
+        "id": "about_statement_text_4",
+        "label": "Đoạn 4",
+        "default": "người nhận muốn mở ngay."
       },
       {
         "type": "header",
-        "content": "3. Dải chữ chuyển động"
+        "content": "3. Con số"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_stats_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "3.1. Con số 1"
+      },
+      {
+        "type": "text",
+        "id": "about_stat_1_value",
+        "label": "Con số",
+        "default": "24"
+      },
+      {
+        "type": "text",
+        "id": "about_stat_1_label",
+        "label": "Mô tả",
+        "default": "món đặc sản trên kệ"
+      },
+      {
+        "type": "header",
+        "content": "3.2. Con số 2"
+      },
+      {
+        "type": "text",
+        "id": "about_stat_2_value",
+        "label": "Con số",
+        "default": "3"
+      },
+      {
+        "type": "text",
+        "id": "about_stat_2_label",
+        "label": "Mô tả",
+        "default": "cửa hàng"
+      },
+      {
+        "type": "header",
+        "content": "3.3. Con số 3"
+      },
+      {
+        "type": "text",
+        "id": "about_stat_3_value",
+        "label": "Con số",
+        "default": "4 giờ"
+      },
+      {
+        "type": "text",
+        "id": "about_stat_3_label",
+        "label": "Mô tả",
+        "default": "giao nội thành"
+      },
+      {
+        "type": "header",
+        "content": "3.4. Con số 4"
+      },
+      {
+        "type": "text",
+        "id": "about_stat_4_value",
+        "label": "Con số",
+        "default": "100%"
+      },
+      {
+        "type": "text",
+        "id": "about_stat_4_label",
+        "label": "Mô tả",
+        "default": "đơn có thiệp viết tay"
+      },
+      {
+        "type": "header",
+        "content": "4. Dải chạy"
       },
       {
         "type": "checkbox",
@@ -9594,137 +9577,292 @@
         "default": true
       },
       {
-        "type": "header",
-        "content": "3.1. Nội dung 1"
+        "type": "paragraph",
+        "content": "Thứ tự: chữ 1 ✦ ảnh 1 chữ 2 ✦ chữ 3 ảnh 2 ✦ chữ 4 ✦"
       },
       {
         "type": "text",
         "id": "about_marquee_text_1",
-        "label": "Nội dung",
-        "default": "Mỗi ngày"
+        "label": "Chữ 1",
+        "default": "Trà sen"
       },
       {
         "type": "image_picker",
         "id": "about_marquee_image_1",
         "label": "Hình ảnh",
-        "info": "(340x168px)"
-      },
-      {
-        "type": "header",
-        "content": "3.2. Nội dung 2"
+        "info": "(340x150px)"
       },
       {
         "type": "text",
         "id": "about_marquee_text_2",
-        "label": "Nội dung",
-        "info": "(chữ viền)",
-        "default": "Linh hoạt"
+        "label": "Chữ 2",
+        "default": "Sơn mài"
+      },
+      {
+        "type": "text",
+        "id": "about_marquee_text_3",
+        "label": "Chữ 3",
+        "default": "Giỏ mây"
       },
       {
         "type": "image_picker",
         "id": "about_marquee_image_2",
         "label": "Hình ảnh",
-        "info": "(340x168px)"
-      },
-      {
-        "type": "header",
-        "content": "3.3. Nội dung 3"
+        "info": "(340x150px)"
       },
       {
         "type": "text",
-        "id": "about_marquee_text_3",
-        "label": "Nội dung",
-        "default": "Tự tin"
+        "id": "about_marquee_text_4",
+        "label": "Chữ 4",
+        "default": "Cà phê phin"
       },
       {
         "type": "header",
-        "content": "4. Hậu trường xưởng may"
+        "content": "5. Câu chuyện"
       },
       {
         "type": "checkbox",
-        "id": "about_workshop_show",
+        "id": "about_story_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "about_story_image",
+        "label": "Hình ảnh",
+        "info": "(960x760px)"
+      },
+      {
+        "type": "text",
+        "id": "about_story_alt",
+        "label": "Alt",
+        "default": "Bàn trà nơi FOX bắt đầu"
+      },
+      {
+        "type": "text",
+        "id": "about_story_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Câu chuyện"
+      },
+      {
+        "type": "text",
+        "id": "about_story_title",
+        "label": "Tiêu đề",
+        "default": "Bắt đầu từ *một bàn trà*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu nhấn."
+      },
+      {
+        "type": "textarea",
+        "id": "about_story_desc",
+        "label": "Mô tả",
+        "default": "Vài lon trà sen, ít mứt gừng và câu hỏi “tặng gì để người nhận thật sự dùng?”. Từ đó, mỗi món trên kệ đều được nếm, gói và viết thiệp như gửi cho người thân."
+      },
+      {
+        "type": "text",
+        "id": "about_story_link_title",
+        "label": "Tiêu đề liên kết",
+        "default": "Đọc thư ngỏ"
+      },
+      {
+        "type": "text",
+        "id": "about_story_link_url",
+        "label": "Đường dẫn",
+        "default": "/blogs/cam-nang"
+      },
+      {
+        "type": "header",
+        "content": "6. Vùng nguyên liệu"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_regions_show",
         "label": "Hiển thị?",
         "default": true
       },
       {
         "type": "text",
-        "id": "about_workshop_title",
+        "id": "about_regions_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Vùng nguyên liệu"
+      },
+      {
+        "type": "text",
+        "id": "about_regions_title",
         "label": "Tiêu đề",
-        "default": "Bên trong xưởng FOX"
-      },
-      {
-        "type": "textarea",
-        "id": "about_workshop_desc",
-        "label": "Mô tả",
-        "default": "Mỗi thiết kế đi qua cùng một không gian: nơi chúng tôi chọn sợi, dựng rập, may và treo thử trước khi lên kệ."
+        "default": "Sáu vùng *quen thuộc*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu nhấn."
       },
       {
         "type": "header",
-        "content": "4.1. Hình ảnh 1"
+        "content": "6.1. Vùng 1"
       },
       {
         "type": "image_picker",
-        "id": "about_workshop_1_image",
+        "id": "about_region_1_image",
         "label": "Hình ảnh",
-        "info": "(1000x800px)"
+        "info": "(600x380px)"
       },
       {
         "type": "text",
-        "id": "about_workshop_1_caption",
-        "label": "Chú thích",
-        "default": "Sợi nylon tái chế"
+        "id": "about_region_1_name",
+        "label": "Tên vùng",
+        "default": "Tây Hồ"
+      },
+      {
+        "type": "text",
+        "id": "about_region_1_product",
+        "label": "Sản phẩm",
+        "default": "Trà sen"
+      },
+      {
+        "type": "text",
+        "id": "about_region_1_url",
+        "label": "Đường dẫn",
+        "default": ""
       },
       {
         "type": "header",
-        "content": "4.2. Hình ảnh 2"
+        "content": "6.2. Vùng 2"
       },
       {
         "type": "image_picker",
-        "id": "about_workshop_2_image",
+        "id": "about_region_2_image",
         "label": "Hình ảnh",
-        "info": "(1000x800px)"
+        "info": "(600x380px)"
       },
       {
         "type": "text",
-        "id": "about_workshop_2_caption",
-        "label": "Chú thích",
-        "default": "Bàn dựng rập"
+        "id": "about_region_2_name",
+        "label": "Tên vùng",
+        "default": "Núi cao phía Bắc"
+      },
+      {
+        "type": "text",
+        "id": "about_region_2_product",
+        "label": "Sản phẩm",
+        "default": "Trà Shan tuyết"
+      },
+      {
+        "type": "text",
+        "id": "about_region_2_url",
+        "label": "Đường dẫn",
+        "default": ""
       },
       {
         "type": "header",
-        "content": "4.3. Hình ảnh 3"
+        "content": "6.3. Vùng 3"
       },
       {
         "type": "image_picker",
-        "id": "about_workshop_3_image",
+        "id": "about_region_3_image",
         "label": "Hình ảnh",
-        "info": "(1000x800px)"
+        "info": "(600x380px)"
       },
       {
         "type": "text",
-        "id": "about_workshop_3_caption",
-        "label": "Chú thích",
-        "default": "Mẫu thử mỗi tuần"
+        "id": "about_region_3_name",
+        "label": "Tên vùng",
+        "default": "Cầu Đất"
+      },
+      {
+        "type": "text",
+        "id": "about_region_3_product",
+        "label": "Sản phẩm",
+        "default": "Cà phê Arabica"
+      },
+      {
+        "type": "text",
+        "id": "about_region_3_url",
+        "label": "Đường dẫn",
+        "default": ""
       },
       {
         "type": "header",
-        "content": "4.4. Hình ảnh 4"
+        "content": "6.4. Vùng 4"
       },
       {
         "type": "image_picker",
-        "id": "about_workshop_4_image",
+        "id": "about_region_4_image",
         "label": "Hình ảnh",
-        "info": "(1000x800px)"
+        "info": "(600x380px)"
       },
       {
         "type": "text",
-        "id": "about_workshop_4_caption",
-        "label": "Chú thích",
-        "default": "Đường may phẳng"
+        "id": "about_region_4_name",
+        "label": "Tên vùng",
+        "default": "Bình Phước"
+      },
+      {
+        "type": "text",
+        "id": "about_region_4_product",
+        "label": "Sản phẩm",
+        "default": "Hạt điều"
+      },
+      {
+        "type": "text",
+        "id": "about_region_4_url",
+        "label": "Đường dẫn",
+        "default": ""
       },
       {
         "type": "header",
-        "content": "5. Hành trình sản phẩm"
+        "content": "6.5. Vùng 5"
+      },
+      {
+        "type": "image_picker",
+        "id": "about_region_5_image",
+        "label": "Hình ảnh",
+        "info": "(600x380px)"
+      },
+      {
+        "type": "text",
+        "id": "about_region_5_name",
+        "label": "Tên vùng",
+        "default": "Đà Lạt"
+      },
+      {
+        "type": "text",
+        "id": "about_region_5_product",
+        "label": "Sản phẩm",
+        "default": "Hồng treo gió"
+      },
+      {
+        "type": "text",
+        "id": "about_region_5_url",
+        "label": "Đường dẫn",
+        "default": ""
+      },
+      {
+        "type": "header",
+        "content": "6.6. Vùng 6"
+      },
+      {
+        "type": "image_picker",
+        "id": "about_region_6_image",
+        "label": "Hình ảnh",
+        "info": "(600x380px)"
+      },
+      {
+        "type": "text",
+        "id": "about_region_6_name",
+        "label": "Tên vùng",
+        "default": "Huế"
+      },
+      {
+        "type": "text",
+        "id": "about_region_6_product",
+        "label": "Sản phẩm",
+        "default": "Mứt gừng"
+      },
+      {
+        "type": "text",
+        "id": "about_region_6_url",
+        "label": "Đường dẫn",
+        "default": ""
+      },
+      {
+        "type": "header",
+        "content": "7. Quy trình"
       },
       {
         "type": "checkbox",
@@ -9734,107 +9872,114 @@
       },
       {
         "type": "text",
-        "id": "about_process_title",
-        "label": "Tiêu đề",
-        "default": "Từ sợi vải đến tủ đồ của bạn"
+        "id": "about_process_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Quy trình"
       },
       {
-        "type": "textarea",
-        "id": "about_process_desc",
-        "label": "Mô tả",
-        "default": "Bốn công đoạn chúng tôi tự làm, để kiểm soát từng chi tiết bạn cảm nhận khi mặc."
+        "type": "text",
+        "id": "about_process_title",
+        "label": "Tiêu đề",
+        "default": "Từ vùng trồng *tới tay người nhận*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu nhấn."
+      },
+      {
+        "type": "text",
+        "id": "about_process_step_label",
+        "label": "Nhãn bước",
+        "default": "Bước"
       },
       {
         "type": "header",
-        "content": "5.1. Bước 1"
+        "content": "7.1. Bước 1"
       },
       {
         "type": "image_picker",
         "id": "about_process_1_image",
         "label": "Hình ảnh",
-        "info": "(600x800px)"
+        "info": "(600x700px)"
       },
       {
         "type": "text",
         "id": "about_process_1_title",
         "label": "Tiêu đề",
-        "default": "Chọn sợi"
+        "default": "Tuyển chọn"
       },
       {
         "type": "textarea",
         "id": "about_process_1_desc",
         "label": "Mô tả",
-        "default": "Ưu tiên sợi tái chế, mềm, thoáng và giữ form sau nhiều lần giặt."
+        "default": "Nếm thử từng lô trước khi lên kệ."
       },
       {
         "type": "header",
-        "content": "5.2. Bước 2"
+        "content": "7.2. Bước 2"
       },
       {
         "type": "image_picker",
         "id": "about_process_2_image",
         "label": "Hình ảnh",
-        "info": "(600x800px)"
+        "info": "(600x700px)"
       },
       {
         "type": "text",
         "id": "about_process_2_title",
         "label": "Tiêu đề",
-        "default": "Dựng rập"
+        "default": "Đóng gói"
       },
       {
         "type": "textarea",
         "id": "about_process_2_desc",
         "label": "Mô tả",
-        "default": "Rập riêng cho từng dáng người, chỉnh lại sau mỗi buổi thử."
+        "default": "Gói tay trong sơn mài, mây, kraft."
       },
       {
         "type": "header",
-        "content": "5.3. Bước 3"
+        "content": "7.3. Bước 3"
       },
       {
         "type": "image_picker",
         "id": "about_process_3_image",
         "label": "Hình ảnh",
-        "info": "(600x800px)"
+        "info": "(600x700px)"
       },
       {
         "type": "text",
         "id": "about_process_3_title",
         "label": "Tiêu đề",
-        "default": "May và kiểm tra"
+        "default": "Viết thiệp"
       },
       {
         "type": "textarea",
         "id": "about_process_3_desc",
         "label": "Mô tả",
-        "default": "Đường may phẳng, kiểm tra từng sản phẩm trước khi gấp gói."
+        "default": "Chép lời nhắn của bạn bằng bút mực."
       },
       {
         "type": "header",
-        "content": "5.4. Bước 4"
+        "content": "7.4. Bước 4"
       },
       {
         "type": "image_picker",
         "id": "about_process_4_image",
         "label": "Hình ảnh",
-        "info": "(600x800px)"
+        "info": "(600x700px)"
       },
       {
         "type": "text",
         "id": "about_process_4_title",
         "label": "Tiêu đề",
-        "default": "Thử khi vận động"
+        "default": "Giao tận tay"
       },
       {
         "type": "textarea",
         "id": "about_process_4_desc",
         "label": "Mô tả",
-        "default": "Gập người, vặn mình, chạy bộ, rồi mới đưa lên kệ."
+        "default": "Nội thành 4 giờ, đúng ngày hẹn."
       },
       {
         "type": "header",
-        "content": "6. Trích dẫn nổi bật"
+        "content": "8. Trích dẫn"
       },
       {
         "type": "checkbox",
@@ -9846,113 +9991,23 @@
         "type": "image_picker",
         "id": "about_quote_image",
         "label": "Hình ảnh",
-        "info": "(1600x640px)"
+        "info": "(1920x720px)"
       },
       {
         "type": "textarea",
         "id": "about_quote_text",
-        "label": "Nội dung",
-        "default": "“Một bộ đồ tập tốt là bộ bạn quên mất mình đang mặc.”"
+        "label": "Trích dẫn",
+        "default": "“Món quà ngon nhất là món quà được gói bằng sự để tâm.”"
       },
       {
         "type": "text",
         "id": "about_quote_author",
         "label": "Tác giả",
-        "default": "Đội thiết kế FOX"
+        "default": "FOX Specialty"
       },
       {
         "type": "header",
-        "content": "7. Hai phong cách"
-      },
-      {
-        "type": "checkbox",
-        "id": "about_duo_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "about_duo_title",
-        "label": "Tiêu đề",
-        "default": "Trên thảm tập, ngoài phố"
-      },
-      {
-        "type": "textarea",
-        "id": "about_duo_desc",
-        "label": "Mô tả",
-        "default": "Cùng một bảng màu trung tính, để bạn đi thẳng từ buổi tập đến cà phê mà không cần thay đồ."
-      },
-      {
-        "type": "header",
-        "content": "7.1. Phong cách 1"
-      },
-      {
-        "type": "image_picker",
-        "id": "about_duo_1_image",
-        "label": "Hình ảnh",
-        "info": "(900x1000px)"
-      },
-      {
-        "type": "text",
-        "id": "about_duo_1_label",
-        "label": "Tiêu đề phụ",
-        "default": "Yoga & Pilates"
-      },
-      {
-        "type": "text",
-        "id": "about_duo_1_title",
-        "label": "Tiêu đề",
-        "default": "Bộ Calm Support"
-      },
-      {
-        "type": "text",
-        "id": "about_duo_1_desc",
-        "label": "Mô tả",
-        "default": "Áo bra và legging Flow Sculpt"
-      },
-      {
-        "type": "text",
-        "id": "about_duo_1_url",
-        "label": "Đường dẫn",
-        "default": "/collections/all"
-      },
-      {
-        "type": "header",
-        "content": "7.2. Phong cách 2"
-      },
-      {
-        "type": "image_picker",
-        "id": "about_duo_2_image",
-        "label": "Hình ảnh",
-        "info": "(900x1000px)"
-      },
-      {
-        "type": "text",
-        "id": "about_duo_2_label",
-        "label": "Tiêu đề phụ",
-        "default": "Chạy bộ"
-      },
-      {
-        "type": "text",
-        "id": "about_duo_2_title",
-        "label": "Tiêu đề",
-        "default": "Bộ AeroFlex"
-      },
-      {
-        "type": "text",
-        "id": "about_duo_2_desc",
-        "label": "Mô tả",
-        "default": "Áo dài tay và legging 7/8"
-      },
-      {
-        "type": "text",
-        "id": "about_duo_2_url",
-        "label": "Đường dẫn",
-        "default": "/collections/all"
-      },
-      {
-        "type": "header",
-        "content": "8. Giá trị cốt lõi"
+        "content": "9. Chất liệu"
       },
       {
         "type": "checkbox",
@@ -9962,103 +10017,86 @@
       },
       {
         "type": "text",
-        "id": "about_values_title",
-        "label": "Tiêu đề",
-        "default": "Điều chúng tôi giữ"
+        "id": "about_values_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Gói quà là một phần của món quà"
       },
       {
-        "type": "textarea",
-        "id": "about_values_desc",
-        "label": "Mô tả",
-        "default": "Ba nguyên tắc cho mọi thiết kế, từ bản phác đầu tiên đến đường may cuối cùng."
+        "type": "text",
+        "id": "about_values_title",
+        "label": "Tiêu đề",
+        "default": "Ba chất liệu, *ba cách trao*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu nhấn."
       },
       {
         "type": "header",
-        "content": "8.1. Giá trị 1"
+        "content": "9.1. Chất liệu 1"
       },
       {
         "type": "image_picker",
         "id": "about_value_1_image",
         "label": "Hình ảnh",
-        "info": "(800x600px)"
+        "info": "(600x400px)"
       },
       {
         "type": "text",
         "id": "about_value_1_title",
         "label": "Tiêu đề",
-        "default": "Vải tốt trước tiên"
+        "default": "Sơn mài"
       },
       {
         "type": "textarea",
         "id": "about_value_1_desc",
         "label": "Mô tả",
-        "default": "Sợi tái chế, thoáng khí và giữ form sau nhiều lần giặt."
-      },
-      {
-        "type": "text",
-        "id": "about_value_1_tag",
-        "label": "Nhãn",
-        "default": "78% nylon tái chế"
+        "default": "Trang trọng cho bố mẹ, đối tác."
       },
       {
         "type": "header",
-        "content": "8.2. Giá trị 2"
+        "content": "9.2. Chất liệu 2"
       },
       {
         "type": "image_picker",
         "id": "about_value_2_image",
         "label": "Hình ảnh",
-        "info": "(800x600px)"
+        "info": "(600x400px)"
       },
       {
         "type": "text",
         "id": "about_value_2_title",
         "label": "Tiêu đề",
-        "default": "May tại Việt Nam"
+        "default": "Giỏ mây"
       },
       {
         "type": "textarea",
         "id": "about_value_2_desc",
         "label": "Mô tả",
-        "default": "Mỗi đường may được kiểm tra tại xưởng của chúng tôi."
-      },
-      {
-        "type": "text",
-        "id": "about_value_2_tag",
-        "label": "Nhãn",
-        "default": "Kiểm tra từng sản phẩm"
+        "default": "Ấm cúng cho gia đình, mùa Noel."
       },
       {
         "type": "header",
-        "content": "8.3. Giá trị 3"
+        "content": "9.3. Chất liệu 3"
       },
       {
         "type": "image_picker",
         "id": "about_value_3_image",
         "label": "Hình ảnh",
-        "info": "(800x600px)"
+        "info": "(600x400px)"
       },
       {
         "type": "text",
         "id": "about_value_3_title",
         "label": "Tiêu đề",
-        "default": "Cho cơ thể thật"
+        "default": "Kraft"
       },
       {
         "type": "textarea",
         "id": "about_value_3_desc",
         "label": "Mô tả",
-        "default": "Size XS đến XL, thử trên nhiều dáng người trước khi sản xuất."
-      },
-      {
-        "type": "text",
-        "id": "about_value_3_tag",
-        "label": "Nhãn",
-        "default": "Size XS – XL"
+        "default": "Gọn gàng cho đồng nghiệp, số lượng lớn."
       },
       {
         "type": "header",
-        "content": "9. Cộng đồng"
+        "content": "10. Thư viện ảnh"
       },
       {
         "type": "checkbox",
@@ -10068,26 +10106,22 @@
       },
       {
         "type": "text",
+        "id": "about_community_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Ở xưởng FOX"
+      },
+      {
+        "type": "text",
         "id": "about_community_title",
         "label": "Tiêu đề",
-        "default": "Cộng đồng #FOXmoves"
-      },
-      {
-        "type": "textarea",
-        "id": "about_community_desc",
-        "label": "Mô tả",
-        "default": "Những buổi tập thật từ khách hàng của chúng tôi. Gắn thẻ #FOXmoves để xuất hiện tại đây."
-      },
-      {
-        "type": "header",
-        "content": "9.1. CTA"
+        "default": "Những ngày *gói quà*",
+        "info": "Bọc chữ trong dấu * để in nghiêng màu nhấn."
       },
       {
         "type": "text",
         "id": "about_community_btn_title",
-        "label": "Tiêu đề nút",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Theo dõi Instagram"
+        "label": "Tiêu đề liên kết",
+        "default": "Theo dõi chúng tôi"
       },
       {
         "type": "text",
@@ -10096,219 +10130,106 @@
         "default": ""
       },
       {
-        "type": "header",
-        "content": "9.2. Ảnh 1"
-      },
-      {
         "type": "image_picker",
         "id": "about_community_1_image",
         "label": "Hình ảnh",
-        "info": "(600x600px, ảnh 1 hiển thị lớn)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_1_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "9.3. Ảnh 2"
+        "info": "(400x400px)"
       },
       {
         "type": "image_picker",
         "id": "about_community_2_image",
         "label": "Hình ảnh",
-        "info": "(600x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_2_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "9.4. Ảnh 3"
+        "info": "(400x400px)"
       },
       {
         "type": "image_picker",
         "id": "about_community_3_image",
         "label": "Hình ảnh",
-        "info": "(600x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_3_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "9.5. Ảnh 4"
+        "info": "(400x400px)"
       },
       {
         "type": "image_picker",
         "id": "about_community_4_image",
         "label": "Hình ảnh",
-        "info": "(600x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_4_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "9.6. Ảnh 5"
+        "info": "(400x400px)"
       },
       {
         "type": "image_picker",
         "id": "about_community_5_image",
         "label": "Hình ảnh",
-        "info": "(600x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_5_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "9.7. Ảnh 6"
+        "info": "(400x400px)"
       },
       {
         "type": "image_picker",
         "id": "about_community_6_image",
         "label": "Hình ảnh",
-        "info": "(600x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_6_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
+        "info": "(400x400px)"
       },
       {
         "type": "header",
-        "content": "9.8. Ảnh 7"
-      },
-      {
-        "type": "image_picker",
-        "id": "about_community_7_image",
-        "label": "Hình ảnh",
-        "info": "(600x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_7_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "9.9. Ảnh 8"
-      },
-      {
-        "type": "image_picker",
-        "id": "about_community_8_image",
-        "label": "Hình ảnh",
-        "info": "(600x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_8_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "9.10. Ảnh 9"
-      },
-      {
-        "type": "image_picker",
-        "id": "about_community_9_image",
-        "label": "Hình ảnh",
-        "info": "(600x600px)"
-      },
-      {
-        "type": "text",
-        "id": "about_community_9_handle",
-        "label": "Tài khoản",
-        "info": "(ví dụ: @tenban)",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "10. Lời mời khép trang"
+        "content": "11. Hai thẻ liên hệ"
       },
       {
         "type": "checkbox",
-        "id": "about_cta_show",
+        "id": "about_duo_show",
         "label": "Hiển thị?",
         "default": true
       },
       {
+        "type": "header",
+        "content": "11.1. Thẻ 1"
+      },
+      {
         "type": "image_picker",
-        "id": "about_cta_image",
+        "id": "about_duo_1_image",
         "label": "Hình ảnh",
-        "info": "(900x700px)"
+        "info": "(900x540px)"
       },
       {
         "type": "text",
-        "id": "about_cta_title",
+        "id": "about_duo_1_title",
         "label": "Tiêu đề",
-        "default": "Gặp chúng tôi ở buổi tập tiếp theo"
-      },
-      {
-        "type": "textarea",
-        "id": "about_cta_desc",
-        "label": "Mô tả",
-        "default": "Ghé cửa hàng để thử đồ, hoặc bắt đầu với những thiết kế được yêu thích nhất."
-      },
-      {
-        "type": "header",
-        "content": "10.1. CTA 1"
+        "default": "Quà doanh nghiệp"
       },
       {
         "type": "text",
-        "id": "about_cta_btn_title",
+        "id": "about_duo_1_btn_title",
         "label": "Tiêu đề nút",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Mua sắm ngay"
+        "default": "Nhận báo giá"
       },
       {
         "type": "text",
-        "id": "about_cta_btn_url",
+        "id": "about_duo_1_url",
         "label": "Đường dẫn",
-        "default": "/collections/all"
+        "default": "/pages/qua-doanh-nghiep"
       },
       {
         "type": "header",
-        "content": "10.2. CTA 2"
+        "content": "11.2. Thẻ 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "about_duo_2_image",
+        "label": "Hình ảnh",
+        "info": "(900x540px)"
       },
       {
         "type": "text",
-        "id": "about_cta_btn2_title",
-        "label": "Tiêu đề nút 2",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Tìm cửa hàng"
+        "id": "about_duo_2_title",
+        "label": "Tiêu đề",
+        "default": "Ghé cửa hàng"
       },
       {
         "type": "text",
-        "id": "about_cta_btn2_url",
-        "label": "Đường dẫn 2",
-        "default": "/pages/lien-he"
+        "id": "about_duo_2_btn_title",
+        "label": "Tiêu đề nút",
+        "default": "Xem 3 cửa hàng"
+      },
+      {
+        "type": "text",
+        "id": "about_duo_2_url",
+        "label": "Đường dẫn",
+        "default": "/pages/he-thong-cua-hang"
       }
     ]
   },

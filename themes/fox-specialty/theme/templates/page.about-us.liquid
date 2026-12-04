@@ -1,99 +1,102 @@
-{%- assign hero_title = settings.about_hero_title | default: page.title -%} 
-{%- assign marquee_text_1 = settings.about_marquee_text_1 -%}
-{%- assign marquee_text_2 = settings.about_marquee_text_2 -%}
-{%- assign marquee_text_3 = settings.about_marquee_text_3 -%}
-
+{%- assign about_title = settings.about_hero_title | default: page.title -%}
 <div class="fox-about">
-  <div class="container">
-    {%- include 'component-breadcrumb' with container: false -%}
+  {%- if settings.about_hero_show -%}
+  <section class="fox-about__hero" aria-labelledby="fox-about-title">
+    <div class="fox-about__hero-media">{%- include 'render-img' with src: 'about_hero_image', alt: settings.about_hero_alt, w: '1920', h: '900', loading: 'eager', fetchpriority: 'high' -%}</div>
+    <div class="container fox-about__hero-inner">
+      {%- if settings.about_hero_eyebrow != blank -%}<p class="fox-about__kicker" setting-id="about_hero_eyebrow" setting-type="text">{{ settings.about_hero_eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="fox-about-title" class="fox-about__hero-title" setting-id="about_hero_title" setting-type="text">{%- include 'home-title-text' with title_text: about_title -%}</h1>
+    </div>
+  </section>
+  {%- else -%}
+  <h1 class="fox-about__sr-only">{{ about_title | remove: '*' | escape }}</h1>
+  {%- endif -%}
 
-    {%- if settings.about_hero_show -%}
-    <section class="fox-about__hero" aria-labelledby="fox-about-title">
-      <div class="fox-about__hero-main">
-        {%- assign image_alt = settings.about_hero_alt | strip | escape -%}
-        <div class="fox-page-media">{%- include 'render-img' with src: 'about_hero_image', alt: image_alt, w: '1200', h: '900', loading: 'eager', sizes: '(min-width: 992px) 66vw, 100vw' -%}</div>
-        <div class="fox-about__hero-content">
-          {%- if settings.about_hero_eyebrow != blank -%}<p class="fox-about__hero-eyebrow" setting-id="about_hero_eyebrow" setting-type="text">{{ settings.about_hero_eyebrow | escape }}</p>{%- endif -%}
-          <h1 id="fox-about-title" class="fox-about__hero-title" setting-id="about_hero_title" setting-type="text">{{ hero_title | escape }}</h1>
-          {%- if settings.about_hero_desc != blank -%}<p class="fox-about__hero-desc" setting-id="about_hero_desc" setting-type="textarea">{{ settings.about_hero_desc | escape }}</p>{%- endif -%}
-          <div class="fox-about__actions">
-            {%- if settings.about_hero_btn_title != blank and settings.about_hero_btn_url != blank -%}
-            <a class="btn btn-secondary" button-effect href="{{ settings.about_hero_btn_url | escape }}"><span class="btn__label" setting-id="about_hero_btn_title" setting-type="text">{{ settings.about_hero_btn_title | escape }}</span><span data-btn-effect-span aria-hidden="true"></span></a>
-            {%- endif -%}
-            {%- if settings.about_hero_btn2_title != blank and settings.about_hero_btn2_url != blank -%}
-            <a class="btn fox-about__btn-ghost" href="{{ settings.about_hero_btn2_url | escape }}"><span class="btn__label" setting-id="about_hero_btn2_title" setting-type="text">{{ settings.about_hero_btn2_title | escape }}</span></a>
-            {%- endif -%}
-          </div>
-        </div>
-      </div>
-      {%- for side_index in (1..2) -%}
-        {%- capture image_key -%}about_hero_side_{{ side_index }}_image{%- endcapture -%}
-        {%- capture side_alt_key -%}about_hero_side_{{ side_index }}_alt{%- endcapture -%}
-        {%- capture side_url_key -%}about_hero_side_{{ side_index }}_url{%- endcapture -%}
-        {%- assign image_alt = settings[side_alt_key] | strip | escape -%}
-        <div class="fox-page-media fox-about__hero-side">
-          <a href="{{ settings[side_url_key] | escape }}" aria-label="Xem {{ settings[side_alt_key] | escape }}">
-            {%- include 'render-img' with src: image_key, alt: image_alt, w: '600', h: '450', sizes: '(min-width: 992px) 30vw, 50vw' -%}
-          </a>
-        </div>
+  {%- if settings.about_statement_show -%}
+  <section class="container fox-about__statement" aria-label="Giới thiệu">
+    <p class="fox-about__statement-text">
+      {%- for statement_index in (1..4) -%}
+        {%- capture statement_text_key -%}about_statement_text_{{ statement_index }}{%- endcapture -%}
+        {%- capture statement_image_key -%}about_statement_image_{{ statement_index }}{%- endcapture -%}
+        {%- if settings[statement_text_key] != blank -%}<span setting-id="{{ statement_text_key }}" setting-type="text">{%- include 'home-title-text' with title_text: settings[statement_text_key] -%}</span> {% endif -%}
+        {%- if statement_index < 4 and settings[statement_image_key] != blank -%}<span class="fox-about__pill">{%- include 'render-img' with src: statement_image_key, decorative: true, w: '240', h: '104' -%}</span> {% endif -%}
       {%- endfor -%}
-    </section>
-    {%- else -%}
-    <h1 class="fox-about__sr-only" setting-id="about_hero_title" setting-type="text">{{ hero_title | escape }}</h1>
-    {%- endif -%}
+    </p>
+  </section>
+  {%- endif -%}
 
-    {%- if settings.about_statement_show and settings.about_statement_text_1 != blank -%}
-    <section class="fox-about__statement" aria-label="{{ settings.about_statement_label | default: 'Giới thiệu' | escape }}">
-      {%- if settings.about_statement_label != blank -%}<p class="fox-about__statement-label" setting-id="about_statement_label" setting-type="text">{{ settings.about_statement_label | escape }}</p>{%- endif -%}
-      <div class="fox-about__statement-text" setting-id="about_statement_text_1" setting-type="text">
-        <span setting-id="about_statement_text_1" setting-type="text">{{ settings.about_statement_text_1 | escape }}</span>
-        {%- if settings.about_statement_image_1 != blank -%}
-          <div class="fox-page-media fox-about__statement-pill">{%- include 'render-img' with src: 'about_statement_image_1', decorative: true, w: '240', h: '104' -%}</div>
-        {%- endif %}
-        <span setting-id="about_statement_text_2" setting-type="text">{{ settings.about_statement_text_2 | escape }}</span>
-        {%- if settings.about_statement_image_2 != blank -%}
-          <div class="fox-page-media fox-about__statement-pill">{%- include 'render-img' with src: 'about_statement_image_2', decorative: true, w: '240', h: '104' -%}</div>
+  {%- if settings.about_stats_show -%}
+  <section class="fox-about__stats" aria-label="Con số">
+    <div class="container fox-about__stats-grid">
+      {%- for stat_index in (1..4) -%}
+        {%- capture stat_value_key -%}about_stat_{{ stat_index }}_value{%- endcapture -%}
+        {%- capture stat_label_key -%}about_stat_{{ stat_index }}_label{%- endcapture -%}
+        {%- if settings[stat_value_key] != blank -%}
+        <div class="fox-about__stat">
+          <strong setting-id="{{ stat_value_key }}" setting-type="text">{{ settings[stat_value_key] | escape }}</strong>
+          {%- if settings[stat_label_key] != blank -%}<span setting-id="{{ stat_label_key }}" setting-type="text">{{ settings[stat_label_key] | escape }}</span>{%- endif -%}
+        </div>
         {%- endif -%}
-        {%- if settings.about_statement_text_3 != blank %} <span class="fox-about__statement-muted" setting-id="about_statement_text_3" setting-type="text">{{ settings.about_statement_text_3 | escape }}</span>{%- endif -%}
-      </div>
-    </section>
-    {%- endif -%}
-  </div>
-
-  {%- assign marquee_has_text = false -%}
-  {%- if marquee_text_1 != blank or marquee_text_2 != blank or marquee_text_3 != blank -%}{%- assign marquee_has_text = true -%}{%- endif -%}
-  {%- if settings.about_marquee_show and marquee_has_text -%}
-  <section class="fox-about__marquee" aria-label="{{ marquee_text_1 | escape }} {{ marquee_text_2 | escape }} {{ marquee_text_3 | escape }}">
-    <div class="fox-about__marquee-track">
-      {%- for group_index in (1..2) -%}
-      <div class="fox-about__marquee-group"{% if group_index == 2 %} aria-hidden="true"{% endif %}>
-        {%- if marquee_text_1 != blank -%}<span setting-id="about_marquee_text_1" setting-type="text">{{ marquee_text_1 | escape }}</span>{%- endif -%}
-        <div class="fox-page-media fox-about__marquee-pill">{%- include 'render-img' with src: 'about_marquee_image_1', decorative: true, w: '340', h: '168' -%}</div>
-        {%- if marquee_text_2 != blank -%}<span class="fox-about__marquee-outline" setting-id="about_marquee_text_2" setting-type="text">{{ marquee_text_2 | escape }}</span>{%- endif -%}
-        <div class="fox-page-media fox-about__marquee-pill">{%- include 'render-img' with src: 'about_marquee_image_2', decorative: true, w: '340', h: '168' -%}</div>
-        {%- if marquee_text_3 != blank -%}<span setting-id="about_marquee_text_3" setting-type="text">{{ marquee_text_3 | escape }}</span>{%- endif -%}
-      </div>
       {%- endfor -%}
     </div>
   </section>
   {%- endif -%}
 
+  {%- if settings.about_marquee_show -%}
+  {%- capture marquee_star -%}<span class="fox-about__marquee-star" aria-hidden="true">✦</span>{%- endcapture -%}
+  {%- capture marquee_group -%}
+    {%- if settings.about_marquee_text_1 != blank -%}<span class="fox-about__marquee-word">{{ settings.about_marquee_text_1 | escape }}</span>{{ marquee_star }}{%- endif -%}
+    {%- if settings.about_marquee_image_1 != blank -%}<span class="fox-about__pill fox-about__pill--marquee">{%- include 'render-img' with src: 'about_marquee_image_1', decorative: true, w: '340', h: '150' -%}</span>{%- endif -%}
+    {%- if settings.about_marquee_text_2 != blank -%}<span class="fox-about__marquee-word">{{ settings.about_marquee_text_2 | escape }}</span>{{ marquee_star }}{%- endif -%}
+    {%- if settings.about_marquee_text_3 != blank -%}<span class="fox-about__marquee-word">{{ settings.about_marquee_text_3 | escape }}</span>{%- endif -%}
+    {%- if settings.about_marquee_image_2 != blank -%}<span class="fox-about__pill fox-about__pill--marquee">{%- include 'render-img' with src: 'about_marquee_image_2', decorative: true, w: '340', h: '150' -%}</span>{%- endif -%}
+    {{ marquee_star }}
+    {%- if settings.about_marquee_text_4 != blank -%}<span class="fox-about__marquee-word">{{ settings.about_marquee_text_4 | escape }}</span>{{ marquee_star }}{%- endif -%}
+  {%- endcapture -%}
+  <section class="fox-about__marquee" aria-label="{{ settings.about_marquee_text_1 | escape }}, {{ settings.about_marquee_text_2 | escape }}, {{ settings.about_marquee_text_3 | escape }}, {{ settings.about_marquee_text_4 | escape }}">
+    <div class="fox-about__marquee-track">
+      <div class="fox-about__marquee-group">{{ marquee_group }}</div>
+      <div class="fox-about__marquee-group" aria-hidden="true">{{ marquee_group }}</div>
+    </div>
+  </section>
+  {%- endif -%}
+
   <div class="container">
-    {%- if settings.about_workshop_show -%}
-    <section class="fox-about__section" aria-labelledby="fox-about-workshop-title">
+    {%- if settings.about_story_show -%}
+    <section class="fox-about__story" aria-labelledby="fox-about-story-title">
+      <div class="fox-about__media fox-about__story-media">{%- include 'render-img' with src: 'about_story_image', alt: settings.about_story_alt, w: '960', h: '760' -%}</div>
+      <div class="fox-about__story-body">
+        {%- if settings.about_story_eyebrow != blank -%}<p class="fox-about__kicker" setting-id="about_story_eyebrow" setting-type="text">{{ settings.about_story_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-about-story-title" class="fox-about__title" setting-id="about_story_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.about_story_title -%}</h2>
+        {%- if settings.about_story_desc != blank -%}<p class="fox-about__desc" setting-id="about_story_desc" setting-type="textarea">{{ settings.about_story_desc | escape }}</p>{%- endif -%}
+        {%- if settings.about_story_link_title != blank and settings.about_story_link_url != blank -%}
+        <a class="fox-about__link" href="{{ settings.about_story_link_url | escape }}"><span setting-id="about_story_link_title" setting-type="text">{{ settings.about_story_link_title | escape }}</span> →</a>
+        {%- endif -%}
+      </div>
+    </section>
+    {%- endif -%}
+
+    {%- if settings.about_regions_show -%}
+    <section class="fox-about__section" aria-labelledby="fox-about-regions-title">
       <header class="fox-about__head">
-        <h2 id="fox-about-workshop-title" class="fox-section__title" setting-id="about_workshop_title" setting-type="text">{{ settings.about_workshop_title | escape }}</h2>
-        {%- if settings.about_workshop_desc != blank -%}<p class="fox-section__desc" setting-id="about_workshop_desc" setting-type="textarea">{{ settings.about_workshop_desc | escape }}</p>{%- endif -%}
+        {%- if settings.about_regions_eyebrow != blank -%}<p class="fox-about__kicker" setting-id="about_regions_eyebrow" setting-type="text">{{ settings.about_regions_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-about-regions-title" class="fox-about__title" setting-id="about_regions_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.about_regions_title -%}</h2>
       </header>
-      <div class="fox-about__workshop">
-        {%- for item_index in (1..4) -%}
-          {%- capture image_key -%}about_workshop_{{ item_index }}_image{%- endcapture -%}
-          {%- capture caption_key -%}about_workshop_{{ item_index }}_caption{%- endcapture -%}
-          <figure class="fox-about__workshop-item fox-about__workshop-item--{{ item_index }}">
-            {%- assign image_alt = settings[caption_key] | strip | escape -%}
-            <div class="fox-page-media">{%- include 'render-img' with src: image_key, alt: image_alt, w: '900', h: '700', sizes: '(min-width: 992px) 40vw, 100vw' -%}</div>
-            {%- if settings[caption_key] != blank -%}<figcaption class="fox-about__chip" setting-id="{{ caption_key }}" setting-type="text">{{ settings[caption_key] | escape }}</figcaption>{%- endif -%}
-          </figure>
+      <div class="fox-about__regions">
+        {%- for region_index in (1..6) -%}
+          {%- capture region_name_key -%}about_region_{{ region_index }}_name{%- endcapture -%}
+          {%- capture region_product_key -%}about_region_{{ region_index }}_product{%- endcapture -%}
+          {%- capture region_image_key -%}about_region_{{ region_index }}_image{%- endcapture -%}
+          {%- capture region_url_key -%}about_region_{{ region_index }}_url{%- endcapture -%}
+          {%- if settings[region_name_key] != blank -%}
+          {%- if settings[region_url_key] != blank -%}<a class="fox-about__region" href="{{ settings[region_url_key] | escape }}">{%- else -%}<div class="fox-about__region">{%- endif -%}
+            <span class="fox-about__media">{%- include 'render-img' with src: region_image_key, alt: settings[region_name_key], w: '600', h: '380' -%}</span>
+            <span class="fox-about__region-text">
+              <strong setting-id="{{ region_name_key }}" setting-type="text">{{ settings[region_name_key] | escape }}</strong>
+              {%- if settings[region_product_key] != blank -%}<span setting-id="{{ region_product_key }}" setting-type="text">{{ settings[region_product_key] | escape }}</span>{%- endif -%}
+            </span>
+          {%- if settings[region_url_key] != blank -%}</a>{%- else -%}</div>{%- endif -%}
+          {%- endif -%}
         {%- endfor -%}
       </div>
     </section>
@@ -102,135 +105,105 @@
     {%- if settings.about_process_show -%}
     <section class="fox-about__section" aria-labelledby="fox-about-process-title">
       <header class="fox-about__head">
-        <h2 id="fox-about-process-title" class="fox-section__title" setting-id="about_process_title" setting-type="text">{{ settings.about_process_title | escape }}</h2>
-        {%- if settings.about_process_desc != blank -%}<p class="fox-section__desc" setting-id="about_process_desc" setting-type="textarea">{{ settings.about_process_desc | escape }}</p>{%- endif -%}
+        {%- if settings.about_process_eyebrow != blank -%}<p class="fox-about__kicker" setting-id="about_process_eyebrow" setting-type="text">{{ settings.about_process_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-about-process-title" class="fox-about__title" setting-id="about_process_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.about_process_title -%}</h2>
       </header>
-      <ol class="fox-about__process">
-        {%- for item_index in (1..4) -%}
-          {%- capture image_key -%}about_process_{{ item_index }}_image{%- endcapture -%}
-          {%- capture title_key -%}about_process_{{ item_index }}_title{%- endcapture -%}
-          {%- capture desc_key -%}about_process_{{ item_index }}_desc{%- endcapture -%}
-          <li class="fox-about__process-item">
-            {%- assign image_alt = settings[title_key] | strip | escape -%}
-            <div class="fox-page-media">{%- include 'render-img' with src: image_key, alt: image_alt, w: '600', h: '800', sizes: '(min-width: 992px) 25vw, 50vw' -%}</div>
-            <h3 class="fox-about__card-title" setting-id="{{ title_key }}" setting-type="text">{{ settings[title_key] | escape }}</h3>
-            {%- if settings[desc_key] != blank -%}<p class="fox-about__card-desc" setting-id="{{ desc_key }}" setting-type="textarea">{{ settings[desc_key] | escape }}</p>{%- endif -%}
+      <ol class="fox-about__steps">
+        {%- for step_index in (1..4) -%}
+          {%- capture step_title_key -%}about_process_{{ step_index }}_title{%- endcapture -%}
+          {%- capture step_desc_key -%}about_process_{{ step_index }}_desc{%- endcapture -%}
+          {%- capture step_image_key -%}about_process_{{ step_index }}_image{%- endcapture -%}
+          {%- if settings[step_title_key] != blank -%}
+          <li class="fox-about__step">
+            <div class="fox-about__media">{%- include 'render-img' with src: step_image_key, alt: settings[step_title_key], w: '600', h: '700' -%}</div>
+            <p class="fox-about__step-index">{{ settings.about_process_step_label | default: 'Bước' | escape }} {{ step_index }}</p>
+            <h3 class="fox-about__card-title" setting-id="{{ step_title_key }}" setting-type="text">{{ settings[step_title_key] | escape }}</h3>
+            {%- if settings[step_desc_key] != blank -%}<p class="fox-about__card-desc" setting-id="{{ step_desc_key }}" setting-type="textarea">{{ settings[step_desc_key] | escape }}</p>{%- endif -%}
           </li>
+          {%- endif -%}
         {%- endfor -%}
       </ol>
     </section>
     {%- endif -%}
+  </div>
 
-    {%- if settings.about_quote_show and settings.about_quote_text != blank -%}
-    <section class="fox-about__quote">
-      <div class="fox-page-media">{%- include 'render-img' with src: 'about_quote_image', decorative: true, w: '1600', h: '640', sizes: '100vw' -%}</div>
-      <figure class="fox-about__quote-content">
-        <blockquote setting-id="about_quote_text" setting-type="textarea">{{ settings.about_quote_text | escape }}</blockquote>
-        {%- if settings.about_quote_author != blank -%}<figcaption setting-id="about_quote_author" setting-type="text">{{ settings.about_quote_author | escape }}</figcaption>{%- endif -%}
-      </figure>
-    </section>
-    {%- endif -%}
+  {%- if settings.about_quote_show and settings.about_quote_text != blank -%}
+  <section class="fox-about__quote">
+    <div class="fox-about__quote-media">{%- include 'render-img' with src: 'about_quote_image', decorative: true, w: '1920', h: '720' -%}</div>
+    <figure class="container fox-about__quote-body">
+      <blockquote setting-id="about_quote_text" setting-type="textarea">{{ settings.about_quote_text | escape }}</blockquote>
+      {%- if settings.about_quote_author != blank -%}<figcaption>— <span setting-id="about_quote_author" setting-type="text">{{ settings.about_quote_author | escape }}</span></figcaption>{%- endif -%}
+    </figure>
+  </section>
+  {%- endif -%}
 
-    {%- if settings.about_duo_show -%}
-    <section class="fox-about__section" aria-labelledby="fox-about-duo-title">
-      <header class="fox-about__head">
-        <h2 id="fox-about-duo-title" class="fox-section__title" setting-id="about_duo_title" setting-type="text">{{ settings.about_duo_title | escape }}</h2>
-        {%- if settings.about_duo_desc != blank -%}<p class="fox-section__desc" setting-id="about_duo_desc" setting-type="textarea">{{ settings.about_duo_desc | escape }}</p>{%- endif -%}
-      </header>
-      <div class="fox-about__duo">
-        {%- for item_index in (1..2) -%}
-          {%- capture image_key -%}about_duo_{{ item_index }}_image{%- endcapture -%}
-          {%- capture label_key -%}about_duo_{{ item_index }}_label{%- endcapture -%}
-          {%- capture title_key -%}about_duo_{{ item_index }}_title{%- endcapture -%}
-          {%- capture desc_key -%}about_duo_{{ item_index }}_desc{%- endcapture -%}
-          {%- capture url_key -%}about_duo_{{ item_index }}_url{%- endcapture -%}
-          <article class="fox-about__duo-card">
-            {%- assign image_alt = settings[title_key] | strip | escape -%}
-            <div class="fox-page-media">{%- include 'render-img' with src: image_key, alt: image_alt, w: '900', h: '1000', sizes: '(min-width: 768px) 50vw, 100vw' -%}</div>
-            {%- if settings[label_key] != blank -%}<span class="fox-about__chip fox-about__duo-label" setting-id="{{ label_key }}" setting-type="text">{{ settings[label_key] | escape }}</span>{%- endif -%}
-            <div class="fox-about__duo-info">
-              <div>
-                <h3 class="fox-about__duo-title" setting-id="{{ title_key }}" setting-type="text">{{ settings[title_key] | escape }}</h3>
-                {%- if settings[desc_key] != blank -%}<p setting-id="{{ desc_key }}" setting-type="textarea">{{ settings[desc_key] | escape }}</p>{%- endif -%}
-              </div>
-              {%- if settings[url_key] != blank -%}
-              <a class="fox-about__duo-link" href="{{ settings[url_key] | escape }}" aria-label="Xem {{ settings[title_key] | escape }}">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 8 7" width="12" height="12"><path d="M7.834 3.046a.58.58 0 0 1 0 .817L5.559 6.17a.564.564 0 0 1-.804 0 .58.58 0 0 1 0-.816l1.304-1.323H.569A.574.574 0 0 1 0 3.454c0-.319.255-.577.569-.577h5.49L4.755 1.554a.58.58 0 0 1 0-.817.564.564 0 0 1 .804 0l2.275 2.309Z" fill="currentColor"/></svg>
-              </a>
-              {%- endif -%}
-            </div>
-          </article>
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endif -%}
-
+  <div class="container">
     {%- if settings.about_values_show -%}
-    <section class="fox-about__section" aria-labelledby="fox-about-values-title">
+    <section class="fox-about__section" aria-labelledby="fox-about-materials-title">
       <header class="fox-about__head">
-        <h2 id="fox-about-values-title" class="fox-section__title" setting-id="about_values_title" setting-type="text">{{ settings.about_values_title | escape }}</h2>
-        {%- if settings.about_values_desc != blank -%}<p class="fox-section__desc" setting-id="about_values_desc" setting-type="textarea">{{ settings.about_values_desc | escape }}</p>{%- endif -%}
+        {%- if settings.about_values_eyebrow != blank -%}<p class="fox-about__kicker" setting-id="about_values_eyebrow" setting-type="text">{{ settings.about_values_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-about-materials-title" class="fox-about__title" setting-id="about_values_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.about_values_title -%}</h2>
       </header>
-      <div class="fox-about__values">
-        {%- for item_index in (1..3) -%}
-          {%- capture image_key -%}about_value_{{ item_index }}_image{%- endcapture -%}
-          {%- capture title_key -%}about_value_{{ item_index }}_title{%- endcapture -%}
-          {%- capture desc_key -%}about_value_{{ item_index }}_desc{%- endcapture -%}
-          {%- capture tag_key -%}about_value_{{ item_index }}_tag{%- endcapture -%}
-          <article class="fox-about__value">
-            {%- assign image_alt = settings[title_key] | strip | escape -%}
-            <div class="fox-page-media">{%- include 'render-img' with src: image_key, alt: image_alt, w: '800', h: '600', sizes: '(min-width: 992px) 33vw, 100vw' -%}</div>
-            <div class="fox-about__value-body">
-              <h3 class="fox-about__card-title" setting-id="{{ title_key }}" setting-type="text">{{ settings[title_key] | escape }}</h3>
-              {%- if settings[desc_key] != blank -%}<p class="fox-about__card-desc" setting-id="{{ desc_key }}" setting-type="textarea">{{ settings[desc_key] | escape }}</p>{%- endif -%}
-              {%- if settings[tag_key] != blank -%}<span class="fox-about__tag" setting-id="{{ tag_key }}" setting-type="text">{{ settings[tag_key] | escape }}</span>{%- endif -%}
+      <div class="fox-about__materials">
+        {%- for material_index in (1..3) -%}
+          {%- capture material_title_key -%}about_value_{{ material_index }}_title{%- endcapture -%}
+          {%- capture material_desc_key -%}about_value_{{ material_index }}_desc{%- endcapture -%}
+          {%- capture material_image_key -%}about_value_{{ material_index }}_image{%- endcapture -%}
+          {%- if settings[material_title_key] != blank -%}
+          <article class="fox-about__material">
+            <div class="fox-about__media">{%- include 'render-img' with src: material_image_key, alt: settings[material_title_key], w: '600', h: '400' -%}</div>
+            <div class="fox-about__material-body">
+              <h3 class="fox-about__card-title" setting-id="{{ material_title_key }}" setting-type="text">{{ settings[material_title_key] | escape }}</h3>
+              {%- if settings[material_desc_key] != blank -%}<p class="fox-about__card-desc" setting-id="{{ material_desc_key }}" setting-type="textarea">{{ settings[material_desc_key] | escape }}</p>{%- endif -%}
             </div>
           </article>
+          {%- endif -%}
         {%- endfor -%}
       </div>
     </section>
     {%- endif -%}
 
     {%- if settings.about_community_show -%}
-    <section class="fox-about__section" aria-labelledby="fox-about-community-title">
-      <header class="fox-about__head">
-        <h2 id="fox-about-community-title" class="fox-section__title" setting-id="about_community_title" setting-type="text">{{ settings.about_community_title | escape }}</h2>
-        {%- if settings.about_community_desc != blank -%}<p class="fox-section__desc" setting-id="about_community_desc" setting-type="textarea">{{ settings.about_community_desc | escape }}</p>{%- endif -%}
+    <section class="fox-about__section" aria-labelledby="fox-about-gallery-title">
+      <header class="fox-about__head fox-about__head--split">
+        <div>
+          {%- if settings.about_community_eyebrow != blank -%}<p class="fox-about__kicker" setting-id="about_community_eyebrow" setting-type="text">{{ settings.about_community_eyebrow | escape }}</p>{%- endif -%}
+          <h2 id="fox-about-gallery-title" class="fox-about__title" setting-id="about_community_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.about_community_title -%}</h2>
+        </div>
+        {%- if settings.about_community_btn_title != blank and settings.about_community_btn_url != blank -%}
+        <a class="fox-about__link" href="{{ settings.about_community_btn_url | escape }}" target="_blank" rel="noopener"><span setting-id="about_community_btn_title" setting-type="text">{{ settings.about_community_btn_title | escape }}</span> →</a>
+        {%- endif -%}
       </header>
-      <ul class="fox-about__community">
-        {%- for item_index in (1..9) -%}
-          {%- capture image_key -%}about_community_{{ item_index }}_image{%- endcapture -%}
-          {%- capture handle_key -%}about_community_{{ item_index }}_handle{%- endcapture -%}
-          {%- if settings[image_key] != blank -%}
-          <li class="fox-about__community-item">
-            {%- assign image_alt = settings[handle_key] | strip | escape -%}
-            <div class="fox-page-media">{%- include 'render-img' with src: image_key, alt: image_alt, w: '600', h: '600', sizes: '(min-width: 992px) 17vw, 33vw' -%}</div>
-            {%- if settings[handle_key] != blank -%}<span class="fox-about__chip fox-about__community-handle" setting-id="{{ handle_key }}" setting-type="text">{{ settings[handle_key] | escape }}</span>{%- endif -%}
-          </li>
+      <div class="fox-about__gallery">
+        {%- for gallery_index in (1..6) -%}
+          {%- capture gallery_image_key -%}about_community_{{ gallery_index }}_image{%- endcapture -%}
+          {%- if settings[gallery_image_key] != blank -%}
+          <div class="fox-about__media fox-about__gallery-item">{%- include 'render-img' with src: gallery_image_key, decorative: true, w: '400', h: '400' -%}</div>
           {%- endif -%}
         {%- endfor -%}
-      </ul>
-      {%- if settings.about_community_btn_title != blank and settings.about_community_btn_url != blank -%}
-      <a class="btn btn-primary fox-about__community-btn" button-effect href="{{ settings.about_community_btn_url | escape }}" target="_blank" rel="noopener"><span class="btn__label" setting-id="about_community_btn_title" setting-type="text">{{ settings.about_community_btn_title | escape }}</span><span data-btn-effect-span aria-hidden="true"></span></a>
-      {%- endif -%}
+      </div>
     </section>
     {%- endif -%}
 
-    {%- if settings.about_cta_show -%}
-    <section class="fox-about__cta" aria-labelledby="fox-about-cta-title">
-      <div class="fox-about__cta-body">
-        <h2 id="fox-about-cta-title" class="fox-about__cta-title" setting-id="about_cta_title" setting-type="text">{{ settings.about_cta_title | escape }}</h2>
-        {%- if settings.about_cta_desc != blank -%}<p setting-id="about_cta_desc" setting-type="textarea">{{ settings.about_cta_desc | escape }}</p>{%- endif -%}
-        <div class="fox-about__actions">
-          {%- if settings.about_cta_btn_title != blank and settings.about_cta_btn_url != blank -%}
-          <a class="btn btn-secondary" button-effect href="{{ settings.about_cta_btn_url | escape }}"><span class="btn__label" setting-id="about_cta_btn_title" setting-type="text">{{ settings.about_cta_btn_title | escape }}</span><span data-btn-effect-span aria-hidden="true"></span></a>
-          {%- endif -%}
-          {%- if settings.about_cta_btn2_title != blank and settings.about_cta_btn2_url != blank -%}
-          <a class="btn fox-about__btn-ghost" href="{{ settings.about_cta_btn2_url | escape }}"><span class="btn__label" setting-id="about_cta_btn2_title" setting-type="text">{{ settings.about_cta_btn2_title | escape }}</span><svg class="btn--icon icon-svg fox-about__btn-arrow" aria-hidden="true" focusable="false"><use xlink:href="#ic-arrow-right"></use></svg></a>
-          {%- endif -%}
-        </div>
-      </div>
-      <div class="fox-page-media">{%- include 'render-img' with src: 'about_cta_image', decorative: true, w: '900', h: '700', sizes: '(min-width: 992px) 40vw, 100vw' -%}</div>
+    {%- if settings.about_duo_show -%}
+    <section class="fox-about__ctas" aria-label="Liên hệ">
+      {%- for cta_index in (1..2) -%}
+        {%- capture cta_title_key -%}about_duo_{{ cta_index }}_title{%- endcapture -%}
+        {%- capture cta_btn_key -%}about_duo_{{ cta_index }}_btn_title{%- endcapture -%}
+        {%- capture cta_url_key -%}about_duo_{{ cta_index }}_url{%- endcapture -%}
+        {%- capture cta_image_key -%}about_duo_{{ cta_index }}_image{%- endcapture -%}
+        {%- if settings[cta_title_key] != blank -%}
+        <article class="fox-about__cta">
+          <div class="fox-about__cta-media">{%- include 'render-img' with src: cta_image_key, decorative: true, w: '900', h: '540' -%}</div>
+          <div class="fox-about__cta-body">
+            <h2 class="fox-about__cta-title" setting-id="{{ cta_title_key }}" setting-type="text">{{ settings[cta_title_key] | escape }}</h2>
+            {%- if settings[cta_btn_key] != blank and settings[cta_url_key] != blank -%}
+            <a class="btn btn-primary fox-about__cta-btn" button-effect href="{{ settings[cta_url_key] | escape }}"><span class="btn__label" setting-id="{{ cta_btn_key }}" setting-type="text">{{ settings[cta_btn_key] | escape }}</span><span data-btn-effect-span aria-hidden="true"></span></a>
+            {%- endif -%}
+          </div>
+        </article>
+        {%- endif -%}
+      {%- endfor -%}
     </section>
     {%- endif -%}
   </div>

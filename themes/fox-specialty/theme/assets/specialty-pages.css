@@ -22,13 +22,13 @@
   display: none;
 }
 
-:is(.fox-contact__eyebrow, .fox-faq__eyebrow, .fox-lab__eyebrow, .fox-about__hero-eyebrow, .fox-about__statement-label) {
+:is(.fox-contact__eyebrow, .fox-faq__eyebrow, .fox-lab__eyebrow) {
   color: #E0BF86;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
 
-:is(.fox-contact__card, .fox-contact__form-card, .fox-faq__group, .fox-faq__topic, .fox-faq__contact, .fox-stores__store, .fox-lab-tech__card, .fox-about__value, .fox-about__duo-card, .fox-wishlist__summary, .fox-cart-page__glass, .fox-article__related) {
+:is(.fox-contact__card, .fox-contact__form-card, .fox-faq__group, .fox-faq__topic, .fox-faq__contact, .fox-stores__store, .fox-lab-tech__card, .fox-wishlist__summary, .fox-cart-page__glass, .fox-article__related) {
   color: var(--color-text-theme, #34352F);
   background: #fff;
   border: 1px solid var(--color-border, #DED8CA);
@@ -43,7 +43,7 @@
   background: var(--fox-color-pine, #244B3C);
 }
 
-:is(.fox-blog-chip, .fox-about__chip, .fox-lab__chip, .fox-contact__badge, .fox-stores__badge) {
+:is(.fox-blog-chip, .fox-lab__chip, .fox-contact__badge, .fox-stores__badge) {
   color: var(--color-btn-bg-primary, #8C343B);
   background: var(--color-bg-theme, #F7F4EC);
   border-radius: 3px 20px 20px 3px;

@@ -1,7 +1,4 @@
 {
-  "js": [
-    "theme/assets/cart.js",
-    "theme/assets/cart-add.js"
-  ],
-  "commit": "feat(fox-specialty): hợp đồng tích hợp Embedify — template search.embedify-loop, khai báo #embedify-theme, data-variant-ids, cart:added khi mua ngay\n\n- cart.js: buyNow phát cart:added { buyNow: true } sau khi thêm thành công, trước kiểm tra thanh toán\n- cart-add.js: không mở giỏ nhanh khi buyNow\n- ARCHITECTURE.md: mục Hợp đồng với Embedify\n- tests/fox-specialty/embedify-contract.test.mjs: 17 ca, gồm app lỗi / treo / gọi sai dữ liệu\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [],
+  "commit": "feat(fox-specialty): trang Về chúng tôi theo mẫu 16 — hero tràn, câu giới thiệu có ảnh viên thuốc, dải số liệu, dải chạy, câu chuyện, 6 vùng nguyên liệu, quy trình 4 bước, trích dẫn, 3 chất liệu, thư viện 6 ảnh, 2 thẻ liên hệ\n\n- Viết lại nhóm setting 16, giữ ảnh cũ dùng được (hero, viên thuốc, dải chạy, quy trình, trích dẫn)\n- content-prompts/about: spec 19 ảnh mới (banner-loop)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
