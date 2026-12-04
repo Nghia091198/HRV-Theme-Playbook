@@ -5,5 +5,5 @@
     "theme/assets/gift-milestones.js",
     "theme/assets/gift-basket.js"
   ],
-  "commit": "fix(fox-specialty): minicart trống — điều kiện dùng cart.item_count (cart.items.size rỗng trên Haravan)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "docs(playbook): bài học kiểm tra giỏ trống bằng cart.item_count\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

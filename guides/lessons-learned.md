@@ -68,6 +68,9 @@ hiệu năng ở `performance.md`.
 - **Thuộc tính giỏ hàng**: muốn xoá thì gửi rỗng (`attributes[Key]=`); không ghi chuỗi "mặc định" (vd "Giao khi có hàng")
   vào đơn.
 
+- **Giỏ trống: kiểm tra bằng `cart.item_count == 0`**, không dùng `cart.items.size == 0` (giỏ rỗng trên Haravan làm
+  điều kiện này sai, khối "chỉ hiện khi giỏ trống" biến mất).
+
 ## 5. CSS và layout
 
 - **Custom element mặc định `display: inline`**: thẻ tự đặt mang nền / viền / padding / bo góc chỉ được vẽ thành mảnh rời
