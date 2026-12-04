@@ -1,0 +1,10 @@
+{% layout none %}
+{%- assign product_card_context = 'lookbook' -%}
+{%- assign grid = '' -%}
+{%- paginate search.results by 50 -%}
+<div data-emb-cards>
+{%- for product in search.results -%}
+<div data-emb-product-id="{{ product.id }}">{%- include 'product-loop' -%}</div>
+{%- endfor -%}
+</div>
+{%- endpaginate -%}

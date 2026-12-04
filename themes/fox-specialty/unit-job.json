@@ -1,4 +1,7 @@
 {
-  "js": [],
-  "commit": "feat(fox-specialty): bài viết — mục lục trở về đầu nội dung như FOX ActiveWear (accordion + nút nổi), chỉ đổi style theo palette\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [
+    "theme/assets/cart.js",
+    "theme/assets/cart-add.js"
+  ],
+  "commit": "feat(fox-specialty): hợp đồng tích hợp Embedify — template search.embedify-loop, khai báo #embedify-theme, data-variant-ids, cart:added khi mua ngay\n\n- cart.js: buyNow phát cart:added { buyNow: true } sau khi thêm thành công, trước kiểm tra thanh toán\n- cart-add.js: không mở giỏ nhanh khi buyNow\n- ARCHITECTURE.md: mục Hợp đồng với Embedify\n- tests/fox-specialty/embedify-contract.test.mjs: 17 ca, gồm app lỗi / treo / gọi sai dữ liệu\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

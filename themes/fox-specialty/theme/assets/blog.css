@@ -482,7 +482,6 @@
 }
 
 .fox-blog .fox-story__title {
-  max-width: 82rem;
   margin: 0;
   color: #fff;
   font-size: clamp(3rem, 4.4vw, 5.6rem);

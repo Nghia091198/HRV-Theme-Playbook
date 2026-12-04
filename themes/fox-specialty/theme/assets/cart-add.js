@@ -139,7 +139,8 @@
 
     if (!customElements.get('add-to-cart')) customElements.define('add-to-cart', AddToCart);
 
-    document.addEventListener(CART_EVENTS.added, () => {
+    document.addEventListener(CART_EVENTS.added, (event) => {
+        if (event.detail?.buyNow) return;
         document.querySelector('mini-cart')?.open();
     });
 })(); 

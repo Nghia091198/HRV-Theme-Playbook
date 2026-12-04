@@ -297,6 +297,7 @@
             busy(1);
             try {
                 await rawAdd(variantId, quantity, properties);
+                emit(CART_EVENTS.added, { variantId, quantity, buyNow: true });
                 await runBeforeCheckout();
                 window.location.assign(CART_ROUTES.checkout);
             } finally {
