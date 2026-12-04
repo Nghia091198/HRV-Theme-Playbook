@@ -223,6 +223,7 @@
             rowsByView[viewIndex].forEach((row, index) => {
                 const item = items[index];
                 row.dataset.quantity = String(item.quantity);
+                row.dataset.lineQuantity = String(item.quantity);
                 row.dataset.unitPrice = String(item.price);
                 row.dataset.state = 'idle';
                 const input = row.querySelector('[data-role="quantity"]');

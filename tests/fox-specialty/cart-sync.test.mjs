@@ -1,0 +1,63 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const CART_SOURCE = readFileSync(new URL("../../themes/fox-specialty/theme/assets/cart.js", import.meta.url), "utf8");
+
+function makeRow(variantId, quantity, price) {
+  const input = { value: String(quantity) };
+  return {
+    dataset: { variantId: String(variantId), quantity: String(quantity), lineQuantity: String(quantity), unitPrice: String(price), compareAtPrice: "0", state: "idle" },
+    querySelector: (selector) => (selector === '[data-role="quantity"]' ? input : null),
+    input,
+  };
+}
+
+function setup(rows, serverItems) {
+  const view = {
+    dataset: { itemCount: "0", totalPrice: "0" },
+    querySelectorAll: (selector) => (selector === '[data-role="item"]' ? rows : []),
+    querySelector: () => null,
+  };
+  const document = {
+    body: null,
+    querySelectorAll: (selector) => (selector.includes("cart-view") ? [view] : []),
+    querySelector: () => view,
+    addEventListener: () => {},
+    dispatchEvent: () => {},
+  };
+  const http = {
+    json: async (url, { body }) => {
+      if (url !== "/cart/change.js") throw new Error(url);
+      const item = serverItems[Number(body.line) - 1];
+      item.quantity = Number(body.quantity);
+      return {
+        items: serverItems.map((entry) => ({ ...entry })),
+        item_count: serverItems.reduce((sum, entry) => sum + entry.quantity, 0),
+        total_price: serverItems.reduce((sum, entry) => sum + entry.quantity * entry.price, 0),
+      };
+    },
+    html: async () => ({ querySelector: () => null }),
+  };
+  const window = { FOX: { http }, ShopMoney: (cents) => String(cents) };
+  vm.runInNewContext(CART_SOURCE, { window, document, fetch: async () => ({ ok: true, json: async () => ({ items: [], attributes: {} }) }), console, CustomEvent: class {}, setTimeout });
+  return window.FOX.cart;
+}
+
+test("lưu nhanh số lượng cập nhật cả số lượng dòng (lỗi nhảy về giá trị cũ ở lần bấm thứ 2)", async () => {
+  const rows = [makeRow(278, 1, 15900000), makeRow(311, 1, 18000000)];
+  const server = [{ variant_id: 278, quantity: 1, price: 15900000 }, { variant_id: 311, quantity: 1, price: 18000000 }];
+  const cart = setup(rows, server);
+
+  await cart.setQuantity(1, 2);
+  assert.equal(rows[0].dataset.quantity, "2");
+  assert.equal(rows[0].dataset.lineQuantity, "2");
+
+  const shown = Number(rows[0].dataset.quantity);
+  const lineQuantity = Number(rows[0].dataset.lineQuantity);
+  const next = lineQuantity - shown + 3;
+  await cart.setQuantity(1, next);
+  assert.equal(server[0].quantity, 3);
+  assert.equal(String(rows[0].input.value), "3");
+});

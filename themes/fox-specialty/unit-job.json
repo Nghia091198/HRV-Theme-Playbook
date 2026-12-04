@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/gift-milestones.js","theme/assets/gift-basket.js"],
-  "commit": "feat(fox-specialty): giỏ hàng — lớp phủ loading mờ + vòng xoay vàng trên dòng / giỏ quà đang lưu\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): nút tăng giảm nhảy về giá trị cũ ở lần bấm thứ 2 — syncQuantity cập nhật cả data-line-quantity; thêm test hồi quy\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
