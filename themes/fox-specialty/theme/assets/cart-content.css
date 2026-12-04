@@ -112,7 +112,7 @@ cart-root { position: relative; display: block; min-height: 0; }
 .fox-cart-progress[data-state="done"] span { transform: scaleX(1); transition: transform 180ms ease-out; }
 
 .fox-mini-cart [data-role="item"], .fox-mini-cart__group { position: relative; }
-.fox-mini-cart :is([data-role="item"], .fox-mini-cart__group):is([data-state="updating"], [data-state="removing"]) { pointer-events: none; }
+.fox-mini-cart .fox-mini-cart__group:is([data-state="updating"], [data-state="removing"]) { pointer-events: none; }
 .fox-mini-cart :is([data-role="item"], .fox-mini-cart__group):is([data-state="updating"], [data-state="removing"])::after {
   position: absolute;
   inset: -6px -8px;
@@ -121,6 +121,7 @@ cart-root { position: relative; display: block; min-height: 0; }
   border-radius: 14px;
   backdrop-filter: blur(2px);
   content: '';
+  pointer-events: none;
   animation: fox-cart-loading-in .2s ease both;
 }
 .fox-mini-cart :is([data-role="item"], .fox-mini-cart__group):is([data-state="updating"], [data-state="removing"])::before {
@@ -134,6 +135,7 @@ cart-root { position: relative; display: block; min-height: 0; }
   background: conic-gradient(from 90deg, rgb(180 138 75 / 0%), #B48A4B 70%, #244B3C);
   border-radius: 50%;
   content: '';
+  pointer-events: none;
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3.5px), #000 calc(100% - 3px));
   mask: radial-gradient(farthest-side, #0000 calc(100% - 3.5px), #000 calc(100% - 3px));
   animation: fox-cart-loading-in .2s ease both, fox-cart-loading-spin .8s linear infinite;
