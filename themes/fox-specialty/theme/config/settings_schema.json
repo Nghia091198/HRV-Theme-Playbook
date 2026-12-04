@@ -9583,6 +9583,12 @@
         "content": "3.1. Con số 1"
       },
       {
+        "type": "checkbox",
+        "id": "about_stat_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "about_stat_1_value",
         "label": "Con số",
@@ -9597,6 +9603,12 @@
       {
         "type": "header",
         "content": "3.2. Con số 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_stat_2_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "text",
@@ -9615,6 +9627,12 @@
         "content": "3.3. Con số 3"
       },
       {
+        "type": "checkbox",
+        "id": "about_stat_3_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "about_stat_3_value",
         "label": "Con số",
@@ -9629,6 +9647,12 @@
       {
         "type": "header",
         "content": "3.4. Con số 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_stat_4_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "text",
@@ -9773,6 +9797,12 @@
         "content": "6.1. Vùng 1"
       },
       {
+        "type": "checkbox",
+        "id": "about_region_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_region_1_image",
         "label": "Hình ảnh",
@@ -9799,6 +9829,12 @@
       {
         "type": "header",
         "content": "6.2. Vùng 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_region_2_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -9829,6 +9865,12 @@
         "content": "6.3. Vùng 3"
       },
       {
+        "type": "checkbox",
+        "id": "about_region_3_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_region_3_image",
         "label": "Hình ảnh",
@@ -9855,6 +9897,12 @@
       {
         "type": "header",
         "content": "6.4. Vùng 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_region_4_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -9885,6 +9933,12 @@
         "content": "6.5. Vùng 5"
       },
       {
+        "type": "checkbox",
+        "id": "about_region_5_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_region_5_image",
         "label": "Hình ảnh",
@@ -9911,6 +9965,12 @@
       {
         "type": "header",
         "content": "6.6. Vùng 6"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_region_6_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -9970,6 +10030,12 @@
         "content": "7.1. Bước 1"
       },
       {
+        "type": "checkbox",
+        "id": "about_process_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_process_1_image",
         "label": "Hình ảnh",
@@ -9990,6 +10056,12 @@
       {
         "type": "header",
         "content": "7.2. Bước 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_process_2_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -10014,6 +10086,12 @@
         "content": "7.3. Bước 3"
       },
       {
+        "type": "checkbox",
+        "id": "about_process_3_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_process_3_image",
         "label": "Hình ảnh",
@@ -10034,6 +10112,12 @@
       {
         "type": "header",
         "content": "7.4. Bước 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_process_4_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -10109,6 +10193,12 @@
         "content": "9.1. Chất liệu 1"
       },
       {
+        "type": "checkbox",
+        "id": "about_value_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_value_1_image",
         "label": "Hình ảnh",
@@ -10131,6 +10221,12 @@
         "content": "9.2. Chất liệu 2"
       },
       {
+        "type": "checkbox",
+        "id": "about_value_2_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_value_2_image",
         "label": "Hình ảnh",
@@ -10151,6 +10247,12 @@
       {
         "type": "header",
         "content": "9.3. Chất liệu 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_value_3_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -10206,10 +10308,30 @@
         "default": ""
       },
       {
+        "type": "header",
+        "content": "10.1. Ảnh 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_community_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_community_1_image",
         "label": "Hình ảnh",
         "info": "(400x400px)"
+      },
+      {
+        "type": "header",
+        "content": "10.2. Ảnh 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_community_2_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -10218,10 +10340,30 @@
         "info": "(400x400px)"
       },
       {
+        "type": "header",
+        "content": "10.3. Ảnh 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_community_3_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_community_3_image",
         "label": "Hình ảnh",
         "info": "(400x400px)"
+      },
+      {
+        "type": "header",
+        "content": "10.4. Ảnh 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_community_4_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -10230,10 +10372,30 @@
         "info": "(400x400px)"
       },
       {
+        "type": "header",
+        "content": "10.5. Ảnh 5"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_community_5_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "about_community_5_image",
         "label": "Hình ảnh",
         "info": "(400x400px)"
+      },
+      {
+        "type": "header",
+        "content": "10.6. Ảnh 6"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_community_6_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -10254,6 +10416,12 @@
       {
         "type": "header",
         "content": "11.1. Thẻ 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_duo_1_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -10282,6 +10450,12 @@
       {
         "type": "header",
         "content": "11.2. Thẻ 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "about_duo_2_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -12593,6 +12767,12 @@
         "content": "3.1. Giỏ gợi ý 1"
       },
       {
+        "type": "checkbox",
+        "id": "gift_builder_preset_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "gift_builder_preset_1_image",
         "label": "Hình ảnh",
@@ -12642,6 +12822,12 @@
         "content": "3.2. Giỏ gợi ý 2"
       },
       {
+        "type": "checkbox",
+        "id": "gift_builder_preset_2_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "image_picker",
         "id": "gift_builder_preset_2_image",
         "label": "Hình ảnh",
@@ -12689,6 +12875,12 @@
       {
         "type": "header",
         "content": "3.3. Giỏ gợi ý 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_builder_preset_3_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
@@ -12750,6 +12942,12 @@
         "content": "4.1. Bước 1"
       },
       {
+        "type": "checkbox",
+        "id": "gift_builder_howto_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "gift_builder_howto_1_title",
         "label": "Tiêu đề",
@@ -12764,6 +12962,12 @@
       {
         "type": "header",
         "content": "4.2. Bước 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_builder_howto_2_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "text",
@@ -12782,6 +12986,12 @@
         "content": "4.3. Bước 3"
       },
       {
+        "type": "checkbox",
+        "id": "gift_builder_howto_3_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "gift_builder_howto_3_title",
         "label": "Tiêu đề",
@@ -12796,6 +13006,12 @@
       {
         "type": "header",
         "content": "4.4. Bước 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_builder_howto_4_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "text",

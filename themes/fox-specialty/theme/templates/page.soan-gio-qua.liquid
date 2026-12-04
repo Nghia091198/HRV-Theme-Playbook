@@ -23,12 +23,13 @@
     {%- if settings.gift_builder_presets_show != false and settings.shop_buying and settings.shop_price_show -%}
     {%- capture builder_presets_html -%}
       {%- for preset_index in (1..3) -%}
+        {%- capture preset_show_key -%}gift_builder_preset_{{ preset_index }}_show{%- endcapture -%}
         {%- capture preset_title_key -%}gift_builder_preset_{{ preset_index }}_title{%- endcapture -%}
         {%- capture preset_desc_key -%}gift_builder_preset_{{ preset_index }}_desc{%- endcapture -%}
         {%- capture preset_products_key -%}gift_builder_preset_{{ preset_index }}_products{%- endcapture -%}
         {%- capture preset_container_key -%}gift_builder_preset_{{ preset_index }}_container{%- endcapture -%}
         {%- capture preset_image_key -%}gift_builder_preset_{{ preset_index }}_image{%- endcapture -%}
-        {%- if settings[preset_title_key] != blank and settings[preset_products_key] != blank -%}
+        {%- if settings[preset_show_key] != false and settings[preset_title_key] != blank and settings[preset_products_key] != blank -%}
           {%- assign preset_container_index = settings[preset_container_key] | default: 1 | plus: 0 -%}
           {%- if preset_container_index == 1 -%}
             {%- assign preset_container_handle = settings.mix_gift_container -%}
@@ -86,19 +87,23 @@
     {%- endif -%}
 
     {%- if settings.gift_builder_howto_show != false -%}
-    <ol class="fox-gift-builder__howto" role="list">
+    {%- assign howto_count = 0 -%}
+    {%- capture howto_items -%}
       {%- for howto_index in (1..4) -%}
+        {%- capture howto_show_key -%}gift_builder_howto_{{ howto_index }}_show{%- endcapture -%}
         {%- capture howto_title_key -%}gift_builder_howto_{{ howto_index }}_title{%- endcapture -%}
         {%- capture howto_desc_key -%}gift_builder_howto_{{ howto_index }}_desc{%- endcapture -%}
-        {%- if settings[howto_title_key] != blank -%}
+        {%- if settings[howto_show_key] != false and settings[howto_title_key] != blank -%}
+        {%- assign howto_count = howto_count | plus: 1 -%}
         <li class="fox-gift-builder__howto-item">
-          <span class="fox-gift-builder__howto-index" aria-hidden="true">{{ howto_index }}</span>
+          <span class="fox-gift-builder__howto-index" aria-hidden="true">{{ howto_count }}</span>
           <strong setting-id="{{ howto_title_key }}" setting-type="text">{{ settings[howto_title_key] | escape }}</strong>
           {%- if settings[howto_desc_key] != blank -%}<p setting-id="{{ howto_desc_key }}" setting-type="textarea">{{ settings[howto_desc_key] | escape }}</p>{%- endif -%}
         </li>
         {%- endif -%}
       {%- endfor -%}
-    </ol>
+    {%- endcapture -%}
+    {%- if howto_count > 0 -%}<ol class="fox-gift-builder__howto" role="list" style="--fox-howto-cols: {{ howto_count }};">{{ howto_items }}</ol>{%- endif -%}
     {%- endif -%}
   </div>
 </div>
