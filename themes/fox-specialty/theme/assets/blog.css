@@ -404,8 +404,6 @@
 
 .fox-article__related-title {
   margin: 0 0 2rem;
-  color: inherit;
-  font-size: clamp(2.2rem, 2.6vw, 2.8rem);
 }
 
 .fox-article__related-header {

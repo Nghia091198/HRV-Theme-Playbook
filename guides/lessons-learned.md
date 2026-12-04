@@ -84,6 +84,14 @@ hiệu năng ở `performance.md`.
 - **Nút trong khối mới dùng hệ nút của theme** (`btn btn-primary|btn-secondary` + `button-effect`), không tự đặt màu.
 - **Tên shop dài khi chưa có logo** đẩy lệch header: logo chữ có `max-width`, một dòng, `…`, thu nhỏ trên mobile.
 
+- **Tiêu đề section sản phẩm/bài viết ngoài trang chủ dùng một chuẩn chung**: "Sản phẩm liên quan", "Sản phẩm đã xem",
+  "Thường mua kèm", "Bài viết liên quan"… (không tính sidebar) đều là
+  `class="fox-section__title fox-section__title--related"`. Kích thước lấy từ token `--fox-related-title-size`
+  (`clamp(2rem, 3vw, 2.5rem)`, ≤ 992px là `1.8rem`) và `--fox-related-title-weight` (500) trong
+  `src/critical-css/section.css`; chuẩn tham chiếu là "Sản phẩm đã xem" ở trang collection. Không đặt `font-size` /
+  `font-weight` riêng cho từng trang (từng có "Thường mua kèm" ở giỏ to 42px, "Bài viết liên quan" 28px, mỗi chỗ một cỡ).
+  Section mới loại này chỉ thêm modifier, không viết lại cỡ chữ.
+
 ## 6. Hành vi và tương tác
 
 - **Phần tử bám theo chuột**: di chuyển bằng `transform`, ghi một lần mỗi khung hình (`requestAnimationFrame`),

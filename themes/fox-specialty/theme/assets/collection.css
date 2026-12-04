@@ -696,10 +696,6 @@
     font-weight: 600;
   }
 }
-.fox-collection .fox-recently-viewed .fox-section__title {
-  font-weight: 500;
-  --fox-section-title-size: clamp(2rem, 3vw, 2.5rem);
-}
 @media (max-width: 360px) {
   .fox-collection__sort { font-size: 14px; }
   .fox-collection__sort summary { padding: 0 9px; }

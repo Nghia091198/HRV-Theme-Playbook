@@ -83,8 +83,6 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
 .fox-cart-invoice__dialog-actions .btn-primary:is(:hover, :focus-visible) { color: #fff; }
 
 .fox-cart-page__recommend { margin-top: 48px; }
-.fox-cart-page__recommend .fox-section__title { font-weight: 500; --fox-section-title-size: clamp(2rem, 3vw, 2.5rem); }
-@media (max-width: 992px) { .fox-cart-page__recommend .fox-section__title { font-size: 1.8rem; } }
 .fox-cart-page__main-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
 .fox-cart-page__main-col > [hidden] { display: none; }
 .fox-cart-page .fox-collection__policy { margin-top: 48px; }
@@ -482,12 +480,6 @@ cart-delivery, cart-coupons, cart-invoice { display: block; }
   font-weight: 600;
   letter-spacing: .2em;
   text-transform: uppercase;
-}
-
-.fox-cart-page .fox-cart-page__recommend .fox-section__title {
-  font-family: var(--base-font-title);
-  font-size: clamp(28px, 3vw, 42px);
-  font-weight: 600;
 }
 
 .fox-cart-page .fox-cart-page__recommend .fox-section__title em {

@@ -40,7 +40,7 @@
       <header class="fox-product-carousel__header">
         <div class="fox-product-carousel__heading">
           <p class="fox-product-carousel__eyebrow" setting-id="cart_page_recommend_eyebrow" setting-type="text">{{ settings.cart_page_recommend_eyebrow | default: 'Thêm vào túi quà' | escape }}</p>
-          <h2 id="fox-cart-recommend-heading" class="fox-section__title fox-product-carousel__title" setting-id="cart_page_recommend_title" setting-type="text">{%- include 'home-title-text' with title_text: recommend_title -%}</h2>
+          <h2 id="fox-cart-recommend-heading" class="fox-section__title fox-section__title--related fox-product-carousel__title" setting-id="cart_page_recommend_title" setting-type="text">{%- include 'home-title-text' with title_text: recommend_title -%}</h2>
         </div>
         <div class="fox-product-carousel__actions">
           {%- assign slider_controls_vertical = false -%}

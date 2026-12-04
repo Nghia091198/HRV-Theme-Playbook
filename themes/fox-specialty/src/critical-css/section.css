@@ -25,6 +25,22 @@
   color: var(--fox-section-title-color, var(--color-text-theme, #171718));
 }
 
+:root {
+  --fox-related-title-size: clamp(2rem, 3vw, 2.5rem);
+  --fox-related-title-weight: 500;
+}
+
+@media (max-width: 992px) {
+  :root {
+    --fox-related-title-size: 1.8rem;
+  }
+}
+
+.fox-section__title--related {
+  --fox-section-title-size: var(--fox-related-title-size);
+  --fox-section-title-weight: var(--fox-related-title-weight);
+}
+
 .fox-section__desc {
   margin: 0;
   font-family: var(--fox-section-desc-font, inherit);

@@ -1,4 +1,10 @@
 {
-  "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/gift-milestones.js","theme/assets/gift-basket.js"],
-  "commit": "fix(fox-specialty): thanh mốc quà cập nhật khi đổi số lượng (vẽ lại giỏ khi có mốc quà, giữ số khách đang bấm); test\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [
+    "theme/assets/cart.js",
+    "theme/assets/cart-root.js",
+    "theme/assets/gift-milestones.js",
+    "theme/assets/gift-basket.js"
+  ],
+  "commit": "fix(fox-specialty): chuẩn hoá tiêu đề section sản phẩm/bài viết liên quan ngoài trang chủ theo \"Sản phẩm đã xem\" ở collection (modifier fox-section__title--related + token); ghi bài học vào lessons-learned\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM",
+  "critical": true
 }

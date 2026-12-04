@@ -638,20 +638,14 @@
 }
 
 .fox-search-page__recommend .fox-search__heading.fox-section__title {
-  --fox-section-title-size: clamp(2rem, 3vw, 2.5rem);
   font-family: var(--fox-section-title-font, var(--base-font-title));
-  font-size: var(--fox-section-title-size);
-  font-weight: 500;
+  font-size: var(--fox-related-title-size);
+  font-weight: var(--fox-related-title-weight);
   letter-spacing: var(--fox-section-title-spacing, -0.02em);
   line-height: var(--fox-section-title-leading, 1.1);
   color: var(--fox-section-title-color, var(--color-text-theme, #171718));
 }
 
-@media (max-width: 992px) {
-  .fox-search-page__recommend .fox-search__heading.fox-section__title {
-    font-size: 1.8rem;
-  }
-}
 
 .fox-search--light product-card .pro--title a,
 .fox-search--light product-card .block-proloop-price {
