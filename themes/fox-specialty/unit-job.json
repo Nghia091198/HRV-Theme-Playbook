@@ -5,5 +5,5 @@
     "theme/assets/gift-milestones.js",
     "theme/assets/gift-basket.js"
   ],
-  "commit": "fix(fox-specialty): tiêu đề section liên quan không bị rule h2 chung của trang giỏ/bài viết ép đậm 600; bổ sung bài học\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): minicart trống — Khám phá bộ sưu tập + Mua kèm neo đáy không cần cuộn, nút danh mục hover hiệu ứng primary; có sản phẩm thì bỏ 2 khối này\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
