@@ -3,14 +3,27 @@
   {%- if settings.article_show_recent == false -%}{%- assign sidebar_show_recent = false -%}{%- endif -%}
   {%- assign sidebar_recent_title = settings.article_recent_title | default: 'Bài mới' -%}
   {%- assign sidebar_recent_limit = 3 -%}
+  {%- assign sidebar_menu = settings.article_menu | default: 'menu-left' -%}
+  {%- assign sidebar_menu_title = settings.article_menu_title | default: 'Danh mục' -%}
 {%- else -%}
   {%- assign sidebar_show_recent = true -%}
   {%- if settings.blog_show_recent == false -%}{%- assign sidebar_show_recent = false -%}{%- endif -%}
   {%- assign sidebar_recent_title = settings.blog_recent_title | default: 'Bài mới' -%}
   {%- assign sidebar_recent_limit = 4 -%}
+  {%- assign sidebar_menu = settings.blog_menu | default: 'menu-left' -%}
+  {%- assign sidebar_menu_title = settings.blog_menu_title | default: 'Danh mục' -%}
   {%- assign sidebar_product_handles = '' -%}
 {%- endif -%}
 <aside class="fox-story__aside" aria-label="Thanh bên">
+  {%- if linklists[sidebar_menu].links.size > 0 -%}
+  <nav class="fox-story__card fox-story__menu" aria-label="{{ sidebar_menu_title | escape }}">
+    <p class="fox-story__card-title">{{ sidebar_menu_title | escape }}</p>
+    {%- assign menu_accordion_handle = sidebar_menu -%}
+    {%- assign menu_accordion_id = 'fox-story-menu' -%}
+    {%- include 'component-menu-accordion' -%}
+  </nav>
+  {%- endif -%}
+
   {%- if template contains 'article' and settings.article_show_toc != false -%}
   <div id="tableofcontent" class="fox-story__card fox-story__toc" tableofcontent-target="#fox-article-content" tableofcontent-title="{{ settings.article_toc_title | default: 'Mục lục' | escape }}" tableofcontent-count-label="mục" hidden></div>
   {%- endif -%}

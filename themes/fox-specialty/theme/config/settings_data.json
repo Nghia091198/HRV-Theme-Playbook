@@ -1566,7 +1566,11 @@
     "article_topics_title": "Chủ đề",
     "blog_show_sidebar": true,
     "blog_show_recent": true,
-    "blog_recent_title": "Bài viết mới nhất"
+    "blog_recent_title": "Bài viết mới nhất",
+    "blog_menu": "menu-left",
+    "blog_menu_title": "Danh mục",
+    "article_menu": "menu-left",
+    "article_menu_title": "Danh mục"
   },
   "presets": {}
 }

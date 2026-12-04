@@ -7897,6 +7897,19 @@
         "default": true
       },
       {
+        "type": "link_list",
+        "id": "blog_menu",
+        "label": "Menu danh mục",
+        "default": "menu-left",
+        "info": "Hiện dạng cây, mở/đóng từng cấp."
+      },
+      {
+        "type": "text",
+        "id": "blog_menu_title",
+        "label": "Tiêu đề danh mục",
+        "default": "Danh mục"
+      },
+      {
         "type": "checkbox",
         "id": "blog_show_recent",
         "label": "Hiển thị bài mới?",
@@ -7969,6 +7982,19 @@
         "id": "article_show_sidebar",
         "label": "Hiển thị?",
         "default": true
+      },
+      {
+        "type": "link_list",
+        "id": "article_menu",
+        "label": "Menu danh mục",
+        "default": "menu-left",
+        "info": "Hiện dạng cây, mở/đóng từng cấp."
+      },
+      {
+        "type": "text",
+        "id": "article_menu_title",
+        "label": "Tiêu đề danh mục",
+        "default": "Danh mục"
       },
       {
         "type": "text",
