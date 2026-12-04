@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "chore(fox-specialty): settings_data — thông báo đơn hàng dùng sản phẩm Specialty (thay handle ActiveWear còn sót), bỏ mốc thời gian cố định để không hết hạn\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "docs(playbook): lessons — giữ kiểu xuống dòng theo bản trong git khi sửa bằng script\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
