@@ -816,3 +816,4 @@ html:has(dialog[open]) :is(.fox-float__dock, .fox-float__fab, .fox-float__btt, .
 .fox-float .fox-float__btt { color: #F7F4EC; background: var(--fox-color-pine, #244B3C); border-color: rgb(224 191 134 / 40%); box-shadow: 0 1rem 2.4rem rgb(36 75 60 / 30%); }
 .fox-float .fox-float__btt-track { stroke: rgb(247 244 236 / 20%); }
 .fox-float .fox-float__btt-value { stroke: #E0BF86; }
+

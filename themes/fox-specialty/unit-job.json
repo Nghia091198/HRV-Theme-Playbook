@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "fix(fox-specialty): trang chủ mobile — mix quà: giỏ lên trên, món dạng hàng ngang; lookbook: chấm số không còn méo (bỏ viền trắng/nền của ::after gốc); product story: 2 ô đầu thấp lại trên mobile; testimonial: thanh chấm nền sáng + tiến trình vàng; nút lên đầu trang tông xanh thông, vòng tiến trình vàng\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "chore(fox-specialty): ghi lại home-specialty.css, floating-contact.css để watcher đẩy lên\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
