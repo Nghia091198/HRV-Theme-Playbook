@@ -14,11 +14,11 @@ function makeRow(variantId, quantity, price) {
   };
 }
 
-function setup(rows, serverItems) {
+function setup(rows, serverItems, { giftBar = false, renders = { count: 0 } } = {}) {
   const view = {
     dataset: { itemCount: "0", totalPrice: "0" },
     querySelectorAll: (selector) => (selector === '[data-role="item"]' ? rows : []),
-    querySelector: () => null,
+    querySelector: (selector) => (giftBar && selector === "[data-gift-ms]" ? {} : null),
   };
   const document = {
     body: null,
@@ -38,7 +38,10 @@ function setup(rows, serverItems) {
         total_price: serverItems.reduce((sum, entry) => sum + entry.quantity * entry.price, 0),
       };
     },
-    html: async () => ({ querySelector: () => null }),
+    html: async () => {
+      renders.count += 1;
+      return { querySelector: () => null };
+    },
   };
   const window = { FOX: { http }, ShopMoney: (cents) => String(cents) };
   vm.runInNewContext(CART_SOURCE, { window, document, fetch: async () => ({ ok: true, json: async () => ({ items: [], attributes: {} }) }), console, CustomEvent: class {}, setTimeout });
@@ -71,4 +74,23 @@ test("đang lưu mà khách bấm tiếp: phản hồi lượt trước không g
   await cart.setQuantity(1, 2);
   assert.equal(rows[0].dataset.quantity, "2");
   assert.equal(String(rows[0].input.value), "4");
+});
+
+test("có thanh mốc quà: đổi số lượng phải vẽ lại giỏ từ máy chủ để thanh mốc cập nhật", async () => {
+  const rows = [makeRow(278, 1, 15900000)];
+  const server = [{ variant_id: 278, quantity: 1, price: 15900000 }];
+  const renders = { count: 0 };
+  const cart = setup(rows, server, { giftBar: true, renders });
+  await cart.setQuantity(1, 2).catch(() => {});
+  assert.equal(server[0].quantity, 2);
+  assert.equal(renders.count, 1);
+});
+
+test("không có thanh mốc quà: cập nhật nhanh tại chỗ, không tải lại giỏ", async () => {
+  const rows = [makeRow(278, 1, 15900000)];
+  const server = [{ variant_id: 278, quantity: 1, price: 15900000 }];
+  const renders = { count: 0 };
+  const cart = setup(rows, server, { renders });
+  await cart.setQuantity(1, 2);
+  assert.equal(renders.count, 0);
 });

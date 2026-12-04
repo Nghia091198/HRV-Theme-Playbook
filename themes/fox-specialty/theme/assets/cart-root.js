@@ -114,6 +114,16 @@
         afterRender() {
             this.#removeLegacyVariantElements();
             this.#initSlider();
+            this.#restoreDeferred();
+        }
+
+        #restoreDeferred() {
+            const deferred = this.#deferredQuantity;
+            const row = deferred ? this.#findRow(deferred.key) : null;
+            if (!row) return;
+            row.dataset.deferredQuantity = String(deferred.quantity);
+            const input = row.querySelector('[data-role="quantity"]');
+            if (input) input.value = deferred.quantity;
         }
 
         #removeLegacyVariantElements() {

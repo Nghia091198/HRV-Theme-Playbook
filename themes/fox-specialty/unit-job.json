@@ -1,4 +1,4 @@
 {
   "js": ["theme/assets/cart.js","theme/assets/cart-root.js","theme/assets/gift-milestones.js","theme/assets/gift-basket.js"],
-  "commit": "fix(fox-specialty): phản hồi lưu số lượng không ghi đè số khách vừa bấm trong lúc chờ (hết nhảy lùi rồi tiến); test hồi quy\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): thanh mốc quà cập nhật khi đổi số lượng (vẽ lại giỏ khi có mốc quà, giữ số khách đang bấm); test\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

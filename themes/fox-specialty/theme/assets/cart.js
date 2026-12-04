@@ -16,6 +16,7 @@
     };
 
     const VIEW = '[data-role="cart-view"]';
+    const SERVER_RENDERED = '[data-gift-ms]';
     const NOTE_INPUT = '[data-role="note-input"]';
     const CART_COUNT = '.fox-header-action__badge:not(.fox-header-action__badge--wishlist), [data-role="cart-count"]';
     const NOTE_SAVE_DELAY = 600;
@@ -212,6 +213,8 @@
             !Number.isFinite(Number(response.total_price)) ||
             !Number.isFinite(Number(response.item_count)) ||
             typeof window.ShopMoney !== 'function') return null;
+
+        if (views.some((view) => view.querySelector(SERVER_RENDERED))) return null;
 
         const rowsByView = views.map((view) => Array.from(view.querySelectorAll('[data-role="item"]')));
         if (rowsByView.some((rows) => rows.length !== items.length || rows.some((row, index) =>
