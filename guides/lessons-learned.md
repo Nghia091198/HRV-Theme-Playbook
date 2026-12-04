@@ -3,6 +3,8 @@
 Rút từ FOX Fashion và FOX ActiveWear. Đọc trước khi code một trang / section mới; **ghi thêm bài học mới vào đây** ngay
 trong lượt phát hiện (giai đoạn bàn giao của playbook bắt buộc rà file này).
 
+Việc phát hiện ở theme này nhưng cần sửa lại ở theme khác (vd FOX ActiveWear) ghi vào `backport-fox-activewear.md`.
+
 Bài học riêng về settings v2 (cấu trúc group, header, `setting-id`, ảnh) nằm ở `settings-v2-guide.md` mục 10; bài học
 hiệu năng ở `performance.md`.
 
