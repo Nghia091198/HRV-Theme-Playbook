@@ -24,10 +24,6 @@
   </nav>
   {%- endif -%}
 
-  {%- if template contains 'article' and settings.article_show_toc != false -%}
-  <div id="tableofcontent" class="fox-story__card fox-story__toc" tableofcontent-target="#fox-article-content" tableofcontent-title="{{ settings.article_toc_title | default: 'Mục lục' | escape }}" tableofcontent-count-label="mục" hidden></div>
-  {%- endif -%}
-
   {%- assign article_product_list = sidebar_product_handles | split: ',' -%}
   {%- if article_product_list.size > 0 -%}
     {%- capture article_products_html -%}

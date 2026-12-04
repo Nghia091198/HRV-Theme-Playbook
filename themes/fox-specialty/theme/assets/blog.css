@@ -832,10 +832,6 @@
   .fox-story__aside {
     display: contents;
   }
-
-  .fox-story__toc {
-    order: -1;
-  }
 }
 
 @media (max-width: 575px) {

@@ -46,6 +46,9 @@
   <div class="container">
     <div class="fox-story__layout">
       <main class="fox-story__main">
+        {%- if settings.article_show_toc != false -%}
+        <div id="tableofcontent" tableofcontent-target="#fox-article-content" tableofcontent-title="{{ settings.article_toc_title | default: 'Mục lục' | escape }}" tableofcontent-count-label="mục" hidden></div>
+        {%- endif -%}
         <div id="fox-article-content" class="rte fox-story__content">{{ article.content }}</div>
 
         {%- if settings.article_show_share != false -%}

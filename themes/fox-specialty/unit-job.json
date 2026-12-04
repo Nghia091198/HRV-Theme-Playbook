@@ -1,5 +1,4 @@
 {
   "js": [],
-  "critical": true,
-  "commit": "fix(fox-specialty): phân trang — hiệu ứng hover dùng màu đỏ như trang hiện tại (tăng độ ưu tiên hơn .btn-secondary)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): bài viết — mục lục trở về đầu nội dung như FOX ActiveWear (accordion + nút nổi), chỉ đổi style theo palette\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
