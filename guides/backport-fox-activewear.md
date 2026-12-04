@@ -41,9 +41,46 @@ Test hồi quy đi kèm: `tests/fox-specialty/cart-sync.test.mjs` (A1, A2, A5) v
 |---|---|---|---|
 | C1 | Tiêu đề section sản phẩm / bài viết liên quan ngoài trang chủ dùng `fox-section__title--related` + token `--fox-related-title-*` (chuẩn: "Sản phẩm đã xem" ở collection); rule `h2` chung của trang phải `:not(.fox-section__title--related)` | `src/critical-css/section.css`, các snippet carousel liên quan, `specialty-pages.css` (nếu có rule tương tự) | aa895f9, a09a86d |
 
-## D. Tính năng riêng fox-specialty — chỉ chép khi ActiveWear cần
+## D. Quà tặng theo mốc (gift milestones) — đưa sang FOX ActiveWear
+
+Làm **sau** A3, A5, A6 (phụ thuộc `setAttributes` gộp, vẽ lại giỏ khi có khối render phía máy chủ, hook trước thanh toán).
+Commit tham chiếu: b70b1b8, b614fe0, c4ec4b9, 0b1f3da, 6cb94ce, 44be293, 38294c7, 6b84b8a.
+
+**File cần chép / sửa**
+
+| File | Việc |
+|---|---|
+| `config/settings_schema.json` | Group "Quà tặng theo mốc": `gift_milestone_enable`, `gift_milestone_title`, `gift_milestone_note`; 5 mốc `gift_ms_N_enable` / `gift_ms_N_price` (VND, text) / `gift_ms_N_collection` |
+| `snippets/gift-milestones-data.liquid` | Đọc 5 mốc → chuỗi `index:price(xu):số quà 0đ:handle;` + danh sách id phân loại quà `|id|…|` |
+| `snippets/gift-milestones-bar.liquid` | Thanh tiến trình trong `cart-content` (minicart + trang giỏ): tổng chỉ tính hàng thật, điểm mốc đặt đúng tỉ lệ tiền, nhãn rút gọn (500K, 1,5tr), thông báo + nút Chọn / Đổi quà |
+| `snippets/gift-milestones-popup.liquid` | Include 1 lần trong `layout/theme.liquid`; JSON cấu hình `#FoxGiftMilestonesConfig` + `modal-component` chọn quà (chỉ phân loại 0đ, khoá phân loại hết hàng, dòng "Mốc này chưa có quà" khi nhóm trống) |
+| `assets/gift-milestones.js` | `FOX.giftMilestones`: `evaluate` / `plan` / `validate` / `select` / `remove`; chạy sau mọi `cart:changed`, khi tải trang, và trong `FOX.cartCheckoutHooks`; chặn link `/checkout` ngoài `cart-root` |
+| `assets/gift-milestones.css` | Thanh mốc, popup; mobile: nút Đổi quà thành link dưới thông báo |
+| `snippets/cart-item.liquid` | Dòng quà (`gift_ms_ids` chứa id **và** `item.price == 0`): khoá số lượng, nhãn "Quà tặng · Mốc …", ẩn property `Quà tặng` |
+| `snippets/cart-content.liquid` | `{% include 'gift-milestones-bar' %}` trước danh sách khi giỏ có hàng |
+| `snippets/footer-scripts.liquid` | Nạp `gift-milestones.js` khi bật setting |
+| `assets/cart.js` | `SERVER_RENDERED = '[data-gift-ms]'` trong `syncQuantity` (A5) |
+| `tests/<theme>/gift-milestones.test.mjs` | Chép từ `tests/fox-specialty/` (19 test giả lập giỏ Haravan) |
+
+**Quy tắc đã chốt — giữ nguyên khi port**
+
+- Chỉ phân loại **giá 0đ** trong nhóm quà mới là quà. Sản phẩm có giá lỡ nằm trong nhóm vẫn tính tiền, không bao giờ bị
+  xoá / khoá (từng xoá nhầm hàng khách đã trả tiền).
+- Mỗi đơn 1 quà, ở **mốc cao nhất đã đạt mà có quà**. Mốc đã bật nhưng nhóm chưa có quà 0đ vẫn hiện trên thanh.
+- Bấm điểm mốc nào cũng mở popup. Mốc chưa đạt / không phải mốc cao nhất: hiện lý do, khoá nút Chọn.
+- Kiểm tra tự động: tụt mốc → bỏ quà + báo; lên mốc cao hơn → bỏ quà cũ, nhắc chọn lại; số lượng > 1 → 1; 2 quà → giữ
+  1; quà thêm lén khi chưa đạt → bỏ.
+- Đổi quà: **thêm quà mới trước, bỏ quà cũ sau** (quà mới hết hàng thì giữ quà cũ). Các thao tác chạy tuần tự.
+- Thanh mốc là khối render phía máy chủ → đổi số lượng phải vẽ lại giỏ (A5), không cập nhật tại chỗ.
+- Giới hạn còn lại: quà 0đ vẫn có thể bị thêm bằng API rồi vào thẳng `/checkout` (Haravan không kiểm tra phía máy
+  chủ) → khuyến nghị merchant soát đơn có dòng "Quà tặng". Nếu store dùng chương trình khuyến mãi tặng quà của Haravan
+  cùng lúc, hai bên có thể cùng thêm / bỏ quà — thống nhất với merchant chọn một cơ chế.
+
+**Kiểm thử khi port**: `npm test`; trên store bật ≥ 2 mốc có quà 0đ, thử đạt / tụt / nhảy mốc bằng nút +/- (cả minicart
+và trang giỏ), chọn / đổi / bỏ quà, mobile 375px, và bấm Thanh toán khi quà sai mốc.
+
+## E. Tính năng riêng fox-specialty — chỉ chép khi ActiveWear cần
 
 | # | Tính năng | Ghi chú | Commit |
 |---|---|---|---|
-| D1 | Quà tặng theo mốc (5 mốc từ setting, thanh tiến trình, popup chọn quà, kiểm tra sau mọi thay đổi + trước checkout) | `gift-milestones.*`, setting "Quà tặng theo mốc"; chỉ coi phân loại 0đ là quà; test `gift-milestones.test.mjs` | b70b1b8 … 6b84b8a |
-| D2 | Giỏ quà tự mix (lưu ở cart attributes `_gb` / `Giỏ quà - …`) | Phụ thuộc A3; test `gift-basket.test.mjs` | 930d379 … b9ca00f |
+| E1 | Giỏ quà tự mix (lưu ở cart attributes `_gb` / `Giỏ quà - …`) | Phụ thuộc A3; test `gift-basket.test.mjs` | 930d379 … b9ca00f |

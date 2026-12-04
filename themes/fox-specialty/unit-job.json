@@ -5,5 +5,5 @@
     "theme/assets/gift-milestones.js",
     "theme/assets/gift-basket.js"
   ],
-  "commit": "docs(playbook): backport-fox-activewear.md — danh sách lỗi gốc giỏ hàng / minicart / tiêu đề section cần sửa lại ở FOX ActiveWear đợt sau\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "docs(playbook): backport — thêm mục quà tặng theo mốc (file, quy tắc đã chốt, cách kiểm thử) cho FOX ActiveWear\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
