@@ -4,11 +4,7 @@ Up từng file vào đúng ô cài đặt (Theme editor → nhóm tương ứng)
 
 | Ô cài đặt | File | Kích thước | Dung lượng | Nhóm |
 |---|---|---|---|---|
-| about_statement_image_3 | about_statement_image_3.jpg | 240x104 | 2 KB | 7. Trang Về chúng tôi |
-| about_story_image | about_story_image.jpg | 960x760 | 84 KB | 7. Trang Về chúng tôi |
-| about_region_1_image | about_region_1_image.jpg | 600x380 | 39 KB | 7. Trang Về chúng tôi |
-| about_region_2_image | about_region_2_image.jpg | 600x380 | 38 KB | 7. Trang Về chúng tôi |
-| about_region_3_image | about_region_3_image.jpg | 600x380 | 45 KB | 7. Trang Về chúng tôi |
-| about_region_4_image | about_region_4_image.jpg | 600x380 | 45 KB | 7. Trang Về chúng tôi |
-| about_region_5_image | about_region_5_image.jpg | 600x380 | 42 KB | 7. Trang Về chúng tôi |
-| about_region_6_image | about_region_6_image.jpg | 600x380 | 42 KB | 7. Trang Về chúng tôi |
+| about_hero_image | about_hero_image.jpg | 1920x900 | 154 KB | 7. Trang Về chúng tôi |
+| about_statement_image_1 | about_statement_image_1.jpg | 240x104 | 8 KB | 7. Trang Về chúng tôi |
+| about_statement_image_2 | about_statement_image_2.jpg | 240x104 | 9 KB | 7. Trang Về chúng tôi |
+| about_marquee_image_1 | about_marquee_image_1.jpg | 340x150 | 11 KB | 7. Trang Về chúng tôi |

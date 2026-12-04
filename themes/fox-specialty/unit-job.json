@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "feat(fox-specialty): trang Về chúng tôi theo mẫu 16 — hero tràn, câu giới thiệu có ảnh viên thuốc, dải số liệu, dải chạy, câu chuyện, 6 vùng nguyên liệu, quy trình 4 bước, trích dẫn, 3 chất liệu, thư viện 6 ảnh, 2 thẻ liên hệ\n\n- Viết lại nhóm setting 16, giữ ảnh cũ dùng được (hero, viên thuốc, dải chạy, quy trình, trích dẫn)\n- content-prompts/about: spec 19 ảnh mới (banner-loop)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "chore(fox-specialty): trang Về chúng tôi — ảnh quy trình vuông 600x600; spec 10 ảnh thay ảnh ActiveWear còn sót (hero, viên thuốc, dải chạy, quy trình, trích dẫn)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

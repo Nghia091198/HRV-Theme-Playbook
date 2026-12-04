@@ -115,7 +115,7 @@
           {%- capture step_image_key -%}about_process_{{ step_index }}_image{%- endcapture -%}
           {%- if settings[step_title_key] != blank -%}
           <li class="fox-about__step">
-            <div class="fox-about__media">{%- include 'render-img' with src: step_image_key, alt: settings[step_title_key], w: '600', h: '700' -%}</div>
+            <div class="fox-about__media">{%- include 'render-img' with src: step_image_key, alt: settings[step_title_key], w: '600', h: '600' -%}</div>
             <p class="fox-about__step-index">{{ settings.about_process_step_label | default: 'Bước' | escape }} {{ step_index }}</p>
             <h3 class="fox-about__card-title" setting-id="{{ step_title_key }}" setting-type="text">{{ settings[step_title_key] | escape }}</h3>
             {%- if settings[step_desc_key] != blank -%}<p class="fox-about__card-desc" setting-id="{{ step_desc_key }}" setting-type="textarea">{{ settings[step_desc_key] | escape }}</p>{%- endif -%}
