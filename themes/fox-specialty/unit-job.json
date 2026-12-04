@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "fix(fox-specialty): popup form/banner — nút đóng neo góc phải của cả popup (mobile trước đây nằm giữa, dưới ảnh); lessons: sửa ghi chú CRLF\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): popup form — nút đóng neo góc phải cả popup; ô email không tràn trên mobile (Haravan bỏ class của {% form %}, chọn theo .fox-np__view > form)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
