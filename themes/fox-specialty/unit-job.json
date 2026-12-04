@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "chore(fox-specialty): trang Về chúng tôi — ảnh quy trình vuông 600x600; spec 10 ảnh thay ảnh ActiveWear còn sót (hero, viên thuốc, dải chạy, quy trình, trích dẫn)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "docs(playbook): lessons — mục 9 tích hợp app Embedify (điểm hợp đồng, nguyên tắc, test, cách tự kiểm); backport E2\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

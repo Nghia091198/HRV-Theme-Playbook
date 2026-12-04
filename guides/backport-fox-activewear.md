@@ -84,3 +84,4 @@ và trang giỏ), chọn / đổi / bỏ quà, mobile 375px, và bấm Thanh to�
 | # | Tính năng | Ghi chú | Commit |
 |---|---|---|---|
 | E1 | Giỏ quà tự mix (lưu ở cart attributes `_gb` / `Giỏ quà - …`) | Phụ thuộc A3; test `gift-basket.test.mjs` | 930d379 … b9ca00f |
+| E2 | Hợp đồng tích hợp app Embedify (view `search.embedify-loop`, `#embedify-theme`, `data-variant-ids`, `cart:added` khi mua ngay) | Chi tiết + cách kiểm: `lessons-learned.md` mục 9; test `embedify-contract.test.mjs` | 33f285d |

@@ -133,3 +133,37 @@ hiệu năng ở `performance.md`.
   local trước đó vẫn còn trên store, cần xoá tay — lập danh sách bằng cách so thư mục theme với base.
 - **Đồng bộ code không đổi cài đặt đã lưu trên store**: font, màu, topbar… vẫn là giá trị cũ cho tới khi đẩy
   `settings_data.json` hoặc chỉnh trong editor. Đo màu / font trên store chỉ có nghĩa sau bước đó.
+
+## 9. Tích hợp app bên ngoài (Embedify)
+
+Embedify (app của user) chèn block sản phẩm vào bài viết / trang / mô tả sản phẩm. Ở chế độ "Theo theme", block dùng
+chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thêm giỏ, mua ngay. Hợp đồng đầy đủ:
+`themes/fox-specialty/ARCHITECTURE.md` mục "Hợp đồng với Embedify" (commit `33f285d`). Khi user nhắc "sync app",
+"Embedify", "hợp đồng tích hợp" → đọc mục đó trước.
+
+- **Nguyên tắc: chỉ THÊM, không đổi hành vi theme** (giỏ nhanh, khuyến mãi, số lượng header, mua ngay giữ nguyên).
+  Không thêm `?`/`#` vào link sản phẩm, không đổi giao diện thẻ.
+- **Các điểm theme đang cung cấp cho app** (đổi tên / xoá / đổi định dạng phải báo user trước):
+
+  | Điểm | File |
+  |---|---|
+  | View `search.embedify-loop` (layout none, `paginate … by 50`, mỗi thẻ bọc `data-emb-product-id`, cả cụm `data-emb-cards`) | `templates/search.embedify-loop.liquid` |
+  | Khai báo `<script type="application/json" id="embedify-theme">` một dòng, include ngay sau `head_styles` | `snippets/embedify-theme.liquid`, `layout/theme.liquid` |
+  | `<product-card data-variant-ids="…">` | `snippets/product-loop.liquid` |
+  | `FOX.cartAction.addToCart / buyNow` | `assets/cart.js` |
+  | `cart:added` phát khi thêm **thành công**, kể cả mua ngay (`detail.buyNow: true`, phát sau `rawAdd`, trước `runBeforeCheckout`) | `assets/cart.js` |
+  | Giỏ nhanh bỏ qua `cart:added` có `buyNow` (không chớp lên trước khi sang thanh toán) | `assets/cart-add.js` |
+
+- **Đổi giao diện `product-loop` → tăng `"version"`** trong `embedify-theme.liquid` để app làm mới bộ đệm thẻ.
+- **Script thẻ sản phẩm phải nạp trên article, page, product** (`product-card.js`, `quick-view.js` + `quick-view-modal`,
+  `wishlist.js`, `http.js`, `toast.js`, `cart.js`, `cart-add.js`). Hiện nạp trên mọi template; tách theo template thì
+  phải giữ đủ 3 loại này.
+- **App lỗi không được làm hỏng theme**: listener của app ném lỗi / treo, hook trước thanh toán lỗi, gọi `FOX.cartAction`
+  sai dữ liệu → theme vẫn thêm giỏ, mở giỏ nhanh, sang thanh toán bình thường; không phát `cart:added` khi thêm thất bại.
+  Khoá bằng `tests/fox-specialty/embedify-contract.test.mjs` (17 ca, `npm test`) — sửa `cart.js`, `cart-add.js`,
+  `product-loop`, `footer-scripts`, `shop-config` hay `layout/theme.liquid` thì chạy lại.
+- **Tự kiểm trên store**: `/search?q=filter=(((id:product in <id1>,<id2>)))&view=embedify-loop&themeid=-1` trả đủ thẻ
+  bọc `data-emb-product-id`; `<head>` có `#embedify-theme` JSON hợp lệ; bấm Mua ngay → sang `/checkouts/…`, giỏ nhanh
+  không mở; bấm Thêm vào giỏ → giỏ nhanh mở. Thử xong trả giỏ test về như cũ.
+- **Port sang theme khác** (vd FOX ActiveWear): chép đúng 6 điểm trên + file test, đổi `"family"` nếu khác dòng theme.
+
