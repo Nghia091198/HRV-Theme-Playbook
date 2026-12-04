@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "style(fox-specialty): sidebar danh mục — tăng cỡ chữ menu cây\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): thẻ bài viết — thêm mô tả 3 dòng, cắt 150 ký tự bằng Liquid\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

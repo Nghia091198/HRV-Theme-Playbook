@@ -1,5 +1,8 @@
 {%- assign card_article = blog_card_article -%}
 {%- assign card_title = card_article.title | strip -%}
+{%- assign card_summary = card_article.excerpt | strip_html | strip -%}
+{%- if card_summary == blank -%}{%- assign card_summary = card_article.content | strip_html | strip -%}{%- endif -%}
+{%- assign card_summary = card_summary | strip_newlines | truncate: 150 -%}
 {%- assign card_topic = blank -%}
 {%- for card_tag in card_article.tags -%}
   {%- assign card_tag_prefix = card_tag | slice: 0, 3 -%}
@@ -26,4 +29,5 @@
   </div>
   {%- if card_topic != blank -%}<p class="fox-blog-card__meta">{{ card_topic | escape }}</p>{%- endif -%}
   <h3 class="fox-blog-card__title"><a href="{{ card_article.url | escape }}">{{ card_title | escape }}</a></h3>
+  {%- if card_summary != blank -%}<p class="fox-blog-card__summary">{{ card_summary | escape }}</p>{%- endif -%}
 </article>
