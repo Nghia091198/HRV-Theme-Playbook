@@ -70,9 +70,9 @@ newsletter-popup { display: block; }
 }
 .fox-np .fox-np__dialog { width: min(98rem, calc(100vw - 3.2rem)); color: #F7F4EC; }
 .fox-np .fox-np__dialog::backdrop { background: rgb(52 45 35 / 55%); backdrop-filter: blur(3px); }
-.fox-np .fox-np__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--np-pine); border: 0; border-radius: 28px; box-shadow: 0 30px 80px rgb(0 0 0 / 30%); }
+.fox-np .fox-np__panel { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--np-pine); border: 0; border-radius: 28px; box-shadow: 0 30px 80px rgb(0 0 0 / 30%); }
 .fox-np .fox-np__media { min-height: 44rem; background: linear-gradient(160deg, #D9B88E, #A97A55); }
-.fox-np .fox-np__body { min-height: 44rem; padding: 40px 40px 40px; justify-content: flex-start; padding-top: 40px; }
+.fox-np .fox-np__body { position: static; min-height: 44rem; padding: 40px 40px 40px; justify-content: flex-start; padding-top: 40px; }
 .fox-np .fox-np__view { gap: 14px; justify-items: start; }
 .fox-np .fox-np__badge { position: static; height: 28px; padding: 0 14px; color: #fff; background: var(--np-gold); border-radius: 999px; font-size: 13px; font-weight: 500; }
 .fox-np .fox-np__eyebrow { margin-top: 4px; color: var(--np-gold-soft); font-size: 13px; letter-spacing: .18em; opacity: 1; }
@@ -93,7 +93,7 @@ newsletter-popup { display: block; }
 .fox-np .fox-np__success-mark { background: var(--np-gold-soft); }
 .fox-np .fox-np__done.btn { color: #fff; background: var(--np-gold); border-color: var(--np-gold); border-radius: 999px; }
 .fox-np--banner .fox-np__dialog { width: min(52rem, calc(100vw - 3.2rem)); }
-.fox-np .fox-np__banner { border-radius: 28px; background: linear-gradient(160deg, #2E5A48, #1B3A2E); }
+.fox-np .fox-np__banner { position: relative; border-radius: 28px; background: linear-gradient(160deg, #2E5A48, #1B3A2E); }
 .fox-np .fox-np__banner-img { aspect-ratio: 52 / 66; object-fit: cover; }
 @media (max-width: 767px) {
   .fox-np .fox-np__panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 190px auto; border-radius: 22px; }

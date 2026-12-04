@@ -131,9 +131,9 @@ hiệu năng ở `performance.md`.
   riêng; sync từ `base-theme/` lên cùng theme id sẽ ghi đè code theme mới. Kiểm tra file này trước khi nhờ user đẩy.
 - **Watch chỉ đẩy file thay đổi sau khi bật**: thay đổi có từ trước phải push một lần (hoặc ghi lại file); file đã xoá ở
   local trước đó vẫn còn trên store, cần xoá tay — lập danh sách bằng cách so thư mục theme với base.
-- **Sửa file bằng script giữ nguyên kiểu xuống dòng của bản trong git**: nhiều file trên ổ đang lẫn CRLF/LF; đoán theo
-  "có `\r\n` thì ghi CRLF" làm diff phình cả file. Kiểm tra `git show HEAD:<file>` rồi ghi đúng kiểu đó; xem `git diff --stat`
-  trước khi commit.
+- **`git diff` trong shell Linux phình cả file** vì file trên ổ Windows là CRLF còn git lưu LF (git Windows tự chuẩn hoá
+  khi commit qua `unit-check`). Xem thay đổi thật bằng `git diff --ignore-cr-at-eol` hoặc stat của commit; không đổi kiểu
+  xuống dòng hàng loạt để "sửa".
 - **Đồng bộ code không đổi cài đặt đã lưu trên store**: font, màu, topbar… vẫn là giá trị cũ cho tới khi đẩy
   `settings_data.json` hoặc chỉnh trong editor. Đo màu / font trên store chỉ có nghĩa sau bước đó.
 
