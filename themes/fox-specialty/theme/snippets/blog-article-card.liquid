@@ -5,9 +5,8 @@
   {%- assign card_tag_prefix = card_tag | slice: 0, 3 -%}
   {%- if card_tag_prefix != 'sp:' -%}{%- assign card_topic = card_tag -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
-{%- assign card_words = card_article.content | strip_html | split: ' ' | size -%}
-{%- assign card_minutes = card_words | divided_by: 200 | plus: 1 -%}
-<article class="fox-blog-card" data-journal-card>
+<article class="fox-blog-card">
+  <div class="fox-blog-card__media-wrap">
   <a class="fox-blog-card__media" href="{{ card_article.url | escape }}" tabindex="-1" aria-hidden="true">
     {%- if card_article.image -%}
     <img
@@ -23,9 +22,8 @@
     <span class="fox-blog-card__placeholder"></span>
     {%- endif -%}
   </a>
-  <p class="fox-blog-card__meta">
-    {%- if card_topic != blank -%}<span>{{ card_topic | escape }}</span>{%- endif -%}
-    <span>{{ card_minutes }} phút đọc</span>
-  </p>
+  <time class="fox-blog-card__date" datetime="{{ card_article.published_at | date: '%Y-%m-%d' }}">{{ card_article.published_at | date: '%d/%m/%Y' }}</time>
+  </div>
+  {%- if card_topic != blank -%}<p class="fox-blog-card__meta">{{ card_topic | escape }}</p>{%- endif -%}
   <h3 class="fox-blog-card__title"><a href="{{ card_article.url | escape }}">{{ card_title | escape }}</a></h3>
 </article>

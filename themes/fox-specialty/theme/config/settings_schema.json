@@ -7885,16 +7885,6 @@
         "id": "blog_topics_limit",
         "label": "Số chủ đề tối đa",
         "default": "6"
-      },
-      {
-        "type": "header",
-        "content": "3. Xem thêm"
-      },
-      {
-        "type": "text",
-        "id": "blog_more_label",
-        "label": "Nhãn nút xem thêm",
-        "default": "Xem thêm bài viết"
       }
     ]
   },

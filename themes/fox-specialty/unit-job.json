@@ -1,6 +1,4 @@
 {
-  "js": [
-    "theme/assets/blog-journal.js"
-  ],
-  "commit": "feat(fox-specialty): blog & bài viết theo mẫu C — banner sơn mài + chip chủ đề + lưới 3 cột, bài viết ảnh bìa tràn + sidebar (mục lục, quà nhắc đến, bài mới, chủ đề)\n\n- Thẻ bài viết mới: ảnh bo góc, meta chủ đề · phút đọc, tiêu đề Playfair\n- Nút Xem thêm bài viết tải trang kế tiếp tại chỗ (blog-journal.js)\n- Chip chủ đề: setting blog_topics hoặc tag của blog; tag sp:handle gắn sản phẩm vào sidebar bài viết\n- Mục lục đổi sang thẻ sáng theo palette, mobile đứng trước nội dung\n- home-title-text: sửa *accent* ở cuối chuỗi không in nghiêng\n- content-sidebar chỉ còn cho trang page; dọn setting sidebar blog/bài viết cũ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [],
+  "commit": "feat(fox-specialty): blog — bỏ số phút đọc, thêm tag ngày đăng trên góc ảnh, trở lại phân trang số\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

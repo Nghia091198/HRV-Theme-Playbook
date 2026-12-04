@@ -12,8 +12,6 @@
     {%- assign article_topic = article_tag -%}
   {%- endif -%}
 {%- endfor -%}
-{%- assign article_words = article.content | strip_html | split: ' ' | size -%}
-{%- assign article_minutes = article_words | divided_by: 200 | plus: 1 -%}
 {%- assign article_overlay = settings.article_banner_overlay_opacity | default: 42 | plus: 0 -%}
 
 <div class="fox-blog fox-story{% unless article_has_sidebar %} fox-story--no-sidebar{% endunless %}">
@@ -40,7 +38,6 @@
       <p class="fox-story__meta">
         {%- if article_topic != blank -%}<a href="{{ blog.url | escape }}/tagged/{{ article_topic | handleize }}">{{ article_topic | escape }}</a>{%- endif -%}
         <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time>
-        <span>{{ article_minutes }} phút đọc</span>
       </p>
       <h1 class="fox-story__title">{{ article.title | escape }}</h1>
     </div>

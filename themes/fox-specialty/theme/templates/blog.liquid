@@ -3,7 +3,6 @@
 {%- assign blog_mobile_columns = settings.blog_mobile_columns | default: '1' -%}
 {%- assign blog_heading = settings.blog_heading | default: 'Chuyện *quà tặng*' -%}
 {%- assign blog_all_label = settings.blog_all_label | default: 'Tất cả' -%}
-{%- assign blog_more_label = settings.blog_more_label | default: 'Xem thêm bài viết' -%}
 
 <div class="fox-blog fox-journal">
   <header class="fox-journal__hero">
@@ -22,20 +21,13 @@
       {%- if blog.articles.size == 0 -%}
       <p class="fox-blog__empty">Chưa có bài viết nào trong mục này.</p>
       {%- else -%}
-      <div class="fox-journal__grid fox-journal__grid--mobile-{{ blog_mobile_columns }}" data-journal-grid>
+      <div class="fox-journal__grid fox-journal__grid--mobile-{{ blog_mobile_columns }}">
         {%- for blog_article in blog.articles -%}
           {%- assign blog_card_article = blog_article -%}
           {%- include 'blog-article-card' -%}
         {%- endfor -%}
       </div>
-      {%- if paginate.next -%}
-      <div class="fox-journal__more">
-        <a class="btn btn-secondary fox-journal__more-btn" button-effect href="{{ paginate.next.url | escape }}" rel="next" data-journal-more>
-          <span class="btn__label">{{ blog_more_label | escape }}</span>
-          <span data-btn-effect-span aria-hidden="true"></span>
-        </a>
-      </div>
-      {%- endif -%}
+      {%- include 'pagination' with pagination_aria_label: 'Phân trang bài viết' -%}
       {%- endif -%}
     {%- endpaginate -%}
   </div>
