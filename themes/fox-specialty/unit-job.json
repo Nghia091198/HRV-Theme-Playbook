@@ -1,6 +1,7 @@
 {
   "js": [
-    "theme/assets/mix-gift.js"
+    "theme/assets/recent-orders.js",
+    "theme/assets/translate-switcher.js"
   ],
-  "commit": "feat(fox-specialty): soạn giỏ quà theo mẫu 22 (+ section mix quà mẫu 02) — 3 bước, lọc theo loại/giá + sắp xếp, thẻ 'Trong giỏ', panel giỏ có vạch tiến độ và danh sách, 3 kiểu vỏ (giỏ mây / sơn mài / kraft), popup đặt tên + gợi ý, giỏ gợi ý sẵn, cách hoạt động\n\n- content-prompts/mix: spec 5 ảnh (vỏ sơn mài, vỏ kraft, 3 giỏ gợi ý)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): popup form mẫu C (nửa ảnh, nửa xanh thông, ô email + nút vàng chung một viên, ghi chú ✓), popup banner dọc, thông báo đơn hàng viên xanh gọn 2 dòng, nút ngôn ngữ dạng viên trắng có quả địa cầu + tên ngôn ngữ\n\n- content-prompts/popups: spec ảnh form + banner\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

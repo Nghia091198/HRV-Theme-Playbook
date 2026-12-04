@@ -64,20 +64,46 @@ newsletter-popup { display: block; }
 }
 
 .fox-np.fox-np {
-  --np-glass:
-    radial-gradient(circle at 20% 30%, rgb(180 138 75 / 18%) 0 2px, transparent 3px) 0 0 / 46px 46px,
-    linear-gradient(135deg, color-mix(in srgb, var(--fox-color-pine, #244B3C) 78%, black), var(--fox-color-pine, #244B3C) 55%);
-  --np-line: rgb(224 191 134 / 35%);
-  --np-accent: var(--color-btn-bg-primary, #8C343B);
+  --np-pine: var(--fox-color-pine, #244B3C);
+  --np-gold: var(--fox-color-gold, #B48A4B);
+  --np-gold-soft: #E0BF86;
 }
-.fox-np .fox-np__dialog { color: #F7F4EC; }
-.fox-np .fox-np__eyebrow { color: #E0BF86; opacity: 1; }
-.fox-np .fox-np__title { font-family: var(--base-font-title); font-weight: 600; letter-spacing: 0; }
-.fox-np .fox-np__input { color: var(--color-text-theme, #34352F); background: #FBF7EE; border-color: transparent; border-radius: 999px; font-size: 16px; }
+.fox-np .fox-np__dialog { width: min(98rem, calc(100vw - 3.2rem)); color: #F7F4EC; }
+.fox-np .fox-np__dialog::backdrop { background: rgb(52 45 35 / 55%); backdrop-filter: blur(3px); }
+.fox-np .fox-np__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--np-pine); border: 0; border-radius: 28px; box-shadow: 0 30px 80px rgb(0 0 0 / 30%); }
+.fox-np .fox-np__media { min-height: 44rem; background: linear-gradient(160deg, #D9B88E, #A97A55); }
+.fox-np .fox-np__body { min-height: 44rem; padding: 40px 40px 40px; justify-content: flex-start; padding-top: 40px; }
+.fox-np .fox-np__view { gap: 14px; justify-items: start; }
+.fox-np .fox-np__badge { position: static; height: 28px; padding: 0 14px; color: #fff; background: var(--np-gold); border-radius: 999px; font-size: 13px; font-weight: 500; }
+.fox-np .fox-np__eyebrow { margin-top: 4px; color: var(--np-gold-soft); font-size: 13px; letter-spacing: .18em; opacity: 1; }
+.fox-np .fox-np__title { font-family: var(--base-font-title); font-size: clamp(2.8rem, 2.8vw, 3.4rem); font-weight: 600; line-height: 1.15; letter-spacing: 0; }
+.fox-np .fox-np__desc { color: rgb(247 244 236 / 82%); font-size: 15px; opacity: 1; }
+.fox-np .fox-np__form { width: 100%; margin-top: 10px; }
+.fox-np .fox-np__field { gap: 0; padding: 5px; background: #fff; border-radius: 999px; }
+.fox-np .fox-np__input { height: 48px; padding: 0 16px; color: var(--color-text-theme, #34352F); background: transparent; border: 0; border-radius: 999px; font-size: 16px; }
 .fox-np .fox-np__input::placeholder { color: rgb(52 53 47 / 55%); }
-.fox-np .fox-np__input:focus { border-color: #E0BF86; box-shadow: 0 0 0 3px rgb(224 191 134 / 30%); }
-.fox-np .fox-np__success-mark { background: #E0BF86; }
-.fox-np--banner .fox-np__dialog { width: min(46rem, calc(100vw - 2.4rem)); }
-.fox-np .fox-np__banner { border-radius: 28px; }
-.fox-np .fox-np__banner-img { aspect-ratio: 2 / 3; object-fit: cover; }
-
+.fox-np .fox-np__input:focus { box-shadow: none; }
+.fox-np .fox-np__field:focus-within { box-shadow: 0 0 0 3px rgb(224 191 134 / 45%); }
+.fox-np .fox-np__submit.btn { min-height: 48px; padding: 0 26px; color: #fff; background: var(--np-gold); border-color: var(--np-gold); border-radius: 999px; font-weight: 600; }
+.fox-np .fox-np__submit [data-btn-effect-span] { background-color: var(--fox-color-red, #8C343B); }
+.fox-np .fox-np__error { color: #F4C7B8; }
+.fox-np__notes { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; padding: 0; color: var(--np-gold-soft); font-size: 13px; list-style: none; }
+.fox-np__close { position: absolute; top: 16px; right: 16px; z-index: 3; display: grid; width: 40px; height: 40px; padding: 0; place-items: center; color: var(--color-text-theme, #34352F); background: #fff; border: 0; border-radius: 50%; box-shadow: 0 6px 18px rgb(0 0 0 / 18%); cursor: pointer; transition: transform .2s ease, color .2s ease; }
+.fox-np__close:hover { color: var(--fox-color-red, #8C343B); transform: rotate(90deg); }
+.fox-np .fox-np__success-mark { background: var(--np-gold-soft); }
+.fox-np .fox-np__done.btn { color: #fff; background: var(--np-gold); border-color: var(--np-gold); border-radius: 999px; }
+.fox-np--banner .fox-np__dialog { width: min(52rem, calc(100vw - 3.2rem)); }
+.fox-np .fox-np__banner { border-radius: 28px; background: linear-gradient(160deg, #2E5A48, #1B3A2E); }
+.fox-np .fox-np__banner-img { aspect-ratio: 52 / 66; object-fit: cover; }
+@media (max-width: 767px) {
+  .fox-np .fox-np__panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 190px auto; border-radius: 22px; }
+  .fox-np .fox-np__media, .fox-np .fox-np__body { min-height: 0; }
+  .fox-np .fox-np__body { padding: 22px 20px 24px; }
+  .fox-np .fox-np__field { flex-direction: row; }
+  .fox-np .fox-np__submit.btn { width: auto; padding: 0 18px; }
+  .fox-np__close { top: 12px; right: 12px; width: 36px; height: 36px; }
+  .fox-np .fox-np__banner-img { aspect-ratio: 42 / 56; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fox-np__close { transition: none; }
+}

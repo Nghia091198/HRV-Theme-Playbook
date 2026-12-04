@@ -105,14 +105,14 @@
       if (open) this.querySelector('[aria-checked="true"]')?.focus({ preventScroll: true });
     }
 
-    // Bubble shows the current flag; the current option gets the check.
+    // Pill shows the current language name; the current option gets the check.
     #mark(lang) {
       this.querySelectorAll('[data-lang]').forEach((option) => {
         option.setAttribute('aria-checked', String(option.dataset.lang === lang));
       });
-      const flag = this.querySelector(`[data-lang="${CSS.escape(lang)}"] .fox-translate__flag`);
+      const name = this.querySelector(`[data-lang="${CSS.escape(lang)}"] .fox-translate__name`);
       const current = this.querySelector('[data-role="current"]');
-      if (flag && current) current.replaceChildren(flag.cloneNode(true));
+      if (name && current) current.textContent = name.textContent.trim();
     }
 
     #loadEngine() {

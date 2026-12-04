@@ -1,0 +1,39 @@
+[
+ {
+  "id": "popup-form",
+  "setting": "newsletter_popup_form_image",
+  "w": 490,
+  "h": 440,
+  "kb": 60,
+  "size": "1024x1024",
+  "model": "flare",
+  "group": "1. Thiết lập chung - Popup",
+  "reference": "D:\\Theme by claude\\fox-images\\fox-specialty\\p1\\images\\GIO-SUMVAY\\vua-hero-new.jpg",
+  "role": "Left half of a newsletter popup; the right half is a deep pine-green panel with text. Shown at 490x440.",
+  "prompt": "A hand-woven rattan gift basket with curved handle and a red satin ribbon bow, filled with lotus tea tins, a nut jar and candied fruit, on warm sand linen, soft golden window light, warm honey and sand tones.",
+  "layout": "Basket centred, slightly lower half, handle fully visible, soft warm background."
+ },
+ {
+  "id": "popup-banner",
+  "setting": "newsletter_popup_banner",
+  "w": 520,
+  "h": 660,
+  "kb": 90,
+  "size": "1024x1536",
+  "model": "flare",
+  "group": "1. Thiết lập chung - Popup",
+  "reference": "D:\\Theme by claude\\fox-images\\fox-specialty\\p1\\images\\HQ-PHUCLOC\\4mon-hero-new.jpg",
+  "role": "Full-bleed vertical promotional popup banner (click opens a link); no text in the image, the merchant may add text in the photo later.",
+  "prompt": "Festive winter gift still life without Christmas symbols: a deep pine-green lacquer gift box with gold ribbon, a red satin box behind it, cinnamon-free, small candles glowing, dark pine-green backdrop with soft bokeh lights, warm gold highlights.",
+  "layout": "Gifts in the lower half, calm dark space in the upper third."
+ },
+ {
+  "id": "popup-banner-mobile",
+  "setting": "newsletter_popup_banner_mobile",
+  "w": 420,
+  "h": 560,
+  "kb": 70,
+  "from": "popup-banner",
+  "group": "1. Thiết lập chung - Popup"
+ }
+]

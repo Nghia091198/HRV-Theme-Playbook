@@ -35,13 +35,13 @@
     "newsletter_popup_days": "3",
     "newsletter_popup_banner": "",
     "newsletter_popup_banner_mobile": "",
-    "newsletter_popup_banner_alt": "Ưu đãi thành viên FOX",
+    "newsletter_popup_banner_alt": "Giỏ quà mùa lễ FOX Specialty",
     "newsletter_popup_banner_url": "/collections/all",
     "newsletter_popup_form_image": "",
     "newsletter_popup_badge": "Tặng 50.000₫",
-    "newsletter_popup_eyebrow": "Gia nhập FOX Club",
-    "newsletter_popup_title": "Nhận 50.000₫ cho đơn đầu tiên",
-    "newsletter_popup_desc": "Đăng ký email để nhận mã ưu đãi, thông tin bộ sưu tập mới và lịch flash sale sớm nhất.",
+    "newsletter_popup_eyebrow": "Thư mùa quà",
+    "newsletter_popup_title": "Nhận 50.000₫ cho hộp quà đầu tiên",
+    "newsletter_popup_desc": "Gợi ý quà theo mùa, ưu đãi đặt trước Tết và Noel sớm nhất.",
     "newsletter_popup_placeholder": "Email của bạn…",
     "newsletter_popup_button": "Nhận mã",
     "newsletter_popup_success_title": "Cảm ơn bạn đã đăng ký!",
@@ -1614,7 +1614,8 @@
     "gift_builder_howto_3_title": "Đặt tên giỏ",
     "gift_builder_howto_3_desc": "Tên giúp phân biệt khi bạn soạn nhiều giỏ trong một đơn.",
     "gift_builder_howto_4_title": "Viết thiệp",
-    "gift_builder_howto_4_desc": "Lời nhắn được chép tay và gửi kèm giỏ."
+    "gift_builder_howto_4_desc": "Lời nhắn được chép tay và gửi kèm giỏ.",
+    "newsletter_popup_notes": "2 thư / tháng, Huỷ bất cứ lúc nào"
   },
   "presets": {}
 }

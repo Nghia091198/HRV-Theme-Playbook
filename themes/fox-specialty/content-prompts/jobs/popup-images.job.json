@@ -1,0 +1,11 @@
+{
+  "node": "../../../../scripts/banner-loop.mjs",
+  "cd": "../../../..",
+  "log": "popup-images.log",
+  "envFromUser": [
+    "NINEROUTER_API_KEY"
+  ],
+  "args": [
+    "--config=D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\content-prompts\\jobs\\popup-images.config.json"
+  ]
+}

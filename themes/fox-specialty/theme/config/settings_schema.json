@@ -419,19 +419,19 @@
         "type": "image_picker",
         "id": "newsletter_popup_banner",
         "label": "Hình ảnh máy tính",
-        "info": "(800 x 1200px, ảnh dọc)"
+        "info": "(1040x1320px)"
       },
       {
         "type": "image_picker",
         "id": "newsletter_popup_banner_mobile",
         "label": "Hình ảnh điện thoại",
-        "info": "(720 x 1080px, ảnh dọc)"
+        "info": "(840x1120px)"
       },
       {
         "type": "text",
         "id": "newsletter_popup_banner_alt",
         "label": "Alt",
-        "default": "Ưu đãi thành viên FOX"
+        "default": "Giỏ quà mùa lễ FOX Specialty"
       },
       {
         "type": "text",
@@ -447,7 +447,7 @@
         "type": "image_picker",
         "id": "newsletter_popup_form_image",
         "label": "Hình ảnh",
-        "info": "(800 x 1000px)"
+        "info": "(980x880px)"
       },
       {
         "type": "text",
@@ -460,19 +460,19 @@
         "type": "text",
         "id": "newsletter_popup_eyebrow",
         "label": "Nhãn nhỏ",
-        "default": "Gia nhập FOX Club"
+        "default": "Thư mùa quà"
       },
       {
         "type": "text",
         "id": "newsletter_popup_title",
         "label": "Tiêu đề",
-        "default": "Nhận 50.000₫ cho đơn đầu tiên"
+        "default": "Nhận 50.000₫ cho hộp quà đầu tiên"
       },
       {
         "type": "textarea",
         "id": "newsletter_popup_desc",
         "label": "Mô tả",
-        "default": "Đăng ký email để nhận mã ưu đãi, thông tin bộ sưu tập mới và lịch flash sale sớm nhất."
+        "default": "Gợi ý quà theo mùa, ưu đãi đặt trước Tết và Noel sớm nhất."
       },
       {
         "type": "text",
@@ -485,6 +485,13 @@
         "id": "newsletter_popup_button",
         "label": "Nhãn nút",
         "default": "Nhận mã"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_notes",
+        "label": "Ghi chú dưới ô email",
+        "default": "2 thư / tháng, Huỷ bất cứ lúc nào",
+        "info": "Cách nhau dấu phẩy; mỗi ý có dấu ✓."
       },
       {
         "type": "header",

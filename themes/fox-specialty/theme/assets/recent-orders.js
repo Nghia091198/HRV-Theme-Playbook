@@ -140,9 +140,10 @@
     #render(item, product, timeLabel) {
       const set = (selector, text) => { const node = this.querySelector(selector); if (node) node.textContent = text; };
       set('[data-ro-name]', item.name || 'Một khách hàng');
-      set('[data-ro-action]', item.place ? `ở ${item.place} vừa mua` : 'vừa mua');
+      set('[data-ro-place]', item.place ? ` · ${item.place}` : '');
+      set('[data-ro-action]', 'đặt');
       set('[data-ro-title]', product.title);
-      set('[data-ro-time]', timeLabel);
+      set('[data-ro-time]', timeLabel ? ` · ${timeLabel}` : '');
       const time = this.querySelector('[data-ro-time]');
       if (time) time.hidden = !timeLabel;
       const link = this.querySelector('[data-ro-link]');

@@ -242,3 +242,18 @@ iframe.skiptranslate,
     animation: none;
   }
 }
+
+.fox-translate.fox-translate { color: var(--color-text-theme, #34352F); }
+.fox-translate .fox-translate__toggle { display: inline-flex; align-items: center; gap: 0.8rem; width: auto; height: 3.8rem; padding: 0 1.6rem 0 1.4rem; color: var(--color-text-theme, #34352F); background: #fff; border: 1px solid #EAE4D8; border-radius: 999px; box-shadow: 0 0.8rem 2.4rem rgb(52 53 47 / 12%); font: inherit; font-size: 1.4rem; }
+.fox-translate .fox-translate__globe { flex: none; color: var(--fox-color-pine, #244B3C); }
+.fox-translate .fox-translate__current { display: inline; width: auto; height: auto; overflow: visible; background: none; border-radius: 0; }
+.fox-translate .fox-translate__menu { color: var(--color-text-theme, #34352F); background: #FBF9F4; border: 1px solid #EAE4D8; box-shadow: 0 2rem 4.4rem rgb(52 53 47 / 18%); scrollbar-color: #DED8CA transparent; }
+.fox-translate .fox-translate__title { color: var(--fox-color-red, #8C343B); opacity: 1; }
+.fox-translate .fox-translate__option:hover, .fox-translate .fox-translate__option:focus-visible { background: #F3EEE3; }
+.fox-translate .fox-translate__option[aria-checked="true"] { background: #fff; box-shadow: 0 0 0 1px #EAE4D8 inset; }
+.fox-translate .fox-translate__option:focus-visible { outline-color: var(--fox-color-gold, #B48A4B); }
+.fox-translate .fox-translate__check { color: var(--fox-color-pine, #244B3C); }
+.fox-translate .fox-translate__credit { border-top-color: #EAE4D8; }
+@media (max-width: 767px) {
+  .fox-translate .fox-translate__toggle { height: 3.8rem; padding: 0 1.4rem 0 1.2rem; font-size: 1.3rem; }
+}
