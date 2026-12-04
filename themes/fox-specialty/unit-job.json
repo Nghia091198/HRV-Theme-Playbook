@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "chore(fox-specialty): ghi lại home-specialty.css, floating-contact.css để watcher đẩy lên\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): mini cart — danh sách sản phẩm cách mép 24px (mobile 16px) như header; chân giỏ không còn tràn ra ngoài khung\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
