@@ -307,11 +307,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.6rem;
-  margin: 0.8rem 0 0;
+  margin: 0.8rem 0 -0.6rem;
   color: var(--fox-blog-red);
   font-size: 1.3rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -849,7 +849,7 @@
 
   .fox-journal__grid--mobile-2 .fox-blog-card__meta {
     font-size: 1.05rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
   }
 
   .fox-journal__grid--mobile-2 .fox-blog-card__title {

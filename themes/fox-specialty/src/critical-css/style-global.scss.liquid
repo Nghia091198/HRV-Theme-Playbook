@@ -82,6 +82,22 @@ h1,h2,h3,h4,h5,h6,
     background: var(--color-btn-bg-primary, #1b2631);
     color: var(--color-btn-text-primary, #fff);
 }
+.fox-pagination__link.btn-secondary {
+    border-color: var(--color-border, #e4e5e6);
+    background: transparent;
+    color: var(--color-text-theme, #1b2631);
+}
+.fox-pagination__link.btn-secondary [data-btn-effect-span] {
+    background-color: var(--color-btn-bg-primary, #1b2631);
+}
+.fox-pagination__link.btn-secondary:is(:hover, :focus-visible) {
+    border-color: var(--color-btn-bg-primary, #1b2631);
+    background: transparent;
+    color: var(--color-btn-text-primary, #fff);
+}
+.fox-pagination__link.btn-secondary .icon-svg {
+    --icon-color: currentColor;
+}
 
 .fox-pagination__ellipsis {
     display: grid;
