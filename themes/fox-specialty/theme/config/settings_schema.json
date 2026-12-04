@@ -7885,6 +7885,28 @@
         "id": "blog_topics_limit",
         "label": "Số chủ đề tối đa",
         "default": "6"
+      },
+      {
+        "type": "header",
+        "content": "3. Sidebar"
+      },
+      {
+        "type": "checkbox",
+        "id": "blog_show_sidebar",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "blog_show_recent",
+        "label": "Hiển thị bài mới?",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "blog_recent_title",
+        "label": "Tiêu đề bài mới",
+        "default": "Bài viết mới nhất"
       }
     ]
   },

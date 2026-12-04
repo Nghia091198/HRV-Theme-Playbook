@@ -59,72 +59,8 @@
       </main>
 
       {%- if article_has_sidebar -%}
-      <aside class="fox-story__aside" aria-label="Thanh bên">
-        {%- if settings.article_show_toc != false -%}
-        <div id="tableofcontent" class="fox-story__card fox-story__toc" tableofcontent-target="#fox-article-content" tableofcontent-title="{{ settings.article_toc_title | default: 'Mục lục' | escape }}" tableofcontent-count-label="mục" hidden></div>
-        {%- endif -%}
-
-        {%- assign article_product_list = article_product_handles | split: ',' -%}
-        {%- if article_product_list.size > 0 -%}
-          {%- capture article_products_html -%}
-            {%- for article_product_handle in article_product_list -%}
-              {%- include 'find-product' with find_handle: article_product_handle -%}
-              {%- if found_product -%}
-              <li>
-                <a class="fox-story__product" href="{{ found_product.url | escape }}">
-                  <span class="fox-story__thumb">
-                    {%- if found_product.featured_image -%}<img src="{{ found_product.featured_image | product_img_url: 'small' }}" alt="" width="100" height="100" loading="lazy" decoding="async">{%- endif -%}
-                  </span>
-                  <span class="fox-story__product-text">
-                    <strong>{{ found_product.title | escape }}</strong>
-                    <span>{{ found_product.price | money }}</span>
-                  </span>
-                </a>
-              </li>
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endcapture -%}
-          {%- if article_products_html != blank -%}
-          <div class="fox-story__card">
-            <p class="fox-story__card-title">{{ settings.article_products_title | default: 'Quà nhắc đến trong bài' | escape }}</p>
-            <ul class="fox-story__products">{{ article_products_html }}</ul>
-          </div>
-          {%- endif -%}
-        {%- endif -%}
-
-        {%- if settings.article_show_recent != false -%}
-          {%- assign recent_count = 0 -%}
-          {%- capture recent_html -%}
-            {%- for recent_article in blog.articles -%}
-              {%- if recent_article.id != article.id and recent_count < 3 -%}
-                {%- assign recent_count = recent_count | plus: 1 -%}
-                <li>
-                  <a class="fox-story__recent" href="{{ recent_article.url | escape }}">
-                    <span class="fox-story__thumb">
-                      {%- if recent_article.image -%}<img src="{{ recent_article.image.src | product_img_url: 'small' }}" alt="" width="100" height="100" loading="lazy" decoding="async">{%- endif -%}
-                    </span>
-                    <strong>{{ recent_article.title | escape }}</strong>
-                  </a>
-                </li>
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endcapture -%}
-          {%- if recent_count > 0 -%}
-          <div class="fox-story__card">
-            <p class="fox-story__card-title">{{ settings.article_recent_title | default: 'Bài mới' | escape }}</p>
-            <ul class="fox-story__recents">{{ recent_html }}</ul>
-          </div>
-          {%- endif -%}
-        {%- endif -%}
-
-        {%- capture article_topics_html -%}{%- include 'blog-topic-links' with topic_class: 'fox-story__topic' -%}{%- endcapture -%}
-        {%- if article_topics_html != blank -%}
-        <div class="fox-story__card">
-          <p class="fox-story__card-title">{{ settings.article_topics_title | default: 'Chủ đề' | escape }}</p>
-          <nav class="fox-story__topics" aria-label="Chủ đề">{{ article_topics_html }}</nav>
-        </div>
-        {%- endif -%}
-      </aside>
+      {%- assign sidebar_product_handles = article_product_handles -%}
+      {%- include 'blog-sidebar' -%}
       {%- endif -%}
     </div>
 

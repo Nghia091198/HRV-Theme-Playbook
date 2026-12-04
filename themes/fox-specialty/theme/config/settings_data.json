@@ -1563,7 +1563,10 @@
     "blog_topics": "",
     "blog_topics_limit": "6",
     "article_products_title": "Quà nhắc đến trong bài",
-    "article_topics_title": "Chủ đề"
+    "article_topics_title": "Chủ đề",
+    "blog_show_sidebar": true,
+    "blog_show_recent": true,
+    "blog_recent_title": "Bài viết mới nhất"
   },
   "presets": {}
 }

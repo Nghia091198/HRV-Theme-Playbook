@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "feat(fox-specialty): blog — bỏ số phút đọc, thêm tag ngày đăng trên góc ảnh, trở lại phân trang số\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): blog — thêm sidebar phải (bài mới, chủ đề), dùng chung snippet blog-sidebar với trang bài viết\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
