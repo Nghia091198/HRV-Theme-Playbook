@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "style(fox-specialty): trang Về chúng tôi — khi bớt item, lưới canh trái theo tiêu đề section (số liệu vẫn canh giữa)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "chore(fox-specialty): settings_data — gộp bản storefront (32 ảnh đã up: Về chúng tôi + popup) với bản máy (32 ô ẩn/hiện mới)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
