@@ -1,7 +1,4 @@
 {
-  "js": [
-    "theme/assets/recent-orders.js",
-    "theme/assets/translate-switcher.js"
-  ],
-  "commit": "feat(fox-specialty): popup form mẫu C (nửa ảnh, nửa xanh thông, ô email + nút vàng chung một viên, ghi chú ✓), popup banner dọc, thông báo đơn hàng viên xanh gọn 2 dòng, nút ngôn ngữ dạng viên trắng có quả địa cầu + tên ngôn ngữ\n\n- content-prompts/popups: spec ảnh form + banner\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [],
+  "commit": "chore(fox-specialty): settings_data — thông báo đơn hàng dùng sản phẩm Specialty (thay handle ActiveWear còn sót), bỏ mốc thời gian cố định để không hết hạn\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
