@@ -310,7 +310,7 @@
 .fox-about__regions {
   display: grid;
   grid-template-columns: repeat(var(--fox-about-cols, 3), minmax(0, calc((100% - 2 * var(--fox-about-gap)) / 3)));
-  justify-content: center;
+  justify-content: start;
   gap: var(--fox-about-gap);
 }
 
@@ -370,7 +370,7 @@
 .fox-about__steps {
   display: grid;
   grid-template-columns: repeat(var(--fox-about-cols, 4), minmax(0, calc((100% - 3 * var(--fox-about-gap)) / 4)));
-  justify-content: center;
+  justify-content: start;
   gap: var(--fox-about-gap);
   margin: 0;
   padding: 0;
@@ -434,7 +434,7 @@
 .fox-about__materials {
   display: grid;
   grid-template-columns: repeat(var(--fox-about-cols, 3), minmax(0, calc((100% - 2 * var(--fox-about-gap)) / 3)));
-  justify-content: center;
+  justify-content: start;
   gap: var(--fox-about-gap);
 }
 
@@ -458,7 +458,7 @@
   --fox-about-gap: 1.4rem;
   display: grid;
   grid-template-columns: repeat(var(--fox-about-cols, 6), minmax(0, calc((100% - 5 * var(--fox-about-gap)) / 6)));
-  justify-content: center;
+  justify-content: start;
   gap: var(--fox-about-gap);
 }
 

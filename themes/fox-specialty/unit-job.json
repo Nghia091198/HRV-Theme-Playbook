@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "feat(fox-specialty): trang Về chúng tôi — ẩn/hiện từng item (số liệu, vùng, bước, chất liệu, ảnh thư viện, thẻ liên hệ); lưới co theo số item đang bật, căn giữa, giữ bề rộng cột; ẩn cả section khi không còn item; câu chuyện không ảnh chuyển 1 cột; số bước đánh lại theo item đang hiện. Soạn giỏ quà: ẩn/hiện từng giỏ gợi ý và bước hướng dẫn\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "style(fox-specialty): trang Về chúng tôi — khi bớt item, lưới canh trái theo tiêu đề section (số liệu vẫn canh giữa)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
