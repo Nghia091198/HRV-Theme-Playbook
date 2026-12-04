@@ -617,6 +617,11 @@
 
 .fox-story__menu .fox-menu-accordion__link {
   color: rgb(52 53 47 / 78%);
+  font-size: 1.55rem;
+}
+
+.fox-story__menu .fox-menu-accordion__list:not([data-level="1"]) .fox-menu-accordion__link {
+  font-size: 1.45rem;
 }
 
 .fox-story__menu .fox-menu-accordion__link:hover,
