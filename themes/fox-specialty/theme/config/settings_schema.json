@@ -12163,21 +12163,21 @@
         "type": "text",
         "id": "faq_title",
         "label": "Tiêu đề",
-        "info": "(bỏ trống để dùng tên trang)",
-        "default": "Câu hỏi thường gặp"
+        "info": "(bỏ trống để dùng tên trang; bọc chữ trong *...* để in nghiêng màu nhấn)",
+        "default": "Câu hỏi *thường gặp*"
       },
       {
         "type": "textarea",
         "id": "faq_desc",
         "label": "Mô tả",
-        "default": "Mọi điều về đặt hàng, giao hàng, đổi trả và cách chọn size cho từng dáng tập."
+        "default": ""
       },
       {
         "type": "text",
         "id": "faq_eyebrow",
         "label": "Nhãn nhỏ trên tiêu đề",
         "info": "(bỏ trống để ẩn)",
-        "default": "Trung tâm hỗ trợ"
+        "default": "Hỗ trợ"
       },
       {
         "type": "header",
@@ -12193,20 +12193,20 @@
         "type": "text",
         "id": "faq_1_topic",
         "label": "Chủ đề",
-        "default": "Chọn size"
+        "default": "Đặt hàng & thanh toán"
       },
       {
         "type": "text",
         "id": "faq_1_question",
         "label": "Câu hỏi",
-        "default": "Tôi nên chọn size nào?"
+        "default": "Xuất hoá đơn VAT được không?"
       },
       {
         "type": "textarea",
         "id": "faq_1_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": "Chọn đúng size bạn thường mặc nếu muốn form ôm vừa. Nếu thích mặc rộng hơn, hãy tăng một size."
+        "default": "Có. Bật “Xuất hoá đơn VAT” ở giỏ hàng và điền thông tin công ty."
       },
       {
         "type": "header",
@@ -12222,20 +12222,20 @@
         "type": "text",
         "id": "faq_2_topic",
         "label": "Chủ đề",
-        "default": "Đổi trả"
+        "default": "Đặt hàng & thanh toán"
       },
       {
         "type": "text",
         "id": "faq_2_question",
         "label": "Câu hỏi",
-        "default": "Tôi có thể đổi size không?"
+        "default": "Sửa đơn sau khi đặt?"
       },
       {
         "type": "textarea",
         "id": "faq_2_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": "Bạn có thể đổi size trong vòng 14 ngày khi sản phẩm còn tem và chưa qua sử dụng."
+        "default": "Gọi hotline trong vòng 2 giờ sau khi đặt để đổi món, địa chỉ hoặc lời nhắn trên thiệp. Đơn đã giao cho đơn vị vận chuyển thì không sửa được."
       },
       {
         "type": "header",
@@ -12257,14 +12257,14 @@
         "type": "text",
         "id": "faq_3_question",
         "label": "Câu hỏi",
-        "default": "Bao lâu tôi nhận được hàng?"
+        "default": "Giao nội thành 4 giờ?"
       },
       {
         "type": "textarea",
         "id": "faq_3_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": "Thông tin giao hàng hiển thị khi thanh toán."
+        "default": "Có, với đơn nội thành Hà Nội và TP.HCM đặt trước 16:00. Đơn đặt sau 16:00 được giao vào sáng hôm sau."
       },
       {
         "type": "header",
@@ -12280,20 +12280,20 @@
         "type": "text",
         "id": "faq_4_topic",
         "label": "Chủ đề",
-        "default": "Bảo quản"
+        "default": "Giao hàng"
       },
       {
         "type": "text",
         "id": "faq_4_question",
         "label": "Câu hỏi",
-        "default": "Sản phẩm có giặt máy được không?"
+        "default": "Giao theo ngày hẹn?"
       },
       {
         "type": "textarea",
         "id": "faq_4_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": "Nên giặt nước lạnh với sản phẩm cùng màu, không dùng chất tẩy mạnh và phơi tự nhiên."
+        "default": "Chọn ngày và khung giờ giao ở trang giỏ hàng. Bạn có thể hẹn giao trước tối đa 30 ngày."
       },
       {
         "type": "header",
@@ -12303,26 +12303,26 @@
         "type": "checkbox",
         "id": "faq_5_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
         "id": "faq_5_topic",
         "label": "Chủ đề",
-        "default": ""
+        "default": "Giao hàng"
       },
       {
         "type": "text",
         "id": "faq_5_question",
         "label": "Câu hỏi",
-        "default": ""
+        "default": "Giao tỉnh mất bao lâu?"
       },
       {
         "type": "textarea",
         "id": "faq_5_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": ""
+        "default": "2–4 ngày làm việc tuỳ khu vực. Mã vận đơn được gửi qua SMS để bạn theo dõi."
       },
       {
         "type": "header",
@@ -12332,26 +12332,26 @@
         "type": "checkbox",
         "id": "faq_6_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
         "id": "faq_6_topic",
         "label": "Chủ đề",
-        "default": ""
+        "default": "Gói quà & thiệp"
       },
       {
         "type": "text",
         "id": "faq_6_question",
         "label": "Câu hỏi",
-        "default": ""
+        "default": "Có những kiểu gói nào?"
       },
       {
         "type": "textarea",
         "id": "faq_6_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": ""
+        "default": "Hộp sơn mài, giỏ mây đan tay và hộp kraft thắt ruy băng. Kiểu gói nào cũng kèm thiệp viết tay miễn phí."
       },
       {
         "type": "header",
@@ -12361,26 +12361,26 @@
         "type": "checkbox",
         "id": "faq_7_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
         "id": "faq_7_topic",
         "label": "Chủ đề",
-        "default": ""
+        "default": "Gói quà & thiệp"
       },
       {
         "type": "text",
         "id": "faq_7_question",
         "label": "Câu hỏi",
-        "default": ""
+        "default": "Mix quà và đặt tên giỏ?"
       },
       {
         "type": "textarea",
         "id": "faq_7_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": ""
+        "default": "Vào trang Soạn giỏ quà, chọn vỏ giỏ và các món, rồi đặt tên giỏ. Tên giỏ in trên phiếu giao để dễ phân biệt khi đặt nhiều giỏ."
       },
       {
         "type": "header",
@@ -12390,26 +12390,26 @@
         "type": "checkbox",
         "id": "faq_8_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
         "id": "faq_8_topic",
         "label": "Chủ đề",
-        "default": ""
+        "default": "Bảo quản & đổi trả"
       },
       {
         "type": "text",
         "id": "faq_8_question",
         "label": "Câu hỏi",
-        "default": ""
+        "default": "Bảo quản sau khi mở?"
       },
       {
         "type": "textarea",
         "id": "faq_8_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": ""
+        "default": "Đậy kín, để nơi khô ráo, tránh nắng. Trà và hạt nên dùng trong 30 ngày sau khi mở để giữ hương vị."
       },
       {
         "type": "header",
@@ -12419,26 +12419,26 @@
         "type": "checkbox",
         "id": "faq_9_show",
         "label": "Hiển thị?",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
         "id": "faq_9_topic",
         "label": "Chủ đề",
-        "default": ""
+        "default": "Bảo quản & đổi trả"
       },
       {
         "type": "text",
         "id": "faq_9_question",
         "label": "Câu hỏi",
-        "default": ""
+        "default": "Quy trình đổi trả?"
       },
       {
         "type": "textarea",
         "id": "faq_9_answer",
         "label": "Câu trả lời",
         "info": "(văn bản thường, xuống dòng được giữ nguyên)",
-        "default": ""
+        "default": "Báo cho FOX trong 7 ngày kèm ảnh sản phẩm. Hộp còn niêm phong hoặc hư hỏng do vận chuyển được đổi mới hoặc hoàn tiền."
       },
       {
         "type": "header",

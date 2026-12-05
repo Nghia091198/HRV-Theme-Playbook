@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "style(fox-specialty): hệ thống cửa hàng — danh sách và bản đồ chia 2 cột, không nằm đè bản đồ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): FAQ theo design 17 — hero pine chữ nhấn, lưới 2 cột nhóm dạng thẻ kính, câu hỏi thẻ trắng nút +/− tròn, 9 câu hỏi mẫu; soạn giỏ quà luôn nạp mix-gift.css + thông báo khi nhóm món trống\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
