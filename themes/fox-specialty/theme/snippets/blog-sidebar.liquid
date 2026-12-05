@@ -1,4 +1,16 @@
-{%- if template contains 'article' -%}
+{%- assign sidebar_articles = blog.articles -%}
+{%- assign sidebar_show_topics = true -%}
+{%- if template contains 'page' -%}
+  {%- assign sidebar_show_recent = true -%}
+  {%- if settings.page_show_recent == false -%}{%- assign sidebar_show_recent = false -%}{%- endif -%}
+  {%- assign sidebar_recent_title = settings.page_recent_title | default: 'Bài mới' -%}
+  {%- assign sidebar_recent_limit = 3 -%}
+  {%- assign sidebar_menu = settings.page_menu -%}
+  {%- assign sidebar_menu_title = settings.page_menu_title | default: 'Danh mục' -%}
+  {%- assign sidebar_product_handles = '' -%}
+  {%- assign sidebar_articles = blogs[settings.page_recent_blog].articles -%}
+  {%- assign sidebar_show_topics = false -%}
+{%- elsif template contains 'article' -%}
   {%- assign sidebar_show_recent = true -%}
   {%- if settings.article_show_recent == false -%}{%- assign sidebar_show_recent = false -%}{%- endif -%}
   {%- assign sidebar_recent_title = settings.article_recent_title | default: 'Bài mới' -%}
@@ -55,7 +67,7 @@
   {%- if sidebar_show_recent -%}
     {%- assign recent_count = 0 -%}
     {%- capture recent_html -%}
-      {%- for recent_article in blog.articles -%}
+      {%- for recent_article in sidebar_articles -%}
         {%- if recent_article.id != article.id and recent_count < sidebar_recent_limit -%}
           {%- assign recent_count = recent_count | plus: 1 -%}
           <li>
@@ -77,7 +89,8 @@
     {%- endif -%}
   {%- endif -%}
 
-  {%- capture article_topics_html -%}{%- include 'blog-topic-links' with topic_class: 'fox-story__topic' -%}{%- endcapture -%}
+  {%- assign article_topics_html = '' -%}
+  {%- if sidebar_show_topics -%}{%- capture article_topics_html -%}{%- include 'blog-topic-links' with topic_class: 'fox-story__topic' -%}{%- endcapture -%}{%- endif -%}
   {%- if article_topics_html != blank -%}
   <div class="fox-story__card">
     <p class="fox-story__card-title">{{ settings.article_topics_title | default: 'Chủ đề' | escape }}</p>

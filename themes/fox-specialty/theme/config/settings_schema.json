@@ -9043,7 +9043,18 @@
       },
       {
         "type": "header",
-        "content": "1. Sidebar"
+        "content": "1. Đầu trang"
+      },
+      {
+        "type": "text",
+        "id": "page_eyebrow",
+        "label": "Tiêu đề phụ trên tên trang",
+        "info": "(bỏ trống để ẩn)",
+        "default": "Thông tin"
+      },
+      {
+        "type": "header",
+        "content": "2. Sidebar"
       },
       {
         "type": "checkbox",
@@ -9054,7 +9065,7 @@
       },
       {
         "type": "header",
-        "content": "1.1. Danh mục menu"
+        "content": "2.1. Danh mục menu"
       },
       {
         "type": "link_list",
@@ -9070,7 +9081,7 @@
       },
       {
         "type": "header",
-        "content": "1.2. Bài mới"
+        "content": "2.2. Bài mới"
       },
       {
         "type": "checkbox",
@@ -9092,7 +9103,7 @@
       },
       {
         "type": "header",
-        "content": "2. Cam kết mua sắm"
+        "content": "3. Cam kết mua sắm"
       },
       {
         "type": "checkbox",

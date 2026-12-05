@@ -1,6 +1,4 @@
 {
-  "js": [
-    "theme/assets/gift-basket.js"
-  ],
-  "commit": "fix(fox-specialty): cart-content — bỏ dấu { } trong Liquid gây ThemeSyntaxError, dữ liệu giỏ quà truyền qua data-pairs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [],
+  "commit": "style(fox-specialty): trang nội dung theo hệ blog/bài viết — hero sơn mài (tiêu đề phụ + tên trang), nội dung khung kem, thanh bên dùng chung blog-sidebar (menu + bài mới), bỏ sidebar kính tối ActiveWear; setting page_eyebrow\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

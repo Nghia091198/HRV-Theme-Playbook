@@ -903,3 +903,38 @@
     transform: none;
   }
 }
+
+.fox-page .fox-page__hero {
+  margin-bottom: 0;
+}
+
+.fox-page .fox-page__layout {
+  margin-top: clamp(2.4rem, 3vw, 4rem);
+}
+
+.fox-page--full .fox-page__layout {
+  grid-template-columns: minmax(0, 80rem);
+  justify-content: center;
+}
+
+.fox-page__main {
+  min-width: 0;
+}
+
+.fox-page__main .breadcrumb-shop {
+  margin: 0 0 2.4rem;
+  padding: 0;
+}
+
+.fox-page__content {
+  padding: clamp(2.4rem, 3.2vw, 4rem);
+  background: #FBF9F4;
+  border-radius: 2.4rem;
+}
+
+@media (max-width: 767px) {
+  .fox-page__content {
+    padding: 2rem 1.6rem;
+    border-radius: 1.8rem;
+  }
+}
