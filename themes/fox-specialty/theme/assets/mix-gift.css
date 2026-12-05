@@ -61,7 +61,8 @@ mix-gift { display: block; }
 .fox-mix__item[aria-pressed="true"] .fox-mix__item-add::before { content: '✓'; font-size: 15px; }
 .fox-mix__item--contact { cursor: default; }
 .fox-mix__item--contact:hover { transform: none; box-shadow: 0 8px 24px rgb(52 53 47 / 6%); }
-.fox-mix__item--contact .fox-price-contact { color: var(--fox-mix-red); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.fox-mix__item--contact .fox-price-contact { display: inline-flex; align-items: center; min-height: 26px; margin-top: 4px; padding: 0 12px; color: var(--fox-mix-red); background: rgb(140 52 59 / 8%); border-radius: 999px; font-size: 12px; font-weight: 600; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+.fox-mix__item--contact .fox-price-contact:is(:hover, :focus-visible) { color: #fff; background: var(--fox-mix-red); }
 .fox-mix__empty { margin: 24px 0; color: var(--fox-mix-muted); text-align: center; }
 
 .fox-mix__stage { align-self: start; padding: 22px; background: #FBF9F4; border-radius: 24px; box-shadow: 0 20px 50px rgb(52 53 47 / 10%); }

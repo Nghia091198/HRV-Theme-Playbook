@@ -1,6 +1,4 @@
 {
-  "js": [
-    "theme/assets/mix-gift.js"
-  ],
-  "commit": "feat(fox-specialty): mix quà — món 0đ hiện \"Liên hệ\" như product loop, không thêm vào giỏ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [],
+  "commit": "fix(fox-specialty): nút Liên hệ mix quà dạng pill, marquee chậm lại (0.2), sửa list social footer, căn trái header story\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

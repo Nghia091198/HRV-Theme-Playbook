@@ -3210,7 +3210,7 @@
         "id": "home_marquee_speed",
         "label": "Tốc độ chạy",
         "info": "(0,1–2; giá trị càng lớn chạy càng nhanh)",
-        "default": "0.4"
+        "default": "0.2"
       },
       {
         "type": "checkbox",

@@ -683,12 +683,13 @@
   }
 }
 
-.fox-product-story__header {
-  margin-bottom: 32px;
+.fox-product-story .fox-product-story__header {
+  margin: 0 0 32px;
+  text-align: left;
 }
 
 .fox-product-story__desc {
-  max-width: 420px;
+  max-width: 480px;
   margin: 0;
 }
 

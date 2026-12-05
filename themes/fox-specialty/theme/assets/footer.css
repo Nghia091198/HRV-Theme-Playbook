@@ -205,16 +205,16 @@
 
 .fox-footer__socials .list-social {
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: .8rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.fox-footer__socials .list-social a {
+.fox-footer__socials .list-social .social-item a {
   display: grid;
-  width: 3.8rem;
-  height: 3.8rem;
+  width: 3.4rem;
+  height: 3.4rem;
   place-items: center;
   border: 1px solid rgba(247, 244, 236, .3);
   border-radius: 50%;
@@ -222,17 +222,21 @@
   transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 
-.fox-footer__socials .list-social a:hover,
-.fox-footer__socials .list-social a:focus-visible {
+.fox-footer__socials .list-social .social-item a:hover,
+.fox-footer__socials .list-social .social-item a:focus-visible {
   border-color: var(--fox-footer-gold);
   background: var(--fox-footer-gold);
   color: var(--fox-footer-bg);
 }
 
-.fox-footer__socials .icon-svg {
+.fox-footer__socials .list-social .social-item .icon-svg {
   width: 1.6rem;
   height: 1.6rem;
   fill: currentColor;
+}
+
+.fox-footer__socials .list-social .ss-lazada .icon-svg {
+  fill: none;
 }
 
 .fox-footer-menu {
