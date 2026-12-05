@@ -613,23 +613,45 @@
   }
 
   .fox-season-compare {
-    overflow-x: auto;
+    border-radius: 1.8rem;
   }
 
   .fox-season-compare__row {
-    grid-template-columns: 11rem repeat(var(--fox-season-cols, 3), minmax(10.4rem, 1fr));
-    min-width: max-content;
+    grid-template-columns: 7.6rem repeat(var(--fox-season-cols, 3), minmax(0, 1fr));
   }
 
   .fox-season-compare__label,
   .fox-season-compare__cell {
-    padding: 1.2rem;
-    font-size: 1.3rem;
+    min-width: 0;
+    padding: 1rem .6rem;
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+  }
+
+  .fox-season-compare__label {
+    padding-left: 1.2rem;
+  }
+
+  .fox-season-compare__row--head .fox-season-compare__cell {
+    padding-block: 1.4rem;
+    font-size: 1.5rem;
+  }
+
+  .fox-season-compare__price {
+    font-size: 1.25rem;
+  }
+
+  .fox-season-compare__row--action .fox-season-compare__cell {
+    padding-block: 1.2rem 1.4rem;
   }
 
   .fox-season-compare__choose {
     min-width: 0;
-    padding: 0 1.6rem;
+    width: 100%;
+    max-width: 8rem;
+    min-height: 3.4rem;
+    padding: 0 .8rem;
+    font-size: 1.3rem;
   }
 
   .fox-season__grid {

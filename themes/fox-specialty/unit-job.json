@@ -1,6 +1,4 @@
 {
-  "js": [
-    "theme/assets/page-fabric-lab.js"
-  ],
-  "commit": "feat(fox-specialty): trang quà tặng theo mùa theo design 19 — hero sơn mài 2 nút, 2 khối mùa Tết/Noel, khoảnh khắc mùa quà, bảng so sánh theo phân loại (giá + nút Chọn thêm giỏ), 2 set gợi ý tự tính tổng + thêm cả set, quà mùa này, câu chuyện mùa, bảo quản; settings nhóm 17 viết lại (season_*), bỏ setting chất liệu/ActiveWear\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [],
+  "commit": "fix(fox-specialty): bảng so sánh quà theo mùa trên mobile — cột thẳng hàng, vừa màn hình, không cuộn ngang\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
