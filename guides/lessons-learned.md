@@ -170,3 +170,31 @@ chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thê
   không mở; bấm Thêm vào giỏ → giỏ nhanh mở. Thử xong trả giỏ test về như cũ.
 - **Port sang theme khác** (vd FOX ActiveWear): chép đúng 6 điểm trên + file test, đổi `"family"` nếu khác dòng theme.
 
+
+## 10. Form và input
+
+- **Trường bắt buộc phải nhìn thấy được**: mọi `input` / `select` / `textarea` có `required` phải có dấu `*` cạnh nhãn.
+  Không gõ tay `*` vào từng nhãn: dùng một rule chung trong critical CSS (`src/critical-css/style-global.scss.liquid`),
+  dấu tự hiện theo thuộc tính `required`:
+
+  ```css
+  .fox-floating-field:has(> :is(input, textarea, select):required) > label::after,
+  .fox-account-field:has(:is(input, textarea, select):required) > label::after,
+  .fox-cart-field:has(> :is(input, textarea, select):required) > .fox-cart-field__label::after {
+      content: ' *';
+      color: var(--fox-required-color, #8C343B);
+  }
+  ```
+
+  - Nền tối (thẻ đăng nhập / đăng ký, mini account) đặt `--fox-required-color` sáng hơn; nhãn nổi nền trắng thì đổi lại
+    màu đậm (`:focus` / `:not(:placeholder-shown)` + `label::after`).
+  - Form chỉ có placeholder, không có nhãn hiện (vd trang liên hệ): thêm ` *` vào cuối placeholder.
+  - `select` có option rỗng làm nhãn (vd Quận/Huyện, Phường/Xã): thêm ` *` vào chữ option đó.
+  - Form một ô (newsletter, tìm kiếm) không cần `*`.
+  - Kiểu nhãn mới (class khác 3 class trên) → thêm selector vào rule chung, không viết rule riêng.
+- **Rà khi xong một form / trang có form**: `grep -rn "required" snippets templates`, mở từng form trên store, đối chiếu
+  mọi ô `required` đều có `*`; nhãn nổi không bị chồng chữ gợi ý (ô dùng nhãn nổi phải có `placeholder=" "`, gợi ý định
+  dạng như `mm/dd/yyyy` đưa vào nhãn).
+- **Autofill của trình duyệt** tô nền riêng: luôn khai báo `:-webkit-autofill` (`-webkit-box-shadow: 0 0 0 1000px <màu nền>
+  inset` + `-webkit-text-fill-color`) theo đúng màu nền form của theme. Màu chép từ theme khác (vd xám đen ActiveWear)
+  sẽ lộ ra khi khách để trình duyệt điền sẵn — kiểm bằng cách điền form một lần rồi mở lại.
