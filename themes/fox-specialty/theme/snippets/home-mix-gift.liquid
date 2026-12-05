@@ -96,13 +96,21 @@
             {%- if mix_count < mix_limit and product.available -%}
             {%- assign mix_count = mix_count | plus: 1 -%}
             <li data-mix-card data-type="{{ product.type | escape }}" data-price="{{ product.variants.first.price }}" data-order="{{ mix_count }}">
-              <button type="button" class="fox-mix__item" data-mix-item data-variant-id="{{ product.variants.first.id }}" data-price="{{ product.variants.first.price }}" data-title="{{ product.title | escape }}" aria-pressed="false">
-                <span class="fox-mix__item-media">{%- if product.featured_image -%}<img src="{{ product.featured_image | product_img_url: 'large' }}" width="300" height="300" loading="lazy" decoding="async" alt="" data-mix-image>{%- endif -%}</span>
-                <span class="fox-mix__item-badge" aria-hidden="true">✓ Trong giỏ</span>
+              {%- if product.variants.first.price == 0 -%}
+              <div class="fox-mix__item fox-mix__item--contact">
+                <span class="fox-mix__item-media">{%- if product.featured_image -%}<img src="{{ product.featured_image | product_img_url: 'large' }}" width="300" height="300" loading="lazy" decoding="async" alt="">{%- endif -%}</span>
                 <span class="fox-mix__item-title">{{ product.title }}</span>
-                <span class="fox-mix__item-price">{{ product.variants.first.price | money }}</span>
-                <span class="fox-mix__item-add" aria-hidden="true"></span>
-              </button>
+                <span class="fox-mix__item-price">{%- include 'product-price-contact' -%}</span>
+              </div>
+              {%- else -%}
+                <button type="button" class="fox-mix__item" data-mix-item data-variant-id="{{ product.variants.first.id }}" data-price="{{ product.variants.first.price }}" data-title="{{ product.title | escape }}" aria-pressed="false">
+                  <span class="fox-mix__item-media">{%- if product.featured_image -%}<img src="{{ product.featured_image | product_img_url: 'large' }}" width="300" height="300" loading="lazy" decoding="async" alt="" data-mix-image>{%- endif -%}</span>
+                  <span class="fox-mix__item-badge" aria-hidden="true">✓ Trong giỏ</span>
+                  <span class="fox-mix__item-title">{{ product.title }}</span>
+                  <span class="fox-mix__item-price">{{ product.variants.first.price | money }}</span>
+                  <span class="fox-mix__item-add" aria-hidden="true"></span>
+                </button>
+              {%- endif -%}
             </li>
             {%- endif -%}
           {%- endfor -%}

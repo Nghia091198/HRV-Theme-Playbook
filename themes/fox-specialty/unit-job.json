@@ -2,5 +2,5 @@
   "js": [
     "theme/assets/mix-gift.js"
   ],
-  "commit": "fix(fox-specialty): mix quà — hiện cả món 0đ trong nhóm (giá do shop tự khuyến mãi)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "feat(fox-specialty): mix quà — món 0đ hiện \"Liên hệ\" như product loop, không thêm vào giỏ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
