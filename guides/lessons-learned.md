@@ -53,6 +53,10 @@ hiệu năng ở `performance.md`.
   Dùng `split` + ghép lại.
 - Trên trang sản phẩm, `product` là biến toàn cục: `assign product = item` không thay được; vòng lặp phải là
   `for product in items`.
+- **Dấu `{` `}` trong chuỗi Liquid làm hỏng cả file** (`ThemeSyntaxError`, cả trang giỏ trắng): `{{ '{' }}`,
+  `prepend: '{'`… `unit-check` không bắt được lỗi này. Cần JSON thì ghép các cặp `"key":"value"` trong Liquid, in vào
+  `data-*` (`| escape`), phía JS bọc `{…}` rồi `JSON.parse`. Sửa snippet dùng chung (cart-content, header…) thì mở lại
+  trang trên store ngay sau khi watcher đẩy.
 - Nhánh CSS / logic theo template so khớp **chính xác** tên template (trang gán template không tồn tại sẽ rơi về
   `page.liquid`).
 
@@ -70,6 +74,10 @@ hiệu năng ở `performance.md`.
 - **Thuộc tính giỏ hàng**: muốn xoá thì gửi rỗng (`attributes[Key]=`); không ghi chuỗi "mặc định" (vd "Giao khi có hàng")
   vào đơn.
 
+- **Checkout Haravan hiện mọi cart attribute, kể cả khoá bắt đầu bằng `_`** (khác Shopify): khách thấy nguyên văn
+  `_gb Tên: 1178…:1,…`. Attribute chỉ dành cho nội dung **người đọc được** (ghi cho kho / khách). Dữ liệu máy (mã biến
+  thể, số lượng theo nhóm…) lưu `localStorage` theo tên nhóm; phần nhóm trong giỏ do JS dựng lại sau mỗi lần render
+  (`FOX.giftBasket.group`), trình duyệt mất dữ liệu thì chỉ mất phần gom nhóm, dòng attribute đọc được vẫn còn.
 - **Giỏ trống: kiểm tra bằng `cart.item_count == 0`**, không dùng `cart.items.size == 0` (giỏ rỗng trên Haravan làm
   điều kiện này sai, khối "chỉ hiện khi giỏ trống" biến mất).
 
