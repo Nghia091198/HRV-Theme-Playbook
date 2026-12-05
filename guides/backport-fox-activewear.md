@@ -41,6 +41,7 @@ Test hồi quy đi kèm: `tests/fox-specialty/cart-sync.test.mjs` (A1, A2, A5) v
 |---|---|---|---|
 | C1 | Tiêu đề section sản phẩm / bài viết liên quan ngoài trang chủ dùng `fox-section__title--related` + token `--fox-related-title-*` (chuẩn: "Sản phẩm đã xem" ở collection); rule `h2` chung của trang phải `:not(.fox-section__title--related)` | `src/critical-css/section.css`, các snippet carousel liên quan, `specialty-pages.css` (nếu có rule tương tự) | aa895f9, a09a86d |
 | C2 | Dấu `*` tự hiện cho mọi trường `required` (rule `:has(:required) > label::after` trong critical CSS); trang liên hệ thêm `*` vào placeholder; autofill theo màu nền form | `src/critical-css/style-global.scss.liquid`, `assets/customer.css`, `templates/page.contact.liquid`, `templates/customers[addresses].liquid` — chi tiết `lessons-learned.md` mục 10 | 623276b |
+| C3 | `select option` nền trắng chữ tối (rule chung), mũi tên `select` SVG theo màu theme; checkbox tự vẽ + `accent-color` chung; bọc label cho `form.set_as_default_checkbox` | `src/critical-css/style-global.scss.liquid`, `assets/account.css`, `templates/customers[addresses].liquid` | (commit kèm) |
 
 ## D. Quà tặng theo mốc (gift milestones) — đưa sang FOX ActiveWear
 

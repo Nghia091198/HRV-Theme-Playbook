@@ -195,6 +195,19 @@ chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thê
 - **Rà khi xong một form / trang có form**: `grep -rn "required" snippets templates`, mở từng form trên store, đối chiếu
   mọi ô `required` đều có `*`; nhãn nổi không bị chồng chữ gợi ý (ô dùng nhãn nổi phải có `placeholder=" "`, gợi ý định
   dạng như `mm/dd/yyyy` đưa vào nhãn).
+- **`select` trên nền tối**: danh sách option mở ra do trình duyệt vẽ, lấy nền từ `select` (nền trong suốt → xám đen
+  trên Windows) và chữ từ `option` → chữ tối trên nền tối, không đọc được. Rule chung trong critical CSS:
+  `select option { color: #34352F; background-color: #fff; }` (+ `option:disabled` mờ). Không đặt màu option riêng lẻ
+  theo từng form trừ khi muốn khác màu chung. Mũi tên mặc định của `select` thay bằng SVG theo màu theme
+  (`appearance: none` + `background-image`, chừa `padding-right`).
+- **Checkbox / radio**: không để checkbox gốc của trình duyệt (ô nhỏ xám, không theo màu theme).
+  - Rule chung `:where(input[type="checkbox"], input[type="radio"]) { accent-color: <màu nút chính> }` cho mọi ô sót.
+  - Ô nằm trên nền tối hoặc cần đúng design: bọc `<label>` quanh ô + chữ (bấm chữ cũng chọn được), `appearance: none`,
+    tự vẽ ô và dấu tick (`::after`), có trạng thái `:checked`, `:hover`, `:focus-visible`.
+  - Ô Haravan tự sinh (vd `{{ form.set_as_default_checkbox }}` ở sổ địa chỉ) không có label → tự bọc
+    `<label class="fox-account-check">…<span>chữ</span></label>` trong template.
+- **Rà khi xong một trang có form** (gộp với mục `*` ở trên): mở thử **từng `select`** (xem danh sách option đọc được
+  không), bấm **từng checkbox / radio**, điền tự động một lần — trên cả nền sáng và nền tối (popup, thẻ tài khoản, giỏ).
 - **Autofill của trình duyệt** tô nền riêng: luôn khai báo `:-webkit-autofill` (`-webkit-box-shadow: 0 0 0 1000px <màu nền>
   inset` + `-webkit-text-fill-color`) theo đúng màu nền form của theme. Màu chép từ theme khác (vd xám đen ActiveWear)
   sẽ lộ ra khi khách để trình duyệt điền sẵn — kiểm bằng cách điền form một lần rồi mở lại.

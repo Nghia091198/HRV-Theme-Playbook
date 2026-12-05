@@ -493,3 +493,16 @@ html[data-input="touch"] :focus-visible {
 .fox-floating-field > :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label::after {
     color: #B3261E;
 }
+
+select option {
+    color: #34352F;
+    background-color: #fff;
+}
+
+select option:disabled {
+    color: rgb(52 53 47 / 50%);
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--color-btn-bg-primary, #8C343B);
+}

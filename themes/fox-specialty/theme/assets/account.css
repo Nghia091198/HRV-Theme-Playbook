@@ -62,7 +62,15 @@
 
 .fox-account-legacy .input-ico { display: none; }
 .fox-account-legacy .input-textbox { box-sizing: border-box; width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--fox-account-border); border-radius: 9px; outline: none; background: rgb(255 255 255 / .08); color: #fff; }
-.fox-account-legacy select.input-textbox option { color: #111; }
+.fox-account-legacy select.input-textbox { padding-right: 40px; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23E0BF86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px; cursor: pointer; }
+.fox-account-legacy select.input-textbox option { color: #34352F; background-color: #fff; }
+.fox-account-check { display: inline-flex; gap: 10px; align-items: center; margin: 2px 0 4px; color: rgb(255 255 255 / .86); font-size: 14px; cursor: pointer; }
+.fox-account-check input[type="checkbox"] { position: relative; flex: 0 0 auto; width: 20px; height: 20px; margin: 0; border: 1.5px solid rgb(255 255 255 / .6); border-radius: 6px; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; transition: background-color .18s ease, border-color .18s ease; }
+.fox-account-check input[type="checkbox"]::after { position: absolute; top: 3px; left: 6px; width: 5px; height: 9px; border: solid #244B3C; border-width: 0 2px 2px 0; content: ''; opacity: 0; transform: rotate(45deg); }
+.fox-account-check input[type="checkbox"]:checked { border-color: #E0BF86; background: #E0BF86; }
+.fox-account-check input[type="checkbox"]:checked::after { opacity: 1; }
+.fox-account-check input[type="checkbox"]:focus-visible { outline: 2px solid #E0BF86; outline-offset: 2px; }
+.fox-account-check:hover input[type="checkbox"]:not(:checked) { border-color: #fff; }
 .fox-account-legacy .input-textbox:focus { border-color: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / .13); }
 .fox-account-legacy .action_bottom { display: flex; gap: 12px; align-items: center; }
 .fox-account-legacy .action_bottom .btn { min-height: 44px; padding: 0 22px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }

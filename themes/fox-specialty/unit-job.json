@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": true,
-  "commit": "fix(fox-specialty): trang yêu thích trống — khung rộng hết cột, căn giữa, bỏ cột tóm tắt trống, ẩn \"0 sản phẩm\"\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): select option đọc được trên nền tối, mũi tên select + checkbox tự vẽ ở sổ địa chỉ, accent-color chung; bài học form mục 10\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
