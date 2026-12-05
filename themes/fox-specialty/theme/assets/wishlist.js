@@ -205,6 +205,12 @@
       this.dataset.mode = this.#sharedIds.length ? 'shared' : 'own';
       this.#applyMode();
       this.addEventListener('click', (event) => this.#handleClick(event), { signal });
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('[data-role="share-panel"], [data-action="share"]')) this.#toggleShare(false);
+      }, { signal });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') this.#toggleShare(false);
+      }, { signal });
       document.addEventListener(CHANGE_EVENT, () => {
         if (this.dataset.mode === 'own') this.#sync();
       }, { signal });
@@ -226,7 +232,8 @@
     #applyMode() {
       const shared = this.dataset.mode === 'shared';
       const title = this.querySelector('[data-role="title"]');
-      if (title) title.textContent = shared ? this.dataset.titleShared : this.dataset.titleOwn;
+      if (title && shared) title.textContent = this.dataset.titleShared;
+      this.querySelector('[data-role="shared-banner"]')?.toggleAttribute('hidden', !shared);
       this.querySelector('.fox-wishlist__summary-own')?.toggleAttribute('hidden', shared);
       this.querySelector('.fox-wishlist__summary-shared')?.toggleAttribute('hidden', !shared);
     }
@@ -367,12 +374,14 @@
       set('stat-sale', String(data.onSale.length));
       set('stat-total', String(data.total));
       set('total-value', FOXWishlistMoney(data.value));
-      set('add-all-label', data.addable.length ? `Thêm ${data.addable.length} sản phẩm vào giỏ` : 'Thêm vào giỏ');
+      const addAllLabel = this.querySelector('[data-role="add-all-label"]');
+      const sharedLabel = this.dataset.mode === 'shared' ? addAllLabel?.dataset.labelShared : '';
+      set('add-all-label', sharedLabel || (data.addable.length ? `Thêm ${data.addable.length} món vào giỏ` : 'Thêm vào giỏ'));
 
       const save = this.querySelector('[data-role="total-save"]');
       if (save) {
         save.hidden = data.savings <= 0;
-        save.textContent = data.savings > 0 ? `Tiết kiệm ${FOXWishlistMoney(data.savings)} so với giá gốc` : '';
+        save.textContent = data.savings > 0 ? `Tiết kiệm ${FOXWishlistMoney(data.savings)} so với giá niêm yết` : '';
       }
       this.querySelectorAll('[data-action="add-all"]').forEach((button) => {
         button.disabled = !data.addable.length;
@@ -396,7 +405,15 @@
         return;
       }
       if (type === 'share') {
-        await this.#share();
+        this.#toggleShare();
+        return;
+      }
+      if (type === 'copy-link') {
+        await this.#copyLink();
+        return;
+      }
+      if (type === 'share-native') {
+        await this.#nativeShare();
         return;
       }
       if (type === 'save-shared') {
@@ -407,19 +424,55 @@
       if (type === 'add-all') await this.#addAll();
     }
 
-    async #share() {
+    #shareLink() {
       const ids = [...this.querySelectorAll('[data-role="item"]')].map((item) => item.dataset.productId).filter(Boolean).slice(0, MAX_SHARED_IDS);
-      if (!ids.length) return;
+      if (!ids.length) return '';
       const url = new URL(window.location.pathname, window.location.origin);
       url.searchParams.set(SHARE_PARAM, ids.join(','));
-      const link = url.toString().replace(/%2C/g, ',');
+      return url.toString().replace(/%2C/g, ',');
+    }
+
+    #toggleShare(force) {
+      const panel = this.querySelector('[data-role="share-panel"]');
+      const trigger = this.querySelector('[data-action="share"]');
+      if (!panel) return;
+      const open = typeof force === 'boolean' ? force : panel.hidden;
+      if (open) {
+        const link = this.#shareLink();
+        if (!link) return;
+        const encoded = encodeURIComponent(link);
+        const field = panel.querySelector('[data-role="share-url"]');
+        if (field) field.value = link;
+        panel.querySelector('[data-role="share-facebook"]')?.setAttribute('href', `https://www.facebook.com/sharer/sharer.php?u=${encoded}`);
+        panel.querySelector('[data-role="share-messenger"]')?.setAttribute('href', `fb-messenger://share/?link=${encoded}`);
+        panel.querySelector('[data-role="share-email"]')?.setAttribute('href', `mailto:?subject=${encodeURIComponent(document.title)}&body=${encoded}`);
+        panel.querySelector('[data-action="share-native"]')?.toggleAttribute('hidden', typeof navigator.share !== 'function');
+      }
+      panel.hidden = !open;
+      trigger?.setAttribute('aria-expanded', String(open));
+    }
+
+    async #copyLink() {
+      const field = this.querySelector('[data-role="share-url"]');
+      const button = this.querySelector('[data-action="copy-link"]');
+      if (!field?.value) return;
       try {
-        if (typeof navigator.share === 'function') {
-          await navigator.share({ title: document.title, url: link });
-          return;
-        }
-        await navigator.clipboard.writeText(link);
-        this.#status('Đã sao chép link danh sách. Gửi link này để chia sẻ.');
+        await navigator.clipboard.writeText(field.value);
+      } catch (error) {
+        field.select();
+        document.execCommand?.('copy');
+      }
+      if (button) {
+        button.textContent = 'Đã chép';
+        window.setTimeout(() => { button.textContent = 'Sao chép'; }, STATUS_DURATION);
+      }
+    }
+
+    async #nativeShare() {
+      const link = this.#shareLink();
+      if (!link || typeof navigator.share !== 'function') return;
+      try {
+        await navigator.share({ title: document.title, url: link });
       } catch (error) {
         if (error?.name !== 'AbortError') this.#status('Không chia sẻ được, hãy thử lại.');
       }

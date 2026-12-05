@@ -12609,8 +12609,8 @@
         "type": "text",
         "id": "wishlist_title",
         "label": "Tiêu đề",
-        "info": "(bỏ trống để dùng tên trang)",
-        "default": "Sản phẩm yêu thích"
+        "info": "(bỏ trống để dùng tên trang; bọc chữ trong *...* để in nghiêng màu nhấn)",
+        "default": "Danh sách *yêu thích*"
       },
       {
         "type": "text",
@@ -12642,6 +12642,18 @@
         "default": "Chia sẻ danh sách"
       },
       {
+        "type": "text",
+        "id": "wishlist_share_title",
+        "label": "Tiêu đề khung chia sẻ",
+        "default": "Chia sẻ danh sách"
+      },
+      {
+        "type": "text",
+        "id": "wishlist_share_desc",
+        "label": "Mô tả khung chia sẻ",
+        "default": "Gửi cho người thân để họ biết bạn muốn nhận quà gì."
+      },
+      {
         "type": "header",
         "content": "1.3. Danh sách được chia sẻ"
       },
@@ -12650,6 +12662,18 @@
         "id": "wishlist_shared_title",
         "label": "Tiêu đề khi xem danh sách được chia sẻ",
         "default": "Danh sách được chia sẻ"
+      },
+      {
+        "type": "text",
+        "id": "wishlist_shared_desc",
+        "label": "Mô tả dải thông báo danh sách được chia sẻ",
+        "default": "Một người thân muốn nhận những món quà này. Bạn có thể đặt trọn danh sách hoặc lưu lại."
+      },
+      {
+        "type": "text",
+        "id": "wishlist_shared_add_label",
+        "label": "Nhãn nút đặt cả danh sách được chia sẻ",
+        "default": "Đặt cả danh sách"
       },
       {
         "type": "text",

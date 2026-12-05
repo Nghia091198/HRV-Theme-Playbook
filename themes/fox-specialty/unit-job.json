@@ -1,4 +1,7 @@
 {
-  "js": [],
-  "commit": "fix(fox-specialty): nút Liên hệ mix quà dạng pill, marquee chậm lại (0.2), sửa list social footer, căn trái header story\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [
+    "theme/assets/wishlist.js"
+  ],
+  "critical": true,
+  "commit": "feat(fox-specialty): dấu * trường bắt buộc + autofill form tài khoản, trang yêu thích theo design (tóm tắt, khung chia sẻ, dải danh sách được chia sẻ), mini search tông pine, mini cart gutter 16/12 + cách footer\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

@@ -94,19 +94,19 @@
         <div class="fox-contact__fields">
           <label class="fox-contact__field">
             <span class="fox-contact__sr">Họ và tên</span>
-            <input type="text" name="contact[name]" autocomplete="name" placeholder="Họ và tên" required>
+            <input type="text" name="contact[name]" autocomplete="name" placeholder="Họ và tên *" required>
           </label>
           <label class="fox-contact__field">
             <span class="fox-contact__sr">Số điện thoại</span>
-            <input type="tel" name="contact[phone]" autocomplete="tel" placeholder="Số điện thoại" required>
+            <input type="tel" name="contact[phone]" autocomplete="tel" placeholder="Số điện thoại *" required>
           </label>
           <label class="fox-contact__field fox-contact__field--full">
             <span class="fox-contact__sr">Email</span>
-            <input type="email" name="contact[email]" autocomplete="email" placeholder="Email" required>
+            <input type="email" name="contact[email]" autocomplete="email" placeholder="Email *" required>
           </label>
           <label class="fox-contact__field fox-contact__field--full">
             <span class="fox-contact__sr">Nội dung</span>
-            <textarea name="contact[body]" rows="5" placeholder="{{ settings.contact_body_placeholder | default: 'Ngân sách, số người nhận, ngày cần giao…' | escape }}" required data-role="body"></textarea>
+            <textarea name="contact[body]" rows="5" placeholder="{{ settings.contact_body_placeholder | default: 'Ngân sách, số người nhận, ngày cần giao…' | escape }} *" required data-role="body"></textarea>
           </label>
         </div>
         <button type="submit" class="fox-contact__submit btn btn-secondary" button-effect>

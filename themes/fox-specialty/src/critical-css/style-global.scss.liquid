@@ -476,3 +476,20 @@ html[data-input="touch"] :focus-visible {
         --icon-height: 10px;
     }
 }
+
+.fox-floating-field:has(> :is(input, textarea, select):required) > label::after,
+.fox-account-field:has(:is(input, textarea, select):required) > label::after,
+.fox-cart-field:has(> :is(input, textarea, select):required) > .fox-cart-field__label::after {
+    content: ' *';
+    color: var(--fox-required-color, #8C343B);
+    font-weight: 700;
+}
+
+.fox-customer__card,
+.fox-mini-account__panel {
+    --fox-required-color: #F4A7A7;
+}
+
+.fox-floating-field > :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label::after {
+    color: #B3261E;
+}

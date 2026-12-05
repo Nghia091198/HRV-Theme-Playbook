@@ -1,7 +1,8 @@
 search-panel {
   --fox-search-glass:
-    radial-gradient(circle at 88% 115%, rgb(122 58 22 / 58%), transparent 46%),
-    linear-gradient(145deg, rgb(120 116 116 / 95%) 0%, rgb(50 49 49 / 97%) 50%, rgb(8 8 9) 100%);
+    radial-gradient(circle at 20% 30%, rgb(224 191 134 / 12%) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    radial-gradient(circle at 90% 110%, rgb(140 52 59 / 32%), transparent 45%),
+    linear-gradient(160deg, #2A5444 0%, #244B3C 48%, #1A382D 100%);
   --fox-search-line: rgb(255 255 255 / 14%);
   --fox-search-soft: rgb(255 255 255 / 8%);
   display: block;
@@ -29,7 +30,7 @@ html.fox-search-open {
   position: fixed;
   z-index: 98;
   inset: var(--fox-search-top, 0px) 0 0;
-  background: rgb(9 9 11 / 45%);
+  background: rgb(20 38 31 / 45%);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   opacity: 0;
@@ -216,14 +217,19 @@ search-panel[data-state="closing"] .fox-search__panel {
   gap: 0.6rem;
   height: 4.4rem;
   padding: 0 2rem;
-  color: var(--color-text-theme, #1b2631);
-  background: #fff;
+  color: #fff;
+  background: var(--fox-color-gold, #B48A4B);
   border: 0;
   border-radius: 999px;
   font: inherit;
   font-size: 1.4rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.fox-search__submit:is(:hover, :focus-visible) {
+  background: #9C743A;
 }
 
 .fox-search__submit .icon-svg {
@@ -405,7 +411,7 @@ search-panel[data-state="closing"] .fox-search__panel {
 .fox-search mark {
   padding: 0 0.15em;
   color: var(--color-text-theme, #1b2631);
-  background: rgb(246 227 161 / 92%);
+  background: #E0BF86;
   border-radius: 0.3rem;
 }
 
@@ -451,14 +457,14 @@ search-panel[data-state="closing"] .fox-search__panel {
 }
 
 .fox-search__tab[aria-selected="true"] {
-  color: var(--color-text-theme, #1b2631);
-  background: #fff;
-  border-color: #fff;
+  color: var(--fox-color-pine, #244B3C);
+  background: #F7F4EC;
+  border-color: #F7F4EC;
 }
 
 .fox-search__tab[aria-selected="true"] .fox-search__count {
   color: #fff;
-  background: var(--color-text-theme, #1b2631);
+  background: var(--fox-color-pine, #244B3C);
 }
 
 search-panel[data-loading="true"] .fox-search__zone {
@@ -537,14 +543,14 @@ search-panel[data-loading="true"] .fox-search__zone {
     grid-template-rows: auto 1fr;
     height: 100%;
     overflow: hidden;
-    color: var(--color-text-theme, #1b2631);
-    background: #fff;
-    border: 1px solid rgb(255 255 255 / 30%);
-    border-radius: 12px;
+    color: var(--color-text-theme, #34352F);
+    background: #F7F4EC;
+    border: 0;
+    border-radius: 18px;
   }
 
   .fox-search product-card .proloop--image {
-    background: #f2f1f1;
+    background: #EDE6D6;
     border-radius: 0;
   }
 
@@ -556,8 +562,8 @@ search-panel[data-loading="true"] .fox-search__zone {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px;
-    background: #fff;
+    padding: 12px 14px 14px;
+    background: #F7F4EC;
   }
 
   .fox-search product-card .pro--type {
@@ -573,9 +579,10 @@ search-panel[data-loading="true"] .fox-search__zone {
     display: -webkit-box;
     margin: 0 0 8px;
     overflow: hidden;
-    color: var(--color-text-theme, #1b2631);
-    font-size: 14.5px;
-    font-weight: 700;
+    color: var(--color-text-theme, #34352F);
+    font-family: var(--base-font-title);
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.35;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -591,8 +598,8 @@ search-panel[data-loading="true"] .fox-search__zone {
     align-items: baseline;
     gap: 5px 8px;
     margin: 0;
-    color: var(--color-text-theme, #1b2631);
-    font-size: 16px;
+    color: var(--color-btn-bg-primary, #8C343B);
+    font-size: 15px;
     font-weight: 700;
   }
 
