@@ -219,3 +219,6 @@ mix-gift[data-state="loading"] [data-role="submit"] { cursor: progress; opacity:
   .fox-mix__item-badge { display: none !important; }
   .fox-mix__item[aria-pressed="true"] { background: #F7FAF8; }
 }
+
+.fox-mix__pagination { margin-top: 24px; }
+.fox-mix__pagination[hidden] { display: none; }

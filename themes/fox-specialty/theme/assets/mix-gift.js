@@ -41,7 +41,8 @@
   class MixGift extends HTMLElement {
     #abort = null;
     #selected = new Map();
-    #filters = { type: '', price: '' };
+    #filters = { price: '' };
+    #page = 1;
 
     connectedCallback() {
       if (this.#abort) return;
@@ -49,6 +50,7 @@
       const { signal } = this.#abort;
       const role = (name) => this.querySelector(`[data-role="${name}"]`);
       this.min = Number(this.dataset.min) || 3;
+      this.pageSize = Number(this.dataset.pageSize) || 6;
       this.containers = readJson(role('containers'), []).filter((container) => container?.label);
       this.container = this.containers[0] || { label: '', max: 6, price: 0, free: true };
       this.basket = role('basket');
@@ -71,6 +73,7 @@
       role('sort')?.addEventListener('change', (event) => this.#sort(event.target.value), { signal });
       this.#renderContainers();
       this.#applyContainer(this.container);
+      this.#applyView();
       this.dataset.state = 'ready';
       this.#sync();
     }
@@ -88,6 +91,8 @@
       if (step) return this.#step(step.dataset.id, Number(step.dataset.mixStep));
       const remove = target.closest('[data-mix-remove]');
       if (remove) return this.#remove(remove.dataset.mixRemove);
+      const page = target.closest('[data-mix-page]');
+      if (page) return this.#goTo(Number(page.dataset.mixPage));
       const filter = target.closest('[data-mix-filter]');
       if (filter) return this.#filter(filter);
       const container = target.closest('[data-mix-container]');
@@ -158,23 +163,14 @@
     #filter(button) {
       const kind = button.dataset.mixFilter;
       const value = button.dataset.value || '';
-      this.#filters[kind] = kind === 'price' && this.#filters.price === value ? '' : value;
+      this.#filters[kind] = this.#filters[kind] === value ? '' : value;
       this.querySelectorAll(`[data-mix-filter="${kind}"]`).forEach((chip) => {
         const active = (chip.dataset.value || '') === this.#filters[kind];
         chip.classList.toggle('is-active', active);
         chip.setAttribute('aria-pressed', String(active));
       });
-      const [low, high] = (this.#filters.price || '').split('-').map(Number);
-      let visible = 0;
-      this.querySelectorAll('[data-mix-card]').forEach((card) => {
-        const price = Number(card.dataset.price) || 0;
-        const show = (!this.#filters.type || card.dataset.type === this.#filters.type)
-          && (!this.#filters.price || (price >= low && price < high));
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-      const empty = this.querySelector('[data-role="empty"]');
-      if (empty) empty.hidden = visible > 0;
+      this.#page = 1;
+      this.#applyView();
     }
 
     #sort(mode) {
@@ -184,6 +180,76 @@
       const direction = mode === 'price-desc' ? -1 : 1;
       cards.sort((a, b) => (Number(a.dataset[key]) - Number(b.dataset[key])) * direction);
       this.products.append(...cards);
+      this.#page = 1;
+      this.#applyView();
+    }
+
+    #matches(card) {
+      if (!this.#filters.price) return true;
+      const [low, high] = this.#filters.price.split('-').map(Number);
+      const price = Number(card.dataset.price) || 0;
+      return price >= low && price < high;
+    }
+
+    #applyView() {
+      if (!this.products) return;
+      const cards = Array.from(this.products.querySelectorAll('[data-mix-card]'));
+      const matching = cards.filter((card) => this.#matches(card));
+      const pages = Math.max(1, Math.ceil(matching.length / this.pageSize));
+      this.#page = Math.min(Math.max(1, this.#page), pages);
+      const start = (this.#page - 1) * this.pageSize;
+      const visible = new Set(matching.slice(start, start + this.pageSize));
+      cards.forEach((card) => { card.hidden = !visible.has(card); });
+      const empty = this.querySelector('[data-role="empty"]');
+      if (empty) empty.hidden = matching.length > 0;
+      this.#renderPagination(pages);
+    }
+
+    #pageButton(page, label, { current = false, direction = '' } = {}) {
+      if (current) {
+        const span = element('span', 'fox-pagination__link is-current', String(page));
+        span.setAttribute('aria-current', 'page');
+        return span;
+      }
+      const button = element('button', `fox-pagination__link btn btn-secondary${direction ? ' fox-pagination__link--direction' : ''}`);
+      button.type = 'button';
+      button.dataset.mixPage = String(page);
+      button.setAttribute('button-effect', '');
+      button.setAttribute('aria-label', label);
+      if (direction) {
+        button.dataset.paginationLink = direction;
+        button.innerHTML = '<svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-arrow-right"></use></svg>';
+      } else {
+        button.append(element('span', 'btn__label', String(page)));
+      }
+      const effect = element('span');
+      effect.setAttribute('data-btn-effect-span', '');
+      effect.setAttribute('aria-hidden', 'true');
+      button.append(effect);
+      return button;
+    }
+
+    #renderPagination(pages) {
+      const nav = this.querySelector('[data-role="pagination"]');
+      if (!nav) return;
+      nav.hidden = pages < 2;
+      if (pages < 2) { nav.replaceChildren(); return; }
+      const items = [];
+      if (this.#page > 1) items.push(this.#pageButton(this.#page - 1, 'Trang trước', { direction: 'previous' }));
+      const numbers = element('div', 'fox-pagination__pages');
+      for (let page = 1; page <= pages; page += 1) {
+        numbers.append(this.#pageButton(page, `Trang ${page}`, { current: page === this.#page }));
+      }
+      items.push(numbers);
+      if (this.#page < pages) items.push(this.#pageButton(this.#page + 1, 'Trang sau', { direction: 'next' }));
+      nav.replaceChildren(...items);
+    }
+
+    #goTo(page) {
+      this.#page = page;
+      this.#applyView();
+      const top = this.products.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fox-header-height')) || 92) - 16;
+      if (this.products.getBoundingClientRect().top < 0) window.scrollTo({ top, behavior: reducedMotion() ? 'auto' : 'smooth' });
     }
 
     #renderContainers() {

@@ -1,4 +1,6 @@
 {
-  "js": [],
-  "commit": "chore(fox-specialty): ghi lại home-product-tabs.liquid, product-tabs.js để watcher đẩy lên\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [
+    "theme/assets/mix-gift.js"
+  ],
+  "commit": "feat(fox-specialty): mix quà — bỏ chia tab theo loại, lấy toàn bộ món trong nhóm đã chọn, 6 món/trang có phân trang số (giữ lọc giá + sắp xếp ở trang soạn giỏ)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

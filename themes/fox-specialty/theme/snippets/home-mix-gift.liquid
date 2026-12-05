@@ -48,16 +48,8 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
-{%- assign mix_types = '|' -%}
-{%- for product in mix_collection.products limit: mix_limit -%}
-  {%- if product.available and product.price > 0 and product.type != blank -%}
-    {%- capture mix_type_token -%}|{{ product.type }}|{%- endcapture -%}
-    {%- unless mix_types contains mix_type_token -%}{%- assign mix_types = mix_types | append: product.type | append: '|' -%}{%- endunless -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- assign mix_type_list = mix_types | split: '|' -%}
 <section class="fox-mix{% if mix_gift_page %} fox-mix--page{% endif %}" aria-labelledby="fox-mix-title">
-  <mix-gift class="fox-mix__inner container" data-state="idle" data-min="{{ mix_min }}">
+  <mix-gift class="fox-mix__inner container" data-state="idle" data-min="{{ mix_min }}" data-page-size="6">
     <script type="application/json" data-role="containers">[{{ mix_containers_json | strip }}]</script>
     {%- unless mix_gift_page -%}
     <header class="fox-mix__head">
@@ -83,17 +75,12 @@
     {%- endunless -%}
     <div class="fox-mix__layout">
       <div class="fox-mix__catalog">
+        {%- if mix_gift_page -%}
         <div class="fox-mix__toolbar">
-          <div class="fox-mix__filters" role="group" aria-label="Lọc món">
-            <button type="button" class="fox-mix__chip is-active" data-mix-filter="type" data-value="" aria-pressed="true">Tất cả</button>
-            {%- for mix_type in mix_type_list -%}{%- if mix_type != blank -%}<button type="button" class="fox-mix__chip" data-mix-filter="type" data-value="{{ mix_type | escape }}" aria-pressed="false">{{ mix_type | escape }}</button>{%- endif -%}{%- endfor -%}
-            {%- if mix_gift_page -%}
-            <span class="fox-mix__filters-sep" aria-hidden="true"></span>
+          <div class="fox-mix__filters" role="group" aria-label="Lọc theo giá">
             <button type="button" class="fox-mix__chip" data-mix-filter="price" data-value="0-20000000" aria-pressed="false">Dưới 200.000₫</button>
             <button type="button" class="fox-mix__chip" data-mix-filter="price" data-value="20000000-50000000" aria-pressed="false">200–500.000₫</button>
-            {%- endif -%}
           </div>
-          {%- if mix_gift_page -%}
           <label class="fox-mix__sort"><span class="fox-mix__sr-only">Sắp xếp</span>
             <select data-role="sort">
               <option value="">Sắp xếp: Gợi ý</option>
@@ -101,8 +88,8 @@
               <option value="price-desc">Giá giảm dần</option>
             </select>
           </label>
-          {%- endif -%}
         </div>
+        {%- endif -%}
         <ul class="fox-mix__products" role="list" data-role="products">
           {%- assign mix_count = 0 -%}
           {%- for product in mix_collection.products -%}
@@ -121,6 +108,7 @@
           {%- endfor -%}
         </ul>
         <p class="fox-mix__empty" data-role="empty" hidden>Chưa có món phù hợp bộ lọc.</p>
+        <nav class="fox-pagination fox-mix__pagination" data-role="pagination" aria-label="Phân trang món quà" hidden></nav>
       </div>
 
       <aside class="fox-mix__stage" aria-label="Giỏ quà của bạn">

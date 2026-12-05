@@ -3657,13 +3657,15 @@
       {
         "type": "collection",
         "id": "mix_gift_collection",
-        "label": "Nhóm sản phẩm để chọn"
+        "label": "Nhóm sản phẩm để chọn",
+        "info": "Toàn bộ món trong nhóm này hiện trong mix quà (không chia tab)."
       },
       {
         "type": "text",
         "id": "mix_gift_limit",
-        "label": "Số sản phẩm hiển thị",
-        "default": "9"
+        "label": "Số món tối đa lấy từ nhóm",
+        "default": "24",
+        "info": "Hiện 6 món mỗi trang; nhiều hơn 6 món sẽ có phân trang. Chỉ lấy món còn hàng và có giá."
       },
       {
         "type": "header",
