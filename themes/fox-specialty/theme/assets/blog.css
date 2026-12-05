@@ -932,6 +932,11 @@
   border-radius: 2.4rem;
 }
 
+.fox-blog .fox-page__content > :first-child,
+.fox-blog .fox-page__content > :first-child > :first-child {
+  margin-top: 0;
+}
+
 @media (max-width: 767px) {
   .fox-page__content {
     padding: 2rem 1.6rem;
