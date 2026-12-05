@@ -40,3 +40,29 @@ html.fox-overlay-lock { scrollbar-gutter: stable; scrollbar-color: transparent t
     .fox-mini-account__view[data-account-view="login"] h2 { font-size: 23px; }
     .fox-mini-account__view .fox-mini-account__name { font-size: 2rem; }
 }
+
+.fox-mini-account__panel { width: min(340px, calc(100vw - 30px)); padding: 20px 22px; border-color: rgb(224 191 134 / 35%); border-radius: 18px; background: radial-gradient(circle at 20% 30%, rgb(224 191 134 / 12%) 0 2px, transparent 3px) 0 0 / 40px 40px, radial-gradient(circle at 90% 110%, rgb(140 52 59 / 30%), transparent 45%), linear-gradient(160deg, #2A5444 0%, #244B3C 50%, #1A382D 100%); color: #F7F4EC; font-size: 13px; box-shadow: 0 2rem 5rem rgb(20 38 31 / 35%); }
+.fox-mini-account__panel[data-open] { clip-path: inset(0 0 0 0 round 18px); }
+.fox-mini-account__close { top: 10px; right: 10px; width: 32px; height: 32px; border-color: rgb(224 191 134 / 35%); background: transparent; }
+.fox-mini-account__close:hover, .fox-mini-account__close:focus-visible { border-color: #E0BF86; background: rgb(224 191 134 / 14%); }
+.fox-mini-account__view[data-account-view] h2 { margin: 2px 0 14px; color: #fff; font-family: var(--base-font-title); font-size: 20px; font-weight: 600; text-align: left; }
+.fox-mini-account__view input { min-height: 44px; padding: 10px 12px; border-color: rgb(224 191 134 / 30%); border-radius: 10px; background: rgb(255 255 255 / 6%); font-size: 14px; }
+.fox-mini-account__view input:focus { border-color: #E0BF86; background: rgb(255 255 255 / 9%); box-shadow: 0 0 0 3px rgb(224 191 134 / 18%); }
+.fox-mini-account__view input:-webkit-autofill, .fox-mini-account__view input:-webkit-autofill:hover, .fox-mini-account__view input:-webkit-autofill:focus { -webkit-text-fill-color: #fff; -webkit-box-shadow: 0 0 0 1000px #2C4A3E inset; box-shadow: 0 0 0 1000px #2C4A3E inset; transition: background-color 9999s ease-out; }
+.fox-mini-account .fox-floating-field > label { color: rgb(247 244 236 / 70%); font-size: 13px; }
+.fox-mini-account .fox-floating-field > input:focus + label, .fox-mini-account .fox-floating-field > input:not(:placeholder-shown) + label { color: #244B3C; font-size: 11px; background: #F7F4EC; }
+.fox-mini-account__view form button { min-height: 42px; margin-top: 6px; font-size: 14px; }
+.fox-mini-account__view p { margin: 14px 0 6px; color: rgb(247 244 236 / 75%); font-size: 13px; }
+.fox-mini-account__view p a, .fox-mini-account__recover-link { color: #E0BF86; font-weight: 600; }
+.fox-mini-account__view .link { font-size: 13px; color: rgb(247 244 236 / 75%); }
+.fox-mini-account__view[data-account-view="account"] { gap: 4px; }
+.fox-mini-account__view .fox-mini-account__name, .fox-mini-account__view .fox-mini-account__name-label { color: #fff; font-family: var(--base-font-title); font-size: 18px; font-weight: 600; }
+.fox-mini-account__view .fox-mini-account__name { margin: 0 0 10px; padding-bottom: 12px; border-bottom: 1px solid rgb(224 191 134 / 25%); }
+.fox-mini-account__view .fox-mini-account__name-label { display: block; margin-bottom: 2px; color: #E0BF86; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.fox-mini-account__view[data-account-view="account"] > a { justify-self: stretch; padding: 8px 0; color: #F7F4EC; font-size: 14px; text-decoration: none; transition: color 180ms ease, padding-left 180ms ease; }
+.fox-mini-account__view[data-account-view="account"] > a:hover, .fox-mini-account__view[data-account-view="account"] > a:focus-visible { padding-left: 4px; color: #E0BF86; }
+.fox-mini-account__view[data-account-view="account"] > a:last-child { margin-top: 6px; padding-top: 12px; border-top: 1px solid rgb(224 191 134 / 25%); color: rgb(247 244 236 / 70%); }
+@media (min-width: 768px) {
+  .fox-mini-account__view[data-account-view] h2 { font-size: 21px; }
+  .fox-mini-account__view .fox-mini-account__name { font-size: 19px; }
+}
