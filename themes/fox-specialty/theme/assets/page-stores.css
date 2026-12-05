@@ -736,27 +736,21 @@
 
 @media (min-width: 992px) {
   .fox-stores .fox-stores__locator {
-    position: relative;
-    display: block;
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: 24px;
     height: 680px;
-    overflow: hidden;
-    background: #EDE6D6;
-    border-radius: 28px;
   }
 
   .fox-stores .fox-stores__map {
-    position: absolute;
-    inset: 0;
-    border-radius: 0;
+    border-radius: 28px;
   }
 
   .fox-stores .fox-stores__panel {
-    position: absolute;
-    z-index: 2;
-    top: 30px;
-    bottom: 30px;
-    left: 30px;
-    width: 390px;
+    background: #FBF9F4;
+    border-color: var(--stores-line);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

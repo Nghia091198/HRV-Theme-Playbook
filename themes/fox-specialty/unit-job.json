@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "style(fox-specialty): hệ thống cửa hàng — padding khung danh sách trên mobile\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "style(fox-specialty): hệ thống cửa hàng — danh sách và bản đồ chia 2 cột, không nằm đè bản đồ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
