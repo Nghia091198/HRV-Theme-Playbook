@@ -82,8 +82,20 @@ function createHaravanCart() {
   };
 }
 
+function createStorage(initial = {}) {
+  const data = new Map(Object.entries(initial));
+  return {
+    getItem: (key) => (data.has(key) ? data.get(key) : null),
+    setItem: (key, value) => data.set(key, String(value)),
+    removeItem: (key) => data.delete(key),
+    clear: () => data.clear(),
+  };
+}
+
 function setup() {
   const cart = createHaravanCart();
+  const localStorage = createStorage();
+  cart.storage = localStorage;
   let refreshes = 0;
   const http = {
     json: (url, options) => cart.http.json(url, options),
@@ -92,7 +104,7 @@ function setup() {
       return { querySelector: () => null };
     },
   };
-  const window = { FOX: { http }, addEventListener: () => {} };
+  const window = { FOX: { http }, addEventListener: () => {}, localStorage };
   const document = {
     readyState: "loading",
     body: null,
@@ -109,7 +121,11 @@ function setup() {
 
 const quantityOf = (cart, id) => cart.snapshot().items.find((item) => item.variant_id === id)?.quantity ?? 0;
 const attr = (cart, key) => cart.snapshot().attributes[key] ?? "";
-const dataOf = (cart, name) => attr(cart, `_gb ${name}`);
+const savedOf = (cart, name) => JSON.parse(cart.storage.getItem("fox-gift-baskets") || "{}")[name];
+const dataOf = (cart, name) => savedOf(cart, name)?.items ?? "";
+const cardOf = (cart, name) => savedOf(cart, name)?.card ?? "";
+const shellOf = (cart, name) => savedOf(cart, name)?.shell ?? "";
+const internalKeys = (cart) => Object.keys(cart.snapshot().attributes).filter((key) => /^_gb[cs]? /.test(key));
 const lineCount = (cart) => cart.snapshot().items.length;
 
 async function twoBaskets() {
@@ -137,7 +153,7 @@ test("hai giỏ trùng món: dòng hàng cộng dồn, mỗi giỏ có thông ti
   assert.equal(dataOf(cart, "Quà sếp"), "101:1,201:1");
   assert.equal(attr(cart, "Giỏ quà - Quà bố mẹ"),
     "Trà sen Tây Hồ - Lon 50g ×2, Hạt điều rang muối Bình Phước - Hũ 250g ×1, Hạt mắc ca sấy nứt vỏ - Hũ 250g ×1 · Thiệp: “Chúc bố mẹ an khang”");
-  assert.equal(attr(cart, "_gbc Quà bố mẹ"), "Chúc bố mẹ an khang");
+  assert.equal(cardOf(cart, "Quà bố mẹ"), "Chúc bố mẹ an khang");
   assert.equal(attr(cart, "Giỏ quà - Quà sếp"), "Trà sen Tây Hồ - Lon 50g ×1, Hạt điều rang muối Bình Phước - Hũ 250g ×1");
 });
 
@@ -208,7 +224,7 @@ test("đổi phân loại sang món đã có trong cùng giỏ thì gộp", asyn
 test("sửa lời nhắn: đổi thiệp, giữ món", async () => {
   const { basket, cart } = await twoBaskets();
   await basket.setCard("Quà sếp", "  Cảm ơn sếp  ");
-  assert.equal(attr(cart, "_gbc Quà sếp"), "Cảm ơn sếp");
+  assert.equal(cardOf(cart, "Quà sếp"), "Cảm ơn sếp");
   assert.match(attr(cart, "Giỏ quà - Quà sếp"), /Thiệp: “Cảm ơn sếp”$/);
   assert.equal(dataOf(cart, "Quà sếp"), "101:1,201:1");
   await basket.setCard("Quà sếp", "");
@@ -218,18 +234,18 @@ test("sửa lời nhắn: đổi thiệp, giữ món", async () => {
 test("vỏ miễn phí: ghi tên vỏ vào giỏ quà, không thêm dòng hàng cho vỏ, giữ khi sửa món, xoá khi bỏ giỏ", async () => {
   const ctx = setup();
   await ctx.basket.create({ name: "Quà bạn", items: [{ variantId: TEA, quantity: 1 }, { variantId: CASHEW, quantity: 2 }], shell: "Giỏ mây (miễn phí)" });
-  assert.equal(attr(ctx.cart, "_gbs Quà bạn"), "Giỏ mây (miễn phí)");
+  assert.equal(shellOf(ctx.cart, "Quà bạn"), "Giỏ mây (miễn phí)");
   assert.match(attr(ctx.cart, "Giỏ quà - Quà bạn"), /^Vỏ: Giỏ mây \(miễn phí\) · /);
   assert.equal(ctx.cart.state.items.length, 2);
   await ctx.basket.setItem("Quà bạn", TEA, 3);
-  assert.equal(attr(ctx.cart, "_gbs Quà bạn"), "Giỏ mây (miễn phí)");
+  assert.equal(shellOf(ctx.cart, "Quà bạn"), "Giỏ mây (miễn phí)");
   await ctx.basket.remove("Quà bạn");
-  assert.equal(attr(ctx.cart, "_gbs Quà bạn"), "");
+  assert.equal(shellOf(ctx.cart, "Quà bạn"), "");
 });
 
 test("giỏ không chọn vỏ: không ghi thông tin vỏ", async () => {
   const { cart } = await twoBaskets();
-  assert.equal(attr(cart, "_gbs Quà sếp"), "");
+  assert.equal(shellOf(cart, "Quà sếp"), "");
   assert.doesNotMatch(attr(cart, "Giỏ quà - Quà sếp"), /Vỏ:/);
 });
 
@@ -281,7 +297,7 @@ test("giới hạn: tên ≤ 30, thiệp ≤ 200, dòng mô tả ≤ 500 ký t�
   const name = await ctx.basket.create({ name: `[VIP] ${"N".repeat(60)}`, card: "C".repeat(300), items: Array.from({ length: 6 }, (_, i) => ({ variantId: 800 + i, quantity: 1 })) });
   assert.ok(name.length <= 30);
   assert.doesNotMatch(name, /[[\]]/);
-  assert.ok(attr(ctx.cart, `_gbc ${name}`).length <= 200);
+  assert.ok(cardOf(ctx.cart, name).length <= 200);
   assert.ok(attr(ctx.cart, `Giỏ quà - ${name}`).length <= 500);
   assert.equal(dataOf(ctx.cart, name), "800:1,801:1,802:1,803:1,804:1,805:1");
 });
@@ -315,9 +331,11 @@ test("Haravan thay toàn bộ attributes: giỏ quà không xoá giờ giao, ho�
   assert.equal(attributes["Delivery Time"], "06/12 14:00-16:00");
   assert.equal(attributes.invoice, "yes");
   assert.equal(attributes.bill_order_company, "Fox");
-  assert.equal(attributes["_gb A"], "101:1");
-  assert.equal(attributes["_gb B"], "101:1");
-  assert.equal(attributes["_gbc A"], "Thiệp A");
+  assert.equal(dataOf(ctx.cart, "A"), "101:1");
+  assert.equal(dataOf(ctx.cart, "B"), "101:1");
+  assert.equal(cardOf(ctx.cart, "A"), "Thiệp A");
+  assert.match(attributes["Giỏ quà - A"], /Thiệp: “Thiệp A”$/);
+  assert.ok(attributes["Giỏ quà - B"]);
 });
 
 test("ghi attributes cùng lúc (giờ giao + thiệp) không mất cái nào", async () => {
@@ -330,8 +348,8 @@ test("ghi attributes cùng lúc (giờ giao + thiệp) không mất cái nào", 
   const attributes = ctx.cart.snapshot().attributes;
   assert.equal(attributes["Delivery Time"], "asap");
   assert.equal(attributes.invoice, "no");
-  assert.equal(attributes["_gbc Quà sếp"], "Cảm ơn sếp");
-  assert.equal(attributes["_gb Quà bố mẹ"], "101:2,201:1,301:1");
+  assert.match(attributes["Giỏ quà - Quà sếp"], /Thiệp: “Cảm ơn sếp”$/);
+  assert.equal(dataOf(ctx.cart, "Quà bố mẹ"), "101:2,201:1,301:1");
 });
 
 test("xoá giỏ không để lại mục trống trong thông tin đơn hàng", async () => {
@@ -345,4 +363,33 @@ test("sửa một món chỉ tốn tối đa 5 request tới Haravan (không tí
   ctx.cart.state.requests = 0;
   await ctx.basket.setItem("Quà sếp", TEA, 2);
   assert.ok(ctx.cart.state.requests <= 5, `thực tế ${ctx.cart.state.requests}`);
+});
+
+test("thông tin đơn hàng (checkout) chỉ có dòng Giỏ quà, không có _gb / _gbc / _gbs", async () => {
+  const ctx = setup();
+  await ctx.basket.create({ name: "Quà bạn", card: "Vui nhé", shell: "Giỏ mây", items: [{ variantId: TEA, quantity: 1 }] });
+  await ctx.basket.setItem("Quà bạn", CASHEW, 1);
+  assert.deepEqual(internalKeys(ctx.cart), []);
+  assert.deepEqual(Object.keys(ctx.cart.snapshot().attributes), ["Giỏ quà - Quà bạn"]);
+});
+
+test("trình duyệt mất dữ liệu giỏ: dòng Giỏ quà trong đơn được giữ, không bị khớp lại hay xoá", async () => {
+  const ctx = await twoBaskets();
+  ctx.cart.storage.clear();
+  const before = ctx.cart.snapshot();
+  assert.equal(await ctx.basket.reconcile(), 0);
+  assert.deepEqual(ctx.cart.snapshot().attributes, before.attributes);
+  await assert.rejects(ctx.basket.create({ name: "Quà sếp", items: [{ variantId: TEA, quantity: 1 }] }), /đã có/);
+});
+
+test("giỏ tạo từ bản cũ (còn _gb trong đơn): chuyển mã món sang trình duyệt, xoá _gb khỏi đơn, giữ dòng Giỏ quà", async () => {
+  const ctx = setup();
+  await ctx.cart.http.json("/cart/add.js", { body: { id: TEA, quantity: 2 } });
+  await ctx.foxCart.setAttributes({ "Giỏ quà - Cũ": "Trà sen Tây Hồ - Lon 50g ×2 · Thiệp: “Xin chào”", "_gb Cũ": "101:2", "_gbc Cũ": "Xin chào", "_gbs Cũ": "Giỏ mây" });
+  assert.equal(await ctx.basket.reconcile(), 1);
+  assert.deepEqual(internalKeys(ctx.cart), []);
+  assert.equal(dataOf(ctx.cart, "Cũ"), "101:2");
+  assert.equal(cardOf(ctx.cart, "Cũ"), "Xin chào");
+  assert.match(attr(ctx.cart, "Giỏ quà - Cũ"), /^Vỏ: Giỏ mây · Trà sen Tây Hồ - Lon 50g ×2 · Thiệp: “Xin chào”$/);
+  assert.equal(await ctx.basket.reconcile(), 0);
 });

@@ -14,11 +14,16 @@ function makeRow(variantId, quantity, price) {
   };
 }
 
-function setup(rows, serverItems, { giftBar = false, renders = { count: 0 } } = {}) {
+function setup(rows, serverItems, { giftBar = false, giftBaskets = false, renders = { count: 0 } } = {}) {
   const view = {
     dataset: { itemCount: "0", totalPrice: "0" },
     querySelectorAll: (selector) => (selector === '[data-role="item"]' ? rows : []),
-    querySelector: (selector) => (giftBar && selector === "[data-gift-ms]" ? {} : null),
+    querySelector: (selector) => {
+      const parts = selector.split(",").map((part) => part.trim());
+      if (giftBar && parts.includes("[data-gift-ms]")) return {};
+      if (giftBaskets && parts.includes("[data-gift-baskets]")) return {};
+      return null;
+    },
   };
   const document = {
     body: null,
@@ -93,4 +98,13 @@ test("không có thanh mốc quà: cập nhật nhanh tại chỗ, không tải 
   const cart = setup(rows, server, { renders });
   await cart.setQuantity(1, 2);
   assert.equal(renders.count, 0);
+});
+
+test("có giỏ quà (nhóm do trình duyệt dựng): đổi số lượng phải vẽ lại giỏ để nhóm đúng số món", async () => {
+  const rows = [makeRow(278, 1, 15900000)];
+  const server = [{ variant_id: 278, quantity: 1, price: 15900000 }];
+  const renders = { count: 0 };
+  const cart = setup(rows, server, { giftBaskets: true, renders });
+  await cart.setQuantity(1, 2).catch(() => {});
+  assert.equal(renders.count, 1);
 });

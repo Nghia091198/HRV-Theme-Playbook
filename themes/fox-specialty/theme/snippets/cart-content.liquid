@@ -27,114 +27,29 @@
 
   <div class="fox-mini-cart__list" data-role="list" aria-live="polite">
     {%- if cart.items.size > 0 -%}
-      {%- assign gift_basket_names = '' -%}
-      {%- assign gift_basket_all_pairs = '' -%}
+      {%- for item in cart.items -%}
+        {%- assign cart_item_line = forloop.index -%}
+        {%- assign cart_item_quantity = item.quantity -%}
+        {%- assign cart_item_basket = '' -%}
+        {%- include 'cart-item' -%}
+      {%- endfor -%}
+      {%- assign gift_basket_json = '' -%}
+      {%- assign gift_basket_found = false -%}
       {%- for cart_attribute in cart.attributes -%}
         {%- assign cart_attribute_key = cart_attribute.first | append: '' -%}
-        {%- assign cart_attribute_prefix = cart_attribute_key | slice: 0, 4 -%}
         {%- assign cart_attribute_value = cart_attribute.last | append: '' | strip -%}
-        {%- if cart_attribute_prefix == '_gb ' and cart_attribute_value != blank -%}
-          {%- assign gift_basket_names = gift_basket_names | append: cart_attribute_key | append: '|' -%}
-          {%- assign gift_basket_all_pairs = gift_basket_all_pairs | append: cart_attribute_value | append: ',' -%}
+        {%- assign cart_attribute_label = cart_attribute_key | remove_first: 'Giỏ quà - ' -%}
+        {%- assign cart_attribute_prefix = cart_attribute_key | slice: 0, 3 -%}
+        {%- if cart_attribute_value != blank -%}
+          {%- if cart_attribute_label != cart_attribute_key or cart_attribute_prefix == '_gb' -%}
+            {%- if cart_attribute_label != cart_attribute_key -%}{%- assign gift_basket_found = true -%}{%- endif -%}
+            {%- capture gift_basket_pair -%}{{ cart_attribute_key | json | replace: '</', '<\/' }}:{{ cart_attribute_value | json | replace: '</', '<\/' }}{%- endcapture -%}
+            {%- if gift_basket_json != blank -%}{%- assign gift_basket_json = gift_basket_json | append: ',' -%}{%- endif -%}
+            {%- assign gift_basket_json = gift_basket_json | append: gift_basket_pair -%}
+          {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
-      {%- if gift_basket_names == blank -%}
-        {%- for item in cart.items -%}
-          {%- assign cart_item_line = forloop.index -%}
-          {%- assign cart_item_quantity = item.quantity -%}
-          {%- assign cart_item_basket = '' -%}
-          {%- include 'cart-item' -%}
-        {%- endfor -%}
-      {%- else -%}
-        <span hidden data-gift-baskets></span>
-        {%- assign gift_basket_keys = gift_basket_names | split: '|' -%}
-        {%- for gift_basket_key in gift_basket_keys -%}
-          {%- if gift_basket_key != blank -%}
-          {%- assign gift_basket_name = gift_basket_key | remove_first: '_gb ' -%}
-          {%- capture gift_card_key -%}_gbc {{ gift_basket_name }}{%- endcapture -%}
-          {%- assign gift_basket_data = '' -%}
-          {%- assign gift_card_message = '' -%}
-          {%- for cart_attribute in cart.attributes -%}
-            {%- assign cart_attribute_key = cart_attribute.first | append: '' -%}
-            {%- if cart_attribute_key == gift_basket_key -%}{%- assign gift_basket_data = cart_attribute.last | append: '' | strip -%}{%- endif -%}
-            {%- if cart_attribute_key == gift_card_key -%}{%- assign gift_card_message = cart_attribute.last | append: '' | strip -%}{%- endif -%}
-          {%- endfor -%}
-          {%- assign gift_basket_pairs = gift_basket_data | split: ',' -%}
-          {%- assign gift_basket_count = 0 -%}
-          {%- capture gift_basket_rows -%}
-            {%- for gift_basket_pair in gift_basket_pairs -%}
-              {%- assign gift_pair_id = gift_basket_pair | split: ':' | first | strip -%}
-              {%- assign gift_pair_quantity = gift_basket_pair | split: ':' | last | plus: 0 -%}
-              {%- for item in cart.items -%}
-                {%- assign cart_item_variant_key = item.variant_id | append: '' -%}
-                {%- if cart_item_variant_key == gift_pair_id and gift_pair_quantity > 0 -%}
-                  {%- assign cart_item_line = forloop.index -%}
-                  {%- assign cart_item_quantity = gift_pair_quantity -%}
-                  {%- if cart_item_quantity > item.quantity -%}{%- assign cart_item_quantity = item.quantity -%}{%- endif -%}
-                  {%- assign cart_item_basket = gift_basket_name -%}
-                  {%- assign gift_basket_count = gift_basket_count | plus: cart_item_quantity -%}
-                  {%- include 'cart-item' -%}
-                {%- endif -%}
-              {%- endfor -%}
-            {%- endfor -%}
-          {%- endcapture -%}
-          {%- if gift_basket_count > 0 -%}
-          <section class="fox-mini-cart__group fox-mini-cart__group--basket" aria-label="Giỏ quà {{ gift_basket_name | escape }}">
-            <header class="fox-mini-cart__group-head">
-              <div class="fox-mini-cart__group-title">
-                <span class="fox-mini-cart__group-tag">Giỏ quà · {{ gift_basket_count }} món</span>
-                <b>{{ gift_basket_name | escape }}</b>
-              </div>
-              <cart-gift-note class="fox-mini-cart__gift-note" data-basket="{{ gift_basket_name | escape }}">
-                <button type="button" class="fox-mini-cart__gift-action" data-role="toggle" aria-expanded="false" title="{% if gift_card_message != blank %}Sửa lời nhắn{% else %}Thêm lời nhắn{% endif %}">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
-                  <span>{% if gift_card_message != blank %}Sửa lời nhắn{% else %}Lời nhắn{% endif %}</span>
-                </button>
-                <button type="button" class="fox-mini-cart__gift-action fox-mini-cart__gift-action--remove" data-role="remove-basket" aria-label="Xoá giỏ {{ gift_basket_name | escape }}" title="Xoá giỏ">
-                  <svg class="icon-svg" aria-hidden="true"><use xlink:href="#ic-trash"></use></svg>
-                </button>
-                <div class="fox-mini-cart__gift-note-form" data-role="form" hidden>
-                  <textarea data-role="input" rows="2" maxlength="200" aria-label="Lời nhắn thiệp cho giỏ {{ gift_basket_name | escape }}" placeholder="Lời nhắn viết tay trên thiệp">{{ gift_card_message | escape }}</textarea>
-                  <div class="fox-mini-cart__gift-note-actions">
-                    <button type="button" data-role="cancel">Huỷ</button>
-                    <button type="button" data-role="save">Lưu lời nhắn</button>
-                  </div>
-                </div>
-              </cart-gift-note>
-            </header>
-            <p class="fox-mini-cart__group-card" data-role="gift-card"{% if gift_card_message == blank %} hidden{% endif %}>Thiệp: “<span data-role="gift-card-text">{{ gift_card_message | escape }}</span>”</p>
-            {{ gift_basket_rows }}
-          </section>
-          {%- endif -%}
-          {%- endif -%}
-        {%- endfor -%}
-        {%- assign gift_all_pairs = gift_basket_all_pairs | split: ',' -%}
-        {%- capture gift_loose_items -%}
-          {%- for item in cart.items -%}
-            {%- assign cart_item_line = forloop.index -%}
-            {%- assign cart_item_variant_key = item.variant_id | append: '' -%}
-            {%- assign gift_allocated = 0 -%}
-            {%- for gift_basket_pair in gift_all_pairs -%}
-              {%- assign gift_pair_id = gift_basket_pair | split: ':' | first | strip -%}
-              {%- if gift_pair_id == cart_item_variant_key -%}
-                {%- assign gift_pair_quantity = gift_basket_pair | split: ':' | last | plus: 0 -%}
-                {%- assign gift_allocated = gift_allocated | plus: gift_pair_quantity -%}
-              {%- endif -%}
-            {%- endfor -%}
-            {%- assign cart_item_quantity = item.quantity | minus: gift_allocated -%}
-            {%- if cart_item_quantity > 0 -%}
-              {%- assign cart_item_basket = '' -%}
-              {%- include 'cart-item' -%}
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endcapture -%}
-        {%- if gift_loose_items != blank -%}
-        <section class="fox-mini-cart__group" aria-label="Sản phẩm lẻ">
-          <header class="fox-mini-cart__group-head"><b>Sản phẩm lẻ</b></header>
-          {{ gift_loose_items }}
-        </section>
-        {%- endif -%}
-      {%- endif -%}
+      {%- if gift_basket_found -%}<script type="application/json" data-gift-baskets>{{ '{' }}{{ gift_basket_json }}{{ '}' }}</script>{%- endif -%}
       {%- include 'cart-variant-map' -%}
     {%- else -%}
       <div class="fox-mini-cart__empty">

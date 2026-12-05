@@ -42,6 +42,7 @@
 
         connectedCallback() {
             this.#removeLegacyVariantElements();
+            FOX.giftBasket?.group?.(this);
             this.#abort = new AbortController();
             const { signal } = this.#abort;
             this.addEventListener('click', (e) => this.#onClick(e), { signal });
@@ -113,6 +114,7 @@
 
         afterRender() {
             this.#removeLegacyVariantElements();
+            FOX.giftBasket?.group?.(this);
             this.#initSlider();
             this.#restoreDeferred();
         }

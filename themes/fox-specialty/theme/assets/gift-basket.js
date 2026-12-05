@@ -2,10 +2,14 @@
   const FOX = (window.FOX = window.FOX || {});
   const KEY = {
     label: 'Giỏ quà - ',
+  };
+  // Checkout Haravan hiện mọi cart attribute (kể cả khoá bắt đầu bằng "_"), nên mã món chỉ lưu trên trình duyệt.
+  const LEGACY_KEY = {
     data: '_gb ',
     card: '_gbc ',
     shell: '_gbs ',
   };
+  const STORE_KEY = 'fox-gift-baskets';
   // Đo trên store: giá trị cart attribute bị cắt ở 500 ký tự.
   const LIMITS = {
     value: 500,
@@ -26,6 +30,24 @@
     nameTaken: (name) => `Tên "${name}" đã có trong giỏ hàng, hãy chọn tên khác.`,
   };
   const NAME_UNSAFE = /[[\]\r\n]/g;
+
+  const store = {
+    read() {
+      try {
+        const value = JSON.parse(window.localStorage?.getItem(STORE_KEY) || '{}');
+        return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+      } catch (error) {
+        return {};
+      }
+    },
+    write(value) {
+      try {
+        window.localStorage?.setItem(STORE_KEY, JSON.stringify(value));
+      } catch (error) {
+        console.warn('[gift-basket] Trình duyệt không lưu được giỏ quà.', error?.message);
+      }
+    },
+  };
 
   const http = {
     json: (url, options) => {
@@ -78,15 +100,25 @@
 
   const formatItems = (items) => Array.from(items, ([variantId, quantity]) => `${variantId}:${quantity}`).join(',');
 
+  const labelNames = (attributes) => Object.entries(attributes || {})
+    .filter(([key, value]) => key.startsWith(KEY.label) && String(value || '').trim())
+    .map(([key]) => key.slice(KEY.label.length));
+
+  const legacyEntry = (attributes, name) => (attributes[`${LEGACY_KEY.data}${name}`]
+    ? { items: attributes[`${LEGACY_KEY.data}${name}`], card: attributes[`${LEGACY_KEY.card}${name}`] || '', shell: attributes[`${LEGACY_KEY.shell}${name}`] || '', legacy: true }
+    : null);
+
+  const hasLegacy = (attributes) => Object.keys(attributes || {}).some((key) => key.startsWith(LEGACY_KEY.data) || key.startsWith(LEGACY_KEY.card) || key.startsWith(LEGACY_KEY.shell));
+
   function readBaskets(cart) {
     const attributes = cart.attributes || {};
-    const baskets = [];
-    Object.entries(attributes).forEach(([key, value]) => {
-      if (!key.startsWith(KEY.data) || !value) return;
-      const name = key.slice(KEY.data.length);
-      baskets.push({ name, items: parseItems(value), card: attributes[`${KEY.card}${name}`] || '', shell: attributes[`${KEY.shell}${name}`] || '' });
+    const saved = store.read();
+    return labelNames(attributes).flatMap((name) => {
+      const entry = legacyEntry(attributes, name) || saved[name];
+      const items = parseItems(entry?.items);
+      if (!items.size) return [];
+      return [{ name, items, card: entry.card || '', shell: entry.shell || '', legacy: Boolean(entry.legacy) }];
     });
-    return baskets;
   }
 
   function readBasket(cart, name) {
@@ -110,15 +142,20 @@
   }
 
   function basketAttributes(basket, cart) {
-    if (!basket.items.size) {
-      return { [`${KEY.label}${basket.name}`]: '', [`${KEY.data}${basket.name}`]: '', [`${KEY.card}${basket.name}`]: '', [`${KEY.shell}${basket.name}`]: '' };
-    }
-    return {
-      [`${KEY.label}${basket.name}`]: describe(basket, cart),
-      [`${KEY.data}${basket.name}`]: formatItems(basket.items),
-      [`${KEY.card}${basket.name}`]: basket.card,
-      [`${KEY.shell}${basket.name}`]: basket.shell || '',
-    };
+    const attributes = { [`${KEY.label}${basket.name}`]: basket.items.size ? describe(basket, cart) : '' };
+    Object.values(LEGACY_KEY).forEach((prefix) => {
+      if (`${prefix}${basket.name}` in (cart.attributes || {})) attributes[`${prefix}${basket.name}`] = '';
+    });
+    return attributes;
+  }
+
+  function saveBaskets(baskets) {
+    const saved = store.read();
+    baskets.forEach((basket) => {
+      if (basket.items.size) saved[basket.name] = { items: formatItems(basket.items), card: basket.card || '', shell: basket.shell || '' };
+      else delete saved[basket.name];
+    });
+    store.write(saved);
   }
 
   async function writeBaskets(baskets) {
@@ -130,6 +167,7 @@
     const saved = (result?.attributes ? result : await readCart()).attributes || {};
     const lost = Object.entries(attributes).some(([key, value]) => (saved[key] || '') !== value);
     if (lost) throw new Error(MESSAGES.notSaved);
+    saveBaskets(baskets);
   }
 
   function fitToLines(baskets, cart) {
@@ -171,15 +209,126 @@
 
   async function reconcile() {
     const cart = await readCart();
-    const changed = fitToLines(readBaskets(cart), cart);
-    await writeBaskets(changed);
-    return changed.length;
+    const baskets = readBaskets(cart);
+    const changed = fitToLines(baskets, cart);
+    const legacy = hasLegacy(cart.attributes) ? baskets.filter((basket) => basket.legacy && !changed.includes(basket)) : [];
+    await writeBaskets([...changed, ...legacy]);
+    return changed.length + legacy.length;
+  }
+
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+  function groupHead(basket, count) {
+    const name = escapeHtml(basket.name);
+    const hasCard = Boolean(basket.card);
+    const card = escapeHtml(basket.card);
+    return `<header class="fox-mini-cart__group-head">
+      <div class="fox-mini-cart__group-title">
+        <span class="fox-mini-cart__group-tag">Giỏ quà · ${count} món</span>
+        <b>${name}</b>
+      </div>
+      <cart-gift-note class="fox-mini-cart__gift-note" data-basket="${name}">
+        <button type="button" class="fox-mini-cart__gift-action" data-role="toggle" aria-expanded="false" title="${hasCard ? 'Sửa lời nhắn' : 'Thêm lời nhắn'}">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
+          <span>${hasCard ? 'Sửa lời nhắn' : 'Lời nhắn'}</span>
+        </button>
+        <button type="button" class="fox-mini-cart__gift-action fox-mini-cart__gift-action--remove" data-role="remove-basket" aria-label="Xoá giỏ ${name}" title="Xoá giỏ">
+          <svg class="icon-svg" aria-hidden="true"><use xlink:href="#ic-trash"></use></svg>
+        </button>
+        <div class="fox-mini-cart__gift-note-form" data-role="form" hidden>
+          <textarea data-role="input" rows="2" maxlength="${LIMITS.card}" aria-label="Lời nhắn thiệp cho giỏ ${name}" placeholder="Lời nhắn viết tay trên thiệp">${card}</textarea>
+          <div class="fox-mini-cart__gift-note-actions">
+            <button type="button" data-role="cancel">Huỷ</button>
+            <button type="button" data-role="save">Lưu lời nhắn</button>
+          </div>
+        </div>
+      </cart-gift-note>
+    </header>
+    <p class="fox-mini-cart__group-card" data-role="gift-card"${hasCard ? '' : ' hidden'}>Thiệp: “<span data-role="gift-card-text">${card}</span>”</p>`;
+  }
+
+  function setRowQuantity(row, quantity, basketName = '') {
+    row.dataset.quantity = String(quantity);
+    row.dataset.basket = basketName;
+    const input = row.querySelector('[data-role="quantity"]');
+    if (input) input.value = quantity;
+  }
+
+  function groupList(list, source) {
+    let data = {};
+    try {
+      data = JSON.parse(source.textContent || '{}');
+    } catch (error) {
+      return;
+    }
+    const baskets = readBaskets({ attributes: data });
+    const saved = store.read();
+    const present = new Set(labelNames(data));
+    if (Object.keys(saved).some((name) => !present.has(name))) {
+      store.write(Object.fromEntries(Object.entries(saved).filter(([name]) => present.has(name))));
+    }
+    if (!baskets.length) return;
+
+    const rows = Array.from(list.querySelectorAll(':scope > [data-role="item"]'));
+    const left = new Map(rows.map((row) => [row, Number(row.dataset.lineQuantity) || Number(row.dataset.quantity) || 0]));
+    const sections = [];
+    baskets.forEach((basket) => {
+      const section = document.createElement('section');
+      section.className = 'fox-mini-cart__group fox-mini-cart__group--basket';
+      section.setAttribute('aria-label', `Giỏ quà ${basket.name}`);
+      let count = 0;
+      const picked = [];
+      basket.items.forEach((quantity, variantId) => {
+        let need = quantity;
+        rows.forEach((row) => {
+          if (need <= 0 || Number(row.dataset.variantId) !== variantId) return;
+          const take = Math.min(need, left.get(row) || 0);
+          if (take <= 0) return;
+          const clone = row.cloneNode(true);
+          setRowQuantity(clone, take, basket.name);
+          picked.push(clone);
+          left.set(row, left.get(row) - take);
+          need -= take;
+          count += take;
+        });
+      });
+      if (!count) return;
+      section.innerHTML = groupHead(basket, count);
+      section.append(...picked);
+      sections.push(section);
+    });
+    if (!sections.length) return;
+
+    const loose = rows.filter((row) => left.get(row) > 0);
+    loose.forEach((row) => setRowQuantity(row, left.get(row)));
+    rows[0].before(...sections);
+    if (loose.length) {
+      const section = document.createElement('section');
+      section.className = 'fox-mini-cart__group';
+      section.setAttribute('aria-label', 'Sản phẩm lẻ');
+      section.innerHTML = '<header class="fox-mini-cart__group-head"><b>Sản phẩm lẻ</b></header>';
+      sections[sections.length - 1].after(section);
+      section.append(...loose);
+    }
+    rows.forEach((row) => {
+      if (!loose.includes(row)) row.remove();
+    });
+  }
+
+  function group(scope = document) {
+    scope.querySelectorAll?.('[data-gift-baskets]').forEach((source) => {
+      const list = source.closest('[data-role="list"]');
+      if (!list || list.dataset.giftGrouped === 'true') return;
+      list.dataset.giftGrouped = 'true';
+      groupList(list, source);
+    });
   }
 
   FOX.giftBasket = {
     keys: KEY,
     basketName,
     reconcile,
+    group,
 
     async names() {
       return readBaskets(await readCart()).map((basket) => basket.name);
@@ -190,7 +339,7 @@
         const key = basketName(name);
         if (!key) throw new Error(MESSAGES.nameMissing);
         const cart = await readCart();
-        if (readBaskets(cart).some((basket) => basket.name === key)) throw new Error(MESSAGES.nameTaken(key));
+        if (labelNames(cart.attributes).includes(key)) throw new Error(MESSAGES.nameTaken(key));
         const quantities = lineQuantities(cart);
         const added = new Map();
         try {
@@ -257,6 +406,7 @@
       .catch((error) => console.warn('[gift-basket] Không khớp lại được giỏ quà.', error?.message));
   }
 
+  group();
   if (document.readyState === 'complete') reconcileOnCartPage();
   else window.addEventListener('load', reconcileOnCartPage, { once: true });
 })();

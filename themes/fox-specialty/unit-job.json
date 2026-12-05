@@ -1,5 +1,8 @@
 {
-  "js": [],
-  "critical": true,
-  "commit": "fix(fox-specialty): mega kiểu 1 — chữ danh mục đổi màu trễ theo hiệu ứng nền lan (vào 140ms, ra 180ms), không còn lệch màu khi hover\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [
+    "theme/assets/gift-basket.js",
+    "theme/assets/cart-root.js",
+    "theme/assets/cart.js"
+  ],
+  "commit": "fix(fox-specialty): giỏ quà không ghi _gb/_gbc/_gbs vào thông tin đơn (checkout Haravan hiện cả khoá \"_\") — chỉ giữ dòng \"Giỏ quà - Tên\"; mã món/thiệp/vỏ lưu trên trình duyệt, nhóm giỏ dựng phía trình duyệt; giỏ cũ còn _gb tự chuyển và xoá khỏi đơn; mất dữ liệu trình duyệt không xoá dòng giỏ quà; +4 test\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

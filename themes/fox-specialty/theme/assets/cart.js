@@ -16,7 +16,7 @@
     };
 
     const VIEW = '[data-role="cart-view"]';
-    const SERVER_RENDERED = '[data-gift-ms]';
+    const SERVER_RENDERED = '[data-gift-ms], [data-gift-baskets]';
     const NOTE_INPUT = '[data-role="note-input"]';
     const CART_COUNT = '.fox-header-action__badge:not(.fox-header-action__badge--wishlist), [data-role="cart-count"]';
     const NOTE_SAVE_DELAY = 600;
