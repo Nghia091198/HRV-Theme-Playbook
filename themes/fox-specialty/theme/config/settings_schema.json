@@ -12758,15 +12758,15 @@
         "type": "text",
         "id": "stores_title",
         "label": "Tiêu đề",
-        "info": "(bỏ trống: dùng tiêu đề trang)",
-        "default": "Hệ thống cửa hàng FOX"
+        "info": "(bỏ trống: dùng tiêu đề trang; bọc chữ trong *...* để in nghiêng màu nhấn)",
+        "default": "Hệ thống *cửa hàng*"
       },
       {
         "type": "textarea",
         "id": "stores_desc",
         "label": "Mô tả",
         "info": "(bỏ trống: dùng nội dung trang)",
-        "default": "Thử đồ, đổi size và nhận hàng tại cửa hàng gần bạn nhất."
+        "default": "Ghé cửa hàng gần bạn để thử trà, chọn hộp quà và nhận hàng ngay trong ngày."
       }
     ]
   },

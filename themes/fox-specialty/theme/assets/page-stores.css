@@ -530,3 +530,238 @@
     flex: 1;
   }
 }
+
+.fox-stores.fox-stores {
+  --stores-ink: var(--color-text-theme, #34352F);
+  --stores-muted: rgb(52 53 47 / 68%);
+  --stores-line: var(--color-border, #DED8CA);
+  --stores-paper: #F7F4EC;
+  --stores-accent: var(--color-btn-bg-primary, #8C343B);
+  --stores-accent-soft: rgb(140 52 59 / 8%);
+  --stores-accent-ink: var(--color-btn-bg-primary, #8C343B);
+  padding-bottom: 72px;
+}
+
+.fox-stores .fox-stores__hero {
+  display: block;
+  padding: 8px 0 28px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.fox-stores .fox-stores__hero :is(h1, p) {
+  color: inherit;
+}
+
+.fox-stores .fox-stores__title {
+  font-size: clamp(3.4rem, 4.6vw, 5.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.fox-stores .fox-stores__title em {
+  color: var(--stores-accent);
+}
+
+.fox-stores .fox-stores__desc {
+  margin-top: 10px;
+  color: var(--stores-muted);
+  font-size: 15px;
+}
+
+.fox-stores .fox-stores__stats {
+  display: none;
+}
+
+.fox-stores .fox-stores__map {
+  background: #EDE6D6;
+  border: 0;
+}
+
+.fox-stores .fox-stores__map-empty {
+  color: var(--stores-muted);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 39px, rgb(180 138 75 / 14%) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgb(180 138 75 / 14%) 39px 40px),
+    #EDE6D6;
+}
+
+.fox-stores .fox-stores__map-empty svg {
+  color: var(--stores-accent);
+}
+
+.fox-stores .fox-stores__panel {
+  gap: 12px;
+  padding: 22px;
+  background: rgb(251 249 244 / 94%);
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgb(52 53 47 / 14%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.fox-stores .fox-stores__search {
+  height: 46px;
+}
+
+.fox-stores .fox-stores__search input[type="search"] {
+  background: #fff;
+  border-color: var(--stores-line);
+  font-size: 14px;
+}
+
+.fox-stores .fox-stores__chip {
+  height: 40px;
+  padding: 0 18px;
+  color: var(--stores-ink);
+  background: #fff;
+  border-color: var(--stores-line);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fox-stores .fox-stores__chip:hover {
+  border-color: var(--stores-accent);
+}
+
+.fox-stores .fox-stores__chip.is-active {
+  color: #fff;
+  background: var(--stores-accent);
+  border-color: var(--stores-accent);
+  font-weight: 600;
+}
+
+.fox-stores .fox-stores__near {
+  font-size: 12.5px;
+}
+
+.fox-stores .fox-stores__status {
+  background: #fff;
+}
+
+.fox-stores .fox-stores__store {
+  padding: 16px 18px;
+  color: var(--stores-ink);
+  background: #fff;
+  border: 1px solid var(--stores-line);
+  border-radius: 16px;
+  box-shadow: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.fox-stores .fox-stores__store:hover {
+  border-color: rgb(140 52 59 / 45%);
+}
+
+.fox-stores .fox-stores__store.is-active {
+  background: #F6EFEA;
+  border-color: var(--stores-accent);
+  box-shadow: none;
+}
+
+.fox-stores .fox-stores__index {
+  display: none;
+}
+
+.fox-stores .fox-stores__select,
+.fox-stores .fox-stores__info {
+  padding-left: 0;
+}
+
+.fox-stores .fox-stores__name {
+  font-family: var(--base-font-title);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fox-stores .fox-stores__badge {
+  color: var(--stores-accent);
+  background: var(--stores-accent-soft);
+  border: 0;
+  font-size: 11px;
+}
+
+.fox-stores .fox-stores__info {
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.fox-stores .fox-stores__line {
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.fox-stores .fox-stores__line svg {
+  width: 14px;
+  height: 14px;
+  color: var(--fox-color-gold, #B48A4B);
+}
+
+.fox-stores .fox-stores__actions {
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.fox-stores .fox-stores__action.btn {
+  min-height: 0;
+  padding: 0;
+  color: var(--stores-accent);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.fox-stores .fox-stores__action.btn [data-btn-effect-span] {
+  display: none;
+}
+
+.fox-stores .fox-stores__action.btn:is(:hover, :focus-visible) {
+  color: var(--fox-color-pine, #244B3C);
+  background: none;
+}
+
+.fox-stores .fox-stores__action-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+}
+
+@media (min-width: 992px) {
+  .fox-stores .fox-stores__locator {
+    position: relative;
+    display: block;
+    height: 680px;
+    overflow: hidden;
+    background: #EDE6D6;
+    border-radius: 28px;
+  }
+
+  .fox-stores .fox-stores__map {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .fox-stores .fox-stores__panel {
+    position: absolute;
+    z-index: 2;
+    top: 30px;
+    bottom: 30px;
+    left: 30px;
+    width: 390px;
+  }
+}
+
+@media (max-width: 991px) {
+  .fox-stores .fox-stores__map {
+    border-radius: 22px;
+  }
+}

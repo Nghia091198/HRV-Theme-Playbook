@@ -5,7 +5,7 @@
     {%- include 'component-breadcrumb' with container: false, bgColor: 'transparent' -%}
     <header class="fox-stores__hero">
       <div class="fox-stores__intro">
-        <h1 class="fox-stores__title" setting-id="stores_title" setting-type="text">{{ stores_title | escape }}</h1>
+        <h1 class="fox-stores__title" setting-id="stores_title" setting-type="text">{%- include 'home-title-text' with title_text: stores_title -%}</h1>
         {%- if stores_desc != blank -%}
           <p class="fox-stores__desc" setting-id="stores_desc" setting-type="textarea">{{ stores_desc | escape }}</p>
         {%- elsif page.content != blank -%}
