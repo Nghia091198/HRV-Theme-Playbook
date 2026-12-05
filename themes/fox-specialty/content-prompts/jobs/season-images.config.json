@@ -1,0 +1,11 @@
+{
+  "spec": "../season/images.json",
+  "root": "D:\\Theme by claude\\fox-images\\fox-specialty\\season",
+  "cli": "D:\\Theme by claude\\haravan-content-manager\\scripts\\generate-fox-image.mjs",
+  "sharp": "D:\\Theme by claude\\haravan-content-manager\\node_modules\\sharp",
+  "brandSpec": "D:\\Theme by claude\\fox-images\\fox-specialty\\p1\\visual-spec.json",
+  "qcModel": "cx/gpt-6-sol",
+  "log": "season-images.events.log",
+  "avoid": "Avoid: people, hands, fingers, faces, body parts, text, letters, numbers, logos, labels with writing, watermarks, brand marks, fake stamps, plastic-looking food, CGI render look, oversaturated colours, HDR look, duplicated objects, floating objects, impossible reflections, harsh flash, orange colour cast, collage, split panels, borders, Christmas trees, ornaments, snow, dried-orange-and-cinnamon decorations.",
+  "outDir": "D:\\Haravan-Theme-Playbook\\themes\\fox-specialty\\upload\\season"
+}

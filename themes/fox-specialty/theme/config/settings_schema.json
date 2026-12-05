@@ -10566,11 +10566,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "- Tạo mới một trang nội dung cho trang Chất liệu, bạn truy cập vào mục Website → Trang nội dung → Tạo trang."
-      },
-      {
-        "type": "paragraph",
-        "content": "- Tại bước Tạo trang, phần giao diện → bạn chọn page.fabric-lab và nhấp Lưu."
+        "content": "- Tạo trang nội dung (Website → Trang nội dung), phần giao diện chọn page.fabric-lab rồi lưu. Bọc chữ trong *...* ở các tiêu đề để in nghiêng màu nhấn."
       },
       {
         "type": "header",
@@ -10578,1565 +10574,862 @@
       },
       {
         "type": "checkbox",
-        "id": "fabric_hero_show",
+        "id": "season_hero_show",
         "label": "Hiển thị?",
         "default": true
       },
       {
-        "type": "image_picker",
-        "id": "fabric_hero_image",
-        "label": "Hình ảnh",
-        "info": "(1000x760px, cận chất vải)"
-      },
-      {
         "type": "text",
-        "id": "fabric_hero_image_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_hero_eyebrow",
+        "id": "season_hero_eyebrow",
         "label": "Tiêu đề phụ",
-        "default": "FOX Lab"
+        "default": "Quà tặng theo mùa"
       },
       {
         "type": "text",
-        "id": "fabric_hero_title",
+        "id": "season_hero_title",
         "label": "Tiêu đề",
-        "info": "(bỏ trống dùng tên trang)",
-        "default": "Chất liệu làm nên mỗi chuyển động"
+        "info": "(bỏ trống: dùng tên trang)",
+        "default": "Mùa nào *quà nấy*"
       },
       {
         "type": "textarea",
-        "id": "fabric_hero_desc",
+        "id": "season_hero_desc",
         "label": "Mô tả",
-        "default": "Từng sợi vải được thử trên những buổi tập thật: gập, vặn, chạy và đổ mồ hôi, trước khi trở thành sản phẩm của bạn."
+        "default": "Hộp quà Tết sum vầy, giỏ quà Noel ấm áp — gói tay sẵn, giao đúng ngày."
       },
       {
         "type": "header",
-        "content": "1.1. Thông tin 1"
+        "content": "1.1. Nút 1"
       },
       {
         "type": "text",
-        "id": "fabric_stat_1_value",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để ẩn)",
-        "default": "4 chiều"
+        "id": "season_hero_tab_1_label",
+        "label": "Nhãn nút",
+        "default": "Tết 2027"
       },
       {
         "type": "text",
-        "id": "fabric_stat_1_label",
-        "label": "Nội dung",
-        "default": "Co giãn"
+        "id": "season_hero_tab_1_url",
+        "label": "Đường dẫn",
+        "info": "(#season-split-1 / #season-split-2 để cuộn tới khối mùa tương ứng)",
+        "default": "#season-split-1"
       },
       {
         "type": "header",
-        "content": "1.2. Thông tin 2"
+        "content": "1.2. Nút 2"
       },
       {
         "type": "text",
-        "id": "fabric_stat_2_value",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để ẩn)",
-        "default": "2×"
+        "id": "season_hero_tab_2_label",
+        "label": "Nhãn nút",
+        "default": "Giáng sinh"
       },
       {
         "type": "text",
-        "id": "fabric_stat_2_label",
-        "label": "Nội dung",
-        "default": "Khô nhanh hơn cotton"
+        "id": "season_hero_tab_2_url",
+        "label": "Đường dẫn",
+        "info": "(#season-split-1 / #season-split-2 để cuộn tới khối mùa tương ứng)",
+        "default": "#season-split-2"
       },
       {
         "type": "header",
-        "content": "1.3. Thông tin 3"
-      },
-      {
-        "type": "text",
-        "id": "fabric_stat_3_value",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để ẩn)",
-        "default": "UPF 50+"
-      },
-      {
-        "type": "text",
-        "id": "fabric_stat_3_label",
-        "label": "Nội dung",
-        "default": "Chống tia UV"
-      },
-      {
-        "type": "header",
-        "content": "2. Công nghệ chất liệu"
+        "content": "2. Hai mùa quà"
       },
       {
         "type": "checkbox",
-        "id": "fabric_tech_show",
+        "id": "season_split_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "2.1. Mùa 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_split_1_show",
         "label": "Hiển thị?",
         "default": true
       },
       {
         "type": "text",
-        "id": "fabric_tech_eyebrow",
+        "id": "season_split_1_eyebrow",
         "label": "Tiêu đề phụ",
-        "default": "Công nghệ"
+        "default": "Tết 2027"
       },
       {
         "type": "text",
-        "id": "fabric_tech_title",
+        "id": "season_split_1_title",
         "label": "Tiêu đề",
-        "default": "4 điều làm nên một bộ đồ tập tốt"
-      },
-      {
-        "type": "header",
-        "content": "2.1. Công nghệ 1"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_tech_1_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_tech_1_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
+        "default": "Sum vầy *đủ đầy*"
       },
       {
         "type": "text",
-        "id": "fabric_tech_1_title",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Co giãn 4 chiều"
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_1_desc",
+        "id": "season_split_1_desc",
         "label": "Mô tả",
-        "default": "Đàn hồi theo mọi hướng, ôm dáng mà không bó khi gập người."
+        "default": "Hộp sơn mài đỏ, mứt gừng, trà sen cho mâm quà Tết."
       },
       {
         "type": "text",
-        "id": "fabric_tech_1_level",
-        "label": "Mức độ",
-        "info": "(0–100, 0 để ẩn thanh mức độ)",
-        "default": "92"
+        "id": "season_split_1_button",
+        "label": "Nhãn nút",
+        "default": "Xem quà Tết"
       },
       {
-        "type": "header",
-        "content": "2.2. Công nghệ 2"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_tech_2_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_tech_2_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_2_title",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Khô nhanh"
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_2_desc",
-        "label": "Mô tả",
-        "default": "Đẩy mồ hôi ra bề mặt vải, khô nhanh gấp 2 lần cotton."
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_2_level",
-        "label": "Mức độ",
-        "info": "(0–100, 0 để ẩn thanh mức độ)",
-        "default": "85"
-      },
-      {
-        "type": "header",
-        "content": "2.3. Công nghệ 3"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_tech_3_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_tech_3_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_3_title",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Thoáng khí"
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_3_desc",
-        "label": "Mô tả",
-        "default": "Kết cấu lỗ siêu nhỏ, lưu thông không khí khi vận động mạnh."
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_3_level",
-        "label": "Mức độ",
-        "info": "(0–100, 0 để ẩn thanh mức độ)",
-        "default": "78"
-      },
-      {
-        "type": "header",
-        "content": "2.4. Công nghệ 4"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_tech_4_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_tech_4_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_4_title",
-        "label": "Tiêu đề",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Chống UV 50+"
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_4_desc",
-        "label": "Mô tả",
-        "default": "Bảo vệ da khi chạy bộ, tập ngoài trời buổi sáng."
-      },
-      {
-        "type": "text",
-        "id": "fabric_tech_4_level",
-        "label": "Mức độ",
-        "info": "(0–100, 0 để ẩn thanh mức độ)",
-        "default": "70"
-      },
-      {
-        "type": "header",
-        "content": "3. So sánh dòng vải"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_compare_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "fabric_compare_eyebrow",
-        "label": "Nhãn nhỏ",
-        "default": "So sánh"
-      },
-      {
-        "type": "text",
-        "id": "fabric_compare_title",
-        "label": "Tiêu đề",
-        "default": "Chọn dòng vải hợp với bạn"
-      },
-      {
-        "type": "header",
-        "content": "3.1. Dòng vải 1"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_1_show",
-        "label": "Hiển thị1?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_1_name",
-        "label": "Tên dòng vải 1",
-        "default": "AeroFlex"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_1_feel",
-        "label": "Cảm giác dòng vải 1",
-        "default": "Mịn, mát tay"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_1_stretch",
-        "label": "Co giãn dòng vải 1",
-        "info": "(1–5)",
-        "default": "5"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_1_air",
-        "label": "Thoáng khí dòng vải 1",
-        "info": "(1–5)",
-        "default": "3"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_1_use",
-        "label": "Hợp với dòng vải 1",
-        "default": "Chạy bộ · Gym"
-      },
-      {
-        "type": "header",
-        "content": "3.2. Dòng vải 2"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_2_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_2_name",
-        "label": "Tên dòng vải 2",
-        "default": "CloudSoft"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_2_feel",
-        "label": "Cảm giác dòng vải 2",
-        "default": "Mềm như da thứ hai"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_2_stretch",
-        "label": "Co giãn dòng vải 2",
-        "info": "(1–5)",
-        "default": "4"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_2_air",
-        "label": "Thoáng khí dòng vải 2",
-        "info": "(1–5)",
-        "default": "4"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_2_use",
-        "label": "Hợp với dòng vải 2",
-        "default": "Yoga · Pilates"
-      },
-      {
-        "type": "header",
-        "content": "3.3. Dòng vải 3"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_3_show",
-        "label": "Hiển thị3?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_3_name",
-        "label": "Tên dòng vải 3",
-        "default": "CoolMesh"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_3_feel",
-        "label": "Cảm giác dòng vải 3",
-        "default": "Nhẹ, lưới thoáng"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_3_stretch",
-        "label": "Co giãn dòng vải 3",
-        "info": "(1–5)",
-        "default": "3"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_3_air",
-        "label": "Thoáng khí dòng vải 3",
-        "info": "(1–5)",
-        "default": "5"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_3_use",
-        "label": "Hợp với dòng vải 3",
-        "default": "HIIT · Tập ngoài trời"
-      },
-      {
-        "type": "header",
-        "content": "3.4. Dòng vải 4"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_4_show",
-        "label": "Hiển thị dòng vải 4?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_4_name",
-        "label": "Tên dòng vải 4",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_4_feel",
-        "label": "Cảm giác dòng vải 4",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_4_stretch",
-        "label": "Co giãn dòng vải 4",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_4_air",
-        "label": "Thoáng khí dòng vải 4",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_4_use",
-        "label": "Hợp với dòng vải 4",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "3.5. Dòng vải 5"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_5_show",
-        "label": "Hiển thị dòng vải 5?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_5_name",
-        "label": "Tên dòng vải 5",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_5_feel",
-        "label": "Cảm giác dòng vải 5",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_5_stretch",
-        "label": "Co giãn dòng vải 5",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_5_air",
-        "label": "Thoáng khí dòng vải 5",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_5_use",
-        "label": "Hợp với dòng vải 5",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "3.6. Dòng vải 6"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_6_show",
-        "label": "Hiển thị dòng vải 6?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_6_name",
-        "label": "Tên dòng vải 6",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_6_feel",
-        "label": "Cảm giác dòng vải 6",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_6_stretch",
-        "label": "Co giãn dòng vải 6",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_6_air",
-        "label": "Thoáng khí dòng vải 6",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_6_use",
-        "label": "Hợp với dòng vải 6",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "3.7. Dòng vải 7"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_7_show",
-        "label": "Hiển thị?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_7_name",
-        "label": "Tên dòng vải 7",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_7_feel",
-        "label": "Cảm giác dòng vải 7",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_7_stretch",
-        "label": "Co giãn dòng vải 7",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_7_air",
-        "label": "Thoáng khí dòng vải 7",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_7_use",
-        "label": "Hợp với dòng vải 7",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "3.8. Dòng vải 8"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_8_show",
-        "label": "Hiển thị?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_8_name",
-        "label": "Tên dòng vải 8",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_8_feel",
-        "label": "Cảm giác dòng vải 8",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_8_stretch",
-        "label": "Co giãn dòng vải 8",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_8_air",
-        "label": "Thoáng khí dòng vải 8",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_8_use",
-        "label": "Hợp với dòng vải 8",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "3.9. Dòng vải 9"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_9_show",
-        "label": "Hiển thị?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_9_name",
-        "label": "Tên dòng vải 9",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_9_feel",
-        "label": "Cảm giác dòng vải 9",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_9_stretch",
-        "label": "Co giãn dòng vải 9",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_9_air",
-        "label": "Thoáng khí dòng vải 9",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_9_use",
-        "label": "Hợp với dòng vải 9",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "3.10. Dòng vải 10"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_line_10_show",
-        "label": "Hiển thị?",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_10_name",
-        "label": "Tên dòng vải 10",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_10_feel",
-        "label": "Cảm giác dòng vải 10",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_10_stretch",
-        "label": "Co giãn dòng vải 10",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_10_air",
-        "label": "Thoáng khí dòng vải 10",
-        "info": "(1–5)",
-        "default": "0"
-      },
-      {
-        "type": "text",
-        "id": "fabric_line_10_use",
-        "label": "Hợp với dòng vải 10",
-        "default": ""
-      },
-      {
-        "type": "header",
-        "content": "4. Bộ đồ gợi ý Yoga"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_yoga_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_yoga_image",
-        "label": "Hình ảnh",
-        "info": "(900x1100px, người mẫu tập yoga)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_image_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_eyebrow",
-        "label": "Tiêu đề phụ",
-        "default": "Yoga"
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_title",
-        "label": "Tiêu đề",
-        "default": "Bộ đồ gợi ý cho yoga"
-      },
-      {
-        "type": "header",
-        "content": "4.1. Danh sách sản phẩm"
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_product_1",
-        "label": "Đường dẫn sản phẩm 1",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ; sản phẩm hết hàng tự ẩn)",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_product_2",
-        "label": "Đường dẫn sản phẩm 2",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_product_3",
-        "label": "Đường dẫn sản phẩm 3",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_product_4",
-        "label": "Đường dẫn sản phẩm 4",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_product_5",
-        "label": "Đường dẫn sản phẩm 5",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_bundle_label",
-        "label": "Nhãn nút thêm cả bộ",
-        "default": "Thêm cả bộ vào giỏ"
-      },
-      {
-        "type": "header",
-        "content": "4.2. Mẹo chọn đồ"
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_tips_title",
-        "label": "Tiêu đề mẹo",
-        "default": "Mẹo chọn đồ"
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_tip_1",
-        "label": "Mẹo 1",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Ưu tiên vải mềm, co giãn 4 chiều, cạp cao không cuộn khi gập người"
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_tip_2",
-        "label": "Mẹo 2",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Áo bra nâng đỡ nhẹ, quai mảnh, không cấn khi nằm"
-      },
-      {
-        "type": "text",
-        "id": "fabric_yoga_tip_3",
-        "label": "Mẹo 3",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Màu trầm giúp tập trung, dễ phối ra phố"
-      },
-      {
-        "type": "header",
-        "content": "5. Bộ đồ gợi ý Pilates"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_pilates_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "header",
-        "content": "5.1. Hình ảnh"
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_pilates_image",
-        "label": "Hình ảnh",
-        "info": "(900x1100px, người mẫu tập pilates)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_image_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_eyebrow",
-        "label": "Tiêu đề phụ",
-        "default": "Pilates"
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_title",
-        "label": "Tiêu đề",
-        "default": "Bộ đồ gợi ý cho pilates"
-      },
-      {
-        "type": "header",
-        "content": "5.2. Danh sách sản phẩm"
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_product_1",
-        "label": "Đường dẫn sản phẩm 1",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ; sản phẩm hết hàng tự ẩn)",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_product_2",
-        "label": "Đường dẫn sản phẩm 2",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_product_3",
-        "label": "Đường dẫn sản phẩm 3",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_product_4",
-        "label": "Đường dẫn sản phẩm 4",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_product_5",
-        "label": "Đường dẫn sản phẩm 5",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_bundle_label",
-        "label": "Nhãn nút thêm cả bộ",
-        "default": "Thêm cả bộ vào giỏ"
-      },
-      {
-        "type": "header",
-        "content": "5.3. Mẹo chọn đồ"
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_tips_title",
-        "label": "Tiêu đề mẹo",
-        "default": "Mẹo chọn đồ"
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_tip_1",
-        "label": "Mẹo 1",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Đồ ôm sát để huấn luyện viên quan sát được tư thế"
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_tip_2",
-        "label": "Mẹo 2",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Tất chống trượt cho reformer và thảm"
-      },
-      {
-        "type": "text",
-        "id": "fabric_pilates_tip_3",
-        "label": "Mẹo 3",
-        "info": "(bỏ trống để ẩn)",
-        "default": "Vải dày vừa, không xuyên thấu khi vươn người"
-      },
-      {
-        "type": "header",
-        "content": "6. Bảo quản"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_care_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_care_image",
-        "label": "Hình ảnh",
-        "info": "(900x700px)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_care_image_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_care_eyebrow",
-        "label": "Nhãn nhỏ",
-        "default": "Bảo quản"
-      },
-      {
-        "type": "text",
-        "id": "fabric_care_title",
-        "label": "Tiêu đề",
-        "default": "Giữ form đẹp sau 100 lần giặt"
-      },
-      {
-        "type": "text",
-        "id": "fabric_care_desc",
-        "label": "Mô tả",
-        "default": "Vài thói quen nhỏ giúp vải giữ độ đàn hồi và màu sắc lâu hơn."
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_care_1_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_care_1_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_care_1_text",
-        "label": "Tiêu đề",
-        "default": "Giặt nước lạnh ≤ 30°C"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_care_2_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_care_2_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
         "type": "text",
-        "id": "fabric_care_2_text",
-        "label": "Tiêu đề",
-        "default": "Không dùng chất tẩy"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_care_3_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_care_3_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_care_3_text",
-        "label": "Tiêu đề",
-        "default": "Phơi nơi bóng râm"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_care_4_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_care_4_image",
-        "label": "Hình ảnh",
-        "info": "(160x160px)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_care_4_text",
-        "label": "Tiêu đề",
-        "default": "Không ủi trực tiếp"
-      },
-      {
-        "type": "header",
-        "content": "7. Bộ sưu tập theo chất liệu"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_story_show",
-        "label": "Hiển thị?",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_title",
-        "label": "Tiêu đề",
-        "default": "Bộ sưu tập theo chất liệu"
-      },
-      {
-        "type": "textarea",
-        "id": "fabric_story_desc",
-        "label": "Mô tả",
-        "default": "Xem từng chất liệu trong chuyển động thật và mua ngay sản phẩm trong story."
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_story_avatar",
-        "label": "Ảnh đại diện",
-        "info": "(hiện cạnh tên shop trong story, PNG nền trong suốt, 144x144px)"
+        "id": "season_split_1_url",
+        "label": "Đường dẫn nút",
+        "default": "/collections/hop-qua-tet"
       },
       {
         "type": "color",
-        "id": "fabric_story_bg",
+        "id": "season_split_1_bg",
         "label": "Màu nền",
-        "default": "#f3eee8"
+        "default": "#8C343B"
+      },
+      {
+        "type": "image_picker",
+        "id": "season_split_1_image",
+        "label": "Ảnh nền (tuỳ chọn)",
+        "info": "960 x 720px; ảnh nằm bên phải, mờ dần vào màu nền"
+      },
+      {
+        "type": "header",
+        "content": "2.2. Mùa 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_split_2_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "season_split_2_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Giáng sinh"
+      },
+      {
+        "type": "text",
+        "id": "season_split_2_title",
+        "label": "Tiêu đề",
+        "default": "Ấm áp *cuối năm*"
+      },
+      {
+        "type": "text",
+        "id": "season_split_2_desc",
+        "label": "Mô tả",
+        "default": "Giỏ mây, cành thông, cà phê và quế thơm."
+      },
+      {
+        "type": "text",
+        "id": "season_split_2_button",
+        "label": "Nhãn nút",
+        "default": "Xem quà Noel"
+      },
+      {
+        "type": "text",
+        "id": "season_split_2_url",
+        "label": "Đường dẫn nút",
+        "default": "/collections/gio-qua-cao-cap"
       },
       {
         "type": "color",
-        "id": "fabric_story_text",
-        "label": "Màu chữ",
-        "default": "#1b2631"
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_padding_top",
-        "label": "Khoảng cách trên máy tính",
-        "default": "88"
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_padding_bottom",
-        "label": "Khoảng cách dưới máy tính",
-        "default": "88"
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_padding_top_mobile",
-        "label": "Khoảng cách trên điện thoại",
-        "default": "56"
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_padding_bottom_mobile",
-        "label": "Khoảng cách dưới điện thoại",
-        "default": "56"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_story_pause_on_hover",
-        "label": "Tạm dừng khi rê chuột?",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_story_hover_preview",
-        "label": "Xem trước video khi rê chuột?",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_story_mobile_preview",
-        "label": "Xem trước video trên điện thoại?",
-        "default": true
-      },
-      {
-        "type": "header",
-        "content": "7.1. Câu chuyện 1"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_story_1_show",
-        "label": "Hiển thị?",
-        "info": "(cần ảnh bìa hoặc đường dẫn MP4)",
-        "default": true
-      },
-      {
-        "type": "select",
-        "id": "fabric_story_1_media_type",
-        "label": "Loại media",
-        "options": [
-          {
-            "value": "type_image",
-            "label": "Hình ảnh"
-          },
-          {
-            "value": "type_mp4",
-            "label": "Link MP4"
-          }
-        ],
-        "default": "type_mp4"
+        "id": "season_split_2_bg",
+        "label": "Màu nền",
+        "default": "#244B3C"
       },
       {
         "type": "image_picker",
-        "id": "fabric_story_1_poster",
-        "label": "Hình ảnh",
-        "info": "(tỉ lệ 9:16)"
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_1_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_1_mp4_url",
-        "label": "Đường dẫn MP4",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_1_cta_label",
-        "label": "Nhãn nút",
-        "default": "Mua sản phẩm"
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_1_product_1_handle",
-        "label": "Đường dẫn sản phẩm 1",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_1_product_2_handle",
-        "label": "Đường dẫn sản phẩm 2",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_1_product_3_handle",
-        "label": "Đường dẫn sản phẩm 3",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_1_product_4_handle",
-        "label": "Đường dẫn sản phẩm 4",
-        "default": ""
+        "id": "season_split_2_image",
+        "label": "Ảnh nền (tuỳ chọn)",
+        "info": "960 x 720px; ảnh nằm bên phải, mờ dần vào màu nền"
       },
       {
         "type": "header",
-        "content": "7.2. Câu chuyện 2"
+        "content": "3. Khoảnh khắc mùa quà"
       },
       {
         "type": "checkbox",
-        "id": "fabric_story_2_show",
+        "id": "season_moment_show",
         "label": "Hiển thị?",
-        "info": "(cần ảnh bìa hoặc đường dẫn MP4)",
         "default": true
       },
       {
-        "type": "select",
-        "id": "fabric_story_2_media_type",
-        "label": "Loại media",
-        "options": [
-          {
-            "value": "type_image",
-            "label": "Hình ảnh"
-          },
-          {
-            "value": "type_mp4",
-            "label": "Link MP4"
-          }
-        ],
-        "default": "type_mp4"
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_story_2_poster",
-        "label": "Hình ảnh",
-        "info": "(tỉ lệ 9:16)"
+        "type": "text",
+        "id": "season_moment_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Khoảnh khắc mùa quà"
       },
       {
         "type": "text",
-        "id": "fabric_story_2_alt",
-        "label": "Alt",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_2_mp4_url",
-        "label": "Đường dẫn MP4",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_2_cta_label",
-        "label": "Nhãn nút",
-        "default": "Mua sản phẩm"
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_2_product_1_handle",
-        "label": "Đường dẫn sản phẩm 1",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_2_product_2_handle",
-        "label": "Đường dẫn sản phẩm 2",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_2_product_3_handle",
-        "label": "Đường dẫn sản phẩm 3",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_2_product_4_handle",
-        "label": "Đường dẫn sản phẩm 4",
-        "default": ""
+        "id": "season_moment_title",
+        "label": "Tiêu đề",
+        "default": "Mùa quà *2027*"
       },
       {
         "type": "header",
-        "content": "7.3. Câu chuyện 3"
+        "content": "3.1. Thẻ 1"
       },
       {
         "type": "checkbox",
-        "id": "fabric_story_3_show",
+        "id": "season_moment_1_show",
         "label": "Hiển thị?",
-        "info": "(cần ảnh bìa hoặc đường dẫn MP4)",
         "default": true
       },
       {
-        "type": "select",
-        "id": "fabric_story_3_media_type",
-        "label": "Loại media",
-        "options": [
-          {
-            "value": "type_image",
-            "label": "Hình ảnh"
-          },
-          {
-            "value": "type_mp4",
-            "label": "Link MP4"
-          }
-        ],
-        "default": "type_mp4"
+        "type": "image_picker",
+        "id": "season_moment_1_image",
+        "label": "Ảnh",
+        "info": "720 x 900px"
+      },
+      {
+        "type": "text",
+        "id": "season_moment_1_title",
+        "label": "Tiêu đề",
+        "default": "Tết sum vầy"
+      },
+      {
+        "type": "text",
+        "id": "season_moment_1_url",
+        "label": "Đường dẫn",
+        "default": "/collections/hop-qua-tet"
+      },
+      {
+        "type": "header",
+        "content": "3.2. Thẻ 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_moment_2_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
-        "id": "fabric_story_3_poster",
-        "label": "Hình ảnh",
-        "info": "(tỉ lệ 9:16)"
+        "id": "season_moment_2_image",
+        "label": "Ảnh",
+        "info": "720 x 900px"
       },
       {
         "type": "text",
-        "id": "fabric_story_3_alt",
-        "label": "Alt",
-        "default": ""
+        "id": "season_moment_2_title",
+        "label": "Tiêu đề",
+        "default": "Noel ấm áp"
       },
       {
         "type": "text",
-        "id": "fabric_story_3_mp4_url",
-        "label": "Đường dẫn MP4",
-        "default": ""
+        "id": "season_moment_2_url",
+        "label": "Đường dẫn",
+        "default": "/collections/gio-qua-cao-cap"
+      },
+      {
+        "type": "header",
+        "content": "3.3. Thẻ 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_moment_3_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "season_moment_3_image",
+        "label": "Ảnh",
+        "info": "720 x 900px"
       },
       {
         "type": "text",
-        "id": "fabric_story_3_cta_label",
-        "label": "Nhãn nút",
-        "default": "Mua sản phẩm"
+        "id": "season_moment_3_title",
+        "label": "Tiêu đề",
+        "default": "Tri ân đối tác"
       },
       {
         "type": "text",
-        "id": "fabric_story_3_product_1_handle",
-        "label": "Đường dẫn sản phẩm 1",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
+        "id": "season_moment_3_url",
+        "label": "Đường dẫn",
+        "default": "/collections/qua-tang-sep-doi-tac"
+      },
+      {
+        "type": "header",
+        "content": "4. Bảng so sánh"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_compare_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "text",
-        "id": "fabric_story_3_product_2_handle",
-        "label": "Đường dẫn sản phẩm 2",
-        "default": ""
+        "id": "season_compare_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "So sánh nhanh"
       },
       {
         "type": "text",
-        "id": "fabric_story_3_product_3_handle",
-        "label": "Đường dẫn sản phẩm 3",
-        "default": ""
+        "id": "season_compare_title",
+        "label": "Tiêu đề",
+        "default": "Hộp An Khang: *chọn cỡ*"
       },
       {
         "type": "text",
-        "id": "fabric_story_3_product_4_handle",
-        "label": "Đường dẫn sản phẩm 4",
+        "id": "season_compare_product",
+        "label": "Đường dẫn sản phẩm",
+        "info": "(mỗi phân loại là một cột, tối đa 4; giá và nút Chọn lấy theo từng phân loại)",
+        "default": "/products/hop-qua-an-khang"
+      },
+      {
+        "type": "select",
+        "id": "season_compare_highlight",
+        "label": "Cột nổi bật",
+        "default": "2",
+        "options": [
+          {
+            "value": "0",
+            "label": "Không"
+          },
+          {
+            "value": "1",
+            "label": "Cột 1"
+          },
+          {
+            "value": "2",
+            "label": "Cột 2"
+          },
+          {
+            "value": "3",
+            "label": "Cột 3"
+          },
+          {
+            "value": "4",
+            "label": "Cột 4"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "season_compare_button",
+        "label": "Nhãn nút chọn",
+        "default": "Chọn"
+      },
+      {
+        "type": "header",
+        "content": "4.1. Dòng 1"
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_1_label",
+        "label": "Tên dòng",
+        "info": "(bỏ trống để ẩn dòng)",
+        "default": "Hợp tặng"
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_1_col_1",
+        "label": "Cột 1",
+        "default": "Bạn bè, đồng nghiệp"
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_1_col_2",
+        "label": "Cột 2",
+        "default": "Bố mẹ, sếp"
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_1_col_3",
+        "label": "Cột 3",
+        "default": "Đối tác, gia đình lớn"
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_1_col_4",
+        "label": "Cột 4",
         "default": ""
       },
       {
         "type": "header",
-        "content": "7.4. Câu chuyện 4"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_story_4_show",
-        "label": "Hiển thị?",
-        "info": "(cần ảnh bìa hoặc đường dẫn MP4)",
-        "default": false
-      },
-      {
-        "type": "select",
-        "id": "fabric_story_4_media_type",
-        "label": "Loại media",
-        "options": [
-          {
-            "value": "type_image",
-            "label": "Hình ảnh"
-          },
-          {
-            "value": "type_mp4",
-            "label": "Link MP4"
-          }
-        ],
-        "default": "type_mp4"
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_story_4_poster",
-        "label": "Hình ảnh",
-        "info": "(tỉ lệ 9:16)"
+        "content": "4.2. Dòng 2"
       },
       {
         "type": "text",
-        "id": "fabric_story_4_alt",
-        "label": "Alt",
-        "default": ""
+        "id": "season_compare_row_2_label",
+        "label": "Tên dòng",
+        "info": "(bỏ trống để ẩn dòng)",
+        "default": "Có trà / cà phê"
       },
       {
         "type": "text",
-        "id": "fabric_story_4_mp4_url",
-        "label": "Đường dẫn MP4",
-        "default": ""
+        "id": "season_compare_row_2_col_1",
+        "label": "Cột 1",
+        "default": "Trà sen"
       },
       {
         "type": "text",
-        "id": "fabric_story_4_cta_label",
-        "label": "Nhãn nút",
-        "default": "Mua sản phẩm"
+        "id": "season_compare_row_2_col_2",
+        "label": "Cột 2",
+        "default": "Trà sen, Arabica"
       },
       {
         "type": "text",
-        "id": "fabric_story_4_product_1_handle",
-        "label": "Đường dẫn sản phẩm 1",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
-        "default": ""
+        "id": "season_compare_row_2_col_3",
+        "label": "Cột 3",
+        "default": "Trà sen, ô long, Arabica"
       },
       {
         "type": "text",
-        "id": "fabric_story_4_product_2_handle",
-        "label": "Đường dẫn sản phẩm 2",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_4_product_3_handle",
-        "label": "Đường dẫn sản phẩm 3",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_4_product_4_handle",
-        "label": "Đường dẫn sản phẩm 4",
+        "id": "season_compare_row_2_col_4",
+        "label": "Cột 4",
         "default": ""
       },
       {
         "type": "header",
-        "content": "7.5. Câu chuyện 5"
-      },
-      {
-        "type": "checkbox",
-        "id": "fabric_story_5_show",
-        "label": "Hiển thị?",
-        "info": "(cần ảnh bìa hoặc đường dẫn MP4)",
-        "default": false
-      },
-      {
-        "type": "select",
-        "id": "fabric_story_5_media_type",
-        "label": "Loại media",
-        "options": [
-          {
-            "value": "type_image",
-            "label": "Hình ảnh"
-          },
-          {
-            "value": "type_mp4",
-            "label": "Link MP4"
-          }
-        ],
-        "default": "type_mp4"
-      },
-      {
-        "type": "image_picker",
-        "id": "fabric_story_5_poster",
-        "label": "Hình ảnh",
-        "info": "(tỉ lệ 9:16)"
+        "content": "4.3. Dòng 3"
       },
       {
         "type": "text",
-        "id": "fabric_story_5_alt",
-        "label": "Alt",
+        "id": "season_compare_row_3_label",
+        "label": "Tên dòng",
+        "info": "(bỏ trống để ẩn dòng)",
         "default": ""
       },
       {
         "type": "text",
-        "id": "fabric_story_5_mp4_url",
-        "label": "Đường dẫn MP4",
+        "id": "season_compare_row_3_col_1",
+        "label": "Cột 1",
         "default": ""
       },
       {
         "type": "text",
-        "id": "fabric_story_5_cta_label",
-        "label": "Nhãn nút",
-        "default": "Mua sản phẩm"
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_5_product_1_handle",
-        "label": "Đường dẫn sản phẩm 1",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
+        "id": "season_compare_row_3_col_2",
+        "label": "Cột 2",
         "default": ""
       },
       {
         "type": "text",
-        "id": "fabric_story_5_product_2_handle",
-        "label": "Đường dẫn sản phẩm 2",
+        "id": "season_compare_row_3_col_3",
+        "label": "Cột 3",
         "default": ""
       },
       {
         "type": "text",
-        "id": "fabric_story_5_product_3_handle",
-        "label": "Đường dẫn sản phẩm 3",
-        "default": ""
-      },
-      {
-        "type": "text",
-        "id": "fabric_story_5_product_4_handle",
-        "label": "Đường dẫn sản phẩm 4",
+        "id": "season_compare_row_3_col_4",
+        "label": "Cột 4",
         "default": ""
       },
       {
         "type": "header",
-        "content": "7.6. Câu chuyện 6"
+        "content": "4.4. Dòng 4"
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_4_label",
+        "label": "Tên dòng",
+        "info": "(bỏ trống để ẩn dòng)",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_4_col_1",
+        "label": "Cột 1",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_4_col_2",
+        "label": "Cột 2",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_4_col_3",
+        "label": "Cột 3",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "season_compare_row_4_col_4",
+        "label": "Cột 4",
+        "default": ""
+      },
+      {
+        "type": "header",
+        "content": "5. Set quà gợi ý"
       },
       {
         "type": "checkbox",
-        "id": "fabric_story_6_show",
+        "id": "season_set_show",
         "label": "Hiển thị?",
-        "info": "(cần ảnh bìa hoặc đường dẫn MP4)",
-        "default": false
+        "default": true
       },
       {
-        "type": "select",
-        "id": "fabric_story_6_media_type",
-        "label": "Loại media",
-        "options": [
-          {
-            "value": "type_image",
-            "label": "Hình ảnh"
-          },
-          {
-            "value": "type_mp4",
-            "label": "Link MP4"
-          }
-        ],
-        "default": "type_mp4"
+        "type": "header",
+        "content": "5.1. Set 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_set_1_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "image_picker",
-        "id": "fabric_story_6_poster",
-        "label": "Hình ảnh",
-        "info": "(tỉ lệ 9:16)"
+        "id": "season_set_1_image",
+        "label": "Ảnh",
+        "info": "1200 x 520px"
       },
       {
         "type": "text",
-        "id": "fabric_story_6_alt",
-        "label": "Alt",
-        "default": ""
+        "id": "season_set_1_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Set quà gợi ý"
       },
       {
         "type": "text",
-        "id": "fabric_story_6_mp4_url",
-        "label": "Đường dẫn MP4",
-        "default": ""
+        "id": "season_set_1_title",
+        "label": "Tiêu đề",
+        "default": "Set Tết sum vầy"
+      },
+      {
+        "type": "textarea",
+        "id": "season_set_1_products",
+        "label": "Sản phẩm trong set",
+        "info": "(handle hoặc đường dẫn sản phẩm, ngăn cách bằng dấu phẩy, tối đa 4; tổng giá tự tính)",
+        "default": "hop-qua-phuc-loc, khay-mut-banh-tet-sum-vay, mut-gung-deo-hue"
       },
       {
         "type": "text",
-        "id": "fabric_story_6_cta_label",
+        "id": "season_set_1_button",
         "label": "Nhãn nút",
-        "default": "Mua sản phẩm"
+        "default": "Thêm cả set"
+      },
+      {
+        "type": "header",
+        "content": "5.2. Set 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_set_2_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "season_set_2_image",
+        "label": "Ảnh",
+        "info": "1200 x 520px"
       },
       {
         "type": "text",
-        "id": "fabric_story_6_product_1_handle",
-        "label": "Đường dẫn sản phẩm 1",
-        "info": "(ví dụ: /products/ten-san-pham hoặc link đầy đủ của sản phẩm)",
+        "id": "season_set_2_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Set quà gợi ý"
+      },
+      {
+        "type": "text",
+        "id": "season_set_2_title",
+        "label": "Tiêu đề",
+        "default": "Set Noel ấm áp"
+      },
+      {
+        "type": "textarea",
+        "id": "season_set_2_products",
+        "label": "Sản phẩm trong set",
+        "info": "(handle hoặc đường dẫn sản phẩm, ngăn cách bằng dấu phẩy, tối đa 4; tổng giá tự tính)",
+        "default": "bo-qua-ca-phe-phin, ca-phe-arabica-cau-dat, mac-ca-say-nut-vo"
+      },
+      {
+        "type": "text",
+        "id": "season_set_2_button",
+        "label": "Nhãn nút",
+        "default": "Thêm cả set"
+      },
+      {
+        "type": "header",
+        "content": "6. Quà mùa này"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_products_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "season_products_title",
+        "label": "Tiêu đề",
+        "default": "Quà *mùa này*"
+      },
+      {
+        "type": "collection",
+        "id": "season_products_collection",
+        "label": "Nhóm sản phẩm"
+      },
+      {
+        "type": "text",
+        "id": "season_products_limit",
+        "label": "Số sản phẩm",
+        "default": "4"
+      },
+      {
+        "type": "text",
+        "id": "season_products_link_label",
+        "label": "Nhãn link xem tất cả",
+        "default": "Xem tất cả →"
+      },
+      {
+        "type": "header",
+        "content": "7. Câu chuyện mùa"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_story_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "season_story_image",
+        "label": "Ảnh",
+        "info": "960 x 720px"
+      },
+      {
+        "type": "text",
+        "id": "season_story_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Câu chuyện mùa"
+      },
+      {
+        "type": "text",
+        "id": "season_story_title",
+        "label": "Tiêu đề",
+        "default": "Tết là lúc *trở về*"
+      },
+      {
+        "type": "textarea",
+        "id": "season_story_desc",
+        "label": "Mô tả",
+        "default": "Một hộp quà nhỏ cũng đủ nói lời cảm ơn cả năm. Chúng tôi gói sẵn để bạn chỉ cần trao."
+      },
+      {
+        "type": "text",
+        "id": "season_story_button",
+        "label": "Nhãn link",
         "default": ""
       },
       {
         "type": "text",
-        "id": "fabric_story_6_product_2_handle",
-        "label": "Đường dẫn sản phẩm 2",
+        "id": "season_story_url",
+        "label": "Đường dẫn link",
         "default": ""
       },
       {
-        "type": "text",
-        "id": "fabric_story_6_product_3_handle",
-        "label": "Đường dẫn sản phẩm 3",
-        "default": ""
+        "type": "header",
+        "content": "8. Bảo quản"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_care_show",
+        "label": "Hiển thị?",
+        "default": true
       },
       {
         "type": "text",
-        "id": "fabric_story_6_product_4_handle",
-        "label": "Đường dẫn sản phẩm 4",
-        "default": ""
+        "id": "season_care_eyebrow",
+        "label": "Tiêu đề phụ",
+        "default": "Giữ quà ngon lâu"
+      },
+      {
+        "type": "text",
+        "id": "season_care_title",
+        "label": "Tiêu đề",
+        "default": "Bảo quản *quà Tết*"
+      },
+      {
+        "type": "header",
+        "content": "8.1. Mẹo 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_care_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "season_care_1_icon",
+        "label": "Biểu tượng",
+        "default": "sun",
+        "options": [
+          {
+            "value": "sun",
+            "label": "Mặt trời"
+          },
+          {
+            "value": "seal",
+            "label": "Nắp kín"
+          },
+          {
+            "value": "cool",
+            "label": "Bông tuyết"
+          },
+          {
+            "value": "time",
+            "label": "Ngôi sao"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "season_care_1_title",
+        "label": "Tiêu đề",
+        "default": "Tránh nắng"
+      },
+      {
+        "type": "text",
+        "id": "season_care_1_desc",
+        "label": "Mô tả",
+        "default": "Để nơi khô, thoáng."
+      },
+      {
+        "type": "header",
+        "content": "8.2. Mẹo 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_care_2_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "season_care_2_icon",
+        "label": "Biểu tượng",
+        "default": "seal",
+        "options": [
+          {
+            "value": "sun",
+            "label": "Mặt trời"
+          },
+          {
+            "value": "seal",
+            "label": "Nắp kín"
+          },
+          {
+            "value": "cool",
+            "label": "Bông tuyết"
+          },
+          {
+            "value": "time",
+            "label": "Ngôi sao"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "season_care_2_title",
+        "label": "Tiêu đề",
+        "default": "Đậy kín"
+      },
+      {
+        "type": "text",
+        "id": "season_care_2_desc",
+        "label": "Mô tả",
+        "default": "Trà, cà phê đóng nắp sau khi mở."
+      },
+      {
+        "type": "header",
+        "content": "8.3. Mẹo 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_care_3_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "season_care_3_icon",
+        "label": "Biểu tượng",
+        "default": "cool",
+        "options": [
+          {
+            "value": "sun",
+            "label": "Mặt trời"
+          },
+          {
+            "value": "seal",
+            "label": "Nắp kín"
+          },
+          {
+            "value": "cool",
+            "label": "Bông tuyết"
+          },
+          {
+            "value": "time",
+            "label": "Ngôi sao"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "season_care_3_title",
+        "label": "Tiêu đề",
+        "default": "Mát vừa phải"
+      },
+      {
+        "type": "text",
+        "id": "season_care_3_desc",
+        "label": "Mô tả",
+        "default": "Mứt, bánh để ngăn mát khi trời nồm."
+      },
+      {
+        "type": "header",
+        "content": "8.4. Mẹo 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "season_care_4_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "season_care_4_icon",
+        "label": "Biểu tượng",
+        "default": "time",
+        "options": [
+          {
+            "value": "sun",
+            "label": "Mặt trời"
+          },
+          {
+            "value": "seal",
+            "label": "Nắp kín"
+          },
+          {
+            "value": "cool",
+            "label": "Bông tuyết"
+          },
+          {
+            "value": "time",
+            "label": "Ngôi sao"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "season_care_4_title",
+        "label": "Tiêu đề",
+        "default": "Dùng sớm"
+      },
+      {
+        "type": "text",
+        "id": "season_care_4_desc",
+        "label": "Mô tả",
+        "default": "Hạt ngon nhất trong vài tuần đầu."
       }
     ]
   },

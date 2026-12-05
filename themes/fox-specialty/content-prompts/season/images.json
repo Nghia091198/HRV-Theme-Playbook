@@ -1,0 +1,80 @@
+[
+ {
+  "id": "moment-tet",
+  "setting": "season_moment_1_image",
+  "w": 720,
+  "h": 900,
+  "kb": 90,
+  "size": "1024x1536",
+  "model": "flare",
+  "group": "17. Trang quà tặng theo mùa",
+  "role": "Tall card 'Tết sum vầy' in the 'Mùa quà 2027' row; caption sits on the bottom-left over a dark gradient.",
+  "prompt": "A Vietnamese Tết gift tray on a dark wooden table: a red lacquer gift box with gold ribbon, small jars of candied ginger and roasted cashews, a ceramic teapot with two cups, a sprig of pink peach blossom (hoa đào) in a small vase behind. Plain composition, warm natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, editorial product photography, realistic textures.",
+  "layout": "Vertical frame; subject in the upper two thirds, calm darker area at the bottom for a caption."
+ },
+ {
+  "id": "moment-noel",
+  "setting": "season_moment_2_image",
+  "w": 720,
+  "h": 900,
+  "kb": 90,
+  "size": "1024x1536",
+  "model": "flare",
+  "group": "17. Trang quà tặng theo mùa",
+  "role": "Tall card 'Noel ấm áp'.",
+  "prompt": "A deep pine-green gift box tied with a gold satin ribbon, a woven rattan basket with coffee bags and a jar of nuts beside it, a lit pillar candle and a ceramic mug of hot cocoa on a wooden table, warm evening light, soft bokeh of warm lights in the background. Plain composition, warm natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, editorial product photography, realistic textures.",
+  "layout": "Vertical frame; subject in the upper two thirds, calm darker area at the bottom for a caption."
+ },
+ {
+  "id": "moment-partner",
+  "setting": "season_moment_3_image",
+  "w": 720,
+  "h": 900,
+  "kb": 90,
+  "size": "1024x1536",
+  "model": "flare",
+  "group": "17. Trang quà tặng theo mùa",
+  "role": "Tall card 'Tri ân đối tác' (corporate gifts).",
+  "prompt": "A neat stack of three brown kraft gift boxes tied with thin red cotton string, a blank ivory greeting card leaning against them, a fountain pen and a small potted plant on a light oak office desk, soft daylight. Plain composition, warm natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, editorial product photography, realistic textures.",
+  "layout": "Vertical frame; subject in the upper two thirds, calm area at the bottom for a caption."
+ },
+ {
+  "id": "set-tet",
+  "setting": "season_set_1_image",
+  "w": 1200,
+  "h": 520,
+  "kb": 110,
+  "size": "1536x1024",
+  "model": "flare",
+  "group": "17. Trang quà tặng theo mùa",
+  "role": "Wide banner on top of the 'Set Tết sum vầy' card.",
+  "prompt": "Wide flat-lay seen slightly from above: a red lacquer box of Tây Hồ lotus tea, a jar of candied ginger, a pouch of roasted cashews and a small dish of sesame candy arranged on a red linen cloth with a few peach blossom petals. Plain composition, warm natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, editorial product photography, realistic textures.",
+  "layout": "Wide banner; objects spread across the middle band, nothing important near the top and bottom edges."
+ },
+ {
+  "id": "set-noel",
+  "setting": "season_set_2_image",
+  "w": 1200,
+  "h": 520,
+  "kb": 110,
+  "size": "1536x1024",
+  "model": "flare",
+  "group": "17. Trang quà tặng theo mùa",
+  "role": "Wide banner on top of the 'Set Noel ấm áp' card.",
+  "prompt": "Wide flat-lay seen slightly from above: a pine-green box of Robusta coffee, a jar of dried mango slices, a pouch of macadamia nuts and a small rattan tray with coconut candy on a dark green linen cloth with a gold ribbon curl. Plain composition, warm natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, editorial product photography, realistic textures.",
+  "layout": "Wide banner; objects spread across the middle band, nothing important near the top and bottom edges."
+ },
+ {
+  "id": "story-tet",
+  "setting": "season_story_image",
+  "w": 960,
+  "h": 720,
+  "kb": 110,
+  "size": "1536x1024",
+  "model": "flare",
+  "group": "17. Trang quà tặng theo mùa",
+  "role": "Image beside the 'Tết là lúc trở về' season story text.",
+  "prompt": "A warm Vietnamese home altar-side table at Tết: a red lacquer gift box with gold ribbon, a pot of yellow apricot blossom (hoa mai), a tray of candied fruits and a teapot, soft morning light through a wooden window. Plain composition, warm natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, editorial product photography, realistic textures.",
+  "layout": "Landscape; subject centred slightly left, gentle negative space on the right."
+ }
+]
