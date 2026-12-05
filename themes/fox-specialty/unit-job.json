@@ -1,7 +1,5 @@
 {
-  "js": [
-    "theme/assets/wishlist.js"
-  ],
+  "js": [],
   "critical": true,
-  "commit": "feat(fox-specialty): dấu * trường bắt buộc + autofill form tài khoản, trang yêu thích theo design (tóm tắt, khung chia sẻ, dải danh sách được chia sẻ), mini search tông pine, mini cart gutter 16/12 + cách footer\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): trang yêu thích trống — khung rộng hết cột, căn giữa, bỏ cột tóm tắt trống, ẩn \"0 sản phẩm\"\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
