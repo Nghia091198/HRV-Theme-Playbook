@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "fix(fox-specialty): bảng so sánh quà theo mùa trên mobile — cột thẳng hàng, vừa màn hình, không cuộn ngang\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "content(fox-specialty): mega menu theo Specialty — kiểu 1 gắn \"Quà Tết\" (4 danh mục Hộp quà Tết/Trà/Cà phê/Hạt & sấy + bán chạy hop-qua-tet), kiểu 2 gắn \"Quà doanh nghiệp\" (8 thẻ theo dịp/người nhận); gộp settings_data từ store (giữ ảnh season, smartsearch_suggest_menu)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

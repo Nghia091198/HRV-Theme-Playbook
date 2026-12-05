@@ -1,0 +1,54 @@
+[
+ {
+  "id": "mega1-hop-qua-tet",
+  "setting": "header_mega_1_category_1_image",
+  "w": 800,
+  "h": 800,
+  "kb": 160,
+  "size": "1024x1024",
+  "model": "flare",
+  "group": "3. Đầu trang – Mega menu kiểu 1",
+  "role": "Mega menu card image 1.",
+  "prompt": "A closed red lacquer gift box with a gold ribbon and a sprig of pink peach blossom on a travertine surface. Square studio-lifestyle product photo, one group of objects centred with 12% margin, plain warm surface around it, soft natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, realistic textures, editorial look.",
+  "layout": "Subject centred with generous plain margin; no text."
+ },
+ {
+  "id": "mega1-tra",
+  "setting": "header_mega_1_category_2_image",
+  "w": 800,
+  "h": 800,
+  "kb": 160,
+  "size": "1024x1024",
+  "model": "flare",
+  "group": "3. Đầu trang – Mega menu kiểu 1",
+  "role": "Mega menu card image 2.",
+  "prompt": "An open tea tin with loose green lotus tea on a small bamboo scoop beside a celadon ceramic cup on an ivory linen surface. Square studio-lifestyle product photo, one group of objects centred with 12% margin, plain warm surface around it, soft natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, realistic textures, editorial look.",
+  "layout": "Subject centred with generous plain margin; no text."
+ },
+ {
+  "id": "mega1-ca-phe",
+  "setting": "header_mega_1_category_3_image",
+  "w": 800,
+  "h": 800,
+  "kb": 160,
+  "size": "1024x1024",
+  "model": "flare",
+  "group": "3. Đầu trang – Mega menu kiểu 1",
+  "role": "Mega menu card image 3.",
+  "prompt": "A pine-green coffee bag, an aluminium Vietnamese phin filter resting on a glass cup of coffee, a few roasted beans scattered on a light wood surface. Square studio-lifestyle product photo, one group of objects centred with 12% margin, plain warm surface around it, soft natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, realistic textures, editorial look.",
+  "layout": "Subject centred with generous plain margin; no text."
+ },
+ {
+  "id": "mega1-hat",
+  "setting": "header_mega_1_category_4_image",
+  "w": 800,
+  "h": 800,
+  "kb": 160,
+  "size": "1024x1024",
+  "model": "flare",
+  "group": "3. Đầu trang – Mega menu kiểu 1",
+  "role": "Mega menu card image 4.",
+  "prompt": "A ceramic plate of roasted cashews and macadamia nuts with a few dried persimmons (hồng treo gió) beside it on a warm stone surface. Square studio-lifestyle product photo, one group of objects centred with 12% margin, plain warm surface around it, soft natural window light from the left, Vietnamese premium gift styling, palette of lacquer red #8C343B, pine green #244B3C, gold #B48A4B and ivory #F7F4EC, realistic textures, editorial look.",
+  "layout": "Subject centred with generous plain margin; no text."
+ }
+]
