@@ -2,5 +2,5 @@
   "js": [
     "theme/assets/mix-gift.js"
   ],
-  "commit": "feat(fox-specialty): mix quà — bỏ chia tab theo loại, lấy toàn bộ món trong nhóm đã chọn, 6 món/trang có phân trang số (giữ lọc giá + sắp xếp ở trang soạn giỏ)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): mix quà — hiện cả món 0đ trong nhóm (giá do shop tự khuyến mãi)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

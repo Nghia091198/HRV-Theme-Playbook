@@ -93,7 +93,7 @@
         <ul class="fox-mix__products" role="list" data-role="products">
           {%- assign mix_count = 0 -%}
           {%- for product in mix_collection.products -%}
-            {%- if mix_count < mix_limit and product.available and product.price > 0 -%}
+            {%- if mix_count < mix_limit and product.available -%}
             {%- assign mix_count = mix_count | plus: 1 -%}
             <li data-mix-card data-type="{{ product.type | escape }}" data-price="{{ product.variants.first.price }}" data-order="{{ mix_count }}">
               <button type="button" class="fox-mix__item" data-mix-item data-variant-id="{{ product.variants.first.id }}" data-price="{{ product.variants.first.price }}" data-title="{{ product.title | escape }}" aria-pressed="false">
