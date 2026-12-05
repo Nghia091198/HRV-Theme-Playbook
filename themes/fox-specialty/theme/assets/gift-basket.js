@@ -4,12 +4,14 @@
     label: 'Giỏ quà - ',
     data: '_gb ',
     card: '_gbc ',
+    shell: '_gbs ',
   };
   // Đo trên store: giá trị cart attribute bị cắt ở 500 ký tự.
   const LIMITS = {
     value: 500,
     name: 30,
     card: 200,
+    shell: 60,
   };
   const ROUTES = {
     cart: '/cart.js',
@@ -82,7 +84,7 @@
     Object.entries(attributes).forEach(([key, value]) => {
       if (!key.startsWith(KEY.data) || !value) return;
       const name = key.slice(KEY.data.length);
-      baskets.push({ name, items: parseItems(value), card: attributes[`${KEY.card}${name}`] || '' });
+      baskets.push({ name, items: parseItems(value), card: attributes[`${KEY.card}${name}`] || '', shell: attributes[`${KEY.shell}${name}`] || '' });
     });
     return baskets;
   }
@@ -101,19 +103,21 @@
       return `${title} ×${quantity}`;
     }).join(', ');
     const card = basket.card ? ` · Thiệp: “${basket.card}”` : '';
-    const full = `${list(true)}${card}`;
+    const shell = basket.shell ? `Vỏ: ${basket.shell} · ` : '';
+    const full = `${shell}${list(true)}${card}`;
     if (full.length <= LIMITS.value) return full;
-    return clip(`${list(false)}${card}`, LIMITS.value);
+    return clip(`${shell}${list(false)}${card}`, LIMITS.value);
   }
 
   function basketAttributes(basket, cart) {
     if (!basket.items.size) {
-      return { [`${KEY.label}${basket.name}`]: '', [`${KEY.data}${basket.name}`]: '', [`${KEY.card}${basket.name}`]: '' };
+      return { [`${KEY.label}${basket.name}`]: '', [`${KEY.data}${basket.name}`]: '', [`${KEY.card}${basket.name}`]: '', [`${KEY.shell}${basket.name}`]: '' };
     }
     return {
       [`${KEY.label}${basket.name}`]: describe(basket, cart),
       [`${KEY.data}${basket.name}`]: formatItems(basket.items),
       [`${KEY.card}${basket.name}`]: basket.card,
+      [`${KEY.shell}${basket.name}`]: basket.shell || '',
     };
   }
 
@@ -181,7 +185,7 @@
       return readBaskets(await readCart()).map((basket) => basket.name);
     },
 
-    create({ name, card = '', items }) {
+    create({ name, card = '', items, shell = '' }) {
       return withRefresh(async () => {
         const key = basketName(name);
         if (!key) throw new Error(MESSAGES.nameMissing);
@@ -194,7 +198,7 @@
             await adjustVariant(variantId, quantity, quantities);
             added.set(Number(variantId), (added.get(Number(variantId)) || 0) + quantity);
           }
-          await writeBaskets([{ name: key, card: clip(String(card || '').trim(), LIMITS.card), items: added }]);
+          await writeBaskets([{ name: key, card: clip(String(card || '').trim(), LIMITS.card), shell: clip(String(shell || '').trim(), LIMITS.shell), items: added }]);
         } catch (error) {
           for (const [variantId, quantity] of added) await adjustVariant(variantId, -quantity, quantities).catch(() => {});
           throw error;

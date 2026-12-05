@@ -31,15 +31,14 @@
         {%- capture preset_image_key -%}gift_builder_preset_{{ preset_index }}_image{%- endcapture -%}
         {%- if settings[preset_show_key] != false and settings[preset_title_key] != blank and settings[preset_products_key] != blank -%}
           {%- assign preset_container_index = settings[preset_container_key] | default: 1 | plus: 0 -%}
-          {%- if preset_container_index == 1 -%}
-            {%- assign preset_container_handle = settings.mix_gift_container -%}
-          {%- else -%}
-            {%- capture preset_container_handle_key -%}mix_gift_container_{{ preset_container_index }}{%- endcapture -%}
-            {%- assign preset_container_handle = settings[preset_container_handle_key] -%}
-          {%- endif -%}
-          {%- include 'find-product' with find_handle: preset_container_handle -%}
+          {%- capture preset_container_type_key -%}mix_gift_container_{{ preset_container_index }}_type{%- endcapture -%}
+          {%- capture preset_container_handle_key -%}mix_gift_container_{{ preset_container_index }}_product{%- endcapture -%}
           {%- assign preset_total = 0 -%}
-          {%- if found_product -%}{%- assign preset_total = found_product.variants.first.price -%}{%- endif -%}
+          {%- unless settings[preset_container_type_key] == 'free' -%}
+            {%- assign preset_container_handle = settings[preset_container_handle_key] | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
+            {%- include 'find-product' with find_handle: preset_container_handle -%}
+            {%- if found_product -%}{%- assign preset_total = found_product.variants.first.price -%}{%- endif -%}
+          {%- endunless -%}
           {%- assign preset_handles = settings[preset_products_key] | split: ',' -%}
           {%- assign preset_first = true -%}
           {%- capture preset_items_json -%}

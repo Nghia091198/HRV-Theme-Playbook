@@ -79,6 +79,15 @@
     });
   }
 
+  function updateCta(root, panelId) {
+    const cta = root.closest('section')?.querySelector('[data-role="tabs-cta"]');
+    const tab = root.querySelector(`[role="tablist"] [data-target="${panelId}"]`);
+    if (!cta || !tab) return;
+    if (tab.dataset.url) cta.href = tab.dataset.url;
+    const label = cta.querySelector('[data-role="tabs-cta-label"]');
+    if (label) label.textContent = (cta.dataset.template || '{title}').replace('{title}', tab.dataset.title || '').trim();
+  }
+
   function initialize(root) {
     if (root.dataset.foxProductTabsReady === 'true') return;
 
@@ -92,6 +101,7 @@
     root.addEventListener('tabs:change', (event) => {
       updateTabButtonClasses(root);
       loadPanel(root, event.detail.tabId);
+      updateCta(root, event.detail.tabId);
       requestAnimationFrame(() => updateNavButtons(root));
     }, { signal });
 

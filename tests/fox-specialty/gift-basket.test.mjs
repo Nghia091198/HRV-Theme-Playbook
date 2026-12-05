@@ -215,6 +215,24 @@ test("sửa lời nhắn: đổi thiệp, giữ món", async () => {
   assert.doesNotMatch(attr(cart, "Giỏ quà - Quà sếp"), /Thiệp/);
 });
 
+test("vỏ miễn phí: ghi tên vỏ vào giỏ quà, không thêm dòng hàng cho vỏ, giữ khi sửa món, xoá khi bỏ giỏ", async () => {
+  const ctx = setup();
+  await ctx.basket.create({ name: "Quà bạn", items: [{ variantId: TEA, quantity: 1 }, { variantId: CASHEW, quantity: 2 }], shell: "Giỏ mây (miễn phí)" });
+  assert.equal(attr(ctx.cart, "_gbs Quà bạn"), "Giỏ mây (miễn phí)");
+  assert.match(attr(ctx.cart, "Giỏ quà - Quà bạn"), /^Vỏ: Giỏ mây \(miễn phí\) · /);
+  assert.equal(ctx.cart.state.items.length, 2);
+  await ctx.basket.setItem("Quà bạn", TEA, 3);
+  assert.equal(attr(ctx.cart, "_gbs Quà bạn"), "Giỏ mây (miễn phí)");
+  await ctx.basket.remove("Quà bạn");
+  assert.equal(attr(ctx.cart, "_gbs Quà bạn"), "");
+});
+
+test("giỏ không chọn vỏ: không ghi thông tin vỏ", async () => {
+  const { cart } = await twoBaskets();
+  assert.equal(attr(cart, "_gbs Quà sếp"), "");
+  assert.doesNotMatch(attr(cart, "Giỏ quà - Quà sếp"), /Vỏ:/);
+});
+
 test("món hết hàng khi tạo giỏ: hoàn lại các món đã thêm, không lưu giỏ", async () => {
   const ctx = setup();
   await ctx.cart.http.json("/cart/add.js", { body: { id: TEA, quantity: 1 } });

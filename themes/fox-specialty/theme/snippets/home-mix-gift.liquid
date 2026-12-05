@@ -9,27 +9,42 @@
 {%- capture mix_containers_json -%}
   {%- assign mix_container_first = true -%}
   {%- for mix_container_index in (1..3) -%}
-    {%- if mix_container_index == 1 -%}
-      {%- assign mix_container_handle = settings.mix_gift_container -%}
-      {%- assign mix_container_label = settings.mix_gift_container_label | default: 'Giỏ mây' -%}
-      {%- assign mix_container_max = settings.mix_gift_max | default: 6 | plus: 0 -%}
-      {%- assign mix_container_image = settings.mix_gift_basket_back -%}
-    {%- else -%}
-      {%- capture mix_container_key -%}mix_gift_container_{{ mix_container_index }}{%- endcapture -%}
-      {%- capture mix_container_label_key -%}mix_gift_container_{{ mix_container_index }}_label{%- endcapture -%}
-      {%- capture mix_container_max_key -%}mix_gift_container_{{ mix_container_index }}_max{%- endcapture -%}
-      {%- capture mix_container_image_key -%}mix_gift_container_{{ mix_container_index }}_image{%- endcapture -%}
-      {%- assign mix_container_handle = settings[mix_container_key] -%}
-      {%- assign mix_container_label = settings[mix_container_label_key] -%}
-      {%- assign mix_container_max = settings[mix_container_max_key] | default: 6 | plus: 0 -%}
-      {%- assign mix_container_image = settings[mix_container_image_key] -%}
+    {%- capture mix_container_show_key -%}mix_gift_container_{{ mix_container_index }}_show{%- endcapture -%}
+    {%- capture mix_container_type_key -%}mix_gift_container_{{ mix_container_index }}_type{%- endcapture -%}
+    {%- capture mix_container_product_key -%}mix_gift_container_{{ mix_container_index }}_product{%- endcapture -%}
+    {%- capture mix_container_label_key -%}mix_gift_container_{{ mix_container_index }}_label{%- endcapture -%}
+    {%- capture mix_container_max_key -%}mix_gift_container_{{ mix_container_index }}_max{%- endcapture -%}
+    {%- capture mix_container_image_key -%}mix_gift_container_{{ mix_container_index }}_image{%- endcapture -%}
+    {%- assign mix_container_max = settings[mix_container_max_key] | default: 6 | plus: 0 -%}
+    {%- if mix_container_max < 3 -%}{%- assign mix_container_max = 3 -%}{%- endif -%}
+    {%- assign mix_container_label = settings[mix_container_label_key] | strip -%}
+    {%- assign mix_container_image = settings[mix_container_image_key] -%}
+    {%- assign mix_container_ready = false -%}
+    {%- assign mix_container_variant = 'null' -%}
+    {%- assign mix_container_price = 0 -%}
+    {%- assign mix_container_thumb = mix_container_image -%}
+    {%- if settings[mix_container_show_key] != false -%}
+      {%- if settings[mix_container_type_key] == 'free' -%}
+        {%- if mix_container_label != blank -%}{%- assign mix_container_ready = true -%}{%- endif -%}
+      {%- else -%}
+        {%- assign mix_container_clean = settings[mix_container_product_key] | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
+        {%- include 'find-product' with find_handle: mix_container_clean -%}
+        {%- if found_product and found_product.available -%}
+          {%- assign mix_container_ready = true -%}
+          {%- assign mix_container_variant = found_product.variants.first.id -%}
+          {%- assign mix_container_price = found_product.variants.first.price -%}
+          {%- if mix_container_label == blank -%}{%- assign mix_container_label = found_product.title -%}{%- endif -%}
+          {%- if found_product.featured_image -%}
+            {%- assign mix_container_thumb = found_product.featured_image | product_img_url: 'small' -%}
+            {%- if mix_container_image == blank -%}{%- assign mix_container_image = found_product.featured_image | product_img_url: 'large' -%}{%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
     {%- endif -%}
-    {%- assign mix_container_clean = mix_container_handle | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
-    {%- include 'find-product' with find_handle: mix_container_clean -%}
-    {%- if found_product and found_product.available -%}
+    {%- if mix_container_ready -%}
       {%- unless mix_container_first -%},{%- endunless -%}
       {%- assign mix_container_first = false -%}
-      {"index": {{ mix_container_index }}, "variant": {{ found_product.variants.first.id }}, "price": {{ found_product.variants.first.price }}, "label": {{ mix_container_label | default: found_product.title | json }}, "max": {{ mix_container_max }}, "image": {{ mix_container_image | default: '' | json }}, "thumb": {{ found_product.featured_image | product_img_url: 'small' | default: '' | json }}}
+      {"index": {{ mix_container_index }}, "variant": {{ mix_container_variant }}, "price": {{ mix_container_price }}, "free": {% if mix_container_variant == 'null' %}true{% else %}false{% endif %}, "label": {{ mix_container_label | json }}, "max": {{ mix_container_max }}, "image": {{ mix_container_image | default: '' | json }}, "thumb": {{ mix_container_thumb | default: '' | json }}}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -115,13 +130,8 @@
         </header>
         <p class="fox-mix__container-line"><span data-role="container-summary"></span><button type="button" class="fox-mix__link" data-mix-toggle-containers aria-expanded="false" hidden>Đổi vỏ</button></p>
         <div class="fox-mix__basket" data-role="basket">
-          <img class="fox-mix__basket-back" data-role="stage-image" src="{{ settings.mix_gift_basket_back }}" alt="" width="520" height="520" loading="lazy" decoding="async"{% if settings.mix_gift_basket_back == blank %} hidden{% endif %}>
+          <img class="fox-mix__basket-back" data-role="stage-image" alt="" width="640" height="560" loading="lazy" decoding="async" hidden>
           <div class="fox-mix__basket-items" data-role="basket-items"></div>
-          {%- if settings.mix_gift_basket_front != blank -%}
-          <img class="fox-mix__basket-front" data-role="stage-front" src="{{ settings.mix_gift_basket_front }}" alt="" width="520" height="520" loading="lazy" decoding="async">
-          {%- elsif settings.mix_gift_basket_back != blank -%}
-          <img class="fox-mix__basket-front fox-mix__basket-front--auto" data-role="stage-front" src="{{ settings.mix_gift_basket_back }}" alt="" width="520" height="520" loading="lazy" decoding="async">
-          {%- endif -%}
           <span class="fox-mix__basket-count" data-role="count" aria-hidden="true">0</span>
         </div>
         <div class="fox-mix__progress" data-role="progress" aria-hidden="true"></div>

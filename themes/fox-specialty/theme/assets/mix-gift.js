@@ -9,6 +9,7 @@
     chosen: (count, max) => `Đã chọn ${count} / ${max}`,
     counter: (count, max) => `${count}/${max} món`,
     container: (label, max) => `${label} · ${max} món`,
+    free: 'Miễn phí',
     summary: (label, count) => `${label} · ${count} món`,
     nameMissing: 'Nhập tên giỏ quà để phân biệt trong giỏ hàng.',
     nameTaken: (name) => `Tên "${name}" đã có trong giỏ hàng, hãy chọn tên khác.`,
@@ -48,13 +49,11 @@
       const { signal } = this.#abort;
       const role = (name) => this.querySelector(`[data-role="${name}"]`);
       this.min = Number(this.dataset.min) || 3;
-      this.containers = readJson(role('containers'), []).filter((container) => container?.variant);
-      this.container = this.containers[0] || { label: '', max: 6, price: 0 };
+      this.containers = readJson(role('containers'), []).filter((container) => container?.label);
+      this.container = this.containers[0] || { label: '', max: 6, price: 0, free: true };
       this.basket = role('basket');
       this.basketItems = role('basket-items');
       this.stageImage = role('stage-image');
-      this.stageFront = role('stage-front');
-      this.basketImage = this.stageImage?.getAttribute('src') || '';
       this.list = role('list');
       this.products = role('products');
       this.picker = role('containers-picker');
@@ -196,7 +195,7 @@
         button.dataset.mixContainer = String(container.index);
         const thumb = element('span', 'fox-mix__container-thumb');
         if (container.thumb) thumb.append(Object.assign(element('img'), { src: container.thumb, alt: '', loading: 'lazy' }));
-        button.append(thumb, element('strong', '', container.label), element('span', '', `${container.max} món`));
+        button.append(thumb, element('strong', '', container.label), element('span', '', container.free ? `${container.max} món · ${MESSAGES.free}` : `${container.max} món`));
         return button;
       }));
     }
@@ -226,14 +225,10 @@
       this.querySelectorAll('[data-mix-container]').forEach((button) => {
         button.setAttribute('aria-pressed', String(Number(button.dataset.mixContainer) === container.index));
       });
-      const image = container.image || (container.index === 1 ? this.basketImage : '');
-      const isBasket = container.index === 1;
       if (this.stageImage) {
-        if (image) this.stageImage.src = image;
-        this.stageImage.hidden = !image;
+        if (container.image) this.stageImage.src = container.image;
+        this.stageImage.hidden = !container.image;
       }
-      if (this.stageFront) this.stageFront.hidden = !isBasket;
-      this.basket?.classList.toggle('fox-mix__basket--box', !isBasket);
     }
 
     #placeInBasket(item, source) {
@@ -305,7 +300,7 @@
       text('counter', MESSAGES.counter(count, max));
       text('total', money(this.#total()));
       text('status', count >= max ? MESSAGES.full(max) : MESSAGES.slots(max - count, this.min));
-      text('container-summary', `${label} · ${money(Number(this.container.price) || 0)}`);
+      text('container-summary', `${label} · ${this.container.free ? MESSAGES.free : money(Number(this.container.price) || 0)}`);
       text('step-1-note', MESSAGES.container(label, max));
       text('step-2-note', MESSAGES.chosen(count, max));
       const progress = this.querySelector('[data-role="progress"]');
@@ -384,7 +379,7 @@
         }
         const items = Array.from(this.#selected.values(), (item) => ({ variantId: Number(item.id), quantity: item.quantity }));
         if (this.container.variant) items.unshift({ variantId: Number(this.container.variant), quantity: 1 });
-        await basket.create({ name, card: this.cardInput?.value.trim() || '', items });
+        await basket.create({ name, card: this.cardInput?.value.trim() || '', items, shell: this.container.free ? `${this.container.label} (${MESSAGES.free.toLowerCase()})` : this.container.label });
         this.modal?.close?.();
         this.#reset();
         document.querySelector('mini-cart')?.open?.(this.next);

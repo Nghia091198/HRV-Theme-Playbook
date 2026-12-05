@@ -23,6 +23,7 @@
       {%- if count == 1 -%}
         {%- assign is_first_tab = true -%}
         {%- assign first_collection = tab_collection -%}
+        {%- assign first_tab_label = tab_label | strip_html -%}
       {%- endif -%}
 
       {%- capture tab_button -%}
@@ -30,6 +31,8 @@
                 id="fpt-tab-{{ i }}"
                 data-target="fpt-panel-{{ i }}"
                 data-collection="{{ tab_collection_handle }}"
+                data-url="{{ tab_collection.url | default: '/collections/all' }}"
+                data-title="{{ tab_label | strip_html | escape }}"
                 {%- if is_first_tab %} aria-selected="true"{%- else %} aria-selected="false" tabindex="-1"{%- endif -%}>
           {%- if settings.product_tabs_show_icon -%}
           {%- include 'render-img' with src: image_key, class: 'fox-product-tabs__tab-image', decorative: true, w: '38', h: '38' -%}
@@ -84,8 +87,9 @@
       <p class="fox-home-desc" setting-id="product_tabs_desc" setting-type="textarea">{{ settings.product_tabs_desc | escape }}</p>
       {%- endif -%}
     </header>
-    {%- assign product_tabs_cta_label = settings.product_tabs_cta_label | default: 'Xem tất cả' -%}
-    {%- assign product_tabs_cta_url = settings.product_tabs_cta_url | default: first_collection.url -%}
+    {%- assign product_tabs_cta_template = settings.product_tabs_cta_label | default: 'Xem thêm quà tặng {title}' -%}
+    {%- assign product_tabs_cta_label = product_tabs_cta_template | replace: '{title}', first_tab_label -%}
+    {%- assign product_tabs_cta_url = first_collection.url | default: '/collections/all' -%}
 
     <tabs-component id="fox-product-tabs" class="fox-product-tabs__tabs" data-state="idle">
       {%- if count > 1 -%}<div class="fox-product-tabs__tab-bar" data-role="tab-bar">
@@ -103,10 +107,11 @@
       </div>{%- endif -%}
       {{ panels_html }}
     </tabs-component>
-    {%- if product_tabs_cta_url != blank -%}
+    {%- if settings.product_tabs_cta_show != false -%}
     <div class="fox-home-cta">
-      <a href="{{ product_tabs_cta_url }}" class="btn btn-secondary btn-effect--out" button-effect>
-        <span class="btn__label" setting-id="product_tabs_cta_label" setting-type="text">{{ product_tabs_cta_label | escape }}</span>
+      <a href="{{ product_tabs_cta_url }}" class="btn btn-secondary btn-effect--out fox-product-tabs__cta" button-effect data-role="tabs-cta" data-template="{{ product_tabs_cta_template | escape }}">
+        <span class="btn__label" data-role="tabs-cta-label">{{ product_tabs_cta_label | escape }}</span>
+        <svg class="icon-svg fox-product-tabs__cta-icon" aria-hidden="true" focusable="false"><use xlink:href="#ic-arrow-right"></use></svg>
         <span data-btn-effect-span aria-hidden="true"></span>
       </a>
     </div>

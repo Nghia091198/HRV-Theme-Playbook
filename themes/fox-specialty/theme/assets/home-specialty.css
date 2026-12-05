@@ -1144,3 +1144,7 @@ body main > :is(section.fox-mix, section.fox-lookbook, section.fox-product-story
 .fox-testimonial-product .swiper-pagination-bullet::after { background: #E0BF86; }
 .fox-testimonial-product .swiper-pagination-bullet-active { background: rgb(247 244 236 / 40%); }
 
+.fox-product-tabs__cta.btn { display: inline-flex; align-items: center; gap: 10px; }
+.fox-product-tabs__cta .fox-product-tabs__cta-icon { position: relative; z-index: 1; width: 15px; height: 11px; transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
+.fox-product-tabs__cta:is(:hover, :focus-visible) .fox-product-tabs__cta-icon { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .fox-product-tabs__cta .fox-product-tabs__cta-icon { transition: none; } }

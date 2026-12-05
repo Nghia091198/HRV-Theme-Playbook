@@ -3459,17 +3459,17 @@
         "default": ""
       },
       {
-        "type": "text",
-        "id": "product_tabs_cta_label",
-        "label": "Nhãn nút",
-        "info": "Bỏ trống để ẩn",
-        "default": ""
+        "type": "checkbox",
+        "id": "product_tabs_cta_show",
+        "label": "Hiển thị nút xem thêm?",
+        "default": true
       },
       {
         "type": "text",
-        "id": "product_tabs_cta_url",
-        "label": "Đường dẫn nút",
-        "default": ""
+        "id": "product_tabs_cta_label",
+        "label": "Nhãn nút xem thêm",
+        "info": "{title} được thay bằng tên tab đang chọn; nút dẫn tới collection của tab đó.",
+        "default": "Xem thêm quà tặng {title}"
       },
       {
         "type": "text",
@@ -3666,99 +3666,175 @@
         "default": "9"
       },
       {
-        "type": "text",
-        "id": "mix_gift_max",
-        "label": "Vỏ 1 — số món tối đa",
-        "info": "(tối thiểu luôn là 3 món)",
-        "default": "6"
+        "type": "header",
+        "content": "2. Vỏ quà"
       },
       {
-        "type": "text",
-        "id": "mix_gift_container_label",
-        "label": "Vỏ 1 — tên ngắn",
-        "default": "Giỏ mây"
+        "type": "paragraph",
+        "content": "Có 3 vỏ để khách chọn. Vỏ \"Có giá\": nhập handle hoặc link sản phẩm vỏ — giá và ảnh đầu tiên của sản phẩm tự lấy, vỏ được thêm vào giỏ hàng cùng các món. Vỏ \"Miễn phí\": không cần sản phẩm, nhập tên vỏ và Hình giỏ quà; giỏ hàng ghi \"Vỏ: <tên>\" cùng giỏ quà. Chỉ bật 1 vỏ thì ô chọn kiểu vỏ tự ẩn."
       },
       {
         "type": "header",
-        "content": "2. Vỏ quà 2"
+        "content": "2.1. Vỏ 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "mix_gift_container_1_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "mix_gift_container_1_type",
+        "label": "Loại vỏ",
+        "default": "product",
+        "options": [
+          {
+            "value": "product",
+            "label": "Có giá (sản phẩm)"
+          },
+          {
+            "value": "free",
+            "label": "Miễn phí"
+          }
+        ]
       },
       {
         "type": "text",
-        "id": "mix_gift_container_2",
-        "label": "Handle sản phẩm",
-        "default": "hop-son-mai"
+        "id": "mix_gift_container_1_product",
+        "label": "Sản phẩm vỏ (handle hoặc link)",
+        "default": "gio-may-dan-tay",
+        "info": "Chỉ dùng khi chọn \"Có giá\". Giá + ảnh đầu tiên của sản phẩm hiển thị ở ô chọn vỏ."
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_1_label",
+        "label": "Tên vỏ",
+        "default": "Giỏ mây",
+        "info": "Bắt buộc với vỏ \"Miễn phí\" (vd: Giỏ mây → hiện \"Giỏ mây · Miễn phí\"). Vỏ \"Có giá\" bỏ trống sẽ dùng tên sản phẩm."
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_1_max",
+        "label": "Số món tối đa",
+        "default": "6",
+        "info": "Tối thiểu luôn là 3 món."
+      },
+      {
+        "type": "image_picker",
+        "id": "mix_gift_container_1_image",
+        "label": "Hình giỏ quà",
+        "info": "(PNG/JPG 640x560px, vỏ để trống, món quà được xếp lên ảnh). Bỏ trống: vỏ \"Có giá\" dùng ảnh đầu tiên của sản phẩm."
+      },
+      {
+        "type": "header",
+        "content": "2.2. Vỏ 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "mix_gift_container_2_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "mix_gift_container_2_type",
+        "label": "Loại vỏ",
+        "default": "product",
+        "options": [
+          {
+            "value": "product",
+            "label": "Có giá (sản phẩm)"
+          },
+          {
+            "value": "free",
+            "label": "Miễn phí"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "mix_gift_container_2_product",
+        "label": "Sản phẩm vỏ (handle hoặc link)",
+        "default": "hop-son-mai",
+        "info": "Chỉ dùng khi chọn \"Có giá\". Giá + ảnh đầu tiên của sản phẩm hiển thị ở ô chọn vỏ."
       },
       {
         "type": "text",
         "id": "mix_gift_container_2_label",
-        "label": "Tên ngắn",
-        "default": "Hộp sơn mài"
+        "label": "Tên vỏ",
+        "default": "Hộp sơn mài",
+        "info": "Bắt buộc với vỏ \"Miễn phí\" (vd: Giỏ mây → hiện \"Giỏ mây · Miễn phí\"). Vỏ \"Có giá\" bỏ trống sẽ dùng tên sản phẩm."
       },
       {
         "type": "text",
         "id": "mix_gift_container_2_max",
         "label": "Số món tối đa",
-        "default": "6"
+        "default": "6",
+        "info": "Tối thiểu luôn là 3 món."
       },
       {
         "type": "image_picker",
         "id": "mix_gift_container_2_image",
-        "label": "Hình ảnh",
-        "info": "(640x560px)"
+        "label": "Hình giỏ quà",
+        "info": "(PNG/JPG 640x560px, vỏ để trống, món quà được xếp lên ảnh). Bỏ trống: vỏ \"Có giá\" dùng ảnh đầu tiên của sản phẩm."
       },
       {
         "type": "header",
-        "content": "3. Vỏ quà 3"
+        "content": "2.3. Vỏ 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "mix_gift_container_3_show",
+        "label": "Hiển thị?",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "mix_gift_container_3_type",
+        "label": "Loại vỏ",
+        "default": "product",
+        "options": [
+          {
+            "value": "product",
+            "label": "Có giá (sản phẩm)"
+          },
+          {
+            "value": "free",
+            "label": "Miễn phí"
+          }
+        ]
       },
       {
         "type": "text",
-        "id": "mix_gift_container_3",
-        "label": "Handle sản phẩm",
-        "default": "hop-kraft-cung"
+        "id": "mix_gift_container_3_product",
+        "label": "Sản phẩm vỏ (handle hoặc link)",
+        "default": "hop-kraft-cung",
+        "info": "Chỉ dùng khi chọn \"Có giá\". Giá + ảnh đầu tiên của sản phẩm hiển thị ở ô chọn vỏ."
       },
       {
         "type": "text",
         "id": "mix_gift_container_3_label",
-        "label": "Tên ngắn",
-        "default": "Hộp kraft"
+        "label": "Tên vỏ",
+        "default": "Hộp kraft",
+        "info": "Bắt buộc với vỏ \"Miễn phí\" (vd: Giỏ mây → hiện \"Giỏ mây · Miễn phí\"). Vỏ \"Có giá\" bỏ trống sẽ dùng tên sản phẩm."
       },
       {
         "type": "text",
         "id": "mix_gift_container_3_max",
         "label": "Số món tối đa",
-        "default": "9"
+        "default": "9",
+        "info": "Tối thiểu luôn là 3 món."
       },
       {
         "type": "image_picker",
         "id": "mix_gift_container_3_image",
-        "label": "Hình ảnh",
-        "info": "(640x560px)"
-      },
-      {
-        "type": "text",
-        "id": "mix_gift_container",
-        "label": "Vỏ 1 — handle sản phẩm",
-        "info": "(giỏ / hộp được thêm vào giỏ hàng cùng các món; bỏ trống nếu không bán vỏ riêng)"
+        "label": "Hình giỏ quà",
+        "info": "(PNG/JPG 640x560px, vỏ để trống, món quà được xếp lên ảnh). Bỏ trống: vỏ \"Có giá\" dùng ảnh đầu tiên của sản phẩm."
       },
       {
         "type": "header",
-        "content": "4. Ảnh giỏ quà"
-      },
-      {
-        "type": "image_picker",
-        "id": "mix_gift_basket_back",
-        "label": "Thân giỏ",
-        "info": "(PNG nền trong suốt 1040 x 1040px; món quà nằm giữa thân và vành trước)"
-      },
-      {
-        "type": "image_picker",
-        "id": "mix_gift_basket_front",
-        "label": "Vành trước",
-        "info": "(PNG nền trong suốt 1040 x 1040px, cùng khung với ảnh thân giỏ)"
-      },
-      {
-        "type": "header",
-        "content": "5. Nhãn"
+        "content": "3. Nhãn"
       },
       {
         "type": "text",
