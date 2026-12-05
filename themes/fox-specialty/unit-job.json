@@ -1,4 +1,8 @@
 {
-  "js": [],
-  "commit": "style(fox-specialty): trang nội dung — bỏ khoảng trống đầu khung nội dung\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [
+    "theme/assets/search-panel.js",
+    "theme/assets/cpn-header.js"
+  ],
+  "critical": true,
+  "commit": "fix(fox-specialty): mini search bị đóng khi rê chuột qua menu header (menu gọi overlay:show) — khi tìm kiếm đang mở, dropdown/mega header không mở và không chiếm overlay\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

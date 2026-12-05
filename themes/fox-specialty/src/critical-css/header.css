@@ -340,3 +340,4 @@ header-component, menu-drawer { display: block; }
   .fox-header-action--cart .fox-header-action__label { display: none; }
   .fox-header-action--cart { padding: 0 10px; }
 }
+html.fox-search-active .fox-header__nav .fox-menu__item > :is(.fox-submenu, .fox-menu__mega) { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }

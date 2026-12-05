@@ -284,6 +284,8 @@
 
     onDesktopMenuEnter(event) {
       if (!window.matchMedia('(min-width: 992px)').matches) return;
+      // Search panel is open: header dropdowns stay closed so hovering the menu does not take its overlay away.
+      if (document.documentElement.classList.contains('fox-search-active')) return;
       const item = event.target.closest?.('.fox-header__nav > .fox-menu > .fox-menu__item--parent, .fox-header__nav > .fox-menu > .fox-menu__item--mega');
       if (!item || !this.contains(item)) return;
       // Pointer navigation must not leave a previously focused dropdown visible.

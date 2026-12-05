@@ -2,6 +2,7 @@
   const RECENT_KEY = 'fox-search-recent';
   const RECENT_LIMIT = 6;
   const OPEN_CLASS = 'fox-search-open';
+  const ACTIVE_CLASS = 'fox-search-active';
   const CLOSE_MS = 320;
   const FLOAT_GAP = 10;
 
@@ -159,6 +160,7 @@
       this.hidden = false;
       this.#renderRecent();
       this.#lockPage(true);
+      document.documentElement.classList.add(ACTIVE_CLASS);
       this.#place();
       window.requestAnimationFrame(() => {
         this.dataset.state = 'open';
@@ -222,6 +224,7 @@
     close({ releaseOverlay = true } = {}) {
       if (this.dataset.state !== 'open') return;
       this.dataset.state = 'closing';
+      document.documentElement.classList.remove(ACTIVE_CLASS);
       document.querySelectorAll('.js-open-search').forEach((button) => button.setAttribute('aria-expanded', 'false'));
       const finish = () => {
         this.hidden = true;
