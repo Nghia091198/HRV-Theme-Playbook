@@ -1,8 +1,4 @@
 {
-  "js": [
-    "theme/assets/product-tabs.js",
-    "theme/assets/mix-gift.js",
-    "theme/assets/gift-basket.js"
-  ],
-  "commit": "feat(fox-specialty): product tabs — nút \"Xem thêm quà tặng {tab}\" có mũi tên, đổi link + nhãn theo tab; mix quà — 3 vỏ có ẩn/hiện, loại Miễn phí / Có giá, \"Hình giỏ quà\" thay Thân giỏ + Vành trước, vỏ có giá lấy giá + ảnh đầu sản phẩm, vỏ miễn phí ghi \"Vỏ: <tên>\" vào giỏ quà (_gbs), 1 vỏ thì ẩn ô chọn vỏ\n\n- tests: 2 ca vỏ miễn phí / không vỏ (gift-basket)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "js": [],
+  "commit": "chore(fox-specialty): ghi lại home-product-tabs.liquid, product-tabs.js để watcher đẩy lên\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
