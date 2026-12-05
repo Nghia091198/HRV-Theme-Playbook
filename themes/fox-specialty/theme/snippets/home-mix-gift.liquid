@@ -1,7 +1,9 @@
 {%- assign mix_gift_visible = settings.mix_gift_show -%}
 {%- if mix_gift_page -%}{%- assign mix_gift_visible = true -%}{%- endif -%}
 {%- if mix_gift_visible and settings.shop_buying and settings.shop_price_show -%}
-{%- assign mix_collection = collections[settings.mix_gift_collection] -%}
+{%- assign mix_collection_handle = settings.mix_gift_collection -%}
+{%- if mix_gift_page and settings.gift_builder_collection != blank -%}{%- assign mix_collection_handle = settings.gift_builder_collection -%}{%- endif -%}
+{%- assign mix_collection = collections[mix_collection_handle] -%}
 {%- assign mix_limit = settings.mix_gift_limit | default: 12 | plus: 0 -%}
 {%- assign mix_min = 3 -%}
 {%- if mix_collection.products.size > 0 -%}

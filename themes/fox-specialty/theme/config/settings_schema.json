@@ -12798,7 +12798,21 @@
       },
       {
         "type": "header",
-        "content": "2. Ba bước"
+        "content": "2. Món để soạn giỏ"
+      },
+      {
+        "type": "collection",
+        "id": "gift_builder_collection",
+        "label": "Nhóm món để soạn giỏ",
+        "info": "(bỏ trống: dùng nhóm sản phẩm của section Mix quà ở trang chủ)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Chỉ món còn hàng trong nhóm mới hiện. Nhóm không có món nào thì trang hiện thông báo tạm đóng thay cho phần soạn giỏ. Vỏ quà (giỏ mây, hộp sơn mài, hộp kraft), số món tối đa của mỗi vỏ, nhãn ô tên giỏ / thiệp dùng chung với section Mix quà ở trang chủ."
+      },
+      {
+        "type": "header",
+        "content": "3. Ba bước"
       },
       {
         "type": "text",
@@ -12832,7 +12846,7 @@
       },
       {
         "type": "header",
-        "content": "3. Giỏ gợi ý sẵn"
+        "content": "4. Giỏ gợi ý sẵn"
       },
       {
         "type": "checkbox",
@@ -12866,7 +12880,7 @@
       },
       {
         "type": "header",
-        "content": "3.1. Giỏ gợi ý 1"
+        "content": "4.1. Giỏ gợi ý 1"
       },
       {
         "type": "checkbox",
@@ -12921,7 +12935,7 @@
       },
       {
         "type": "header",
-        "content": "3.2. Giỏ gợi ý 2"
+        "content": "4.2. Giỏ gợi ý 2"
       },
       {
         "type": "checkbox",
@@ -12976,7 +12990,7 @@
       },
       {
         "type": "header",
-        "content": "3.3. Giỏ gợi ý 3"
+        "content": "4.3. Giỏ gợi ý 3"
       },
       {
         "type": "checkbox",
@@ -13031,7 +13045,7 @@
       },
       {
         "type": "header",
-        "content": "4. Cách hoạt động"
+        "content": "5. Cách hoạt động"
       },
       {
         "type": "checkbox",
@@ -13041,7 +13055,7 @@
       },
       {
         "type": "header",
-        "content": "4.1. Bước 1"
+        "content": "5.1. Bước 1"
       },
       {
         "type": "checkbox",
@@ -13063,7 +13077,7 @@
       },
       {
         "type": "header",
-        "content": "4.2. Bước 2"
+        "content": "5.2. Bước 2"
       },
       {
         "type": "checkbox",
@@ -13085,7 +13099,7 @@
       },
       {
         "type": "header",
-        "content": "4.3. Bước 3"
+        "content": "5.3. Bước 3"
       },
       {
         "type": "checkbox",
@@ -13107,7 +13121,7 @@
       },
       {
         "type": "header",
-        "content": "4.4. Bước 4"
+        "content": "5.4. Bước 4"
       },
       {
         "type": "checkbox",

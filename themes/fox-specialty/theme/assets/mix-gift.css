@@ -173,7 +173,8 @@ mix-gift[data-state="loading"] [data-role="submit"] { cursor: progress; opacity:
 .fox-gift-builder__preset-btn [data-btn-effect-span] { background-color: var(--fox-color-pine, #244B3C); }
 .fox-gift-builder__howto { display: grid; grid-template-columns: repeat(var(--fox-howto-cols, 4), minmax(0, 1fr)); gap: 18px; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; list-style: none; }
 .fox-gift-builder__howto-item { padding: 24px 22px; background: #fff; border: 1px solid #EFE9DD; border-radius: 18px; }
-.fox-gift-builder__howto-index { display: block; margin-bottom: 14px; color: var(--fox-color-gold, #B48A4B); font-family: var(--base-font-title); font-size: 3rem; line-height: 1; }
+.fox-gift-builder__howto-index { display: block; margin-bottom: 18px; color: var(--fox-color-gold, #B48A4B); font-family: var(--base-font-title); font-size: clamp(4.4rem, 4.2vw, 5.6rem); font-style: italic; font-weight: 600; line-height: .9; }
+.fox-gift-builder__howto-index::after { display: block; width: 28px; height: 2px; margin-top: 14px; background: var(--color-btn-bg-primary, #8C343B); border-radius: 2px; content: ''; }
 .fox-gift-builder__howto-item strong { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; }
 .fox-gift-builder__howto-item p { margin: 0; color: rgb(52 53 47 / 64%); font-size: 13px; line-height: 1.6; }
 
