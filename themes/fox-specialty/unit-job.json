@@ -1,4 +1,4 @@
 {
   "js": [],
-  "commit": "feat(fox-specialty): soạn giỏ quà — setting nhóm món riêng (bỏ trống dùng nhóm Mix quà trang chủ) + hướng dẫn; số bước Cách hoạt động lớn, nghiêng, gạch đỏ\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "style(fox-specialty): số bước Cách hoạt động dạng vòng tròn pine 44px, chữ vàng\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
