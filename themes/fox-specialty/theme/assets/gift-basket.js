@@ -257,7 +257,7 @@
   function groupList(list, source) {
     let data = {};
     try {
-      data = JSON.parse(source.textContent || '{}');
+      data = JSON.parse(`{${source.dataset.pairs || ''}}`);
     } catch (error) {
       return;
     }

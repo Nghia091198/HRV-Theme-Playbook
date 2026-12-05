@@ -1,8 +1,6 @@
 {
   "js": [
-    "theme/assets/gift-basket.js",
-    "theme/assets/cart-root.js",
-    "theme/assets/cart.js"
+    "theme/assets/gift-basket.js"
   ],
-  "commit": "fix(fox-specialty): giỏ quà không ghi _gb/_gbc/_gbs vào thông tin đơn (checkout Haravan hiện cả khoá \"_\") — chỉ giữ dòng \"Giỏ quà - Tên\"; mã món/thiệp/vỏ lưu trên trình duyệt, nhóm giỏ dựng phía trình duyệt; giỏ cũ còn _gb tự chuyển và xoá khỏi đơn; mất dữ liệu trình duyệt không xoá dòng giỏ quà; +4 test\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fix(fox-specialty): cart-content — bỏ dấu { } trong Liquid gây ThemeSyntaxError, dữ liệu giỏ quà truyền qua data-pairs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

@@ -43,13 +43,13 @@
         {%- if cart_attribute_value != blank -%}
           {%- if cart_attribute_label != cart_attribute_key or cart_attribute_prefix == '_gb' -%}
             {%- if cart_attribute_label != cart_attribute_key -%}{%- assign gift_basket_found = true -%}{%- endif -%}
-            {%- capture gift_basket_pair -%}{{ cart_attribute_key | json | replace: '</', '<\/' }}:{{ cart_attribute_value | json | replace: '</', '<\/' }}{%- endcapture -%}
+            {%- capture gift_basket_pair -%}{{ cart_attribute_key | json }}:{{ cart_attribute_value | json }}{%- endcapture -%}
             {%- if gift_basket_json != blank -%}{%- assign gift_basket_json = gift_basket_json | append: ',' -%}{%- endif -%}
             {%- assign gift_basket_json = gift_basket_json | append: gift_basket_pair -%}
           {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
-      {%- if gift_basket_found -%}<script type="application/json" data-gift-baskets>{{ '{' }}{{ gift_basket_json }}{{ '}' }}</script>{%- endif -%}
+      {%- if gift_basket_found -%}<span hidden data-gift-baskets data-pairs="{{ gift_basket_json | escape }}"></span>{%- endif -%}
       {%- include 'cart-variant-map' -%}
     {%- else -%}
       <div class="fox-mini-cart__empty">
