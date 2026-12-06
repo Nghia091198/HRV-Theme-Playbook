@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": true,
-  "commit": "pagespeed: touch devices skip the hover-only second card image (not downloaded)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": false,
+  "commit": "pagespeed: product gallery slides after the first load when they come into view (lazysizes), not all at once\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

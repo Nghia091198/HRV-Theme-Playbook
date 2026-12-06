@@ -83,8 +83,14 @@
               data-state="idle">
               <img
                 data-role="zoom-source"
+                {%- if gallery_loading == 'eager' or fox_product_context != 'page' %}
                 src="{{ image.src | product_img_url: 'grande' }}"
                 srcset="{{ image.src | product_img_url: 'compact' }} 160w, {{ image.src | product_img_url: 'grande' }} 600w, {{ image.src | product_img_url: '1024x1024' }} 1024w"
+                {%- else %}
+                class="lazyload"
+                data-src="{{ image.src | product_img_url: 'grande' }}"
+                data-srcset="{{ image.src | product_img_url: 'compact' }} 160w, {{ image.src | product_img_url: 'grande' }} 600w, {{ image.src | product_img_url: '1024x1024' }} 1024w"
+                {%- endif %}
                 sizes="(min-width: 1200px) 50vw, 100vw"
                 {% unless fox_product_context == 'quickview' %}data-zoom-src="{{ image.src | product_img_url: 'master' }}"{% endunless %}
                 alt="{{ image.alt | default: product.title | strip | escape }}"
