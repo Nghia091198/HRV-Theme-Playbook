@@ -109,7 +109,7 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
     (scroll / pointerdown / touchstart / keydown). Nạp đúng lúc `load` vẫn tranh băng thông với ảnh LCP trên 4G chậm —
     Lighthouse tính cả các request đó vào đồ thị LCP (bản 7,4 s của FOX Specialty có ~31 file CSS nạp lúc 1,6 s).
 
-### CSS màn hình đầu nhúng vào HTML theo template (FOX Specialty: trang chủ 67 → 90, danh mục 70 → 96, sản phẩm 80 → 86)
+### CSS màn hình đầu nhúng vào HTML theo template (FOX Specialty: trang chủ 67 → 92–96, danh mục 70 → 96, sản phẩm 80 → 86)
 
 `critical.css` (~25 KB nén) ở CDN khác tên miền với HTML → trên 4G chậm tốn 0,9–1,2 s mới vẽ được. Cách làm:
 
@@ -126,8 +126,23 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
    phải giống bản đủ CSS. Đo vị trí các khối chính khi tắt / bật để chắc không nhảy bố cục.
 5. CSS tải trễ mà làm đổi chiều cao khối trong màn hình đầu (FOX: `share-links.css` +84 px khối thông tin sản phẩm)
    phải vào `files` của template. Dò bằng cách tắt từng file và đo chiều cao khối.
+6. **Snippet ATF đặt SAU thẻ `critical.css`** (bản tải không chặn). Đặt trước thì `critical.css` tải xong đè quy tắc
+   của `files` cùng độ ưu tiên (FOX: `.ratio-image { padding-top: 100% }` đè `.fox-product__thumbnail` 125%, thumbnail
+   nhảy 79 → 98 px, CLS 0,05).
+7. **Trang chỉ ATF không được tràn ngang.** Ảnh / khối dưới màn hình đầu chưa có CSS rộng hơn màn hình làm viewport
+   mobile phình ra → nút nổi `position: fixed` nhảy khi CSS tới (CLS 0,02–0,06). `critical.css` có
+   `:where(html) { overflow-x: clip; }`; kiểm tra `document.documentElement.scrollWidth` khi tắt mọi stylesheet.
+8. **Phần tử nổi luôn có mặt** (sticky-buy, nút liên hệ, back-to-top, dịch ngôn ngữ) cần quy tắc gốc trong ATF
+   (thêm file CSS của chúng vào `files`), nếu không chúng nằm `static` cuối trang rồi nhảy sang `fixed`.
+9. **Drawer / mini cart đóng không được có ảnh hiện ra trước CSS.** Khối "mua kèm" của mini cart giỏ trống bị
+   PSI tính là LCP (trang chủ rơi 87 → 78): ẩn khối khi drawer chưa mở bằng quy tắc `:where(:not([data-open]))`.
+10. Template dùng ATF thì CSS còn lại nạp sau `load` + rảnh 1,5 s hoặc lần tương tác đầu (`data-defer-href`,
+    `link-css-preload`). Để 30 file `preload as=style` thì chúng tranh băng thông với ảnh LCP (sản phẩm LCP 4,8 s).
 
 Đổi markup màn hình đầu (header, hero, khối đầu trang) → dò lại danh sách và build.
+
+**Preload ảnh LCP phải trùng `sizes` với thẻ ảnh** (`imagesizes` 88vw, ảnh 64vw → mobile tải 2 bản hero). Sau khi
+watcher upload, mở HTML thật trên shop xem preload: watcher có lúc bỏ sót file (`touch` lại để đẩy).
 
 ### Lọc CSS không dùng (purge) — bẫy đã gặp
 - Class "đang dùng" = có trong Liquid / JS / settings **và nội dung thật trên store**

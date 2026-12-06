@@ -240,6 +240,10 @@ chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thê
 - **Script khối trang chủ / danh mục / sản phẩm nạp sau `load`** (`type="fox/deferred"`); script phụ thuộc script
   khác (`recently-viewed` cần `product.js`) phải cùng chế độ để giữ thứ tự.
 - Đo PageSpeed **mobile** ngay khi có nội dung demo (bước 06.8), đừng để đến QA mới đo.
+- **ATF đặt sau `critical.css`**, trang chỉ có ATF không tràn ngang (`:where(html) { overflow-x: clip; }`), phần tử
+  nổi và drawer đóng có quy tắc gốc trong ATF — ba lỗi CLS / LCP gặp ở FOX (`performance.md` mục 4, bước 6–9).
+- **Kiểm preload trên HTML thật của shop** sau mỗi lần sửa: watcher từng bỏ sót `head_preload`, preload lệch `sizes`
+  làm mobile tải ảnh hero 2 lần.
 
 ## 12. Footer
 
