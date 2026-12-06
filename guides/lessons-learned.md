@@ -111,6 +111,14 @@ hiệu năng ở `performance.md`.
 
 ## 6. Hành vi và tương tác
 
+- **Giá 0đ ở khối tự viết**: loop sản phẩm đã đổi 0đ → "Liên hệ" nhưng lookbook, thẻ hero, sidebar blog, hộp quà, meta
+  SEO in thẳng `| money` → hiện "0đ". Khối mới in giá phải theo quy tắc `core-features.md` (Giá & Liên hệ), rà bằng grep
+  `| money` trước khi giao.
+- **Nội dung đi theo phân loại**: danh sách "bên trong hộp" là setting tĩnh nên đổi Hộp 4/6/9 món không đổi món. Dữ liệu
+  khác nhau theo phân loại phải có cột phân loại trong setting (vd cột 5 `Hộp 6 món, Hộp 9 món`), render sẵn và JS chỉ
+  bật/tắt `hidden`; phần tử có `display` riêng cần thêm `[hidden] { display: none; }`.
+- **Nút phụ trong thẻ là `<button>`** (vd "Xem nhanh" trong ô món của mix quà): không lồng vào nút chính; đặt cạnh nút
+  chính trong cùng `li` và định vị tuyệt đối, giữ chỗ bằng `padding` + tên sản phẩm cố định 2 dòng để link nằm ngay dưới giá.
 - **Phần tử bám theo chuột**: di chuyển bằng `transform`, ghi một lần mỗi khung hình (`requestAnimationFrame`),
   `pointer-events: none` khi đang bám.
 - **Popup / thông báo nổi**: ghi mốc `localStorage` khi **hiện** (không đợi đóng), hoãn khi có `dialog[open]`, không chồng

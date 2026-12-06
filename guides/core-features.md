@@ -57,6 +57,12 @@ merchant tự upload (`image_picker` không có `default`).
 
 Giỏ hàng (dòng sản phẩm, tổng tiền) **luôn giữ giá**.
 
+**Mọi chỗ in giá sản phẩm** (loop, lookbook, thẻ hero, sidebar blog, khối sản phẩm nổi bật, phân loại, meta SEO) dùng chung
+quy tắc trên: `giá > 0 và shop_price_show` → in giá, còn lại → `{%- include 'product-price-contact' -%}`. Snippet in
+`<a>`; nếu chỗ in nằm **trong thẻ `<a>` / `<button>` khác** thì truyền `price_contact_text: true` để in `<span>`, tránh
+lồng link. Khối mua (set quà, hộp quà) không cho thêm vào giỏ phân loại 0đ. Rà nhanh:
+`grep -rn "| money" snippets templates` — dòng nào in giá sản phẩm mà không có điều kiện `> 0` là lỗi.
+
 **Khi tắt `shop_buying`** (chế độ catalog):
 
 - **Không render**: icon giỏ trên header (`header.liquid`, gán vào `fox_header_cart`), mini cart (`layout/theme.liquid`),
