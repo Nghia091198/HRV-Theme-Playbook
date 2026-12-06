@@ -4,7 +4,7 @@
     {%- for product in collection.products -%}
       {%- assign product_card_context = 'collection' -%}
       {%- assign product_card_eager = false -%}{%- if forloop.index <= 2 and paginate.current_page == 1 -%}{%- assign product_card_eager = true -%}{%- endif -%}
-      {%- assign product_card_priority = 'auto' -%}{%- if forloop.first and paginate.current_page == 1 -%}{%- assign product_card_priority = 'high' -%}{%- endif -%}
+      {%- assign product_card_priority = 'auto' -%}{%- if forloop.index <= 2 and paginate.current_page == 1 -%}{%- assign product_card_priority = 'high' -%}{%- endif -%}
       {%- include 'product-loop' with grid: '' -%}
       {%- assign product_card_context = blank -%}
       {%- assign product_card_eager = false -%}
