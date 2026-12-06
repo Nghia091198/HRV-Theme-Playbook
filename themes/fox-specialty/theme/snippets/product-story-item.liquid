@@ -26,7 +26,7 @@
     {%- if settings[story_title_item_key] != blank -%}
     <span class="fox-product-story__caption">
       <b setting-id="{{ story_title_item_key }}" setting-type="text">{{ settings[story_title_item_key] | escape }}</b>
-      {%- if story_first_product != blank and story_first_product.id -%}<span>{{ story_first_product.title | escape }} · {{ story_first_product.price | money }}</span>{%- endif -%}
+      {%- if story_first_product != blank and story_first_product.id -%}<span>{{ story_first_product.title | escape }}{%- if story_first_product.price > 0 and settings.shop_price_show %} · {{ story_first_product.price | money }}{%- endif -%}</span>{%- endif -%}
     </span>
     {%- endif -%}
   </button>
