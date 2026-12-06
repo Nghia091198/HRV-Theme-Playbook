@@ -830,3 +830,37 @@ html:has(dialog[open]) :is(.fox-float__dock, .fox-float__fab, .fox-float__btt, .
 .fox-float .fox-float__btt-track { stroke: rgb(247 244 236 / 20%); }
 .fox-float .fox-float__btt-value { stroke: #E0BF86; }
 
+.fox-float.is-panel .fox-float__fab--round::before,
+.fox-float.is-panel .fox-float__fab--round::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--color-btn-bg-primary, #8C343B);
+  pointer-events: none;
+  animation: fox-float-pulse 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+.fox-float.is-panel .fox-float__fab--round::after {
+  animation-delay: 1.2s;
+}
+
+.fox-float.is-panel .fox-float__fab--round[aria-expanded="true"]::before,
+.fox-float.is-panel .fox-float__fab--round[aria-expanded="true"]::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes fox-float-pulse {
+  0% { opacity: 0.45; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fox-float.is-panel .fox-float__fab--round::before,
+  .fox-float.is-panel .fox-float__fab--round::after {
+    animation: none;
+    opacity: 0;
+  }
+}

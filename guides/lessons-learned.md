@@ -85,6 +85,9 @@ hiệu năng ở `performance.md`.
 
 ## 5. CSS và layout
 
+- **Quick view dùng lại form sản phẩm nhưng không có `.fox-product--page`**: style nút viết theo `--page` không áp vào quick
+  view, nút "Mua ngay" rơi về style gốc (chữ trắng trên nền trong suốt). Mỗi khi chỉnh nút mua ở trang sản phẩm, kiểm tra
+  luôn quick view (`.fox-product--quickview`).
 - **Phần tử `position: absolute` là con của grid**: nếu còn `grid-row` / `grid-column` thì khung định vị là ô grid, không phải
   cả thẻ → đặt `grid-area: auto` khi chuyển nó sang absolute.
 - **Custom element mặc định `display: inline`**: thẻ tự đặt mang nền / viền / padding / bo góc chỉ được vẽ thành mảnh rời

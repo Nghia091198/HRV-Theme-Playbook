@@ -335,3 +335,27 @@ quick-view-component dialog {
   opacity: 1;
 }
 
+
+.fox-product--quickview .fox-product__purchase add-to-cart[data-mode="buy-now"] > button {
+  color: var(--fox-color-pine, #244B3C);
+  background-color: transparent;
+  border: 1px solid var(--fox-color-pine, #244B3C);
+}
+
+.fox-product--quickview .fox-product__purchase add-to-cart[data-mode="buy-now"] > button .btn__label {
+  color: inherit;
+}
+
+.fox-product--quickview .fox-product__purchase add-to-cart[data-mode="buy-now"] > button [data-btn-effect-span] {
+  background: var(--fox-color-pine, #244B3C);
+}
+
+.fox-product--quickview .fox-product__purchase add-to-cart[data-mode="buy-now"]:not([data-disabled="true"]) > button:is(:hover, :focus-visible) {
+  color: #fff;
+  background-color: transparent;
+  border-color: var(--fox-color-pine, #244B3C);
+}
+
+.fox-product--quickview .fox-product__purchase add-to-cart[data-mode="buy-now"]:not([data-disabled="true"]) > button:is(:hover, :focus-visible) .btn__label {
+  color: #fff;
+}
