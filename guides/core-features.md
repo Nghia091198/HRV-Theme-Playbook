@@ -29,8 +29,8 @@ merchant tự upload (`image_picker` không có `default`).
   `max-width`, cắt `…`, gắn `setting-id="logo"` để bấm vào mở ô upload). Ảnh đọc `settings.logo`, có width/height cố định
   để không nhảy bố cục, và được preload khi có. File lấy từ bộ logo (`02-lockup-ngang/*-header@2x.png`, tải bản **@2x**
   để không mờ trên màn hình mật độ cao).
-- **Favicon**: `<link rel="icon">` đọc `settings.favicon` (PNG) và `settings.ico_favicon` (file `.ico`), mỗi thẻ chỉ
-  in khi có giá trị. Cả hai là `image_picker` (nhãn "Chọn favicon (.png)" / "Chọn favicon (.ico)") — không dùng `text`.
+- **Favicon**: `<link rel="icon">` đọc `settings.favicon` (PNG) và `settings.ico_favicon` (đường dẫn `.ico`), mỗi thẻ chỉ
+  in khi có giá trị. `ico_favicon` là `text` (dán URL file `.ico` đã up vào Files) vì `image_picker` chưa nhận `.ico`.
 - **Kiểu chữ**: chỉ 2 lựa chọn (nội dung, tiêu đề); tiêu đề mặc định theo font nội dung. Danh sách `options` của
   `select` giữ chung giữa các theme; theme mới đổi **`default`**, không đổi key.
 - **Màu sắc**: 2 bộ màu nút là nguồn của hệ nút `btn btn-primary` / `btn btn-secondary`; mọi khối mới dùng hệ nút này,

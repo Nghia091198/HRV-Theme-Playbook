@@ -63,12 +63,13 @@
       {
         "type": "image_picker",
         "id": "favicon",
-        "label": "Chọn favicon (.png)"
+        "label": "Chọn favicon"
       },
       {
-        "type": "image_picker",
+        "type": "text",
         "id": "ico_favicon",
-        "label": "Chọn favicon (.ico)"
+        "label": "Chọn favicon",
+        "default": ""
       },
       {
         "type": "header",
