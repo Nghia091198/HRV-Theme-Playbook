@@ -649,6 +649,10 @@ search-panel[data-loading="true"] .fox-search__zone {
   .fox-search product-card .pro--price-original {
     color: rgb(255 255 255 / 55%);
   }
+
+  .fox-search product-card .pro--price {
+    color: #E0BF86;
+  }
 }
 
 .fox-search__more-wrap {
