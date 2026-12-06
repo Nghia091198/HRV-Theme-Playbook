@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": false,
-  "commit": "fox-specialty: render-img clears include params (eager/high priority leaked to every later image); keep PNG basket image original size\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fox-specialty: first two category shelf images load eagerly (mobile LCP)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
