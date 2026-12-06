@@ -21,21 +21,9 @@
 {%- if settings.hero_main_image_mobile != blank -%}
 {%- capture hero_preload_mobile_srcset -%}{%- include 'img-srcset' with srcset_url: settings.hero_main_image_mobile -%}{%- endcapture -%}
 <link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(min-width: 768px)" fetchpriority="high">
-{%- unless settings.hcs_show -%}<link rel="preload" as="image" imagesrcset="{{ hero_preload_mobile_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(max-width: 767px)" fetchpriority="high">{%- endunless -%}
+<link rel="preload" as="image" imagesrcset="{{ hero_preload_mobile_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(max-width: 767px)" fetchpriority="high">
 {%- else -%}
 <link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" fetchpriority="high">
-{%- endif -%}
-{%- endif -%}
-{%- if settings.hcs_show -%}
-{%- assign hcs_preload_image = '' -%}
-{%- for i in (1..6) -%}
-{%- capture hcs_preload_show_key -%}hcs_{{ i }}_show{%- endcapture -%}
-{%- capture hcs_preload_image_key -%}hcs_{{ i }}_image{%- endcapture -%}
-{%- if settings[hcs_preload_show_key] -%}{%- assign hcs_preload_image = settings[hcs_preload_image_key] -%}{%- break -%}{%- endif -%}
-{%- endfor -%}
-{%- if hcs_preload_image != blank -%}
-{%- capture hcs_preload_srcset -%}{%- include 'img-srcset' with srcset_url: hcs_preload_image -%}{%- endcapture -%}
-<link rel="preload" as="image" imagesrcset="{{ hcs_preload_srcset | strip }}" imagesizes="(min-width: 992px) 16vw, 45vw" media="(max-width: 767px)" fetchpriority="high">
 {%- endif -%}
 {%- endif -%}
 {%- elsif settings.slide_1_type == 'type_image' -%}
