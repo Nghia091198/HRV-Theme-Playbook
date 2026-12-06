@@ -132,7 +132,7 @@ Mục lặp (slide 1…5, thẻ 1…6) mỗi mục là một header: `3. Trang t
 | Chữ nhiều dòng | `textarea` | Mô tả, đoạn văn, mã nhúng |
 | Màu | `color` | `default` dạng `#RRGGBB` |
 | Danh sách cố định | `select` | `options: [{ value, label }]`, `default` = value |
-| Ảnh | `image_picker` | Không có `default`; giá trị là URL CDN merchant upload |
+| Ảnh, file upload (logo, favicon `.png` / `.ico`) | `image_picker` | Không có `default`; giá trị là URL CDN merchant upload. Mọi thứ merchant **chọn file** đều là `image_picker`, không dùng `text` để dán đường dẫn |
 | Menu | `link_list` | |
 | Nhóm sản phẩm | `collection` | |
 | Blog | `blog` | |
@@ -357,6 +357,7 @@ header) ở repo `D:\Theme_v2` nếu cần làm lại.
 | Tiêu đề in qua biến trung gian (`assign hero_title = settings.x`) bị sót | Script nhận diện alias; chữ lẫn với icon trong cùng thẻ vẫn phải gắn tay |
 | Tên section/nhãn còn mô tả thiết kế cũ ("Nội dung cuộn theo hình ảnh", "Màu chữ chạy") | Đổi thiết kế section thì đổi tên group, nhãn và xoá setting không còn tác dụng cùng lúc |
 | Tên shop dài (khi chưa có logo) đẩy lệch header | Logo chữ có `max-width` + 1 dòng + `…`, thu nhỏ trên mobile |
+| Favicon `.ico` để dạng `text` (merchant phải tự dán URL), hai ô cùng nhãn "Chọn favicon" | Cả hai là `image_picker`, nhãn ghi rõ định dạng: "Chọn favicon (.png)" / "Chọn favicon (.ico)". Đã sửa ở base theme |
 | Bộ phối đồ mất ảnh bên trái sau khi áp "ảnh rỗng không render": JS cần thẻ `<img>` có sẵn để điền ảnh sản phẩm | Trước khi bỏ render ảnh rỗng, tìm trong `assets/*.js` xem có JS nào ghi `.src` vào thẻ đó không (mục 5.1, ngoại lệ) |
 
 ---

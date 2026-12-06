@@ -38,6 +38,8 @@ hiệu năng ở `performance.md`.
   Muốn mặc định bật thì `"default": true` trong schema; không dùng `!= false` để giả mặc định bật.
 - **Select phải so sánh giá trị** (`== 'group'`): chuỗi bất kỳ (kể cả `"full"`) là "đúng" trong `{% if %}`. Đổi checkbox
   sang select thì vẫn nhận giá trị `true` cũ để không đổi hành vi shop đang dùng.
+- **Chọn file luôn là `image_picker`** (logo, ảnh, favicon `.png` lẫn `.ico`): settings v2 không cần ô `text` để dán
+  đường dẫn file. Nhãn ghi rõ định dạng khi có nhiều ô cùng loại ("Chọn favicon (.png)" / "Chọn favicon (.ico)").
 - **Setting mới chỉ có giá trị** sau khi đồng bộ `settings_data.json` **hoặc** merchant bấm Lưu một lần. Tính năng "không
   thấy trên store" thì kiểm tra điều này trước khi nghi code.
 

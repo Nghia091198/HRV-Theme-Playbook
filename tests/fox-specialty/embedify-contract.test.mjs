@@ -11,7 +11,7 @@ const CART_ADD_SOURCE = read("assets/cart-add.js");
 
 const EXPECTED_DECLARATION = {
   family: "fox",
-  version: "1.0.0",
+  version: "1.0.1",
   contract: 1,
   cardView: "embedify-loop",
   batchLimit: 50,
