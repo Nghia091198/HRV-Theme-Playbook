@@ -230,6 +230,9 @@ chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thê
 - **Ảnh upload trong Files resize được bằng hậu tố cỡ** (`_grande`, `_1024x1024`…). Ảnh setting lớn truyền `sizes`
   vào `render-img`; đừng để ảnh 1254–1600 px cho ô 300–500 px.
 - **`critical.css` là của mọi trang** — CSS một trang (yêu thích, landing) không để trong bundle.
+- **Tham số `include` dính sang lần sau**: `loading: 'eager'` / `fetchpriority: 'high'` của ảnh hero làm mọi ảnh sau đó
+  cũng tải ngay với ưu tiên cao. Snippet nhận tham số phải xoá tham số ở cuối snippet.
+- **Hậu tố cỡ trên PNG làm ảnh nặng hơn** (173 KB → 1,4 MB): chỉ dùng cho JPG / WebP.
 - Đo PageSpeed **mobile** ngay khi có nội dung demo (bước 06.8), đừng để đến QA mới đo.
 
 ## 12. Footer

@@ -47,6 +47,14 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 > `sizes` cuối snippet vì biến `include` của Haravan dính sang lần include sau.
 
 - Mọi ảnh setting lớn (hero, banner, poster story, ảnh nền khối) **phải truyền `sizes`** đúng tỉ lệ hiển thị.
+- **Không gắn hậu tố cỡ cho ảnh PNG**: CDN resize PNG không nén lại — ảnh giỏ mây PNG 173 KB thành **1,4 MB** ở
+  `_1024x1024`. PNG giữ URL gốc; hướng dẫn merchant up JPG / WebP cho ảnh lớn.
+- **Tham số `include` của Haravan dính sang lần include sau.** Hero truyền `loading: 'eager'`, `fetchpriority: 'high'`,
+  `decoding: 'sync'` → mọi ảnh `render-img` phía sau (danh mục, banner…) cũng eager + high, tranh băng thông với LCP.
+  Snippet nhận tham số phải **tự xoá tham số ở cuối** (`render-img` đã làm; key setting động gán `nil`, không gán `''`
+  vì `settings-validate` hiểu là key rỗng).
+- Ảnh LCP trên mobile có thể **không phải hero** (FOX Specialty: ảnh khu danh mục đầu tiên) — xem mục "LCP breakdown"
+  của bản mobile; 1–2 ảnh đầu của khối nằm trong màn hình đầu mobile để `loading: 'eager'`.
 - Ảnh setting do JS gắn (vd ảnh vỏ giỏ mix) → gắn sẵn cỡ trong Liquid (`product_img_url: '1024x1024'`), thumbnail `compact`.
 - Ảnh sản phẩm trong ô nhỏ (≤ 140 px) dùng `medium` (240), không `large`.
 
@@ -82,7 +90,9 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 9. **`critical.css` chỉ chứa thứ dùng ở mọi trang.** CSS của **một trang** (vd trang Yêu thích ~11 KB) tách ra file riêng
    (`page-wishlist.css`), nạp `blocking: true` **ngay sau** `critical.css` chỉ ở template đó để giữ thứ tự cascade.
    Rà mỗi file nguồn trong `BUNDLE`: phần nào chỉ một template dùng thì tách.
-10. Trang chủ: CSS không chặn nạp **sau `load` + 1,5 s khi trình duyệt rảnh, hoặc ngay khi khách tương tác**
+10. CSS nạp trễ thì khung ẩn của nó (offcanvas, drawer) phải có quy tắc ẩn tối thiểu trong `critical.css`
+    (`.core-offcanvas:not([data-open]):not([data-closing])`), nếu không markup thô gây CLS khi CSS tới.
+11. Trang chủ: CSS không chặn nạp **sau `load` + 1,5 s khi trình duyệt rảnh, hoặc ngay khi khách tương tác**
     (scroll / pointerdown / touchstart / keydown). Nạp đúng lúc `load` vẫn tranh băng thông với ảnh LCP trên 4G chậm —
     Lighthouse tính cả các request đó vào đồ thị LCP (bản 7,4 s của FOX Specialty có ~31 file CSS nạp lúc 1,6 s).
 

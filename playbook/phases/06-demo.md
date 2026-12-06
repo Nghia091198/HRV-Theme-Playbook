@@ -62,7 +62,9 @@ Trước khi đo, rà theo `performance.md` (checklist mục 8):
 
 - `head_preload.liquid`: chỉ preload ảnh LCP **của bố cục đang bật** (không còn preload slider / khối của base đã bỏ),
   bằng `imagesrcset` + `imagesizes` khớp thẻ ảnh; logo không `fetchpriority=high`.
-- Ảnh setting lớn qua `render-img` có `sizes` (sinh `srcset`); ảnh JS gắn đã mang hậu tố cỡ; ảnh sản phẩm ô nhỏ `medium`.
+- Ảnh setting lớn qua `render-img` có `sizes` (sinh `srcset`); ảnh JS gắn đã mang hậu tố cỡ (trừ PNG); ảnh sản phẩm ô
+  nhỏ `medium`. Kiểm tra trên DOM: chỉ ảnh LCP có `fetchpriority="high"`, ảnh dưới màn hình đầu là `lazy` (tham số
+  `include` hay bị dính).
 - `critical.css` không chứa CSS chỉ một trang dùng; CSS không chặn ở trang chủ nạp khi rảnh / tương tác.
 - Mục "LCP breakdown": *element render delay* lớn → CSS chặn / preload sai; *resource load delay* lớn → ảnh LCP chưa
   được preload hoặc `loading="lazy"`.
