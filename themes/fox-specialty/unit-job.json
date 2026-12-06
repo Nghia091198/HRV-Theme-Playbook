@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": true,
-  "commit": "pagespeed: product above-the-fold CSS includes share links (late share CSS shifted product info)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": false,
+  "commit": "pagespeed: collection and product pages load component scripts after window load like home\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

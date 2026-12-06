@@ -1,4 +1,5 @@
-{%- if template == 'index' -%}{%- assign fox_script_type = 'fox/deferred' -%}{%- else -%}{%- assign fox_script_type = 'text/javascript' -%}{%- endif -%}
+{%- assign fox_script_template = template | split: '.' | first -%}
+{%- if fox_script_template == 'index' or fox_script_template == 'collection' or fox_script_template == 'product' -%}{%- assign fox_script_type = 'fox/deferred' -%}{%- else -%}{%- assign fox_script_type = 'text/javascript' -%}{%- endif -%}
 
 <script data-name="option_selection_js">
 
@@ -57,7 +58,7 @@
 <script defer fetchpriority="low" type="{{ fox_script_type }}" src="{{ 'effect-cursor.js' | asset_url }}"></script>
 <script defer type="{{ fox_script_type }}" src="{{ 'product-card.js' | asset_url }}"></script>
 {%- if template contains 'product' or template contains 'collection' -%}
-<script defer type="text/javascript" src="{{ 'recently-viewed.js' | asset_url }}"></script>
+<script defer type="{{ fox_script_type }}" src="{{ 'recently-viewed.js' | asset_url }}"></script>
 {%- endif -%}
 {%- if settings.wishlist_show != false -%}
 <script defer type="{{ fox_script_type }}" src="{{ 'wishlist.js' | asset_url }}"></script>
@@ -101,7 +102,7 @@
 {%- if template contains 'search' -%}
 <script defer type="text/javascript" src="{{ 'search-page.js' | asset_url }}"></script>
 {%- endif -%}
-{%- if template == 'index' -%}
+{%- if fox_script_type == 'fox/deferred' -%}
 <script>window.addEventListener('load',function(){document.querySelectorAll('script[type="fox/deferred"]').forEach(function(pending){var script=document.createElement('script');script.src=pending.src;script.async=false;pending.replaceWith(script);});},{once:true});</script>
 {%- endif -%}
 
