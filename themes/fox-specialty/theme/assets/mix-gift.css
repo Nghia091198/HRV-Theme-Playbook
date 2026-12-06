@@ -47,6 +47,7 @@ mix-gift { display: block; }
 .fox-mix__products > [hidden] { display: none; }
 [data-mix-card] { position: relative; }
 [data-mix-card] .fox-mix__item { padding-bottom: 38px; }
+[data-mix-card] .fox-mix__item-title { display: -webkit-box; min-height: calc(2em * 1.35); overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .fox-mix__quick { position: absolute; bottom: 14px; left: 10px; padding: 0; color: var(--fox-mix-pine); background: none; border: 0; font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; }
 .fox-mix__item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; height: 100%; padding: 10px 10px 14px; column-gap: 8px; row-gap: 2px; align-content: start; color: inherit; background: #fff; border: 1.5px solid transparent; border-radius: 18px; box-shadow: 0 8px 24px rgb(52 53 47 / 6%); text-align: left; cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
 .fox-mix__item:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgb(52 53 47 / 10%); }
@@ -224,8 +225,11 @@ mix-gift[data-state="loading"] [data-role="submit"] { cursor: progress; opacity:
   .fox-mix__item-media { grid-column: 1; grid-row: 1 / span 2; width: 64px; height: 64px; margin: 0; border-radius: 10px; }
   .fox-mix__item-title { grid-column: 2; grid-row: 1; align-self: end; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
   .fox-mix__item-price { grid-column: 2; grid-row: 2; align-self: start; }
-  [data-mix-card] .fox-mix__item { padding-bottom: 30px; }
-  .fox-mix__quick { bottom: 8px; left: 84px; font-size: 12px; }
+  [data-mix-card] .fox-mix__item { grid-template-rows: auto auto 22px; align-items: start; padding-bottom: 8px; }
+  [data-mix-card] .fox-mix__item-media { grid-row: 1 / span 3; }
+  [data-mix-card] .fox-mix__item-title { display: block; min-height: 0; align-self: start; padding-top: 2px; }
+  [data-mix-card] .fox-mix__item-add { grid-row: 1 / span 3; align-self: center; }
+  .fox-mix__quick { bottom: 10px; left: 84px; font-size: 12px; }
   .fox-mix__item-add { grid-column: 3; grid-row: 1 / span 2; width: 32px; height: 32px; }
   .fox-mix__item-badge { display: none !important; }
   .fox-mix__item[aria-pressed="true"] { background: #F7FAF8; }
