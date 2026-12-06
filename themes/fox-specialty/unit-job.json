@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": true,
-  "commit": "fox-specialty: mobile polish — mega image, footer icons, services, mix layout, presets, section spacing, thumbs, float fab\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": false,
+  "commit": "fox-specialty: mix list rows shrink on mobile\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
