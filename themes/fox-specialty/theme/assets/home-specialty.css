@@ -1051,10 +1051,14 @@ fox-gift-box { display: grid; }
 .fox-gift-box__chip b { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .fox-gift-box__chip-media { flex: 0 0 46px; width: 46px; height: 46px; overflow: hidden; border-radius: 10px; background: #E2C48D; }
 .fox-gift-box__chip-media img { width: 100%; height: 100%; object-fit: cover; }
-.fox-gift-box__chip--1 { top: 60px; left: 0; }
-.fox-gift-box__chip--2 { top: 120px; right: 0; }
-.fox-gift-box__chip--3 { bottom: 90px; left: 10px; }
-.fox-gift-box__chip--4 { right: 10px; bottom: 40px; }
+.fox-gift-box__chip[hidden] { display: none; }
+.fox-gift-box__chip[data-slot="1"] { top: 60px; left: 0; }
+.fox-gift-box__chip[data-slot="2"] { top: 120px; right: 0; }
+.fox-gift-box__chip[data-slot="3"] { bottom: 90px; left: 10px; }
+.fox-gift-box__chip:is([data-slot="4"], .fox-gift-box__chip--more) { right: 10px; bottom: 40px; }
+.fox-gift-box__chip--more[data-desktop="0"] { display: none; }
+.fox-gift-box__chip-count { display: grid; place-items: center; color: #fff; background: var(--color-btn-bg-primary, #8C343B); font-size: 15px; font-weight: 700; }
+.fox-gift-box__chip-count [data-role="more-mobile"] { display: none; }
 .fox-gift-box__info .fox-home-title { margin-bottom: 14px; }
 .fox-gift-box__info .fox-home-title a { color: inherit; text-decoration: none; }
 .fox-gift-box__price { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; font-size: 26px; }
@@ -1090,7 +1094,11 @@ fox-gift-box { display: grid; }
 }
 @media (max-width: 575px) {
   .fox-gift-box__media { padding-inline: 12px; }
-  .fox-gift-box__chip--3, .fox-gift-box__chip--4 { display: none; }
+  .fox-gift-box__chip:is([data-slot="3"], [data-slot="4"]) { display: none; }
+  .fox-gift-box__chip--more[data-mobile="1"] { display: flex; }
+  .fox-gift-box__chip--more[data-mobile="0"] { display: none; }
+  .fox-gift-box__chip-count [data-role="more-desktop"] { display: none; }
+  .fox-gift-box__chip-count [data-role="more-mobile"] { display: inline; }
 }
 .fox-product-story__bento .fox-product-story__cell:nth-child(6n + 1) .fox-product-story__card { background: radial-gradient(120% 90% at 30% 20%, #B7BD93 0%, #5D6B4A 100%); }
 .fox-product-story__bento .fox-product-story__cell:nth-child(6n + 2) .fox-product-story__card { background: radial-gradient(120% 90% at 30% 20%, #A84A51 0%, #5A1F25 100%); }

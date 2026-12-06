@@ -45,9 +45,27 @@
 
     #showContents(variantTitle) {
       const key = `,${variantTitle},`;
+      const belongs = (element) => !element.dataset.variants || element.dataset.variants.includes(key);
       this.querySelectorAll('.fox-gift-box__list li[data-variants]').forEach((item) => {
-        item.hidden = !item.dataset.variants.includes(key);
+        item.hidden = !belongs(item);
       });
+      const chips = Array.from(this.querySelectorAll('[data-gift-chip]')).filter(belongs);
+      const slotMax = chips.length > 4 ? 3 : 4;
+      this.querySelectorAll('[data-gift-chip]').forEach((chip) => {
+        const slot = chips.indexOf(chip) + 1;
+        const visible = slot > 0 && slot <= slotMax;
+        chip.hidden = !visible;
+        if (visible) chip.dataset.slot = String(slot);
+        else delete chip.dataset.slot;
+      });
+      const more = this.querySelector('[data-gift-chip-more]');
+      if (!more) return;
+      more.dataset.desktop = chips.length > 4 ? '1' : '0';
+      more.dataset.mobile = chips.length > 2 ? '1' : '0';
+      const desktopCount = more.querySelector('[data-role="more-desktop"]');
+      const mobileCount = more.querySelector('[data-role="more-mobile"]');
+      if (desktopCount) desktopCount.textContent = `+${chips.length - 3}`;
+      if (mobileCount) mobileCount.textContent = `+${chips.length - 2}`;
     }
 
     #setQuantity(value) {

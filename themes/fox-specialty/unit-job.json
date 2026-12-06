@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": false,
-  "commit": "fox-specialty: quick view quantity stepper with border, white pill and primary hover like the product page\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": true,
+  "commit": "fox-specialty: gift box image chips follow the selected variant (first items + \"+N món khác\" chip)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

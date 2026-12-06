@@ -12,20 +12,52 @@
       <a class="fox-gift-box__frame" href="{{ gift_box.url }}" tabindex="-1" aria-hidden="true">
         {%- if gift_box.featured_image -%}<img src="{{ gift_box.featured_image | product_img_url: 'grande' }}" alt="" width="600" height="720" loading="lazy" decoding="async">{%- endif -%}
       </a>
-      {%- assign gift_box_chip = 0 -%}
+      {%- assign gift_box_total = 0 -%}
+      {%- assign gift_box_keys = '' -%}
       {%- for gift_box_line in gift_box_lines -%}
         {%- assign gift_box_parts = gift_box_line | split: '|' -%}
+        {%- assign gift_box_line_variants = '' -%}
+        {%- assign gift_box_line_titles = gift_box_parts[4] | split: ',' -%}
+        {%- for gift_box_line_title in gift_box_line_titles -%}
+          {%- assign gift_box_line_title_clean = gift_box_line_title | strip | downcase -%}
+          {%- if gift_box_line_title_clean != blank -%}{%- assign gift_box_line_variants = gift_box_line_variants | append: ',' | append: gift_box_line_title_clean -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if gift_box_line_variants != blank -%}{%- assign gift_box_line_variants = gift_box_line_variants | append: ',' -%}{%- else -%}{%- assign gift_box_line_variants = '*' -%}{%- endif -%}
+        {%- assign gift_box_keys = gift_box_keys | append: gift_box_line_variants | append: '#' -%}
+        {%- assign gift_box_line_name = gift_box_parts[0] | strip -%}
+        {%- if gift_box_line_name != blank -%}
+          {%- if gift_box_line_variants == '*' or gift_box_line_variants contains gift_box_variant_key -%}{%- assign gift_box_total = gift_box_total | plus: 1 -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign gift_box_keys = gift_box_keys | split: '#' -%}
+      {%- assign gift_box_slot_max = 4 -%}
+      {%- if gift_box_total > 4 -%}{%- assign gift_box_slot_max = 3 -%}{%- endif -%}
+      {%- assign gift_box_more_desktop = gift_box_total | minus: 3 -%}
+      {%- assign gift_box_more_mobile = gift_box_total | minus: 2 -%}
+      {%- assign gift_box_slot = 0 -%}
+      {%- for gift_box_line in gift_box_lines -%}
+        {%- assign gift_box_parts = gift_box_line | split: '|' -%}
+        {%- assign gift_box_line_name = gift_box_parts[0] | strip -%}
         {%- assign gift_box_chip_name = gift_box_parts[3] | default: gift_box_parts[0] | strip -%}
         {%- assign gift_box_chip_handle = gift_box_parts[2] | strip -%}
-        {%- if gift_box_chip_name != blank and gift_box_chip < 4 -%}
-          {%- assign gift_box_chip = gift_box_chip | plus: 1 -%}
+        {%- assign gift_box_line_variants = gift_box_keys[forloop.index0] -%}
+        {%- if gift_box_line_name != blank -%}
+          {%- assign gift_box_chip_slot = '' -%}
+          {%- if gift_box_line_variants == '*' or gift_box_line_variants contains gift_box_variant_key -%}
+            {%- assign gift_box_slot = gift_box_slot | plus: 1 -%}
+            {%- if gift_box_slot <= gift_box_slot_max -%}{%- assign gift_box_chip_slot = gift_box_slot -%}{%- endif -%}
+          {%- endif -%}
           {%- include 'find-product' with find_handle: gift_box_chip_handle -%}{%- assign gift_box_chip_product = found_product -%}
-          <span class="fox-gift-box__chip fox-gift-box__chip--{{ gift_box_chip }}" aria-hidden="true">
+          <span class="fox-gift-box__chip" data-gift-chip{% if gift_box_line_variants != '*' %} data-variants="{{ gift_box_line_variants | escape }}"{% endif %}{% if gift_box_chip_slot != '' %} data-slot="{{ gift_box_chip_slot }}"{% else %} hidden{% endif %} aria-hidden="true">
             <span class="fox-gift-box__chip-media">{%- if gift_box_chip_product.featured_image -%}<img src="{{ gift_box_chip_product.featured_image | product_img_url: 'small' }}" alt="" width="92" height="92" loading="lazy" decoding="async">{%- endif -%}</span>
             <b>{{ gift_box_chip_name | escape }}</b>
           </span>
         {%- endif -%}
       {%- endfor -%}
+      <span class="fox-gift-box__chip fox-gift-box__chip--more" data-gift-chip-more data-desktop="{% if gift_box_more_desktop > 1 %}1{% else %}0{% endif %}" data-mobile="{% if gift_box_more_mobile > 0 %}1{% else %}0{% endif %}" aria-hidden="true">
+        <span class="fox-gift-box__chip-media fox-gift-box__chip-count"><span data-role="more-desktop">+{{ gift_box_more_desktop }}</span><span data-role="more-mobile">+{{ gift_box_more_mobile }}</span></span>
+        <b>món khác</b>
+      </span>
     </div>
 
     <div class="fox-gift-box__info">
@@ -48,14 +80,8 @@
         {%- for gift_box_line in gift_box_lines -%}
           {%- assign gift_box_parts = gift_box_line | split: '|' -%}
           {%- assign gift_box_name = gift_box_parts[0] | strip -%}
-          {%- assign gift_box_line_variants = '' -%}
-          {%- assign gift_box_line_titles = gift_box_parts[4] | split: ',' -%}
-          {%- for gift_box_line_title in gift_box_line_titles -%}
-            {%- assign gift_box_line_title_clean = gift_box_line_title | strip | downcase -%}
-            {%- if gift_box_line_title_clean != blank -%}{%- assign gift_box_line_variants = gift_box_line_variants | append: ',' | append: gift_box_line_title_clean -%}{%- endif -%}
-          {%- endfor -%}
-          {%- if gift_box_line_variants != blank -%}{%- assign gift_box_line_variants = gift_box_line_variants | append: ',' -%}{%- endif -%}
-          {%- if gift_box_name != blank -%}<li{% if gift_box_line_variants != blank %} data-variants="{{ gift_box_line_variants | escape }}"{% unless gift_box_line_variants contains gift_box_variant_key %} hidden{% endunless %}{% endif %}><span>{{ gift_box_name | escape }}</span><span>{{ gift_box_parts[1] | strip | escape }}</span></li>{%- endif -%}
+          {%- assign gift_box_line_variants = gift_box_keys[forloop.index0] -%}
+          {%- if gift_box_name != blank -%}<li{% if gift_box_line_variants != '*' %} data-variants="{{ gift_box_line_variants | escape }}"{% unless gift_box_line_variants contains gift_box_variant_key %} hidden{% endunless %}{% endif %}><span>{{ gift_box_name | escape }}</span><span>{{ gift_box_parts[1] | strip | escape }}</span></li>{%- endif -%}
         {%- endfor -%}
       </ul>
       {%- endif -%}
