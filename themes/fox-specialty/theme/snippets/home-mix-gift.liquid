@@ -188,7 +188,7 @@
     </modal-component>
   </mix-gift>
 </section>
-<script defer src="{{ 'mix-gift.js' | asset_url }}"></script>
+{% assign fox_section_script_base = template | split: '.' | first %}<script {% if fox_section_script_base == 'index' or fox_section_script_base == 'product' or fox_section_script_base == 'collection' %}type="fox/deferred" {% endif %}defer src="{{ 'mix-gift.js' | asset_url }}"></script>
 {%- elsif mix_gift_page -%}
 <div class="container"><p class="fox-gift-builder__closed">Chưa có món nào để soạn giỏ. Vui lòng quay lại sau hoặc liên hệ hotline để được tư vấn.</p></div>
 {%- endif -%}

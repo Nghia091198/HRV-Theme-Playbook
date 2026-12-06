@@ -124,6 +124,6 @@
       </fox-lookbook>
     </div>
   </section>
-  <script defer src="{{ 'gift-set.js' | asset_url }}"></script>
+  {% assign fox_section_script_base = template | split: '.' | first %}<script {% if fox_section_script_base == 'index' or fox_section_script_base == 'product' or fox_section_script_base == 'collection' %}type="fox/deferred" {% endif %}defer src="{{ 'gift-set.js' | asset_url }}"></script>
   {%- endif -%}
 {%- endif -%}
