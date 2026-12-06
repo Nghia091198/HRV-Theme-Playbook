@@ -32,8 +32,8 @@
         <a class="fox-shelf__link" href="{{ settings[k_url] | default: '/collections/all' | escape }}">
           <span class="fox-shelf__hook" aria-hidden="true"></span>
           <span class="fox-shelf__media">
-            {%- assign hcs_loading = 'lazy' -%}{%- if i <= 2 -%}{%- assign hcs_loading = 'eager' -%}{%- endif -%}
-            {%- assign hcs_priority = 'auto' -%}{%- unless hcs_first_done -%}{%- assign hcs_priority = 'high' -%}{%- assign hcs_first_done = true -%}{%- endunless -%}
+            {%- assign hcs_loading = 'lazy' -%}{%- assign hcs_priority = 'auto' -%}
+            {%- unless hcs_first_done -%}{%- assign hcs_loading = 'eager' -%}{%- assign hcs_priority = 'high' -%}{%- assign hcs_first_done = true -%}{%- endunless -%}
             {%- include 'render-img' with src: k_image, class: 'fox-shelf__img', decorative: true, w: '400', h: '560', sizes: '(min-width: 992px) 16vw, 45vw', loading: hcs_loading, fetchpriority: hcs_priority -%}
           </span>
           <span class="fox-shelf__cap">
