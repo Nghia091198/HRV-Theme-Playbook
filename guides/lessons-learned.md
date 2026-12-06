@@ -122,6 +122,8 @@ hiệu năng ở `performance.md`.
 - **Nội dung đi theo phân loại**: danh sách "bên trong hộp" là setting tĩnh nên đổi Hộp 4/6/9 món không đổi món. Dữ liệu
   khác nhau theo phân loại phải có cột phân loại trong setting (vd cột 5 `Hộp 6 món, Hộp 9 món`), render sẵn và JS chỉ
   bật/tắt `hidden`; phần tử có `display` riêng cần thêm `[hidden] { display: none; }`.
+  Mọi chỗ hiển thị cùng dữ liệu đó (danh sách, chip trên ảnh…) phải đổi theo; chỗ có số ô cố định thì hiện N món đầu +
+  ô "+M món khác", để khách thấy số món khớp với phân loại đang chọn.
 - **Nút phụ trong thẻ là `<button>`** (vd "Xem nhanh" trong ô món của mix quà): không lồng vào nút chính; đặt cạnh nút
   chính trong cùng `li` và định vị tuyệt đối, giữ chỗ bằng `padding` + tên sản phẩm cố định 2 dòng để link nằm ngay dưới giá.
 - **Phần tử bám theo chuột**: di chuyển bằng `transform`, ghi một lần mỗi khung hình (`requestAnimationFrame`),
