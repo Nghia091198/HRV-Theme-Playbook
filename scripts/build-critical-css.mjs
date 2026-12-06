@@ -267,15 +267,25 @@ if (report.drift) {
     current: currentLines[firstDiff]?.slice(0, 160),
   };
 }
-const ABOVE_FOLD = { list: "above-fold-index.json", snippet: "critical-index-atf.liquid" };
-const aboveFoldList = await readFile(path.join(sourceDir, ABOVE_FOLD.list), "utf8").then(JSON.parse).catch(() => null);
-let aboveFoldCss = null;
-if (aboveFoldList) {
-  const used = Object.fromEntries(["classes", "ids", "tags", "attrs"].map((key) => [key, new Set(aboveFoldList[key] ?? [])]));
-  aboveFoldCss = aboveFoldFilter(bundle, used).replace(/\s*\n\s*/g, "");
-  report.above_fold = { kb: Math.round(Buffer.byteLength(aboveFoldCss) / 1024 * 10) / 10, of_bundle_kb: Math.round(Buffer.byteLength(bundle) / 1024) };
-  const currentAboveFold = await readFile(path.join(theme, "snippets", ABOVE_FOLD.snippet), "utf8").catch(() => "");
-  if (normalizeLineEndings(currentAboveFold) !== `<style>${aboveFoldCss}</style>${eol}`) report.drift = true;
+const aboveFoldOutputs = [];
+for (const name of (await readdir(sourceDir)).filter((file) => /^above-fold-[\w-]+\.json$/.test(file)).sort()) {
+  const key = name.replace(/^above-fold-|\.json$/g, "");
+  const list = JSON.parse(await readFile(path.join(sourceDir, name), "utf8"));
+  const used = Object.fromEntries(["classes", "ids", "tags", "attrs"].map((field) => [field, new Set(list[field] ?? [])]));
+  let source = bundle;
+  for (const file of list.files ?? []) {
+    const extra = await readFile(path.join(assets, file), "utf8").catch(() => null);
+    if (extra === null) throw new Error(`${name}: thiếu assets/${file}`);
+    if (/\{\{|\{%/.test(extra)) throw new Error(`${name}: assets/${file} có Liquid`);
+    source += eol + extra.replace(/\/\*[\s\S]*?\*\//g, "");
+  }
+  const css = aboveFoldFilter(source, used).replace(/\s*\n\s*/g, "");
+  const snippet = `critical-${key}-atf.liquid`;
+  aboveFoldOutputs.push({ snippet, css });
+  report.above_fold ??= {};
+  report.above_fold[key] = { snippet, kb: Math.round(Buffer.byteLength(css) / 1024 * 10) / 10, files: list.files ?? [] };
+  const current = await readFile(path.join(theme, "snippets", snippet), "utf8").catch(() => "");
+  if (normalizeLineEndings(current) !== `<style>${css}</style>${eol}`) report.drift = true;
 }
 if (process.argv.includes("--write")) {
   if (missing.length || scss.length || conflicts.length) throw new Error("checks failed, nothing written");
@@ -289,10 +299,10 @@ if (process.argv.includes("--write")) {
     await writeFile(path.join(theme, "snippets", INLINE.snippet), snippet, "utf8");
     report.written.inline = { file: `snippets/${INLINE.snippet}`, kb: Math.round(Buffer.byteLength(snippet) / 1024) };
   }
-  if (aboveFoldCss !== null) {
-    await writeFile(path.join(theme, "snippets", ABOVE_FOLD.snippet), `<style>${aboveFoldCss}</style>${eol}`, "utf8");
-    report.written.above_fold = { file: `snippets/${ABOVE_FOLD.snippet}`, kb: report.above_fold.kb };
+  for (const output of aboveFoldOutputs) {
+    await writeFile(path.join(theme, "snippets", output.snippet), `<style>${output.css}</style>${eol}`, "utf8");
   }
+  if (aboveFoldOutputs.length) report.written.above_fold = aboveFoldOutputs.map((output) => `snippets/${output.snippet}`);
 }
 console.log(JSON.stringify(report, null, 1));
 if (!process.argv.includes("--write") && (report.drift || missing.length || scss.length || conflicts.length)) process.exitCode = 1;

@@ -67,8 +67,12 @@
 {%- if template == 'index' -%}
 <script>(function(){var loaded=false;function loadDeferredCss(){if(loaded)return;loaded=true;document.querySelectorAll('link[data-defer-href]').forEach(function(link){link.href=link.getAttribute('data-defer-href');link.removeAttribute('data-defer-href');});}['scroll','pointerdown','touchstart','keydown','mousemove'].forEach(function(type){window.addEventListener(type,loadDeferredCss,{once:true,passive:true});});window.addEventListener('load',function(){setTimeout(function(){if('requestIdleCallback' in window){requestIdleCallback(loadDeferredCss,{timeout:2000});}else{loadDeferredCss();}},1500);},{once:true});})();</script>
 {%- endif -%}
-{%- if template == 'index' -%}
-{%- include 'critical-index-atf' -%}
+{%- assign fox_atf_template = template | split: '.' | first -%}
+{%- assign fox_atf = false -%}
+{%- if fox_atf_template == 'index' or fox_atf_template == 'collection' or fox_atf_template == 'product' -%}{%- assign fox_atf = true -%}{%- endif -%}
+{%- assign fox_atf_blocking = true -%}{%- if fox_atf -%}{%- assign fox_atf_blocking = false -%}{%- endif -%}
+{%- if fox_atf -%}
+{%- if fox_atf_template == 'index' -%}{%- include 'critical-index-atf' -%}{%- elsif fox_atf_template == 'collection' -%}{%- include 'critical-collection-atf' -%}{%- else -%}{%- include 'critical-product-atf' -%}{%- endif -%}
 <link rel="preload" href="{{ 'critical.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{{ 'critical.css' | asset_url }}"></noscript>
 {%- else -%}
 {%- include 'link-css-preload' with css_file: 'critical.css', blocking: true -%}
@@ -80,7 +84,7 @@
 {%- include 'link-css-preload' with css_file: 'cpn-modal.css', blocking: false -%}
 {%- include 'link-css-preload' with css_file: 'cpn-popover.css', blocking: false -%}
 {%- if template contains 'product' -%}
-{%- include 'link-css-preload' with css_file: 'product.css', blocking: true -%}
+{%- include 'link-css-preload' with css_file: 'product.css', blocking: fox_atf_blocking -%}
 {%- else -%}
 {%- include 'link-css-preload' with css_file: 'product.css', blocking: false -%}
 {%- endif -%}
@@ -134,12 +138,12 @@
 {%- include 'link-css-preload' with css_file: 'testimonial-product.css', blocking: false -%}
 
 {%- elsif template contains 'collection' -%}
-{%- include 'link-css-preload' with css_file: 'collection.css', blocking: true -%}
-{%- include 'link-css-preload' with css_file: 'component-skeleton.css', blocking: true -%}
+{%- include 'link-css-preload' with css_file: 'collection.css', blocking: fox_atf_blocking -%}
+{%- include 'link-css-preload' with css_file: 'component-skeleton.css', blocking: fox_atf_blocking -%}
 {%- include 'link-css-preload' with css_file: 'product-carousel.css', blocking: false -%}
 {%- include 'link-css-preload' with css_file: 'policy.css', blocking: false -%}
 {%- elsif template contains 'product' -%}
-{%- include 'link-css-preload' with css_file: 'style-product.css', blocking: true -%}
+{%- include 'link-css-preload' with css_file: 'style-product.css', blocking: fox_atf_blocking -%}
 {%- include 'link-css-preload' with css_file: 'product-carousel.css', blocking: false -%}
 {%- include 'link-css-preload' with css_file: 'policy.css', blocking: false -%}
 {%- if settings.sticky_buy_show -%}
@@ -147,7 +151,7 @@
 {%- endif -%}
 {%- include 'link-css-preload' with css_file: 'share-links.css', blocking: false -%}
 {%- if settings.store_stock_show != false -%}
-{%- include 'link-css-preload' with css_file: 'product-store-stock.css', blocking: true -%}
+{%- include 'link-css-preload' with css_file: 'product-store-stock.css', blocking: fox_atf_blocking -%}
 {%- endif -%}
 {%- elsif template contains 'blog' -%}
 {%- include 'link-css-preload' with css_file: 'blog.css', blocking: true -%}

@@ -34,7 +34,7 @@
 	<div class="product-inner">
 		<div class="proloop--image">
 			<a href="{{ product.url }}" class="ratio-image" title="{{ product.title | strip }}" aria-label="{{ product.title | strip }}">
-				<img class="proloop--image-front lazyload" loading="lazy" decoding="async"
+				<img class="proloop--image-front{% unless product_card_eager %} lazyload{% endunless %}" loading="{% if product_card_eager %}eager{% else %}lazy{% endif %}" decoding="async"{% if product_card_eager %} fetchpriority="{{ product_card_priority | default: 'auto' }}"{% endif %}
 						 src="{% if product.images.size > 0 %}{{ product.featured_image.src | product_img_url: 'grande' }}{% elsif product_card_context == 'header-mega' and product_fallback_image != blank and settings[product_fallback_image] != blank %}{{ settings[product_fallback_image] }}{% else %}{{ 'no_image.jpg' | asset_url }}{% endif %}"
 						 {% if product.images.size > 0 %}srcset="{{ product.featured_image.src | product_img_url: 'compact' }} 160w, {{ product.featured_image.src | product_img_url: 'grande' }} 600w, {{ product.featured_image.src | product_img_url: '1024x1024' }} 1024w" sizes="(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw"{% endif %}
 						 width="300" height="300" alt="{{product.title}}">
