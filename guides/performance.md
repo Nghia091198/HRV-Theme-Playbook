@@ -47,6 +47,17 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 > `sizes` cuối snippet vì biến `include` của Haravan dính sang lần include sau.
 
 - Mọi ảnh setting lớn (hero, banner, poster story, ảnh nền khối) **phải truyền `sizes`** đúng tỉ lệ hiển thị.
+- **Ảnh thứ hai của thẻ sản phẩm (hiện khi rê chuột)**: trên thiết bị cảm ứng không bao giờ hiện nhưng vẫn tải (ẩn
+  bằng `opacity`). `@media (hover: none) { .proloop--image-back { display: none } }` — ảnh `lazy` bị `display: none`
+  thì không tải. Danh mục mobile: 70 → 96 (bớt ~300 KB).
+- **Slider ảnh sản phẩm**: các slide nằm ngang ngoài màn hình vẫn lọt vùng lazy của trình duyệt → tải cả 9 ảnh (~1 MB).
+  Slide sau slide đầu dùng `class="lazyload" data-src data-srcset` (lazysizes chỉ tải slide sắp hiện).
+- **Slider chưa khởi tạo**: mỗi slide rộng 100 % cho tới khi Swiper chạy → dải thumbnail nhảy (CLS 0,09). Viết CSS
+  `.swiper:not(.swiper-initialized) .swiper-slide` theo đúng số slide / khoảng cách sẽ khởi tạo.
+- **Video có `poster`** tải ảnh poster ngay cả khi `preload="none"` và ảnh `<img>` bên cạnh để `lazy` (6 poster story
+  tải ngay khi vào trang). Đã có `<img>` làm ảnh bìa thì bỏ `poster`.
+- **Ảnh LCP của trang danh mục / sản phẩm**: 2 thẻ sản phẩm đầu `eager` + `fetchpriority=high` (cả hai là ứng viên LCP
+  trên mobile); ảnh chính sản phẩm `fetchpriority=high` + preload `imagesrcset` khớp.
 - **Không gắn hậu tố cỡ cho ảnh PNG**: CDN resize PNG không nén lại — ảnh giỏ mây PNG 173 KB thành **1,4 MB** ở
   `_1024x1024`. PNG giữ URL gốc; hướng dẫn merchant up JPG / WebP cho ảnh lớn.
 - **Tham số `include` của Haravan dính sang lần include sau.** Hero truyền `loading: 'eager'`, `fetchpriority: 'high'`,
@@ -90,11 +101,33 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 9. **`critical.css` chỉ chứa thứ dùng ở mọi trang.** CSS của **một trang** (vd trang Yêu thích ~11 KB) tách ra file riêng
    (`page-wishlist.css`), nạp `blocking: true` **ngay sau** `critical.css` chỉ ở template đó để giữ thứ tự cascade.
    Rà mỗi file nguồn trong `BUNDLE`: phần nào chỉ một template dùng thì tách.
-10. CSS nạp trễ thì khung ẩn của nó (offcanvas, drawer) phải có quy tắc ẩn tối thiểu trong `critical.css`
+10. Quy tắc phòng hờ trong `critical.css` phải có **độ ưu tiên thấp** (`:where(...)`) — FOX: `.core-offcanvas:not(
+    [data-open])…` thắng CSS trang danh mục, làm **ẩn sidebar bộ lọc desktop** (cột trống bên trái lưới).
+    CSS nạp trễ thì khung ẩn của nó (offcanvas, drawer) phải có quy tắc ẩn tối thiểu trong `critical.css`
     (`.core-offcanvas:not([data-open]):not([data-closing])`), nếu không markup thô gây CLS khi CSS tới.
 11. Trang chủ: CSS không chặn nạp **sau `load` + 1,5 s khi trình duyệt rảnh, hoặc ngay khi khách tương tác**
     (scroll / pointerdown / touchstart / keydown). Nạp đúng lúc `load` vẫn tranh băng thông với ảnh LCP trên 4G chậm —
     Lighthouse tính cả các request đó vào đồ thị LCP (bản 7,4 s của FOX Specialty có ~31 file CSS nạp lúc 1,6 s).
+
+### CSS màn hình đầu nhúng vào HTML theo template (FOX Specialty: trang chủ 67 → 90, danh mục 70 → 96, sản phẩm 80 → 86)
+
+`critical.css` (~25 KB nén) ở CDN khác tên miền với HTML → trên 4G chậm tốn 0,9–1,2 s mới vẽ được. Cách làm:
+
+1. **Dò class màn hình đầu bằng trình duyệt**, ghi `src/critical-css/above-fold-<template>.json`:
+   `classes`, `ids`, `tags`, `attrs` của header + phần `main` tới hết màn hình đầu, lấy từ **cả HTML gốc lẫn DOM sau
+   JS**, ở **cả desktop lẫn mobile**; cộng tay lớp ẩn (`d-none`, `visually-hidden`, `sr-only`), bộ icon
+   (`svg-icon`, `symbol`…) và thuộc tính JS gắn sau (`data-paged`, `data-fixed`, `disabled`…). `files` = các CSS
+   chặn riêng của template (vd `collection.css`, `style-product.css`), theo đúng thứ tự nạp.
+2. `build-critical-css.mjs --write` sinh `snippets/critical-<template>-atf.liquid` (chỉ quy tắc mà mọi class / id /
+   thẻ / thuộc tính của selector đều có trong danh sách). Có `drift` nếu snippet lệch nguồn.
+3. `head_styles`: template có danh sách → nhúng snippet, `critical.css` và CSS chặn của template chuyển sang
+   `preload` + `onload` **đúng vị trí cũ** (giữ thứ tự cascade).
+4. **Kiểm tra**: tắt mọi `<link rel=stylesheet>` (`link.disabled = true`) rồi chụp màn hình đầu desktop + mobile —
+   phải giống bản đủ CSS. Đo vị trí các khối chính khi tắt / bật để chắc không nhảy bố cục.
+5. CSS tải trễ mà làm đổi chiều cao khối trong màn hình đầu (FOX: `share-links.css` +84 px khối thông tin sản phẩm)
+   phải vào `files` của template. Dò bằng cách tắt từng file và đo chiều cao khối.
+
+Đổi markup màn hình đầu (header, hero, khối đầu trang) → dò lại danh sách và build.
 
 ### Lọc CSS không dùng (purge) — bẫy đã gặp
 - Class "đang dùng" = có trong Liquid / JS / settings **và nội dung thật trên store**

@@ -66,6 +66,10 @@ Trước khi đo, rà theo `performance.md` (checklist mục 8):
   nhỏ `medium`. Kiểm tra trên DOM: chỉ ảnh LCP có `fetchpriority="high"`, ảnh dưới màn hình đầu là `lazy` (tham số
   `include` hay bị dính).
 - `critical.css` không chứa CSS chỉ một trang dùng; CSS không chặn ở trang chủ nạp khi rảnh / tương tác.
+- CSS màn hình đầu nhúng cho trang chủ, danh mục, sản phẩm: dò `above-fold-<template>.json` (desktop + mobile, DOM gốc
+  + sau JS), build, rồi tắt mọi stylesheet để so ảnh chụp màn hình đầu (`performance.md` mục 4).
+- Script của khối / component nạp sau `load` ở 3 template trên; ảnh thứ hai thẻ sản phẩm ẩn trên cảm ứng; slide gallery
+  sau slide đầu tải bằng lazysizes; slider có CSS trạng thái chưa khởi tạo.
 - Mục "LCP breakdown": *element render delay* lớn → CSS chặn / preload sai; *resource load delay* lớn → ảnh LCP chưa
   được preload hoặc `loading="lazy"`.
 

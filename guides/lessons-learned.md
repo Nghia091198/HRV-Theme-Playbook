@@ -233,6 +233,12 @@ chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thê
 - **Tham số `include` dính sang lần sau**: `loading: 'eager'` / `fetchpriority: 'high'` của ảnh hero làm mọi ảnh sau đó
   cũng tải ngay với ưu tiên cao. Snippet nhận tham số phải xoá tham số ở cuối snippet.
 - **Hậu tố cỡ trên PNG làm ảnh nặng hơn** (173 KB → 1,4 MB): chỉ dùng cho JPG / WebP.
+- **CSS màn hình đầu nhúng theo template** (`above-fold-<template>.json` → `critical-<template>-atf.liquid`) là bước
+  đưa mobile lên 9x; kiểm tra bằng cách tắt mọi stylesheet và so ảnh chụp (`performance.md` mục 4).
+- **Quy tắc phòng hờ trong `critical.css` dùng `:where()`** — selector có `:not(...)` thắng CSS của trang và đã làm ẩn
+  sidebar bộ lọc desktop.
+- **Script khối trang chủ / danh mục / sản phẩm nạp sau `load`** (`type="fox/deferred"`); script phụ thuộc script
+  khác (`recently-viewed` cần `product.js`) phải cùng chế độ để giữ thứ tự.
 - Đo PageSpeed **mobile** ngay khi có nội dung demo (bước 06.8), đừng để đến QA mới đo.
 
 ## 12. Footer
