@@ -49,6 +49,9 @@ không hỏi điều contract đã quyết. Bằng chứng: reference map (ghi t
 - Section cuộn theo `scroll-viewport.md`; icon theo `icon-guide.md`; CSS chặn hiển thị phân loại ngay
   (`performance.md` mục 4), sửa nguồn critical CSS chứ không sửa `critical.css`.
 - Đối chiếu `lessons-learned.md` trước khi viết.
+- **PageSpeed ngay lúc code** (`performance.md`): ảnh setting lớn truyền `sizes` vào `render-img`; khối ở màn hình đầu thì
+  rà `head_preload` (preload đúng ảnh LCP, gỡ preload của khối bị thay); CSS chỉ một trang dùng không đưa vào nguồn
+  critical; popup / thông báo nổi chỉ mở sau tương tác.
 
 Bằng chứng: danh sách file tạo / sửa.
 
@@ -82,7 +85,7 @@ kết quả từng lệnh.
 
 ### U.6 Kiểm tra trên trình duyệt
 
-Desktop + mobile; trạng thái rỗng / một item / nhiều item; bàn phím và ARIA với UI tương tác; bấm thử từng chữ / ảnh trên
+Desktop + mobile; trạng thái rỗng / một item / nhiều item; ảnh tải đúng cỡ (`currentSrc` không phải bản gốc cho ô nhỏ); bàn phím và ARIA với UI tương tác; bấm thử từng chữ / ảnh trên
 preview editor (`setting-id`). Đo trên store bằng `tools/content-manager/scripts/shot-page.mjs` / `debug-*` khi đã đồng
 bộ theme. Phần chưa đo được ghi rõ "chưa kiểm tra" kèm lý do. Bằng chứng: ảnh chụp / kết quả script / ghi chú phần chưa đo.
 

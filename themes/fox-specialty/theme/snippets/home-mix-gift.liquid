@@ -24,7 +24,6 @@
     {%- assign mix_container_thumb = '' -%}
     {%- if mix_container_image != blank -%}
       {%- assign mix_container_thumb = mix_container_image | product_img_url: 'compact' -%}
-      {%- assign mix_container_image = mix_container_image | product_img_url: '1024x1024' -%}
     {%- endif -%}
     {%- assign mix_container_ready = false -%}
     {%- assign mix_container_variant = 'null' -%}

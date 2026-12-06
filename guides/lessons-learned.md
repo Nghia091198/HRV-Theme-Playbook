@@ -222,7 +222,17 @@ chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thê
   inset` + `-webkit-text-fill-color`) theo đúng màu nền form của theme. Màu chép từ theme khác (vd xám đen ActiveWear)
   sẽ lộ ra khi khách để trình duyệt điền sẵn — kiểm bằng cách điền form một lần rồi mở lại.
 
-## 11. Footer
+## 11. PageSpeed (chi tiết ở `performance.md`)
+
+- **Preload phải khớp thứ đang hiển thị.** Theme sao từ base giữ preload ảnh slider (`slide_1_*`, PNG,
+  `fetchpriority=high`) dù trang chủ dùng hero → mobile LCP 7,4 s, điểm 67. Khi đổi bố cục / gỡ khối của base, rà
+  `head_preload.liquid` cùng lúc; preload ảnh LCP bằng `imagesrcset` khớp thẻ ảnh.
+- **Ảnh upload trong Files resize được bằng hậu tố cỡ** (`_grande`, `_1024x1024`…). Ảnh setting lớn truyền `sizes`
+  vào `render-img`; đừng để ảnh 1254–1600 px cho ô 300–500 px.
+- **`critical.css` là của mọi trang** — CSS một trang (yêu thích, landing) không để trong bundle.
+- Đo PageSpeed **mobile** ngay khi có nội dung demo (bước 06.8), đừng để đến QA mới đo.
+
+## 12. Footer
 
 - **Thông tin liên hệ luôn có icon đi kèm**: địa chỉ (ghim bản đồ), giờ mở cửa (đồng hồ), email (phong bì), hotline
   (điện thoại). Hotline nổi bật thì đặt icon trong **vòng tròn viền** cạnh số. Chữ trơn không icon trông như chưa làm xong.

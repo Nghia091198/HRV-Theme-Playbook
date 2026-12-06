@@ -52,3 +52,20 @@ node scripts/show-purge-report.mjs --theme=themes/<slug>/theme
 ```
 
 Rà danh sách selector bị gỡ (purge) trước khi đồng bộ. Bằng chứng: kết quả build + đã rà purge report.
+
+### 06.8 Ngân sách PageSpeed mobile theo template
+
+Làm ngay sau 06.7 (đã có ảnh demo, critical CSS mới) — không đợi tới QA (07.3 chỉ đo lại). Đo PageSpeed Insights
+**mobile** cho trang chủ, 1 danh mục,
+1 sản phẩm, 1 trang nội dung / landing nặng nhất. Mục tiêu: điểm hiệu năng ≥ 85, LCP ≤ 3 s, CLS = 0, TBT ≤ 200 ms.
+Trước khi đo, rà theo `performance.md` (checklist mục 8):
+
+- `head_preload.liquid`: chỉ preload ảnh LCP **của bố cục đang bật** (không còn preload slider / khối của base đã bỏ),
+  bằng `imagesrcset` + `imagesizes` khớp thẻ ảnh; logo không `fetchpriority=high`.
+- Ảnh setting lớn qua `render-img` có `sizes` (sinh `srcset`); ảnh JS gắn đã mang hậu tố cỡ; ảnh sản phẩm ô nhỏ `medium`.
+- `critical.css` không chứa CSS chỉ một trang dùng; CSS không chặn ở trang chủ nạp khi rảnh / tương tác.
+- Mục "LCP breakdown": *element render delay* lớn → CSS chặn / preload sai; *resource load delay* lớn → ảnh LCP chưa
+  được preload hoặc `loading="lazy"`.
+
+Chưa đạt mục tiêu thì sửa rồi đo lại (điểm dao động ±5, đo 2 lần). Bằng chứng: bảng điểm / LCP / CLS từng trang + link
+báo cáo PageSpeed, và lý do nếu trang nào chưa đạt.

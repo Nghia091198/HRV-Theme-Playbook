@@ -114,7 +114,8 @@
         { "id": "06.4", "title": "Menu" },
         { "id": "06.5", "title": "Mã khuyến mãi cho trang giỏ" },
         { "id": "06.6", "title": "Upload ảnh setting và gán template trang" },
-        { "id": "06.7", "title": "Xuất content corpus, build lại critical CSS" }
+        { "id": "06.7", "title": "Xuất content corpus, build lại critical CSS" },
+        { "id": "06.8", "title": "Ngân sách PageSpeed mobile theo template" }
       ],
       "gate": "User duyệt storefront có nội dung demo"
     },

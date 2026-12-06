@@ -30,15 +30,25 @@ Mục tiêu: theme mới làm đúng ngay từ đầu, không phải sửa ngư�
 | **Popup tự mở sau N giây** | Lighthouse không tương tác → popup thành LCP (ảnh banner lớn) + cộng TBT | Đếm thời gian **sau tương tác đầu tiên** (scroll / pointerdown / keydown / touchstart). Chrome ngừng ghi LCP khi có tương tác |
 | Ảnh upload qua settings là **PNG 1200–2000 px** | ảnh không resize được qua CDN (asset theme) | Hướng dẫn merchant: JPG / WebP, đúng cỡ hiển thị; ghi kích thước khuyến nghị cạnh ô upload |
 
+| **Preload ảnh của khối không render** (FOX Specialty: `head_preload` preload `slide_1_d/m_image` — PNG slider của base — với `fetchpriority=high`, trong khi trang chủ dùng hero) | 2 ảnh lớn không hiển thị giành băng thông của `critical.css` và ảnh hero; ảnh hero thật không được preload → *element render delay* 2,1 s, LCP mobile 7,4 s | Preload **đúng ảnh LCP của bố cục đang bật** (rẽ nhánh theo setting bố cục, vd `hero_style`). Đổi / thêm kiểu hero thì sửa `head_preload` cùng lúc |
+| Preload ảnh bằng `href` trong khi `<img>` dùng `srcset` | Tải 2 lần (bản preload + bản srcset chọn) | Preload bằng `imagesrcset` + `imagesizes` **y hệt** `srcset` / `sizes` của thẻ ảnh (dùng chung snippet `img-srcset`) |
+| Logo preload `fetchpriority=high`, file gốc 1200 px cho ô cao 48 px | Giành ưu tiên với ảnh LCP | Logo preload thường (không `high`), dùng cỡ `grande` ở cả preload lẫn `<img>` |
+
 Skeleton (gradient) **không phải ứng viên LCP** — không cứu được LCP, chỉ giữ khung. Cần ảnh thật.
 
 ---
 
 ## 3. Ảnh
 
-> **Ảnh setting v2** (merchant upload qua `image_picker`, URL dạng `file.hstatic.net`) hiện render **không `srcset`** —
-> chưa xác minh CDN file hỗ trợ hậu tố cỡ (`settings-v2-guide.md` mục 11). Các quy tắc dưới đây áp cho **ảnh sản phẩm /
-> bài viết** (Haravan sinh cỡ qua `img_url`) và cho ảnh setting khi đã xác minh.
+> **Ảnh setting v2** (`image_picker`, URL `cdn.hstatic.net/files/…`) **có hỗ trợ hậu tố cỡ** (đã xác minh 12/2026:
+> `_large` 480, `_grande` 600, `_1024x1024`, `_2048x2048` trả đúng cỡ). Liquid: `url | product_img_url: 'grande'` dùng
+> được cho cả URL file. `render-img` sinh `srcset` (snippet `img-srcset`) **khi truyền `sizes`** — không truyền `sizes`
+> thì không có `srcset` (ảnh nhỏ như avatar 36 px sẽ chọn nhầm bản 1024 nếu mặc định `100vw`). `render-img` tự xoá
+> `sizes` cuối snippet vì biến `include` của Haravan dính sang lần include sau.
+
+- Mọi ảnh setting lớn (hero, banner, poster story, ảnh nền khối) **phải truyền `sizes`** đúng tỉ lệ hiển thị.
+- Ảnh setting do JS gắn (vd ảnh vỏ giỏ mix) → gắn sẵn cỡ trong Liquid (`product_img_url: '1024x1024'`), thumbnail `compact`.
+- Ảnh sản phẩm trong ô nhỏ (≤ 140 px) dùng `medium` (240), không `large`.
 
 - `srcset` đúng nhưng **`src` dự phòng là ảnh gốc** → mọi JS đọc `img.src` / `getAttribute('src')`
   (thumbnail story, đánh giá, lookbook…) tải **ảnh gốc** cho ô 44 px. Làm đúng: `src` dự phòng dùng cỡ vừa
@@ -69,6 +79,12 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 7. `preconnect` tới `https://cdn.hstatic.net` ngay sau `head_meta` (CSS / JS / ảnh đều ở đó).
 8. Một file CSS ngoài **luôn** còn trong mục "Render-blocking"; nội tuyến toàn bộ (~30 KB) vào mọi trang làm
    mất cache — không khuyến nghị.
+9. **`critical.css` chỉ chứa thứ dùng ở mọi trang.** CSS của **một trang** (vd trang Yêu thích ~11 KB) tách ra file riêng
+   (`page-wishlist.css`), nạp `blocking: true` **ngay sau** `critical.css` chỉ ở template đó để giữ thứ tự cascade.
+   Rà mỗi file nguồn trong `BUNDLE`: phần nào chỉ một template dùng thì tách.
+10. Trang chủ: CSS không chặn nạp **sau `load` + 1,5 s khi trình duyệt rảnh, hoặc ngay khi khách tương tác**
+    (scroll / pointerdown / touchstart / keydown). Nạp đúng lúc `load` vẫn tranh băng thông với ảnh LCP trên 4G chậm —
+    Lighthouse tính cả các request đó vào đồ thị LCP (bản 7,4 s của FOX Specialty có ~31 file CSS nạp lúc 1,6 s).
 
 ### Lọc CSS không dùng (purge) — bẫy đã gặp
 - Class "đang dùng" = có trong Liquid / JS / settings **và nội dung thật trên store**
@@ -129,8 +145,12 @@ Skeleton (gradient) **không phải ứng viên LCP** — không cứu được 
 ## 8. Checklist cho theme mới (làm từ đầu)
 
 - [ ] Hero: ảnh làm LCP; video (nếu có) luôn kèm poster, gắn nguồn sau khi tải xong, có skeleton.
+- [ ] `head_preload` chỉ preload ảnh của **bố cục đang bật** (rẽ nhánh theo setting), bằng `imagesrcset`/`imagesizes`
+      khớp thẻ ảnh; không preload ảnh của khối / bố cục của base không dùng.
+- [ ] `critical.css` không chứa CSS chỉ một trang dùng; CSS trang riêng nạp ngay sau nó ở template đó.
 - [ ] Popup / thông báo nổi: chỉ mở sau tương tác đầu tiên.
-- [ ] Mọi `<img>` qua `render-img` có `srcset` + `sizes` đúng; `src` dự phòng cỡ vừa; JS dùng `FOX.sizedImageUrl`.
+- [ ] Mọi ảnh setting lớn qua `render-img` **có truyền `sizes`** (sinh `srcset`); ảnh sản phẩm ô nhỏ dùng `medium`;
+      `src` dự phòng cỡ vừa; JS dùng `FOX.sizedImageUrl`.
 - [ ] Ô upload ảnh trong settings ghi rõ kích thước + định dạng khuyến nghị (JPG / WebP).
 - [ ] Phân loại blocking cho từng CSS ngay khi tạo; build `critical.css` (kiểm tra cascade + purge an toàn).
 - [ ] Không nhúng thư viện JS vào HTML; chỉ nạp thư viện dùng tới, `defer`.

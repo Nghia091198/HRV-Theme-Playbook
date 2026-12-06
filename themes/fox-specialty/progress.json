@@ -170,7 +170,7 @@
         },
         {
           "id": "02.4",
-          "title": "User chọn mẫu cho từng trang / khối",
+          "title": "User chọn mẫu cho từng trang / khối, gom ảnh chốt vào design-confirmed/",
           "status": "done",
           "evidence": "Bảng 'Tổng hợp mẫu đã chọn (02.4)' trong design/choices.md, kèm các mục Chốt đợt trang chủ / 1 / 3 / 4 / 5 với nguyên văn lời user.",
           "approval": "chốt design | minicart mẫu B / quickview mẫu A / dot mẫu A / popup mẫu B / popup form mẫu C / salepop mẫu c | danh mục: chọn mẫu C, nhưng thanh lọc của mẫu A, chọn mẫu B nhưng set gợi ý của mẫu A | giỏ hàng: mẫu C / tai khoan: giữ như theme mẫu (fox activewear) chỉ sửa lại style theo giao diện hiện tại / blog: mẫu C / bài viết mẫu C, nhưng có thêm sidebar bên phải | trang cửa hàng mẫu C / trang quà theo mùa, kết hợp 3 mẫu lại thành 1 trang / trang yêu thích mẫu A / 404: mẫu C | liên hệ mẫu A, giới thiệu mẫu A, qua theo mua ok, yêu thích -> chôt, soan gio qua -> chốt | Soạn giỏ quà: mẫu A | Tìm kiếm: mẫu A nhé | FAQ mẫu C",
@@ -3127,6 +3127,15 @@
         {
           "id": "06.7",
           "title": "Xuất content corpus, build lại critical CSS",
+          "status": "pending",
+          "evidence": "",
+          "approval": "",
+          "skip": null,
+          "at": null
+        },
+        {
+          "id": "06.8",
+          "title": "Ngân sách PageSpeed mobile theo template",
           "status": "pending",
           "evidence": "",
           "approval": "",

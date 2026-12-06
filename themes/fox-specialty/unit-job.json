@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": true,
-  "commit": "fox-specialty: pagespeed — preload real hero (drop unused slider preloads), srcset for settings images, smaller mix/story/logo images, idle-loaded deferred CSS on home, wishlist page CSS out of critical\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": false,
+  "commit": "fox-specialty: render-img clears include params (eager/high priority leaked to every later image); keep PNG basket image original size\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

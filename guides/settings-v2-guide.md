@@ -364,5 +364,6 @@ header) ở repo `D:\Theme_v2` nếu cần làm lại.
 ## 11. Cần xác minh trên Haravan (cập nhật khi có kết quả)
 
 - Editor v2 có type số (`number`/`range`) không → nếu có, đổi các setting số khỏi `text`.
-- URL ảnh upload có hỗ trợ hậu tố `_medium/_large/_grande/_1024x1024` không → nếu có, bật lại `srcset` trong `render-img`.
+- ~~URL ảnh upload có hỗ trợ hậu tố cỡ không~~ → **Có** (xác minh 12/2026, `_large`/`_grande`/`_1024x1024`/`_2048x2048`).
+  `render-img` sinh `srcset` khi truyền `sizes` (`performance.md` mục 3).
 - Giới hạn số group / số setting mỗi group của editor.
