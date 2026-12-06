@@ -107,12 +107,12 @@
 				{%- assign quick_view_only = false -%}
 				{%- if price_contact or sold_out -%}{%- assign quick_view_only = true -%}{%- endif -%}
 				{%- unless settings.shop_buying -%}{%- assign quick_view_only = true -%}{%- endunless -%}
-				{%- if quick_view_only or product.variants.size > 1 -%}
-				<button type="button" class="js-open-quickview proloop--quick-button" data-action="quickview" data-product-handle="{{ product.handle }}" aria-controls="fox-quick-view-modal" aria-haspopup="dialog" aria-label="{% if quick_view_only %}Xem nhanh{% else %}Chọn loại và thêm{% endif %} {{ product.title | strip }}">
-					{%- if quick_view_only -%}Xem nhanh{%- else -%}<span aria-hidden="true">+</span> Thêm nhanh{%- endif -%}
-				</button>
+				{%- if quick_view_only -%}
+				<button type="button" class="js-open-quickview proloop--quick-button" data-action="quickview" data-product-handle="{{ product.handle }}" aria-controls="fox-quick-view-modal" aria-haspopup="dialog" aria-label="Xem nhanh {{ product.title | strip }}">Xem nhanh</button>
 				{%- else -%}
-				<add-to-cart data-variant-id="{{ product.variants.first.id }}" data-product-id="{{ product.id }}" data-handle="{{ product.handle }}" data-quantity="1" data-mode="cart" data-state="idle">
+				{%- assign quick_variant = product.variants.first -%}
+				{%- for variant in product.variants -%}{%- if variant.available -%}{%- assign quick_variant = variant -%}{%- break -%}{%- endif -%}{%- endfor -%}
+				<add-to-cart data-variant-id="{{ quick_variant.id }}" data-product-id="{{ product.id }}" data-handle="{{ product.handle }}" data-quantity="1" data-mode="cart" data-state="idle">
 					<button type="button" class="proloop--quick-button" data-role="trigger" aria-label="Thêm {{ product.title | strip }} vào giỏ"><span aria-hidden="true">+</span> Thêm nhanh</button>
 				</add-to-cart>
 				{%- endif -%}

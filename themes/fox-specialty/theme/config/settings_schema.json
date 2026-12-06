@@ -490,8 +490,8 @@
         "type": "text",
         "id": "newsletter_popup_notes",
         "label": "Ghi chú dưới ô email",
-        "default": "2 thư / tháng, Huỷ bất cứ lúc nào",
-        "info": "Cách nhau dấu phẩy; mỗi ý có dấu ✓."
+        "default": "",
+        "info": "Cách nhau dấu phẩy; mỗi ý có dấu ✓. Bỏ trống để ẩn."
       },
       {
         "type": "header",
@@ -2025,7 +2025,8 @@
         "type": "textarea",
         "id": "footer_newsletter_description",
         "label": "Ghi chú dưới ô email",
-        "default": "Mỗi tháng 2 thư, huỷ bất cứ lúc nào."
+        "info": "Bỏ trống để ẩn.",
+        "default": ""
       },
       {
         "type": "header",

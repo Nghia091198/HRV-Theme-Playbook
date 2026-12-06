@@ -50,10 +50,12 @@
               </div>
               <p class="fox-np__error" data-np-error role="alert" hidden>Không thể đăng ký. Vui lòng kiểm tra lại email.</p>
             {%- endform -%}
-            {%- assign np_notes = settings.newsletter_popup_notes | default: '2 thư / tháng, Huỷ bất cứ lúc nào' | split: ',' -%}
+            {%- if settings.newsletter_popup_notes != blank -%}
+            {%- assign np_notes = settings.newsletter_popup_notes | split: ',' -%}
             <ul class="fox-np__notes" role="list" setting-id="newsletter_popup_notes" setting-type="text">
               {%- for np_note in np_notes -%}{%- assign np_note_text = np_note | strip -%}{%- if np_note_text != blank -%}<li>✓ {{ np_note_text | escape }}</li>{%- endif -%}{%- endfor -%}
             </ul>
+            {%- endif -%}
 {%- endcapture -%}
 {%- include 'recaptcha-defer' -%}
           </div>

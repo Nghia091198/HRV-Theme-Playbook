@@ -1,8 +1,17 @@
 {% layout none %}
 {% assign fox_mobile_menu = settings.header_main_menu | default: 'main-menu' %}
+{% assign fox_mobile_menu_2 = '' %}
+{% if settings.header_menu_layout == 'split' %}
+  {% if linklists[settings.header_menu_left].links.size > 0 or linklists[settings.header_menu_right].links.size > 0 %}
+    {% assign fox_mobile_menu = settings.header_menu_left %}
+    {% assign fox_mobile_menu_2 = settings.header_menu_right %}
+    {% if linklists[fox_mobile_menu].links.size == 0 %}{% assign fox_mobile_menu = fox_mobile_menu_2 %}{% assign fox_mobile_menu_2 = '' %}{% endif %}
+  {% endif %}
+{% endif %}
 {% assign fox_mobile_menu_style = settings.header_mobile_menu_style | default: 'drilldown' %}
 {% if fox_mobile_menu_style == 'drilldown' %}
-  {% include 'component-mobile-menu-drilldown' with menuHandle: fox_mobile_menu %}
+  {% include 'component-mobile-menu-drilldown' with menuHandle: fox_mobile_menu, menuHandle2: fox_mobile_menu_2 %}
 {% else %}
   {% include 'component-header-menu-level' with menuHandle: fox_mobile_menu, mobile: true %}
+  {% if fox_mobile_menu_2 != blank and linklists[fox_mobile_menu_2].links.size > 0 %}{% include 'component-header-menu-level' with menuHandle: fox_mobile_menu_2, mobile: true %}{% endif %}
 {% endif %}

@@ -1,27 +1,41 @@
-{% assign drill_links = linklists[menuHandle].links %}
+{%- assign drill_handles = menuHandle -%}
+{%- if menuHandle2 != blank and menuHandle2 != menuHandle -%}{%- assign drill_handles = menuHandle | append: ',' | append: menuHandle2 -%}{%- endif -%}
+{%- assign drill_handles = drill_handles | split: ',' -%}
+{%- assign drill_total = 0 -%}
+{%- for drill_handle in drill_handles -%}{%- assign drill_total = drill_total | plus: linklists[drill_handle].links.size -%}{%- endfor -%}
 
 <div class="fox-mobile-drilldown" data-role="drilldown" data-root-panel="fox-mobile-panel-root">
   <section class="fox-mobile-drilldown__panel" id="fox-mobile-panel-root" data-panel-id="fox-mobile-panel-root" data-level="0" data-state="active" aria-hidden="false">
     <ul class="fox-mobile-drilldown__list" role="list">
+      {%- assign drill_offset = 0 -%}
+      {% for drill_handle in drill_handles %}
+      {% assign drill_links = linklists[drill_handle].links %}
       {% for link in drill_links %}
+        {% assign drill_root_index = forloop.index | plus: drill_offset %}
         {% include 'component-header-menu-shared' with operation: 'menu-state', menu_link: link %}
         {% assign has_panel = menu_has_panel %}
-        <li class="fox-mobile-drilldown__item" style="--fox-drill-index: {{ forloop.index0 }}">
+        <li class="fox-mobile-drilldown__item" style="--fox-drill-index: {{ drill_root_index | minus: 1 }}">
           <a class="fox-mobile-drilldown__link" href="{{ link.url }}">{{ link.title }}</a>
           {% if has_panel %}
-            <button type="button" class="fox-mobile-drilldown__opener" data-action="open-panel" data-target-panel="fox-mobile-panel-{{ forloop.index }}" aria-controls="fox-mobile-panel-{{ forloop.index }}" aria-expanded="false" aria-label="Mở menu {{ link.title | strip | escape }}">
+            <button type="button" class="fox-mobile-drilldown__opener" data-action="open-panel" data-target-panel="fox-mobile-panel-{{ drill_root_index }}" aria-controls="fox-mobile-panel-{{ drill_root_index }}" aria-expanded="false" aria-label="Mở menu {{ link.title | strip | escape }}">
               <svg class="icon-svg" aria-hidden="true"><use xlink:href="#ic-arrow-right"></use></svg>
             </button>
           {% endif %}
         </li>
-      {% else %}
-        <li class="fox-mobile-drilldown__empty">Menu chưa có nội dung.</li>
       {% endfor %}
+      {% assign drill_offset = drill_offset | plus: drill_links.size %}
+      {% endfor %}
+      {% if drill_total == 0 %}
+        <li class="fox-mobile-drilldown__empty">Menu chưa có nội dung.</li>
+      {% endif %}
     </ul>
   </section>
 
+  {%- assign drill_offset = 0 -%}
+  {% for drill_handle in drill_handles %}
+  {% assign drill_links = linklists[drill_handle].links %}
   {% for link in drill_links %}
-    {% assign lv1_index = forloop.index %}
+    {% assign lv1_index = forloop.index | plus: drill_offset %}
     {% include 'component-header-menu-shared' with operation: 'menu-state', menu_link: link %}
     {% assign lv2_links = menu_children %}
     {% assign is_mega_1 = menu_is_mega_1 %}
@@ -159,5 +173,7 @@
       {% endfor %}
     {% endfor %}
     {% endif %}
+  {% endfor %}
+  {% assign drill_offset = drill_offset | plus: drill_links.size %}
   {% endfor %}
 </div>

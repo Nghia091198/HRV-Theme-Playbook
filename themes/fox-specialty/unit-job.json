@@ -1,8 +1,5 @@
 {
-  "js": [
-    "theme/assets/search-panel.js",
-    "theme/assets/cpn-header.js"
-  ],
+  "js": [],
   "critical": true,
-  "commit": "fix(fox-specialty): mini search bị đóng khi rê chuột qua menu header (menu gọi overlay:show) — khi tìm kiếm đang mở, dropdown/mega header không mở và không chiếm overlay\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fox-specialty: quick add adds to cart, mobile gift badge, footer/newsletter cleanup\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

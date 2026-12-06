@@ -393,6 +393,33 @@
   .fox-footer__menu-group[open] > .fox-footer__menu {
     animation: fox-footer-menu-reveal 250ms cubic-bezier(.25, .1, .25, 1);
   }
+
+  .fox-footer__main {
+    gap: 0;
+    padding: 3.6rem 0 2.4rem;
+  }
+
+  .fox-footer__brand {
+    padding-bottom: 2.4rem;
+  }
+
+  .fox-footer__menu-summary {
+    min-height: 4.8rem;
+  }
+
+  .fox-footer__menu {
+    gap: .6rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .fox-footer__contact {
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--fox-footer-border);
+  }
+
+  .fox-footer__contact-title {
+    margin-bottom: 1rem;
+  }
 }
 
 @keyframes fox-footer-menu-reveal {
@@ -440,10 +467,6 @@
     grid-template-columns: 1.3fr 1fr;
     gap: 6rem;
     padding: 8.4rem 0 6.4rem;
-  }
-
-  .fox-footer__newsletter {
-    transform: rotate(-2deg);
   }
 
   .fox-footer__main {

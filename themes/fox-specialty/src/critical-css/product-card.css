@@ -805,7 +805,24 @@ product-card:not(.product-card--story) .pro--price-original {
 	.pro--gift-tag {
 		top: 8px;
 		left: 8px;
+		padding: 4px 9px 4px 15px;
 		font-size: 10px;
+		white-space: nowrap;
+	}
+
+	.pro--gift-tag::before {
+		left: 6px;
+		width: 4px;
+		height: 4px;
+	}
+
+	product-card:has(.proloop--wish) .pro--gift-tag,
+	product-card:has(.proloop--wish):hover .pro--gift-tag,
+	product-card:has(.proloop--wish):has(:focus-visible) .pro--gift-tag,
+	product-card:has(.fox-wishlist-btn__trigger[aria-pressed='true']) .pro--gift-tag {
+		top: 50px;
+		left: 10px;
+		transform: none;
 	}
 }
 
