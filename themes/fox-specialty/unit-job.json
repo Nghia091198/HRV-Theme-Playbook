@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": false,
-  "commit": "pagespeed: section scripts (mix gift, gift set, gift box) load after window load on home, collection and product\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "pagespeed: story posters load via lazysizes at real position, card sizes match 2-column mobile grid\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
