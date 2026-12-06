@@ -85,6 +85,8 @@ hiệu năng ở `performance.md`.
 
 ## 5. CSS và layout
 
+- **Phần tử `position: absolute` là con của grid**: nếu còn `grid-row` / `grid-column` thì khung định vị là ô grid, không phải
+  cả thẻ → đặt `grid-area: auto` khi chuyển nó sang absolute.
 - **Custom element mặc định `display: inline`**: thẻ tự đặt mang nền / viền / padding / bo góc chỉ được vẽ thành mảnh rời
   theo dòng chữ. Mọi custom element làm khung phải khai báo `display`. Rà: `node scripts/audit-custom-element-display.mjs`.
 - **Grid chứa slider làm tràn trang (≈33 triệu px)**: cột `auto` co theo Swiper. Grid / cột chứa slider dùng

@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": false,
-  "commit": "fox-specialty: mix gift quick view link sits right under the price (two-line title slot on grid, compact row on mobile)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fox-specialty: mix gift add button sits on the quick view row at the card bottom\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
