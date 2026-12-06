@@ -144,7 +144,7 @@ header-component, menu-drawer { display: block; }
 .fox-mobile-drilldown__navigation .swiper-nav .icon-svg { width: 10px; height: 10px; }
 .fox-mobile-drilldown__product-card { display: grid; min-height: 126px; padding: 8px; grid-template-columns: 110px minmax(0,1fr); align-items: center; gap: 12px; border-radius: 9px; background: #fff; color: var(--color-text-theme); }
 .fox-mobile-drilldown__product-image { display: block; overflow: hidden; border-radius: 7px; background: #f3f1f2; }
-.fox-mobile-drilldown__product-image img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.fox-mobile-drilldown__product-image img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .fox-mobile-drilldown__product-detail { min-width: 0; }
 .fox-mobile-drilldown__product-detail h4 { margin: 0 0 8px; font-size: 13px; line-height: 1.35; }
 .fox-mobile-drilldown__product-detail h4 a { display: -webkit-box; overflow: hidden; color: inherit; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

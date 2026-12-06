@@ -99,7 +99,7 @@ product-component {
   --thumb-radius: 10px;
   display: block;
   width: 100%;
-  padding: 140% 0 0;
+  padding: 125% 0 0;
   overflow: hidden;
   background: transparent;
   border: 1.5px solid transparent;

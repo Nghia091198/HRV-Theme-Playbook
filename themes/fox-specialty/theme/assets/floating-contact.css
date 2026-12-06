@@ -706,8 +706,8 @@ html:has(dialog[open]) :is(.fox-float__dock, .fox-float__fab, .fox-float__btt, .
 .fox-float.is-panel .fox-float__channel--map { --fox-float-brand: var(--fox-color-gold, #B48A4B); }
 
 .fox-float.is-panel .fox-float__fab--round {
-  width: 6rem;
-  height: 6rem;
+  width: 5rem;
+  height: 5rem;
   padding: 0;
   justify-content: center;
   color: var(--color-btn-text-primary, #fff);
@@ -718,8 +718,21 @@ html:has(dialog[open]) :is(.fox-float__dock, .fox-float__fab, .fox-float__btt, .
 }
 
 .fox-float.is-panel .fox-float__fab--round .icon-svg {
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+@media (max-width: 767px) {
+  .fox-float.is-panel .fox-float__fab--round {
+    width: 4.6rem;
+    height: 4.6rem;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-btn-bg-primary, #8C343B) 18%, transparent), 0 .8rem 2rem rgb(0 0 0 / 22%);
+  }
+
+  .fox-float.is-panel .fox-float__fab--round .icon-svg {
+    width: 2rem;
+    height: 2rem;
+  }
 }
 
 .fox-float.is-panel .fox-float__sheet-modal {

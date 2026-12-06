@@ -33,7 +33,7 @@ mix-gift { display: block; }
 .fox-mix__step.is-active .fox-mix__step-index { color: #fff; background: var(--fox-mix-red); border-color: var(--fox-mix-red); font-size: 14px; }
 .fox-mix__step.is-active .fox-mix__step-index::before { content: none; }
 
-.fox-mix__layout { display: grid; gap: 28px; }
+.fox-mix__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .fox-mix__catalog { min-width: 0; }
 .fox-mix__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .fox-mix__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -65,7 +65,7 @@ mix-gift { display: block; }
 .fox-mix__item--contact .fox-price-contact:is(:hover, :focus-visible) { color: #fff; background: var(--fox-mix-red); }
 .fox-mix__empty { margin: 24px 0; color: var(--fox-mix-muted); text-align: center; }
 
-.fox-mix__stage { align-self: start; padding: 22px; background: #FBF9F4; border-radius: 24px; box-shadow: 0 20px 50px rgb(52 53 47 / 10%); }
+.fox-mix__stage { min-width: 0; align-self: start; padding: 22px; background: #FBF9F4; border-radius: 24px; box-shadow: 0 20px 50px rgb(52 53 47 / 10%); }
 .fox-mix__stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .fox-mix__stage-title { margin: 0; font-family: var(--base-font-title); font-size: 2.4rem; font-weight: 600; }
 .fox-mix__stage-count { color: var(--fox-mix-red); font-size: 13px; font-weight: 600; }
@@ -226,3 +226,14 @@ mix-gift[data-state="loading"] [data-role="submit"] { cursor: progress; opacity:
 
 .fox-mix__pagination { margin-top: 24px; }
 .fox-mix__pagination[hidden] { display: none; }
+@media (max-width: 767px) {
+  .fox-gift-builder__presets { gap: 12px; scroll-padding-inline: 15px; }
+  .fox-gift-builder__preset { flex-basis: 84%; border-radius: 18px; }
+  .fox-gift-builder__preset-media { aspect-ratio: 16 / 9; }
+  .fox-gift-builder__preset-body { padding: 16px 16px 18px; }
+  .fox-gift-builder__preset-title { font-size: 2rem; }
+  .fox-gift-builder__preset-desc { margin-top: 6px; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .fox-gift-builder__preset-foot { padding-top: 14px; gap: 10px; }
+  .fox-gift-builder__preset-foot b { font-size: 2rem; white-space: nowrap; }
+  .fox-gift-builder__preset-btn.btn { min-height: 40px; padding: 0 16px; font-size: 13px; white-space: nowrap; }
+}

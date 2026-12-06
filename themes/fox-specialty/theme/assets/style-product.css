@@ -1181,3 +1181,15 @@
     scrollbar-width: none;
   }
 }
+
+@media (max-width: 575px) {
+  .fox-product__services {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .fox-gift-set {
+    margin-block: 4.8rem 0;
+  }
+}

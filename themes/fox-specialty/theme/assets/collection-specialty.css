@@ -647,3 +647,9 @@ html:has(.fox-collection[data-pagination-mode="load-more"]) {
     animation-duration: 1.6s;
   }
 }
+
+@media (max-width: 767px) {
+  .fox-collection .fox-collection__policy {
+    margin: 48px 0;
+  }
+}

@@ -219,3 +219,12 @@ chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thê
 - **Autofill của trình duyệt** tô nền riêng: luôn khai báo `:-webkit-autofill` (`-webkit-box-shadow: 0 0 0 1000px <màu nền>
   inset` + `-webkit-text-fill-color`) theo đúng màu nền form của theme. Màu chép từ theme khác (vd xám đen ActiveWear)
   sẽ lộ ra khi khách để trình duyệt điền sẵn — kiểm bằng cách điền form một lần rồi mở lại.
+
+## 11. Footer
+
+- **Thông tin liên hệ luôn có icon đi kèm**: địa chỉ (ghim bản đồ), giờ mở cửa (đồng hồ), email (phong bì), hotline
+  (điện thoại). Hotline nổi bật thì đặt icon trong **vòng tròn viền** cạnh số. Chữ trơn không icon trông như chưa làm xong.
+- Icon footer vẽ inline bằng `stroke="currentColor"` rồi tô màu qua CSS (vd vàng của theme) — symbol trong `svg-cache`
+  thường có màu cứng, đổi nền tối là lệch.
+- **Tiêu đề cột footer** dùng font tiêu đề, cỡ đủ lớn (≈ 2rem) để tách khỏi link bên dưới; kiểm trên mobile khi các cột
+  xếp chồng — khoảng cách giữa các cột phải gọn, không để mỗi cột cách nhau như một section.

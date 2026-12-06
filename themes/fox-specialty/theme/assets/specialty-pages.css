@@ -89,3 +89,29 @@
   background: var(--color-btn-bg-primary, #8C343B);
 }
 
+
+@media (max-width: 767px) {
+  :is(.fox-blog, .fox-faq, .fox-stores, .fox-wishlist, .fox-cart-page, .fox-contact, .fox-season, .fox-gift-builder) {
+    padding-bottom: 48px;
+  }
+
+  :is(.fox-journal__hero, .fox-faq__hero) {
+    padding-block: 36px;
+  }
+
+  .fox-season-hero {
+    padding-block: 40px;
+  }
+
+  :is(.fox-season-section, .fox-gift-builder__section, .fox-gift-builder__howto, .fox-cart-page__recommend, .fox-contact__map-section) {
+    margin-top: 48px;
+  }
+
+  .fox-mix.fox-mix--page {
+    padding-bottom: 0;
+  }
+
+  .fox-collection__policy {
+    margin-block: 48px 0;
+  }
+}
