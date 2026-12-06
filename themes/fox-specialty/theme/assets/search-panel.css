@@ -650,7 +650,7 @@ search-panel[data-loading="true"] .fox-search__zone {
     color: rgb(255 255 255 / 55%);
   }
 
-  .fox-search product-card .pro--price {
+  .fox-search product-card :is(.pro--price, .pro--price .fox-price-contact) {
     color: #E0BF86;
   }
 }
