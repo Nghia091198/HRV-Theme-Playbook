@@ -20,7 +20,7 @@
   <button type="button" class="fox-product-story__media-trigger" data-action="open-story" aria-controls="{{ story_dom_id }}-modal" aria-haspopup="dialog" aria-label="{{ story_cta | escape }}: {{ story_alt | escape }}">
     <span class="fox-product-story__media"{% if story_video != blank and story_poster_src == blank %} data-video-frame{% endif %}>
       {%- if story_poster_src != blank -%}<img src="{{ story_poster_src | escape }}" srcset="{{ story_poster_srcset | strip }}" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 82vw" alt="{{ story_alt | strip_html | escape }}" width="720" height="1280" loading="lazy" decoding="async">{%- endif -%}
-      {%- if story_video != blank -%}<video muted loop playsinline preload="none"{% if story_poster_src != blank %} poster="{{ story_poster_src | escape }}"{% endif %} data-video-src="{{ story_video | escape }}" aria-hidden="true"></video>{%- endif -%}
+      {%- if story_video != blank -%}<video muted loop playsinline preload="none" data-video-src="{{ story_video | escape }}" aria-hidden="true"></video>{%- endif -%}
       <span class="fox-product-story__shade" aria-hidden="true"></span>
     </span>
     <span class="fox-product-story__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
@@ -57,7 +57,7 @@
   <div class="fox-product-story__modal-layout">
     <div class="fox-product-story__modal-media">
       {%- if story_poster_src != blank -%}<img src="{{ story_poster_src | escape }}" srcset="{{ story_poster_srcset | strip }}" sizes="(min-width: 768px) 420px, 100vw" alt="{{ story_alt | strip_html | escape }}" width="720" height="1280" loading="lazy" decoding="async">{%- endif -%}
-      {%- if story_video != blank -%}<video muted loop playsinline preload="none"{% if story_poster_src != blank %} poster="{{ story_poster_src | escape }}"{% endif %} data-video-src="{{ story_video | escape }}" aria-label="{{ story_alt | escape }}"></video>{%- endif -%}
+      {%- if story_video != blank -%}<video muted loop playsinline preload="none" data-video-src="{{ story_video | escape }}" aria-label="{{ story_alt | escape }}"></video>{%- endif -%}
     </div>
     <div class="fox-product-story__products swiper-no-swiping" aria-label="Sản phẩm trong story">
       {%- for product_index in (1..4) -%}

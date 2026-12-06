@@ -7,7 +7,7 @@
       {% if fox_mobile_menu_style == 'drilldown' %}
         <div class="fox-menu-drawer__root-brand" data-role="drawer-root-brand">
           {% if settings.use_logo and settings.logo != blank %}
-            <img src="{{ settings.logo }}" width="300" height="70" alt="{{ shop.name | escape }}">
+            <img src="{{ settings.logo | product_img_url: 'large' }}" width="300" height="70" alt="{{ shop.name | escape }}" loading="lazy" decoding="async">
           {% else %}
             <strong>{{ shop.name }}</strong>
           {% endif %}
