@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": false,
-  "commit": "fox-specialty: first two category shelf images load eagerly (mobile LCP)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": true,
+  "commit": "fox-specialty: keep closed offcanvas hidden before its deferred CSS arrives (CLS)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
