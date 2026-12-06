@@ -1,1 +1,6 @@
+{%- if price_contact_text -%}
+<span class="fox-price-contact" setting-id="product_contact_title" setting-type="text">{{ settings.product_contact_title | default: 'Liên hệ' | escape }}</span>
+{%- else -%}
 <a class="fox-price-contact" href="{{ settings.product_contact_url | default: '/pages/lien-he' | escape }}" setting-id="product_contact_title" setting-type="text">{{ settings.product_contact_title | default: 'Liên hệ' | escape }}</a>
+{%- endif -%}
+{%- assign price_contact_text = nil -%}

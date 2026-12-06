@@ -6028,7 +6028,7 @@
         "type": "textarea",
         "id": "x1_featured_inbox",
         "label": "Bên trong hộp quà",
-        "info": "Mỗi dòng: Tên món | Quy cách | handle sản phẩm | Tên ngắn trên ảnh"
+        "info": "Mỗi dòng: Tên món | Quy cách | handle sản phẩm | Tên ngắn trên ảnh | Loại quà có món này (tên phân loại, cách nhau dấu phẩy; bỏ trống = mọi loại)"
       },
       {
         "type": "text",

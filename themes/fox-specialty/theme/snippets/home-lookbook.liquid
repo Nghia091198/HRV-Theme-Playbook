@@ -65,7 +65,7 @@
               <img class="fox-lookbook__row-image" src="{{ pin_product.featured_image | product_img_url: 'small' }}" width="60" height="60" alt="" loading="lazy">
               <span class="fox-lookbook__row-text">
                 <a href="{{ pin_product.url }}">{{ pin_product.title | escape }}</a>
-                {%- if settings.shop_price_show -%}<span>{{ pin_variant.price | money }}</span>{%- endif -%}
+                {%- if settings.shop_price_show and pin_variant.price > 0 -%}<span>{{ pin_variant.price | money }}</span>{%- else -%}<span>{%- include 'product-price-contact' -%}</span>{%- endif -%}
               </span>
               {%- if pin_product.available and pin_variant.price > 0 and settings.shop_buying and settings.shop_price_show -%}
               <input type="checkbox" checked data-set-variant="{{ pin_variant.id }}" data-set-price="{{ pin_variant.price }}" aria-label="Chọn {{ pin_product.title | escape }}">

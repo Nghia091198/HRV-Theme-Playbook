@@ -1,4 +1,4 @@
-{%- if settings.shop_buying and settings.shop_price_show and product.available -%}
+{%- if settings.shop_buying and settings.shop_price_show and product.available and product.selected_or_first_available_variant.price > 0 -%}
 {%- assign gift_set_source = collections[settings.product_gift_set_collection] -%}
 {%- if gift_set_source == blank or gift_set_source.products_count == 0 -%}
   {%- assign gift_set_source = collections[settings.product_related_collection] -%}

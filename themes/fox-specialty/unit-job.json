@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": true,
-  "commit": "pagespeed: page-level horizontal clip so below-fold content waiting for deferred CSS cannot widen the mobile layout viewport (floating buttons jumped, CLS 0.06 on home)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fox-specialty: gift box contents follow the selected variant, mix gift quick view link, zero-price products show contact in lookbook/hero card/blog sidebar/gift box/SEO\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

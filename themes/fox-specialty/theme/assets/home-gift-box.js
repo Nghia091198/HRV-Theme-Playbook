@@ -24,7 +24,11 @@
 
     #selectVariant(radio) {
       const addToCart = this.querySelector('add-to-cart');
-      if (addToCart) addToCart.dataset.variantId = radio.value;
+      if (addToCart) {
+        addToCart.dataset.variantId = radio.value;
+        addToCart.querySelector('[data-role="trigger"]')?.toggleAttribute('disabled', radio.dataset.buyable === 'false');
+      }
+      this.#showContents(radio.dataset.title);
       const price = this.querySelector('[data-role="price"]');
       const compare = this.querySelector('[data-role="compare"]');
       const badge = this.querySelector('[data-role="badge"]');
@@ -37,6 +41,13 @@
         badge.textContent = radio.dataset.saving ? `-${radio.dataset.saving}%` : '';
         badge.hidden = !radio.dataset.saving;
       }
+    }
+
+    #showContents(variantTitle) {
+      const key = `,${variantTitle},`;
+      this.querySelectorAll('.fox-gift-box__list li[data-variants]').forEach((item) => {
+        item.hidden = !item.dataset.variants.includes(key);
+      });
     }
 
     #setQuantity(value) {

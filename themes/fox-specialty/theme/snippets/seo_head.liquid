@@ -17,11 +17,11 @@
 {%- endif -%}
 {%- else -%}
 {%- if product -%}
-{%- capture pageDes -%}{{ product.title }}. {% if settings.shop_price_show %}{{ product.price | money }}. {% endif %}Mua ngay – Xem nhanh
+{%- capture pageDes -%}{{ product.title }}. {% if settings.shop_price_show and product.price > 0 %}{{ product.price | money }}. {% endif %}Mua ngay – Xem nhanh
 {%- endcapture -%}
 {%- endif -%}
 {%- if collection -%}
-{%- capture pageDes -%}{% if current_page > 1 %}Trang {{ current_page }} – {% endif %}{{collection.products.first.title }}. {% if settings.shop_price_show %}{{collection.products.first.price | money }}. {% endif %}
+{%- capture pageDes -%}{% if current_page > 1 %}Trang {{ current_page }} – {% endif %}{{collection.products.first.title }}. {% if settings.shop_price_show and collection.products.first.price > 0 %}{{collection.products.first.price | money }}. {% endif %}
 Mua ngay – Xem nhanh{%- endcapture -%}
 {%- endif -%}
 {%- endif -%}

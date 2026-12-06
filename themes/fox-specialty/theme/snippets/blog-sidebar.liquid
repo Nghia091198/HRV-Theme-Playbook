@@ -49,7 +49,7 @@
             </span>
             <span class="fox-story__product-text">
               <strong>{{ found_product.title | escape }}</strong>
-              <span>{{ found_product.price | money }}</span>
+              <span>{%- if settings.shop_price_show and found_product.price > 0 -%}{{ found_product.price | money }}{%- else -%}{%- include 'product-price-contact' with price_contact_text: true -%}{%- endif -%}</span>
             </span>
           </a>
         </li>

@@ -29,7 +29,7 @@
           </a>
           <div class="fox-lab-look__info">
             <a class="fox-lab-look__name" href="{{ look_product.url }}">{{ look_product.title }}</a>
-            {%- if settings.shop_price_show -%}
+            {%- if settings.shop_price_show and look_variant.price > 0 -%}
             <span class="fox-lab-look__price">{{ look_variant.price | money }}</span>
             {%- else -%}
             <span class="fox-lab-look__price">{%- include 'product-price-contact' -%}</span>

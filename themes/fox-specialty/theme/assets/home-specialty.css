@@ -1064,6 +1064,7 @@ fox-gift-box { display: grid; }
 .fox-gift-box__list { margin: 18px 0; padding: 0; list-style: none; }
 .fox-gift-box__list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed rgb(52 53 47 / 20%); font-size: 15px; }
 .fox-gift-box__list li span:last-child { color: rgb(52 53 47 / 60%); }
+.fox-gift-box__list li[hidden] { display: none; }
 .fox-gift-box__options { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 16px; }
 .fox-gift-box__option { position: relative; cursor: pointer; }
 .fox-gift-box__option input { position: absolute; opacity: 0; pointer-events: none; }

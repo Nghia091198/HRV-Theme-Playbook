@@ -47,7 +47,7 @@
         <span class="fox-hero__card-body">
           {%- if settings.hero_card_label != blank -%}<small setting-id="hero_card_label" setting-type="text">{{ settings.hero_card_label | escape }}</small>{%- endif -%}
           <b>{{ hero_card_product.title | escape }}</b>
-          <span>{{ hero_card_product.price | money }}{%- if settings.hero_card_meta != blank %} · <span setting-id="hero_card_meta" setting-type="text">{{ settings.hero_card_meta | escape }}</span>{%- endif -%}</span>
+          <span>{%- if settings.shop_price_show and hero_card_product.price > 0 -%}{{ hero_card_product.price | money }}{%- else -%}{%- include 'product-price-contact' with price_contact_text: true -%}{%- endif -%}{%- if settings.hero_card_meta != blank %} · <span setting-id="hero_card_meta" setting-type="text">{{ settings.hero_card_meta | escape }}</span>{%- endif -%}</span>
         </span>
         <span class="fox-hero__card-add" aria-hidden="true">+</span>
       </a>

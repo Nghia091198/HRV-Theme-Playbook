@@ -116,6 +116,7 @@
                   <span class="fox-mix__item-add" aria-hidden="true"></span>
                 </button>
               {%- endif -%}
+              <button type="button" class="fox-mix__quick fox-underline-effect" data-action="quickview" data-product-handle="{{ product.handle }}" aria-controls="fox-quick-view-modal" aria-haspopup="dialog" aria-label="Xem nhanh {{ product.title | strip | escape }}">Xem nhanh</button>
             </li>
             {%- endif -%}
           {%- endfor -%}
