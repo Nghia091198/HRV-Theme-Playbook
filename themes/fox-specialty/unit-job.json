@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": false,
-  "commit": "pagespeed: hero is the mobile LCP again once the shelf is styled; preload hero mobile, shelf images back to lazy\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "pagespeed: hero main sizes match its real mobile width (64vw), smaller LCP image\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

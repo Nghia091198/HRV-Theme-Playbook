@@ -20,10 +20,10 @@
 {%- capture hero_preload_srcset -%}{%- include 'img-srcset' with srcset_url: settings.hero_main_image -%}{%- endcapture -%}
 {%- if settings.hero_main_image_mobile != blank -%}
 {%- capture hero_preload_mobile_srcset -%}{%- include 'img-srcset' with srcset_url: settings.hero_main_image_mobile -%}{%- endcapture -%}
-<link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(min-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="{{ hero_preload_mobile_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 64vw" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="{{ hero_preload_mobile_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 64vw" media="(max-width: 767px)" fetchpriority="high">
 {%- else -%}
-<link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 64vw" fetchpriority="high">
 {%- endif -%}
 {%- endif -%}
 {%- elsif settings.slide_1_type == 'type_image' -%}
