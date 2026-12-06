@@ -237,3 +237,9 @@ mix-gift[data-state="loading"] [data-role="submit"] { cursor: progress; opacity:
   .fox-gift-builder__preset-foot b { font-size: 2rem; white-space: nowrap; }
   .fox-gift-builder__preset-btn.btn { min-height: 40px; padding: 0 16px; font-size: 13px; white-space: nowrap; }
 }
+@media (max-width: 575px) {
+  .fox-mix__row { flex-wrap: wrap; row-gap: 6px; }
+  .fox-mix__row-title { flex: 1 1 calc(100% - 72px); white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .fox-mix__row .fox-mix__qty { margin-left: 40px; }
+  .fox-mix__row b { margin-left: auto; }
+}
