@@ -12,10 +12,21 @@
 <link rel="dns-prefetch" href="//static.ak.fbcdn.net">
 <link rel="dns-prefetch" href="//s-static.ak.facebook.com">
 {%- if settings.use_logo and settings.logo != blank -%}
-<link rel="preload" href="{{ settings.logo }}" as="image" fetchpriority="high">
+<link rel="preload" href="{{ settings.logo | product_img_url: 'grande' }}" as="image">
 {%- endif -%}
 {%- if template contains 'index' -%}
-{%- if settings.slide_1_type == 'type_image' -%}
+{%- if settings.hero_style != 'slider' -%}
+{%- if settings.hero_main_image != blank -%}
+{%- capture hero_preload_srcset -%}{%- include 'img-srcset' with srcset_url: settings.hero_main_image -%}{%- endcapture -%}
+{%- if settings.hero_main_image_mobile != blank -%}
+{%- capture hero_preload_mobile_srcset -%}{%- include 'img-srcset' with srcset_url: settings.hero_main_image_mobile -%}{%- endcapture -%}
+<link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="{{ hero_preload_mobile_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(max-width: 767px)" fetchpriority="high">
+{%- else -%}
+<link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" fetchpriority="high">
+{%- endif -%}
+{%- endif -%}
+{%- elsif settings.slide_1_type == 'type_image' -%}
 {%- if settings.slide_1_d_image != blank -%}<link rel="preload" href="{{ settings.slide_1_d_image }}" as="image" media="(min-width: 768px)" fetchpriority="high">{%- endif -%}
 {%- if settings.slide_1_m_image != blank -%}<link rel="preload" href="{{ settings.slide_1_m_image }}" as="image" media="(max-width: 767px)" fetchpriority="high">{%- endif -%}
 {%- endif -%}

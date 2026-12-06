@@ -15,6 +15,13 @@
   {%- assign className = class | default: "" -%}
   {%- assign img_mobile_url = '' -%}
   {%- if src_mobile != blank -%}{%- assign img_mobile_url = settings[src_mobile] -%}{%- endif -%}
+  {%- assign img_sizes = sizes | default: '' -%}
+  {%- assign img_srcset = '' -%}
+  {%- assign img_mobile_srcset = '' -%}
+  {%- if img_sizes != '' -%}
+    {%- capture img_srcset -%}{%- include 'img-srcset' with srcset_url: img_url -%}{%- endcapture -%}
+    {%- if img_mobile_url != blank -%}{%- capture img_mobile_srcset -%}{%- include 'img-srcset' with srcset_url: img_mobile_url -%}{%- endcapture -%}{%- endif -%}
+  {%- endif -%}
 
   {%- if type == "tiny" -%}
     <img
@@ -33,12 +40,14 @@
       {%- if img_mobile_url != blank -%}
         <source
           media="(max-width: 767px)"
-          srcset="{{ img_mobile_url }}"
+          srcset="{% if img_mobile_srcset != '' %}{{ img_mobile_srcset | strip }}{% else %}{{ img_mobile_url }}{% endif %}"
+          {%- if img_sizes != '' %} sizes="{{ img_sizes }}"{% endif %}
           width="{{ w_mb }}"
           height="{{ h_mb }}">
       {%- endif -%}
       <img
         src="{{ img_url }}"
+        {%- if img_srcset != '' %} srcset="{{ img_srcset | strip }}" sizes="{{ img_sizes }}"{% endif %}
         alt="{{ alt }}"
         loading="{{ loading }}"
         decoding="{{ decoding }}"
@@ -51,3 +60,4 @@
     </picture>
   {%- endif -%}
 {%- endif -%}
+{%- assign sizes = '' -%}

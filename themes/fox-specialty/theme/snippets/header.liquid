@@ -24,7 +24,7 @@
       {%- endif -%}
       <div class="fox-header__brand">
         <button type="button" class="fox-header-action fox-header__menu-toggle js-open-menu-mobile" data-action="open-menu" aria-controls="fox-menu-mobile" aria-expanded="false" aria-label="Mở menu"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></button>
-        <a class="fox-header__logo" href="/" aria-label="{{ shop.name | escape }}">{% if settings.use_logo and settings.logo != blank %}<img src="{{ settings.logo }}" width="444" height="184" alt="{{ shop.name | escape }}" setting-id="logo" setting-type="image">{% else %}<span class="fox-header__logo-text" setting-id="logo" setting-type="image">{{ shop.name }}</span>{% endif %}</a>
+        <a class="fox-header__logo" href="/" aria-label="{{ shop.name | escape }}">{% if settings.use_logo and settings.logo != blank %}<img src="{{ settings.logo | product_img_url: 'grande' }}" width="444" height="184" alt="{{ shop.name | escape }}" setting-id="logo" setting-type="image">{% else %}<span class="fox-header__logo-text" setting-id="logo" setting-type="image">{{ shop.name }}</span>{% endif %}</a>
       </div>
       {%- if fox_nav_split -%}
       <div class="fox-header__end">
