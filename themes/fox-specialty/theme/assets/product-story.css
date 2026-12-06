@@ -348,3 +348,10 @@
   .fox-product-story__progress > span[data-active="true"] > span { animation: none; transform: scaleX(1); }
   .fox-product-story__skeleton { animation: none; }
 }
+
+.fox-product-story .product-card--story :is(.pro--gift-tag, .proloop--wish, .proloop--quick add-to-cart) { display: none; }
+.fox-product-story .product-card--story .proloop--quick { position: absolute; top: 0; right: 10px; bottom: 0; left: auto; display: flex; gap: 0; align-items: center; padding: 0; background: none; opacity: 1; pointer-events: auto; transform: none; transition: none; }
+.fox-product-story .product-card--story .proloop--quick-view { display: grid; flex: 0 0 32px; width: 32px; height: 32px; padding: 0; place-items: center; color: #171718; background: #fff; border: 0; border-radius: 50%; box-shadow: none; transition: scale 140ms ease; }
+.fox-product-story .product-card--story .proloop--quick-view:is(:hover, :focus-visible) { scale: 1.08; }
+.fox-product-story .product-card--story .proloop--quick-view .icon-svg { width: 15px; height: 15px; }
+.fox-product-story .product-card--story .proloop--quick-button.js-open-quickview { width: auto; height: 30px; padding: 0 12px; color: #171718; background: #fff; border: 0; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
