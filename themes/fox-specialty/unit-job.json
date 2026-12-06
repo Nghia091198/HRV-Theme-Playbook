@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": false,
-  "commit": "pagespeed: story posters load via lazysizes at real position, card sizes match 2-column mobile grid\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "pagespeed: critical.css as low-priority print stylesheet on ATF templates, drop marquee preload and mobile hero preload when the category shelf is the mobile LCP\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

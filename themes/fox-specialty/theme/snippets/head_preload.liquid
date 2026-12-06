@@ -21,7 +21,7 @@
 {%- if settings.hero_main_image_mobile != blank -%}
 {%- capture hero_preload_mobile_srcset -%}{%- include 'img-srcset' with srcset_url: settings.hero_main_image_mobile -%}{%- endcapture -%}
 <link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(min-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="{{ hero_preload_mobile_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(max-width: 767px)" fetchpriority="high">
+{%- unless settings.hcs_show -%}<link rel="preload" as="image" imagesrcset="{{ hero_preload_mobile_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(max-width: 767px)" fetchpriority="high">{%- endunless -%}
 {%- else -%}
 <link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" fetchpriority="high">
 {%- endif -%}
@@ -48,6 +48,4 @@
 {%- if fox_preload_template == 'product' and product.featured_image -%}
 <link rel="preload" as="image" imagesrcset="{{ product.featured_image.src | product_img_url: 'compact' }} 160w, {{ product.featured_image.src | product_img_url: 'grande' }} 600w, {{ product.featured_image.src | product_img_url: '1024x1024' }} 1024w" imagesizes="(min-width: 1200px) 50vw, 100vw" fetchpriority="high">
 {%- endif -%}
-{%- if template contains 'index' -%}
-<link rel="preload" href="{{ 'marquee-scroll.min.css' | asset_url }}" as="style" fetchpriority="low">
-{%- endif -%}
+

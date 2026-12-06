@@ -73,7 +73,7 @@
 {%- assign fox_atf_blocking = true -%}{%- if fox_atf -%}{%- assign fox_atf_blocking = false -%}{%- endif -%}
 {%- if fox_atf -%}
 {%- if fox_atf_template == 'index' -%}{%- include 'critical-index-atf' -%}{%- elsif fox_atf_template == 'collection' -%}{%- include 'critical-collection-atf' -%}{%- else -%}{%- include 'critical-product-atf' -%}{%- endif -%}
-<link rel="preload" href="{{ 'critical.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{{ 'critical.css' | asset_url }}"></noscript>
+<link rel="stylesheet" href="{{ 'critical.css' | asset_url }}" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="{{ 'critical.css' | asset_url }}"></noscript>
 {%- else -%}
 {%- include 'link-css-preload' with css_file: 'critical.css', blocking: true -%}
 {%- endif -%}
