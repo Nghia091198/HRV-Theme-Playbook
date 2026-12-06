@@ -181,6 +181,55 @@ function purge(css, isUsed, removed) {
   return out;
 }
 
+function aboveFoldFilter(css, used) {
+  const tagOk = (tag) => used.tags.has(tag) || ["html", "body", ":root", "*"].includes(tag);
+  const keepSelector = (selector) => {
+    const plain = selector.replace(/:not\([^)]*\)/g, "").replace(/::?[\w-]+(\([^)]*\))?/g, "");
+    const classes = [...plain.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1]);
+    const ids = [...plain.matchAll(/#(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1]);
+    const attrs = [...plain.matchAll(/\[\s*([\w:-]+)/g)].map((m) => m[1]);
+    const tags = [...plain.replace(/\[[^\]]*\]/g, "").matchAll(/(?:^|[\s>+~])([a-z][a-z0-9-]*)/g)].map((m) => m[1]);
+    return classes.every((name) => used.classes.has(name)) && ids.every((name) => used.ids.has(name))
+      && attrs.every((name) => used.attrs.has(name)) && tags.every(tagOk);
+  };
+  let out = "";
+  let index = 0;
+  const closeOf = (open) => {
+    let depth = 0;
+    for (let cursor = open; cursor < css.length; cursor += 1) {
+      if (css[cursor] === "{") depth += 1;
+      else if (css[cursor] === "}") { depth -= 1; if (depth === 0) return cursor; }
+    }
+    return css.length - 1;
+  };
+  while (index < css.length) {
+    const open = css.indexOf("{", index);
+    if (open < 0) break;
+    const head = css.slice(index, open).trim();
+    const close = closeOf(open);
+    if (/^@(media|supports)/.test(head)) {
+      const inner = aboveFoldFilter(css.slice(open + 1, close), used);
+      if (inner.trim()) out += `${head}{${inner}}`;
+    } else if (/^@(font-face|keyframes|-webkit-keyframes)/.test(head)) {
+      out += css.slice(index, close + 1).trim();
+    } else if (!head.startsWith("@")) {
+      const selectors = [];
+      let level = 0;
+      let current = "";
+      for (const char of head) {
+        if (char === "(" || char === "[") level += 1;
+        if (char === ")" || char === "]") level -= 1;
+        if (char === "," && level === 0) { selectors.push(current); current = ""; } else current += char;
+      }
+      selectors.push(current);
+      const alive = selectors.map((selector) => selector.trim().replace(/\s+/g, " ")).filter((selector) => selector && keepSelector(selector));
+      if (alive.length) out += `${alive.join(",")}{${css.slice(open + 1, close).trim()}}`;
+    }
+    index = close + 1;
+  }
+  return out;
+}
+
 const corpus = await themeCorpus();
 const NO_SAFELIST = /^$/;
 const utilityCheck = usageChecker(corpus, CONTENT_SAFELIST);
@@ -218,6 +267,16 @@ if (report.drift) {
     current: currentLines[firstDiff]?.slice(0, 160),
   };
 }
+const ABOVE_FOLD = { list: "above-fold-index.json", snippet: "critical-index-atf.liquid" };
+const aboveFoldList = await readFile(path.join(sourceDir, ABOVE_FOLD.list), "utf8").then(JSON.parse).catch(() => null);
+let aboveFoldCss = null;
+if (aboveFoldList) {
+  const used = Object.fromEntries(["classes", "ids", "tags", "attrs"].map((key) => [key, new Set(aboveFoldList[key] ?? [])]));
+  aboveFoldCss = aboveFoldFilter(bundle, used).replace(/\s*\n\s*/g, "");
+  report.above_fold = { kb: Math.round(Buffer.byteLength(aboveFoldCss) / 1024 * 10) / 10, of_bundle_kb: Math.round(Buffer.byteLength(bundle) / 1024) };
+  const currentAboveFold = await readFile(path.join(theme, "snippets", ABOVE_FOLD.snippet), "utf8").catch(() => "");
+  if (normalizeLineEndings(currentAboveFold) !== `<style>${aboveFoldCss}</style>${eol}`) report.drift = true;
+}
 if (process.argv.includes("--write")) {
   if (missing.length || scss.length || conflicts.length) throw new Error("checks failed, nothing written");
   await writeFile(path.join(assets, "critical.css"), bundle, "utf8");
@@ -229,6 +288,10 @@ if (process.argv.includes("--write")) {
     const snippet = `<style>${eol}${inlineSource.trim()}${eol}</style>${eol}`;
     await writeFile(path.join(theme, "snippets", INLINE.snippet), snippet, "utf8");
     report.written.inline = { file: `snippets/${INLINE.snippet}`, kb: Math.round(Buffer.byteLength(snippet) / 1024) };
+  }
+  if (aboveFoldCss !== null) {
+    await writeFile(path.join(theme, "snippets", ABOVE_FOLD.snippet), `<style>${aboveFoldCss}</style>${eol}`, "utf8");
+    report.written.above_fold = { file: `snippets/${ABOVE_FOLD.snippet}`, kb: report.above_fold.kb };
   }
 }
 console.log(JSON.stringify(report, null, 1));
