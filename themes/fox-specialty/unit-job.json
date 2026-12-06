@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": true,
-  "commit": "pagespeed: inline ATF CSS placed after the async critical.css link so critical.css cannot override ATF file rules when it lands (product thumbnails jumped 79→98px, CLS 0.05)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "pagespeed: product ATF includes base rules of sticky buy bar, floating buttons and translate switcher (deferred CSS moved them from static to fixed, CLS 0.054)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
