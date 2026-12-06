@@ -12,7 +12,7 @@
 <link rel="dns-prefetch" href="//static.ak.fbcdn.net">
 <link rel="dns-prefetch" href="//s-static.ak.facebook.com">
 {%- if settings.use_logo and settings.logo != blank -%}
-<link rel="preload" href="{{ settings.logo | product_img_url: 'grande' }}" as="image">
+<link rel="preload" href="{{ settings.logo | product_img_url: 'large' }}" as="image">
 {%- endif -%}
 {%- if template contains 'index' -%}
 {%- if settings.hero_style != 'slider' -%}
@@ -24,6 +24,18 @@
 <link rel="preload" as="image" imagesrcset="{{ hero_preload_mobile_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" media="(max-width: 767px)" fetchpriority="high">
 {%- else -%}
 <link rel="preload" as="image" imagesrcset="{{ hero_preload_srcset | strip }}" imagesizes="(min-width: 992px) 38vw, 88vw" fetchpriority="high">
+{%- endif -%}
+{%- endif -%}
+{%- if settings.hcs_show -%}
+{%- assign hcs_preload_image = '' -%}
+{%- for i in (1..6) -%}
+{%- capture hcs_preload_show_key -%}hcs_{{ i }}_show{%- endcapture -%}
+{%- capture hcs_preload_image_key -%}hcs_{{ i }}_image{%- endcapture -%}
+{%- if settings[hcs_preload_show_key] -%}{%- assign hcs_preload_image = settings[hcs_preload_image_key] -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if hcs_preload_image != blank -%}
+{%- capture hcs_preload_srcset -%}{%- include 'img-srcset' with srcset_url: hcs_preload_image -%}{%- endcapture -%}
+<link rel="preload" as="image" imagesrcset="{{ hcs_preload_srcset | strip }}" imagesizes="(min-width: 992px) 16vw, 45vw" media="(max-width: 767px)" fetchpriority="high">
 {%- endif -%}
 {%- endif -%}
 {%- elsif settings.slide_1_type == 'type_image' -%}

@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": true,
-  "commit": "pagespeed: above-the-fold list covers JS-set header attributes\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": false,
+  "commit": "pagespeed: preload + high priority for the first category image (mobile LCP), logo at large size\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
