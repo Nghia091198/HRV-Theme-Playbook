@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": true,
-  "commit": "fox-specialty: gift box image chips follow the selected variant (first items + \"+N món khác\" chip)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": false,
+  "commit": "fox-specialty: settings_data header logo back to the Fox Specialty logo (last push restored the ActiveWear one)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
