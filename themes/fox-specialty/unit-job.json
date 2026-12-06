@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": false,
-  "commit": "pagespeed: product page defers non-ATF stylesheets until interaction or load idle, same as home (30 preload-as-style requests competed with the LCP image)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": true,
+  "commit": "pagespeed: inline ATF CSS placed after the async critical.css link so critical.css cannot override ATF file rules when it lands (product thumbnails jumped 79→98px, CLS 0.05)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

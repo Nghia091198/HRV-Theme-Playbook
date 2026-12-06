@@ -73,8 +73,8 @@
 {%- if fox_atf_template == 'index' or fox_atf_template == 'collection' or fox_atf_template == 'product' -%}{%- assign fox_atf = true -%}{%- endif -%}
 {%- assign fox_atf_blocking = true -%}{%- if fox_atf -%}{%- assign fox_atf_blocking = false -%}{%- endif -%}
 {%- if fox_atf -%}
-{%- if fox_atf_template == 'index' -%}{%- include 'critical-index-atf' -%}{%- elsif fox_atf_template == 'collection' -%}{%- include 'critical-collection-atf' -%}{%- else -%}{%- include 'critical-product-atf' -%}{%- endif -%}
 <link rel="stylesheet" href="{{ 'critical.css' | asset_url }}" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="{{ 'critical.css' | asset_url }}"></noscript>
+{%- if fox_atf_template == 'index' -%}{%- include 'critical-index-atf' -%}{%- elsif fox_atf_template == 'collection' -%}{%- include 'critical-collection-atf' -%}{%- else -%}{%- include 'critical-product-atf' -%}{%- endif -%}
 {%- else -%}
 {%- include 'link-css-preload' with css_file: 'critical.css', blocking: true -%}
 {%- endif -%}
