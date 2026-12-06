@@ -65,8 +65,8 @@ html:has(dialog[open]) .fox-ro__card { opacity: 0; visibility: hidden; pointer-e
 }
 
 .fox-ro.fox-ro { --fox-ro-glass: var(--fox-color-pine, #244B3C); }
-.fox-ro .fox-ro__card { width: min(43rem, calc(100vw - 2 * var(--fox-ro-edge))); color: #F7F4EC; border: 0; border-radius: 999px; box-shadow: 0 14px 34px rgb(36 75 60 / 28%); }
-.fox-ro .fox-ro__link { gap: 12px; padding: 7px 48px 7px 7px; }
+.fox-ro .fox-ro__card { width: max-content; max-width: min(34rem, calc(100vw - 2 * var(--fox-ro-edge))); color: #F7F4EC; border: 0; border-radius: 999px; box-shadow: 0 14px 34px rgb(36 75 60 / 28%); }
+.fox-ro .fox-ro__link { gap: 10px; padding: 6px 40px 6px 6px; }
 .fox-ro .fox-ro__thumb { flex-basis: 42px; height: 42px; background: var(--fox-color-sand, #EDE6D6); border-radius: 50%; }
 .fox-ro .fox-ro__text { gap: 2px; }
 .fox-ro .fox-ro__who { overflow: hidden; font-size: 13.5px; text-overflow: ellipsis; white-space: nowrap; }
@@ -75,12 +75,14 @@ html:has(dialog[open]) .fox-ro__card { opacity: 0; visibility: hidden; pointer-e
 .fox-ro__line { overflow: hidden; color: rgb(247 244 236 / 78%); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
 .fox-ro .fox-ro__title { display: inline; font-family: inherit; font-size: inherit; font-weight: 400; }
 .fox-ro .fox-ro__time { font-size: inherit; color: inherit; opacity: 1; }
-.fox-ro .fox-ro__close { top: 50%; right: 14px; width: 24px; height: 24px; color: rgb(247 244 236 / 75%); background: transparent; transform: translateY(-50%); }
+.fox-ro .fox-ro__close { top: 50%; right: 10px; width: 24px; height: 24px; color: rgb(247 244 236 / 75%); background: transparent; transform: translateY(-50%); }
 .fox-ro .fox-ro__close:hover { color: #fff; background: rgb(255 255 255 / 12%); }
 .fox-ro .fox-ro__link:focus-visible { border-radius: 999px; }
 html:has(.fox-translate) .fox-ro { --fox-ro-bottom: calc(var(--fox-ro-edge) + 3.8rem + 1.2rem + var(--fox-ro-safe)); }
 @media (max-width: 767px) {
-  .fox-ro .fox-ro__card { width: auto; }
+  .fox-ro .fox-ro__card { right: auto; width: max-content; max-width: calc(100vw - 2 * var(--fox-ro-edge) - 6.4rem); }
+  .fox-ro .fox-ro__who { font-size: 12.5px; }
+  .fox-ro__line { font-size: 11.5px; }
   .fox-ro .fox-ro__thumb { flex-basis: 38px; height: 38px; }
   html:has(.fox-translate) .fox-ro { --fox-ro-bottom: calc(1.6rem + 3.8rem + 1rem + var(--fox-ro-safe)); }
 }
