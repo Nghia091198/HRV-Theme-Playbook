@@ -42,6 +42,12 @@ product-card[data-variant-image='true'] .proloop--image-back {
 	opacity: 0;
 }
 
+@media (hover: none) {
+	.proloop--image-back {
+		display: none;
+	}
+}
+
 .pro--price-percent {
 	position: absolute;
 	left: 10px;
