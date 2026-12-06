@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": true,
-  "commit": "pagespeed: inline above-the-fold CSS on home (built from critical bundle via above-fold-index.json), load critical.css without blocking there\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "pagespeed: above-the-fold list covers hidden h1 and svg sprite icons\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
