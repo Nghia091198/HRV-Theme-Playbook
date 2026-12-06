@@ -64,7 +64,8 @@
 	--color-btn-text-transparent-hover: var(--color-text-bg-primary);
 }
 </style>
-{%- if template == 'index' -%}
+{%- assign fox_defer_css_template = template | split: '.' | first -%}
+{%- if fox_defer_css_template == 'index' or fox_defer_css_template == 'product' -%}
 <script>(function(){var loaded=false;function loadDeferredCss(){if(loaded)return;loaded=true;document.querySelectorAll('link[data-defer-href]').forEach(function(link){link.href=link.getAttribute('data-defer-href');link.removeAttribute('data-defer-href');});}['scroll','pointerdown','touchstart','keydown','mousemove'].forEach(function(type){window.addEventListener(type,loadDeferredCss,{once:true,passive:true});});window.addEventListener('load',function(){setTimeout(function(){if('requestIdleCallback' in window){requestIdleCallback(loadDeferredCss,{timeout:2000});}else{loadDeferredCss();}},1500);},{once:true});})();</script>
 {%- endif -%}
 {%- assign fox_atf_template = template | split: '.' | first -%}
