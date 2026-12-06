@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": false,
-  "commit": "pagespeed: first two collection cards high priority (both are LCP candidates on mobile)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "pagespeed: product main image preloaded with high priority\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

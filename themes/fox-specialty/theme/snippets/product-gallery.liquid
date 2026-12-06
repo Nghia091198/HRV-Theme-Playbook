@@ -90,7 +90,7 @@
                 alt="{{ image.alt | default: product.title | strip | escape }}"
                 width="900"
                 height="1125"
-                loading="{{ gallery_loading }}"
+                loading="{{ gallery_loading }}"{% if gallery_loading == 'eager' %} fetchpriority="high"{% endif %}
                 decoding="async">
             </image-zoom>
           </div>
