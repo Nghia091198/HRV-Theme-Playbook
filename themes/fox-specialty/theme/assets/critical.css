@@ -1658,6 +1658,7 @@ header-component, menu-drawer { display: block; }
 }
 html.fox-search-active .fox-header__nav .fox-menu__item > :is(.fox-submenu, .fox-menu__mega) { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 .core-offcanvas:where(:not([data-open]):not([data-closing])) { position: fixed; inset: 0; visibility: hidden; pointer-events: none; }
+.fox-mini-cart:where(:not([data-open]):not([data-closing])) .fox-mini-cart__recommendations { display: none; }
 
 product-card {
 	display: block;

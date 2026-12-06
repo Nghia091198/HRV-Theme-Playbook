@@ -1,5 +1,5 @@
 {
   "js": [],
-  "critical": false,
-  "commit": "pagespeed: hero main sizes match its real mobile width (64vw), smaller LCP image\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "critical": true,
+  "commit": "pagespeed: mini cart recommendations not rendered until the drawer opens (empty-cart visitors fetched and measured them as LCP)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }
