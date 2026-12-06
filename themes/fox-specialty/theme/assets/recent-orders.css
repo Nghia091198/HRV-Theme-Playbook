@@ -85,4 +85,5 @@ html:has(.fox-translate) .fox-ro { --fox-ro-bottom: calc(var(--fox-ro-edge) + 3.
   .fox-ro__line { font-size: 11.5px; }
   .fox-ro .fox-ro__thumb { flex-basis: 38px; height: 38px; }
   html:has(.fox-translate) .fox-ro { --fox-ro-bottom: calc(1.6rem + 3.8rem + 1rem + var(--fox-ro-safe)); }
+  html:has(.fox-float.has-btt) .fox-ro { --fox-ro-bottom: calc(1.6rem + 3.8rem + 1rem + 5rem + 1rem + var(--fox-ro-safe)); }
 }
