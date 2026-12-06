@@ -359,3 +359,25 @@ quick-view-component dialog {
 .fox-product--quickview .fox-product__purchase add-to-cart[data-mode="buy-now"]:not([data-disabled="true"]) > button:is(:hover, :focus-visible) .btn__label {
   color: #fff;
 }
+
+.fox-product--quickview .core-quantity {
+  background: #fff;
+  border: 1px solid #E4DCCB;
+  border-radius: 999px;
+}
+
+.fox-product--quickview .fox-product__quantity button {
+  color: inherit;
+  background: transparent;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.fox-product--quickview .fox-product__quantity button:not(:disabled):is(:hover, :focus-visible) {
+  color: var(--color-btn-text-primary, #fff);
+  background-color: var(--color-btn-bg-primary, #8C343B);
+}
+
+.fox-product--quickview .core-quantity:focus-within {
+  border-color: var(--color-btn-bg-primary, #8C343B);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-btn-bg-primary, #8C343B) 20%, transparent);
+}
