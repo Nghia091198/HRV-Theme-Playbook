@@ -105,16 +105,14 @@
 }
 
 .fox-gift-ms__point.is-reached .fox-gift-ms__dot {
-  color: var(--color-btn-text-secondary, #1b2631);
-  background: #fff;
-  border-color: #fff;
-}
-
-.fox-gift-ms__point.is-current .fox-gift-ms__dot {
   color: #fff;
   background: var(--fox-gift-ms-accent);
   border-color: var(--fox-gift-ms-accent);
-  box-shadow: 0 0 0 4px rgb(255 122 69 / 25%);
+}
+
+.fox-gift-ms__point.is-current .fox-gift-ms__dot {
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 4px rgb(255 122 69 / 35%);
 }
 
 .fox-gift-ms__point:is(:hover, :focus-visible) .fox-gift-ms__dot {
