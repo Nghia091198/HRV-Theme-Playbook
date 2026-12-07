@@ -102,6 +102,11 @@ hiệu năng ở `performance.md`.
 - **Ô nhập văn bản ≥ 16px trên thiết bị cảm ứng** (tránh iOS tự zoom); autofill giữ nền theme. Rà:
   `node scripts/audit-form-controls.mjs`.
 - **Nút trong khối mới dùng hệ nút của theme** (`btn btn-primary|btn-secondary` + `button-effect`), không tự đặt màu.
+- **Đổi một link sang `.btn` thì rà rule nhắm `.btn` trong cùng khung**: minicart ActiveWear có
+  `.fox-mini-cart__actions .btn { order: -1 }` (mobile, để Thanh toán lên trên); "Xem giỏ hàng" thành `.btn` cũng bị đẩy
+  lên. Rule kiểu này nhắm bằng `data-role` / class riêng (`[data-role="checkout"]`), không nhắm `.btn` chung.
+- **Chân giỏ `position: sticky` trên nền kính trong suốt** (ActiveWear) phải có nền gần đặc + `backdrop-filter`; nền
+  `rgb(0 0 0 / 12%)` để lộ danh sách đang cuộn phía dưới.
 - **Tên shop dài khi chưa có logo** đẩy lệch header: logo chữ có `max-width`, một dòng, `…`, thu nhỏ trên mobile.
 
 - **Tiêu đề section sản phẩm/bài viết ngoài trang chủ dùng một chuẩn chung**: "Sản phẩm liên quan", "Sản phẩm đã xem",
@@ -159,6 +164,8 @@ hiệu năng ở `performance.md`.
 - **`git diff` trong shell Linux phình cả file** vì file trên ổ Windows là CRLF còn git lưu LF (git Windows tự chuẩn hoá
   khi commit qua `unit-check`). Xem thay đổi thật bằng `git diff --ignore-cr-at-eol` hoặc stat của commit; không đổi kiểu
   xuống dòng hàng loạt để "sửa".
+- **Sửa file bằng Python giữ nguyên CRLF**: `Path.read_text()` / `write_text()` đổi CRLF thành LF cả file. Đọc / ghi bằng
+  `open(path, newline='')` và thay theo kiểu xuống dòng đang có.
 - **Đồng bộ code không đổi cài đặt đã lưu trên store**: font, màu, topbar… vẫn là giá trị cũ cho tới khi đẩy
   `settings_data.json` hoặc chỉnh trong editor. Đo màu / font trên store chỉ có nghĩa sau bước đó.
 

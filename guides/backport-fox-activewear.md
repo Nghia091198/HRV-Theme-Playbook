@@ -14,11 +14,11 @@ Mục mới phát sinh khi làm theme khác cũng ghi tiếp vào đây.
 |---|---|---|---|---|
 | A1 | Nút tăng/giảm **nhảy về giá trị cũ** ở lần bấm thứ 2 (giỏ không có nhóm): `syncQuantity` cập nhật `data-quantity` mà quên `data-line-quantity` | `syncQuantity` ghi cả `row.dataset.lineQuantity` | `assets/cart.js` | f9914ef |
 | A2 | Bấm +/- trong lúc đang lưu **bị bỏ qua**, số trả về cũ | Gom số lượng cuối (`#deferredQuantity`), lưu ngay sau lượt trước; khoá theo từng dòng (`#rowKey`), không khoá dòng đang lưu; phản hồi không ghi đè số khách vừa bấm (`data-deferred-quantity`) | `assets/cart-root.js`, `assets/cart.js` | 7b0adcf, c0a4a7b |
-| A3 | `/cart/update.js` của Haravan **thay toàn bộ attributes** → giờ giao và xuất hoá đơn VAT xoá lẫn nhau | `FOX.cart.setAttributes` đọc attributes hiện có, gộp, ghi tuần tự (hàng đợi) | `assets/cart.js` | 7622292 |
+| A3 | `/cart/update.js` của Haravan **thay toàn bộ attributes** → giờ giao và xuất hoá đơn VAT xoá lẫn nhau | `FOX.cart.setAttributes` đọc attributes hiện có, gộp, ghi tuần tự (hàng đợi) | `assets/cart.js` | 7622292 · ✅ AW a3886fd |
 | A4 | Lớp phủ loading che **cả giỏ**, trông như lỗi | Bỏ phủ toàn giỏ; phủ mờ + vòng xoay trên **dòng đang lưu**, lớp phủ `pointer-events: none` để vẫn bấm được | `assets/cart-content.css`, `assets/mini-cart.css` | 183a4e0, fa8ffe3, cb151ae |
-| A5 | Thanh / khối tính từ máy chủ (vd mốc quà) **không cập nhật** khi đổi số lượng | `syncQuantity` trả `null` (vẽ lại giỏ) khi view có khối render phía máy chủ (`SERVER_RENDERED`); `afterRender` khôi phục số khách đang bấm | `assets/cart.js`, `assets/cart-root.js` | 6b84b8a |
-| A6 | Kiểm tra trước thanh toán không có chỗ gắn | `FOX.cart.runBeforeCheckout()` + `FOX.cartCheckoutHooks`; gọi ở `#navigateAfterSave` (chờ lưu xong hết bằng `#settle`) và `buyNow` | `assets/cart.js`, `assets/cart-root.js` | b70b1b8 |
-| A7 | Giỏ trống dùng `cart.items.size == 0` → sai trên Haravan | Dùng `cart.item_count == 0` | `snippets/cart-content.liquid` | 2a84d56 |
+| A5 | Thanh / khối tính từ máy chủ (vd mốc quà) **không cập nhật** khi đổi số lượng | `syncQuantity` trả `null` (vẽ lại giỏ) khi view có khối render phía máy chủ (`SERVER_RENDERED`); `afterRender` khôi phục số khách đang bấm | `assets/cart.js`, `assets/cart-root.js` | 6b84b8a · ✅ AW a3886fd (phần `SERVER_RENDERED = '[data-gift-ms]'`; khôi phục số đang bấm trong `afterRender` đi cùng A2, chưa làm) |
+| A6 | Kiểm tra trước thanh toán không có chỗ gắn | `FOX.cart.runBeforeCheckout()` + `FOX.cartCheckoutHooks`; gọi ở `#navigateAfterSave` (chờ lưu xong hết bằng `#settle`) và `buyNow` | `assets/cart.js`, `assets/cart-root.js` | b70b1b8 · ✅ AW a3886fd (ActiveWear chưa có `#settle` của A2: gọi sau `#flushQuantity`) |
+| A7 | Giỏ trống dùng `cart.items.size == 0` → sai trên Haravan | Dùng `cart.item_count == 0` | `snippets/cart-content.liquid` | 2a84d56 · ✅ AW c1489b0 |
 
 Test hồi quy đi kèm: `tests/fox-specialty/cart-sync.test.mjs` (A1, A2, A5) và phần `setAttributes` trong
 `tests/fox-specialty/gift-basket.test.mjs` (A3) — chép sang `tests/<theme>/` và trỏ lại đường dẫn asset.
@@ -27,9 +27,9 @@ Test hồi quy đi kèm: `tests/fox-specialty/cart-sync.test.mjs` (A1, A2, A5) v
 
 | # | Việc | File | Commit |
 |---|---|---|---|
-| B1 | Minicart **trống**: "Mua kèm" + "Khám phá bộ sưu tập" neo đáy, không phải cuộn; **có sản phẩm** thì không render 2 khối này | `snippets/cart-content.liquid`, `assets/mini-cart.css` | 8f2034f, 2a84d56 |
-| B2 | Nút danh mục trong "Khám phá bộ sưu tập" dùng hệ nút theme (`btn btn-primary` + `button-effect`) để hover có hiệu ứng primary | `snippets/cart-content.liquid`, `assets/mini-cart.css` | 8f2034f |
-| B3 | Minicart cuộn cả danh sách + "Mua kèm", chân giỏ dính đáy (danh sách không bị ép trên điện thoại) | `assets/mini-cart.css` | 5c5a31c |
+| B1 | Minicart **trống**: "Mua kèm" + "Khám phá bộ sưu tập" neo đáy, không phải cuộn; **có sản phẩm** thì không render 2 khối này | `snippets/cart-content.liquid`, `assets/mini-cart.css` | 8f2034f, 2a84d56 · ✅ AW c1489b0 |
+| B2 | Nút danh mục trong "Khám phá bộ sưu tập" dùng hệ nút theme (`btn btn-primary` + `button-effect`) để hover có hiệu ứng primary | `snippets/cart-content.liquid`, `assets/mini-cart.css` | 8f2034f · ✅ AW 322ba1c (kèm nút "Xem giỏ hàng"; ActiveWear nền kính tối: viền trắng, hover phủ trắng chữ tối) |
+| B3 | Minicart cuộn cả danh sách + "Mua kèm", chân giỏ dính đáy (danh sách không bị ép trên điện thoại) | `assets/mini-cart.css` | 5c5a31c · ✅ AW c1489b0 (chân giỏ nền đặc + blur trên kính tối) |
 | B4 | Ô số lượng: cột chia đều, icon −/+ SVG, ẩn spinner; ô số lượng bị khoá (quà 0đ / khuyến mãi) căn giữa | `snippets/cart-item.liquid`, `assets/cart-page.css`, `assets/mini-cart.css` | 183a4e0, 38294c7 |
 | B5 | Dòng sản phẩm trang giỏ dạng gọn dưới 1200px (tránh tên xuống từng chữ) | `assets/cart-page.css` | ff028d9 |
 | B6 | Checkbox xuất hoá đơn nhỏ lại; popup hoá đơn: nút đóng tròn mới, bố cục Tên công ty / MST + Email / Địa chỉ | `snippets/cart-page-note.liquid`, `assets/cart-page.css` | 565bb71, 05485ad |
@@ -46,6 +46,11 @@ Test hồi quy đi kèm: `tests/fox-specialty/cart-sync.test.mjs` (A1, A2, A5) v
 | C3 | `select option` nền trắng chữ tối (rule chung), mũi tên `select` SVG theo màu theme; checkbox tự vẽ + `accent-color` chung; bọc label cho `form.set_as_default_checkbox` | `src/critical-css/style-global.scss.liquid`, `assets/account.css`, `templates/customers[addresses].liquid` | (commit kèm) |
 
 ## D. Quà tặng theo mốc (gift milestones) — đưa sang FOX ActiveWear
+
+✅ ActiveWear `theme-final`: a3886fd (code + test `tests/fox-activewear/gift-milestones.test.mjs`, `cart-sync.test.mjs`).
+Màu theo kính tối của ActiveWear (cam `#ff7a45`, popup cùng kiểu popup hoá đơn). **Còn treo:** kiểm tra trên store —
+user chưa bật nhóm "12.1. Quà tặng theo mốc" (18 key `gift_*` chưa có trong `settings_data.json`); khi bật, chạy đủ mục
+"Kiểm thử khi port" bên dưới.
 
 Làm **sau** A3, A5, A6 (phụ thuộc `setAttributes` gộp, vẽ lại giỏ khi có khối render phía máy chủ, hook trước thanh toán).
 Commit tham chiếu: b70b1b8, b614fe0, c4ec4b9, 0b1f3da, 6cb94ce, 44be293, 38294c7, 6b84b8a.
@@ -88,4 +93,4 @@ và trang giỏ), chọn / đổi / bỏ quà, mobile 375px, và bấm Thanh to�
 | # | Tính năng | Ghi chú | Commit |
 |---|---|---|---|
 | E1 | Giỏ quà tự mix (lưu ở cart attributes `_gb` / `Giỏ quà - …`) | Phụ thuộc A3; test `gift-basket.test.mjs` | 930d379 … b9ca00f |
-| E2 | Hợp đồng tích hợp app Embedify (view `search.embedify-loop`, `#embedify-theme`, `data-variant-ids`, `cart:added` khi mua ngay) | Chi tiết + cách kiểm: `lessons-learned.md` mục 9; test `embedify-contract.test.mjs` | 33f285d |
+| E2 | Hợp đồng tích hợp app Embedify (view `search.embedify-loop`, `#embedify-theme`, `data-variant-ids`, `cart:added` khi mua ngay) | Chi tiết + cách kiểm: `lessons-learned.md` mục 9; test `embedify-contract.test.mjs` | 33f285d · ✅ AW c7e65c5 (`"version":"1.0.0"`) |
