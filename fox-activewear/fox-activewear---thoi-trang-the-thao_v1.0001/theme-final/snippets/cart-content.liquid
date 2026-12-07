@@ -77,7 +77,7 @@
         {%- capture tab_title_key -%}cart_collection_tab_{{ tab_index }}_title{%- endcapture -%}
         {%- capture tab_url_key -%}cart_collection_tab_{{ tab_index }}_url{%- endcapture -%}
         {%- if settings[tab_show_key] and settings[tab_title_key] != blank and settings[tab_url_key] != blank -%}
-          <a href="{{ settings[tab_url_key] | escape }}" class="fox-mini-cart__collection-pill" setting-id="{{ tab_title_key }}" setting-type="text">{{ settings[tab_title_key] | escape }}</a>
+          <a href="{{ settings[tab_url_key] | escape }}" class="btn btn-primary btn-effect--out fox-mini-cart__collection-pill" button-effect><span class="btn__label" setting-id="{{ tab_title_key }}" setting-type="text">{{ settings[tab_title_key] | escape }}</span><span data-btn-effect-span aria-hidden="true"></span></a>
         {%- endif -%}
       {%- endfor -%}
     {%- endcapture -%}
@@ -100,7 +100,7 @@
       <textarea id="fox-mini-cart-note" data-role="note-input" rows="2" maxlength="500" placeholder="{{ settings.cart_note_placeholder | default: 'Ví dụ: giao giờ hành chính, gói quà…' | escape }}">{{ cart.note }}</textarea>
     </details>
     <div class="fox-mini-cart__actions">
-      <a href="/cart" class="fox-mini-cart__view-btn">{{ cart_view_label }}</a>
+      <a href="/cart" class="btn btn-primary btn-effect--out fox-mini-cart__view-btn" button-effect><span class="btn__label">{{ cart_view_label }}</span><span data-btn-effect-span aria-hidden="true"></span></a>
       <button type="button" class="btn btn-secondary btn-effect--out" button-effect data-role="checkout">
         <svg class="fox-mini-cart__checkout-icon btn--icon icon-svg" aria-hidden="true"><use xlink:href="#ic-fox-policy-secure"></use></svg>
         <span class="btn__label">{{ cart_checkout_label }} · <span data-role="total-price">{{ cart.total_price | money }}</span></span>

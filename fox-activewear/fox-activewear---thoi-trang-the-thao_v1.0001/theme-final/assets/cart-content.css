@@ -104,6 +104,9 @@ cart-root { position: relative; display: block; min-height: 0; }
 .fox-mini-cart__collection-track[data-dragging="true"] .fox-mini-cart__collection-pill { pointer-events: none; }
 .fox-mini-cart__collection-track::-webkit-scrollbar { display: none; }
 .fox-mini-cart__collection-pill { font-size: 1.4rem;flex: 0 0 auto; padding: 10px 16px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 999px; color: inherit; font-weight: 600; }
+.fox-mini-cart .fox-mini-cart__collection-pill.btn { min-height: 40px; padding: 0 16px; color: inherit; background: transparent; border-color: rgb(255 255 255 / 20%); font-size: 1.4rem; font-weight: 600; transition: color .3s ease, border-color .3s ease; }
+.fox-mini-cart .fox-mini-cart__collection-pill.btn:is(:hover, :focus-visible) { color: var(--color-btn-text-secondary, #1b2631); background: transparent; border-color: var(--color-btn-bg-secondary, #fff); }
+.fox-mini-cart .fox-mini-cart__collection-pill [data-btn-effect-span] { background-color: var(--color-btn-bg-secondary, #fff); }
 
 .fox-cart-progress { position: fixed; top: 0; left: 0; z-index: 2147483000; width: 100%; height: 1px; pointer-events: none; opacity: 0; transition: opacity 240ms ease 180ms; }
 .fox-cart-progress span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #5c3d50, #ff7a45); box-shadow: 0 0 6px 1px rgb(255 122 69 / 70%); transform: scaleX(0); transform-origin: left center; }
