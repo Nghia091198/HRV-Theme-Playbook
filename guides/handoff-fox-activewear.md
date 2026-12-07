@@ -10,7 +10,10 @@ và bài học; chi tiết kỹ thuật nằm ở các guide được dẫn link
 ## 0. Bối cảnh làm việc — không phải hỏi lại
 
 - Repo playbook: Windows `D:\Haravan-Theme-Playbook`, shell thiết bị `$HOME/mnt/Haravan-Theme-Playbook`.
-- **FOX ActiveWear = `base-theme/`** (theme gốc). fox-specialty ở `themes/fox-specialty/theme/`. Session này được phép
+- **Theme ActiveWear cần chỉnh: `fox-activewear/fox-activewear---thoi-trang-the-thao_v1.0001/theme-final/`**
+  (snippets lúc bàn giao giống `base-theme/`; đã có trong git từ commit 6b58266). Không đọc, không in, không commit
+  `.haravan-cli_local.json` (cấu hình đẩy theme, đã nằm trong `.gitignore`).
+- `base-theme/` là theme gốc ActiveWear dùng chung. fox-specialty ở `themes/fox-specialty/theme/`. Session này được phép
   sửa `base-theme/` vì mục tiêu chính là ActiveWear — vẫn hỏi trước với thay đổi lớn (đổi luồng, đổi hợp đồng ngoài).
   Xác nhận với user: store / theme id ActiveWear và watcher đang đẩy thư mục nào trước khi đo trên shop.
 - Store fox-specialty: `fox-specialty.myharavan.com` (files `200001235637`). Logo / ảnh `200001233177` là của ActiveWear.
