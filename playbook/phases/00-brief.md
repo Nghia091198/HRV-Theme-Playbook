@@ -10,6 +10,7 @@ Hỏi bằng câu hỏi lựa chọn (tối đa 3 câu một lượt), chỉ h�
 
 | Mục | Ghi chú |
 |---|---|
+| **Loại theme** | `standard` (mặc định) hoặc `onepage`: trang chủ là trọng tâm với tính năng / hiệu ứng đặc trưng, không landing page riêng, trang liên hệ dạng landing, vẫn đủ trang cơ bản (`guides/onepage-guide.md`) |
 | Tên thương hiệu / tên theme | Theo mẫu kho theme Haravan: `Tên - Ngành` (vd "Fox Activewear - Thời trang thể thao") |
 | Ngành hàng, sản phẩm chính | |
 | Khách hàng mục tiêu | |
@@ -24,4 +25,4 @@ Bằng chứng: tóm tắt câu trả lời (hoặc đường dẫn ghi chú).
 ### 00.2 Ghi brief.md theo template
 
 Sao chép `playbook/templates/brief.md` thành `themes/<slug>/brief.md`, điền đủ; mục nào là **giả định** (user chưa nói)
-thì ghi rõ "Giả định". Bằng chứng: `themes/<slug>/brief.md`.
+thì ghi rõ "Giả định". Theme onepage: điền thêm mục "Onepage" của template. Bằng chứng: `themes/<slug>/brief.md`.

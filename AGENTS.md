@@ -57,6 +57,7 @@ tests/                   npm test
 | Contract component | `guides/component-library.md` |
 | UI mới: tìm pattern trước | `guides/pattern-discovery.md` |
 | Section cuộn | `guides/scroll-viewport.md` |
+| Theme onepage (trang chủ trọng tâm, tính năng / hiệu ứng đặc trưng) | `guides/onepage-guide.md` |
 | Ảnh, icon, logo | `guides/image-guide.md`, `guides/icon-guide.md`, `guides/brand-logo-guide.md` |
 | Hiệu năng | `guides/performance.md` |
 | Lỗi đã gặp | `guides/lessons-learned.md` |

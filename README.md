@@ -38,6 +38,7 @@ Mọi lệnh nhận `--theme=<thư mục theme>` (mặc định `base-theme`; th
 | `check-liquid-blocks.mjs`, `qc-theme-audit.mjs`, `audit-*.mjs` | Kiểm tra tĩnh |
 | `design-fidelity.mjs --spec / --compare` | Số đo `data-ref` từ mẫu HTML; so computed style trang store với mẫu, ảnh ghép mẫu \| store |
 | `setting-images-pack.mjs --name=<slug> [--write]` | Gom ảnh setting theo group vào `upload-settings/` + `DANH-SACH-UP.md` |
+| `jobs-dashboard.mjs [--serve \| --write]` | Bảng theo dõi job Claude / Kiro / Codex + tiến độ theme (`http://127.0.0.1:4321`) |
 | `agent-job.mjs`, `agent-cli-check.mjs` | Chạy job Kiro / Codex trong git worktree, guard phạm vi file, merge (`playbook/AGENT-JOBS.md`) |
 | `cleanup-theme-final.mjs`, `strip-*-comments.mjs`, `inspect-commented-libs.mjs` | Dọn trước khi phát hành |
 

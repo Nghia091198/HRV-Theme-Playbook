@@ -24,6 +24,9 @@ Mỗi unit là một trang hoặc một section (trang chủ / landing: mỗi se
 | 5.8 | Trang nội dung mặc định `page` | Trang nội dung |
 | 5.9 | Trang template riêng theo brief (liên hệ, về chúng tôi, FAQ, cửa hàng, yêu thích, size, 404…) | 15+ |
 
+Theme onepage (`guides/onepage-guide.md` mục 5): mỗi tính năng đặc trưng trang chủ là một unit `feature-<tên>` trong 5.1;
+trang liên hệ dạng landing là các unit `contact-<khối>` trong 5.9; không có unit landing page riêng.
+
 Id unit dạng slug (`site-header`, `home-slider`, `page-contact`). Khối dùng chung nhiều trang (thanh bên, cam kết): một
 snippet tên trung tính, nội dung một nơi, công tắc riêng mỗi trang. Bằng chứng: danh sách unit.
 
@@ -100,6 +103,9 @@ node scripts/design-fidelity.mjs --name=<slug> --compare --spec=design/spec/<m�
 `mismatchCount` = 0 và `unmapped` rỗng mới được đưa user xem; lệch có chủ đích (user đã đồng ý, giới hạn Haravan) ghi vào
 báo cáo unit kèm lý do. `font-loaded: false` nghĩa là font của mẫu chưa nạp trên store. Ảnh ghép mẫu | store dùng khi
 trình user. Mẫu mobile có spec riêng thì chạy thêm với spec đó.
+
+Unit tính năng onepage: chạy đúng kịch bản trong `design/features.md`, so chuyển động với prototype, thử
+`prefers-reduced-motion`, đo INP / TBT trang chủ.
 
 Sau đó: desktop + mobile; trạng thái rỗng / một item / nhiều item; ảnh tải đúng cỡ (`currentSrc` không phải bản gốc cho ô nhỏ); bàn phím và ARIA với UI tương tác; bấm thử từng chữ / ảnh trên
 preview editor (`setting-id`). Đo trên store bằng `tools/content-manager/scripts/shot-page.mjs` / `debug-*` khi đã đồng

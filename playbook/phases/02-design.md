@@ -11,6 +11,11 @@ Theo thứ tự dựng ở `05-build.md` mục 05.1 (toàn site → trang chủ 
 khối nào base đã có thì mẫu là **biến thể giao diện** của khối đó, khối mới hoàn toàn ghi rõ "mới". Ghi danh sách vào
 `design/choices.md`. Bằng chứng: `design/choices.md`.
 
+**Theme onepage** (`guides/onepage-guide.md`): trước khi lập danh sách, nghiên cứu tính năng trang chủ → `design/features.md`
+(ứng viên có nguồn, bảng chấm điểm, 3–5 tính năng chọn, spec tương tác). Danh sách trang / khối: trang chủ gồm section kể
+chuyện + từng tính năng đặc trưng (mỗi tính năng một khối); trang liên hệ dạng landing (từng khối); không có landing page
+riêng; các trang cơ bản vẫn đủ.
+
 ### 02.2 Dựng 3 mẫu A / B / C cho mỗi trang / khối
 
 Ảnh JPG, tên `{THEME}-{trang}-mau-{A|B|C}-{ten}.jpg` (vd `FOX-minicart-mau-A-gon-chot-don.jpg`), lưu `design/`. Theo
@@ -23,6 +28,9 @@ một nhóm trang, user chọn, rồi nhóm tiếp) nhưng phải đủ danh sá
 có ý nghĩa thiết kế một `data-ref` duy nhất trong file, tên `<khối>-<phần>` (`hero`, `hero-title`, `hero-cta`,
 `card-title`, `card-price`, `grid`): khung section, lưới / hàng, tiêu đề, mô tả, giá, nút, nhãn, ảnh, thẻ đầu tiên của
 mỗi loại thẻ. Mẫu trình bày nhiều khối trên một trang thì tiền tố theo khối để không trùng.
+
+Theme onepage: mỗi tính năng đặc trưng thêm storyboard 3 khung trong mẫu trang chủ và prototype chạy được
+`design/src/proto-<tính-năng>.html` để user bấm thử (`onepage-guide.md` mục 3).
 
 ### 02.3 Dựng bộ mẫu bắt buộc: popup, sales pop
 
@@ -65,7 +73,9 @@ Mỗi section một dòng, đúng thứ tự trên trang:
 | 1 | Slider banner | home-slider.liquid (base) | 6.1. Trang chủ - Slider banner |
 ```
 
-Danh sách này là nguồn cho group `6.x` (giai đoạn 04) và unit trang chủ (giai đoạn 05). Bằng chứng: `design/sections.md`.
+Danh sách này là nguồn cho group `6.x` (giai đoạn 04) và unit trang chủ (giai đoạn 05). Theme onepage: thêm bảng khối
+trang liên hệ dạng landing (group riêng), và mỗi tính năng đặc trưng ghi rõ dòng "tính năng" + link prototype.
+Bằng chứng: `design/sections.md`.
 
 ### 02.6 Gói prompt nội dung cho Codex: sản phẩm, danh mục, bài viết, trang (content-prompts/)
 

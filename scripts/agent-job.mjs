@@ -2,42 +2,18 @@ import { spawn, spawnSync } from "node:child_process";
 import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { argumentValue, ROOT } from "./lib/theme-io.mjs";
-import {
-  BRANCH_PREFIX, JOB_DIR_NAME, RESULT_STATUS, WORKTREES_DIR, agentCommand, checkScope, overlappingJobs, parseResult, validateJob,
-} from "./lib/agent-job.mjs";
+import { BRANCH_PREFIX, JOB_DIR_NAME, RESULT_STATUS, agentCommand, checkScope, overlappingJobs, validateJob } from "./lib/agent-job.mjs";
+import { changedFiles, git, jobPaths, processState, readJob, readResult, withBaseCommit } from "./lib/agent-job-io.mjs";
 
 const USAGE = "Dùng: --job=<job.json> --start|--status|--guard|--merge|--stop|--cleanup [--force] | --plan=<thư mục chứa */job.json>";
 const windows = process.platform === "win32";
 const has = (flag) => process.argv.includes(`--${flag}`);
 const print = (value) => console.log(JSON.stringify(value, null, 1));
 
-function git(args, cwd = ROOT) {
-  const result = spawnSync("git", args, { cwd, encoding: "utf8" });
-  return { ok: result.status === 0, out: (result.stdout || "").trim(), err: (result.stderr || "").trim() };
-}
 
-function readJob(file) {
-  const job = JSON.parse(readFileSync(file, "utf8"));
-  return { ...job, dir: path.dirname(path.resolve(file)) };
-}
 
-function paths(job) {
-  const worktree = path.join(ROOT, WORKTREES_DIR, job.id);
-  const jobDir = path.join(worktree, JOB_DIR_NAME);
-  return { worktree, jobDir, log: path.join(jobDir, "run.log"), pidFile: path.join(jobDir, "run.pid"), resultFile: path.join(jobDir, "result.json") };
-}
 
-function changedFiles(job, worktree) {
-  const status = git(["status", "--porcelain", "-uall"], worktree).out.split(/\r?\n/).filter(Boolean).map((line) => line.slice(3).replace(/^"|"$/g, "").split(" -> ").pop());
-  const committed = git(["diff", "--name-only", `${job.baseCommit}...HEAD`], worktree).out.split(/\r?\n/).filter(Boolean);
-  return [...new Set([...status, ...committed])];
-}
 
-function isRunning(pidFile) {
-  const pid = existsSync(pidFile) ? Number(readFileSync(pidFile, "utf8")) : 0;
-  if (!pid) return { pid, running: false };
-  try { process.kill(pid, 0); return { pid, running: true }; } catch { return { pid, running: false }; }
-}
 
 function launch(job, files) {
   const command = agentCommand(job, { windows });
@@ -69,13 +45,13 @@ function launch(job, files) {
 function start(job) {
   const problems = validateJob(job);
   if (problems.length) return print({ started: false, problems });
-  const files = paths(job);
+  const files = jobPaths(job);
   if (!existsSync(files.worktree)) {
     const base = job.base || "HEAD";
     const added = git(["worktree", "add", "-b", `${BRANCH_PREFIX}${job.id}`, files.worktree, base]);
     if (!added.ok) return print({ started: false, error: added.err });
   }
-  if (isRunning(files.pidFile).running) return print({ started: false, error: "job đang chạy; xem --status" });
+  if (processState(files.pidFile).running) return print({ started: false, error: "job đang chạy; xem --status" });
   mkdirSync(files.jobDir, { recursive: true });
   copyFileSync(path.resolve(job.dir, job.prompt), path.join(files.jobDir, "JOB.md"));
   const baseCommit = git(["rev-parse", "HEAD"], files.worktree).out;
@@ -84,24 +60,22 @@ function start(job) {
 }
 
 function loadRunning(job) {
-  const files = paths(job);
-  const stored = existsSync(path.join(files.jobDir, "job.json")) ? JSON.parse(readFileSync(path.join(files.jobDir, "job.json"), "utf8")) : {};
-  return { files, job: { ...job, baseCommit: stored.baseCommit || "HEAD" } };
+  return { files: jobPaths(job), job: withBaseCommit(job) };
 }
 
 function status(job) {
   const { files, job: running } = loadRunning(job);
-  const result = existsSync(files.resultFile) ? parseResult(readFileSync(files.resultFile, "utf8")) : { ok: false, result: null };
+  const result = readResult(files.resultFile);
   const scope = existsSync(files.worktree) ? checkScope(changedFiles(running, files.worktree), running) : null;
   const tail = Number(argumentValue("tail") || 15);
   const log = existsSync(files.log) ? readFileSync(files.log, "utf8").split(/\r?\n/).filter(Boolean).slice(-tail) : [];
-  print({ id: job.id, ...isRunning(files.pidFile), result: result.result, resultValid: result.ok, scope, logTail: log });
+  print({ id: job.id, ...processState(files.pidFile), result: result.result, resultValid: result.ok, scope, logTail: log });
 }
 
 function guard(job) {
   const { files, job: running } = loadRunning(job);
   const scope = checkScope(changedFiles(running, files.worktree), running);
-  const result = existsSync(files.resultFile) ? parseResult(readFileSync(files.resultFile, "utf8")) : { ok: false, result: null };
+  const result = readResult(files.resultFile);
   const reported = new Set(result.result?.files || []);
   const unreported = scope.files.filter((file) => !reported.has(file));
   return { ...scope, resultValid: result.ok, resultStatus: result.result?.status, unreported };
@@ -111,7 +85,7 @@ function merge(job) {
   const { files } = loadRunning(job);
   const check = guard(job);
   if (!check.ok || check.resultStatus !== RESULT_STATUS.done) return print({ merged: false, reason: "guard chưa đạt hoặc result chưa done", ...check });
-  if (isRunning(files.pidFile).running) return print({ merged: false, reason: "job còn đang chạy" });
+  if (processState(files.pidFile).running) return print({ merged: false, reason: "job còn đang chạy" });
   git(["add", "-A", "--", ".", `:(exclude)${JOB_DIR_NAME}`], files.worktree);
   const message = job.commit || `job ${job.id}`;
   const staged = git(["diff", "--cached", "--quiet"], files.worktree);
@@ -125,7 +99,7 @@ function merge(job) {
 
 function stop(job) {
   const { files } = loadRunning(job);
-  const { pid, running } = isRunning(files.pidFile);
+  const { pid, running } = processState(files.pidFile);
   if (!running) return print({ stopped: false, reason: "không chạy", pid });
   const result = windows ? spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { encoding: "utf8" }) : spawnSync("kill", ["-TERM", String(pid)]);
   print({ stopped: result.status === 0, pid });

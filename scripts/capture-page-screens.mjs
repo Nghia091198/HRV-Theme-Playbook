@@ -7,6 +7,7 @@ const argument = (name) => process.argv.find((item) => item.startsWith(`--${name
 const url = argument("url");
 const name = argument("name");
 const outDir = argument("out") || "reports/screens";
+const onlyDevice = argument("device");
 if (!/^https:\/\//.test(url) || !/^[a-z0-9-]+$/.test(name)) throw new Error("Cần --url=<https://…> và --name=<chữ-thường-gạch-nối>");
 
 const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
@@ -20,6 +21,7 @@ const IMAGE_WAIT_MS = 6000;
 const SETTLE_MS = 2500;
 const NEWSLETTER_HIDDEN_FOR_MS = 7 * 24 * 60 * 60 * 1000;
 const PINNED_MARK = "data-capture-pinned";
+const UNSTUCK_MARK = "data-capture-unstuck";
 
 const scrollTo = (page, y) =>
   page.evaluate((top) => {
@@ -40,19 +42,30 @@ async function warmUp(page) {
 }
 
 async function hideOverlays(page) {
-  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+  await page.addStyleTag({
+    content: "html { scroll-behavior: auto !important; overflow-anchor: none !important; } *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }",
+  });
   await page.evaluate(() => {
     document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
     document.querySelectorAll("recent-orders, newsletter-popup").forEach((node) => { node.style.display = "none"; });
   });
 }
 
+async function unstickElements(page) {
+  await page.evaluate((mark) => {
+    document.querySelectorAll("body *").forEach((node) => {
+      if (getComputedStyle(node).position === "sticky") node.setAttribute(mark, "");
+    });
+    const style = document.createElement("style");
+    style.textContent = `[${mark}] { position: relative !important; top: auto !important; bottom: auto !important; }`;
+    document.head.append(style);
+  }, UNSTUCK_MARK);
+}
+
 async function hidePinnedElements(page) {
   await page.evaluate((mark) => {
     document.querySelectorAll("body *").forEach((node) => {
-      const position = getComputedStyle(node).position;
-      const pinnedHeader = position === "sticky" && node.closest("header, [class*='header']");
-      if (position === "fixed" || pinnedHeader) node.setAttribute(mark, "");
+      if (getComputedStyle(node).position === "fixed") node.setAttribute(mark, "");
     });
     if (!document.getElementById("capture-pinned-style")) {
       const style = document.createElement("style");
@@ -93,16 +106,18 @@ async function capture(browser, device) {
     await hideOverlays(page);
     await warmUp(page);
     await hideOverlays(page);
+    await unstickElements(page);
 
     const viewportHeight = device.options.viewport.height;
     const segments = [];
     let target = 0;
     let height = await pageHeight(page);
     while (target < height) {
-      const top = await scrollTo(page, Math.min(target, height - viewportHeight));
+      await scrollTo(page, Math.min(target, height - viewportHeight));
       await page.waitForTimeout(SEGMENT_PAUSE_MS);
       await waitForVisibleImages(page);
       if (segments.length > 0) await hidePinnedElements(page);
+      const top = await page.evaluate(() => window.scrollY);
       segments.push({ top, input: await page.screenshot({ type: "png" }) });
       height = await pageHeight(page);
       if (top + viewportHeight >= height) break;
@@ -127,7 +142,7 @@ mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   const results = [];
-  for (const device of DEVICES) results.push(await capture(browser, device));
+  for (const device of DEVICES.filter((item) => !onlyDevice || item.name === onlyDevice)) results.push(await capture(browser, device));
   console.log(JSON.stringify({ url, results }, null, 1));
 } finally {
   await browser.close();

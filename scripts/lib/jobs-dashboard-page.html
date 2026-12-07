@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook · bảng theo dõi job</title>
+<style>
+  :root {
+    --bg: #f4f2ee; --panel: #ffffff; --ink: #1f2421; --muted: #6b716c; --line: #e2ded6;
+    --idle: #8a8f8b; --active: #2f6fd6; --attention: #c47a12; --danger: #c0392b; --ok: #2e7d4f;
+    --claude: #b85c38; --kiro: #6b46c1; --codex: #1d7a74;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 1; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .meta { color: var(--muted); font-size: 13px; }
+  header .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 6px; }
+  header .pulse.stale { background: var(--danger); }
+  main { padding: 20px 28px 40px; display: grid; gap: 22px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  .theme { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .theme-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .theme-head strong { font-size: 15px; }
+  .theme-next { color: var(--muted); }
+  .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+  .phase { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 12px; }
+  .phase .bar { height: 4px; border-radius: 2px; background: var(--line); margin: 5px 0 3px; overflow: hidden; }
+  .phase .bar span { display: block; height: 100%; background: var(--active); }
+  .phase.approved .bar span { background: var(--ok); }
+  .phase .label { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phase .count { color: var(--muted); }
+  .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  @media (max-width: 1000px) { .lanes { grid-template-columns: 1fr; } }
+  .lane { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .lane-head { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; border-top: 4px solid var(--lane); }
+  .lane-head strong { font-size: 15px; }
+  .lane-head small { color: var(--muted); }
+  .lane-body { padding: 10px; display: grid; gap: 8px; }
+  .empty { color: var(--muted); padding: 8px 4px; font-size: 13px; }
+  .card { border: 1px solid var(--line); border-left: 4px solid var(--tone); border-radius: 8px; padding: 9px 11px; }
+  .card .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .card .id { font-weight: 600; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .badge { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; color: #fff; background: var(--tone); white-space: nowrap; }
+  .card .title { margin: 3px 0; }
+  .card .facts { color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .card .warn { color: var(--danger); font-size: 12px; margin-top: 4px; }
+  .card pre { margin: 6px 0 0; padding: 6px 8px; background: #f7f6f3; border-radius: 6px; font-size: 11.5px; white-space: pre-wrap; word-break: break-word; max-height: 92px; overflow: auto; }
+  .tone-idle { --tone: var(--idle); } .tone-active { --tone: var(--active); } .tone-attention { --tone: var(--attention); }
+  .tone-danger { --tone: var(--danger); } .tone-ok { --tone: var(--ok); }
+  .running .badge::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #fff; margin-right: 5px; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .totals { display: flex; gap: 8px; flex-wrap: wrap; }
+  .total { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Playbook · theo dõi job</h1>
+  <span class="meta"><span class="pulse" id="pulse"></span><span id="updated">đang tải…</span></span>
+  <span class="meta" id="mode"></span>
+</header>
+<main>
+  <section><h2>Tổng quan</h2><div class="totals" id="totals"></div></section>
+  <section><h2>Theme</h2><div id="themes"></div></section>
+  <section><h2>Ba bên</h2><div class="lanes" id="lanes"></div></section>
+</main>
+<script>
+const EMBEDDED = /*__STATE__*/null;
+const LANE_COLORS = { claude: "var(--claude)", kiro: "var(--kiro)", codex: "var(--codex)" };
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+const element = (id) => document.getElementById(id);
+
+function elapsed(from, to) {
+  if (!from) return "";
+  const seconds = Math.max(0, Math.round((new Date(to) - new Date(from)) / 1000));
+  if (seconds < 60) return seconds + "s";
+  if (seconds < 3600) return Math.floor(seconds / 60) + "m";
+  return Math.floor(seconds / 3600) + "h" + String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+}
+
+function jobCard(job, now) {
+  const facts = [job.model && `${job.model}${job.effort ? " · " + job.effort : ""}`, job.theme, job.filesChanged ? `${job.filesChanged} file` : "", job.startedAt && `chạy ${elapsed(job.startedAt, job.running ? now : job.updatedAt || now)}`, job.updatedAt && `cập nhật ${elapsed(job.updatedAt, now)} trước`].filter(Boolean);
+  const warn = [...job.outside.map((file) => "ngoài phạm vi: " + file), ...job.shared.map((file) => "file dùng chung: " + file), ...job.risks.map((risk) => "rủi ro: " + risk)];
+  return `<article class="card tone-${job.tone}${job.running ? " running" : ""}">
+    <div class="top"><span class="id">${escapeHtml(job.id)}</span><span class="badge">${escapeHtml(job.state)}</span></div>
+    <div class="title">${escapeHtml(job.title)}</div>
+    <div class="facts">${facts.map((fact) => `<span>${escapeHtml(fact)}</span>`).join("")}</div>
+    ${warn.length ? `<div class="warn">${warn.slice(0, 4).map(escapeHtml).join("<br>")}</div>` : ""}
+    ${job.notes ? `<div class="facts">${escapeHtml(job.notes)}</div>` : ""}
+    ${job.log.length ? `<details${job.running ? " open" : ""}><summary>log</summary><pre>${escapeHtml(job.log.join("\n"))}</pre></details>` : ""}
+  </article>`;
+}
+
+function queueCard(item) {
+  const tone = item.type === "review & merge" ? "attention" : item.type === "giao lại / xử lý" ? "danger" : "active";
+  return `<article class="card tone-${tone}">
+    <div class="top"><span class="id">${escapeHtml(item.title)}</span><span class="badge">${escapeHtml(item.type)}</span></div>
+    <div class="facts"><span>${escapeHtml(item.theme)}</span><span>${escapeHtml(item.detail)}</span></div>
+  </article>`;
+}
+
+function lane(key, info, body) {
+  return `<div class="lane" style="--lane:${LANE_COLORS[key]}">
+    <div class="lane-head"><strong>${escapeHtml(info.title)}</strong><small>${escapeHtml(info.note)}</small></div>
+    <div class="lane-body">${body || `<div class="empty">Không có việc.</div>`}</div>
+  </div>`;
+}
+
+function render(state) {
+  const now = state.generatedAt;
+  element("updated").textContent = "cập nhật " + new Date(now).toLocaleTimeString("vi-VN");
+  const counts = {};
+  for (const job of state.jobs) counts[job.state] = (counts[job.state] || 0) + 1;
+  element("totals").innerHTML = [`<span class="total">${state.jobs.length} job</span>`, `<span class="total">${state.queue.length} việc của Claude</span>`, ...Object.entries(counts).map(([name, count]) => `<span class="total">${escapeHtml(name)}: ${count}</span>`)].join("");
+  element("themes").innerHTML = state.themes.map((theme) => `<div class="theme">
+    <div class="theme-head"><strong>${escapeHtml(theme.slug)}</strong><span class="theme-next">${escapeHtml(theme.next.message || "")}</span></div>
+    <div class="phases">${theme.phases.map((phase) => `<div class="phase${phase.gateApproved ? " approved" : ""}" title="${escapeHtml(phase.title)}">
+      <div class="label">${escapeHtml(phase.id)}</div>
+      <div class="bar"><span style="width:${phase.total ? Math.round((phase.finished / phase.total) * 100) : 0}%"></span></div>
+      <div class="count">${phase.gateApproved ? "đã duyệt" : `${phase.finished}/${phase.total} bước`}${phase.units ? ` · ${phase.units.done}/${phase.units.total} unit` : ""}</div>
+    </div>`).join("")}</div>
+  </div>`).join("") || `<div class="empty">Chưa có theme nào có progress.json.</div>`;
+  const order = ["đang chạy", "chờ Claude review", "sai phạm vi file", "worker báo chặn", "dừng không kết quả", "chờ chạy", "đã merge"];
+  const sorted = [...state.jobs].sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
+  element("lanes").innerHTML = [
+    lane("claude", state.lanes.claude, state.queue.map(queueCard).join("")),
+    lane("kiro", state.lanes.kiro, sorted.filter((job) => job.agent === "kiro").map((job) => jobCard(job, now)).join("")),
+    lane("codex", state.lanes.codex, sorted.filter((job) => job.agent === "codex").map((job) => jobCard(job, now)).join("")),
+  ].join("");
+}
+
+async function poll() {
+  try {
+    const response = await fetch("/api/state", { cache: "no-store" });
+    const state = await response.json();
+    render(state);
+    element("pulse").classList.remove("stale");
+    setTimeout(poll, (state.pollSeconds || 5) * 1000);
+  } catch (error) {
+    element("pulse").classList.add("stale");
+    element("updated").textContent = "mất kết nối — chạy lại: node scripts/jobs-dashboard.mjs --serve";
+    setTimeout(poll, 10000);
+  }
+}
+
+if (EMBEDDED) {
+  render(EMBEDDED);
+  element("mode").textContent = "· bản chụp tĩnh (chạy --serve để tự cập nhật)";
+} else {
+  element("mode").textContent = "· tự làm mới";
+  poll();
+}
+</script>
+</body>
+</html>

@@ -22,6 +22,18 @@ node scripts/agent-job.mjs --job=… --merge                      # chỉ khi gu
 node scripts/agent-job.mjs --job=… --cleanup [--force]          # gỡ worktree + nhánh
 ```
 
+Theo dõi cả ba bên:
+
+```bash
+node scripts/jobs-dashboard.mjs --serve        # user mở http://127.0.0.1:4321 — tự làm mới 5 giây / lần
+node scripts/jobs-dashboard.mjs                # orchestrator: JSON gọn (hàng việc của Claude + trạng thái mọi job)
+node scripts/jobs-dashboard.mjs --write        # bản chụp tĩnh reports/jobs-dashboard.html
+```
+
+Dashboard đọc `themes/*/jobs/*/job.json`, worktree, `result.json`, guard, lịch sử merge và `progress.json`: cột **Claude**
+(review & merge, giao lại, gate / bước chờ user duyệt), cột **Kiro**, cột **Codex**, tiến độ từng giai đoạn theme.
+Orchestrator dùng lệnh JSON thay cho `--status` từng job khi cần nhìn toàn cục (rẻ token hơn).
+
 Sau `--merge`, orchestrator chạy kiểm tra của unit (`unit-check.mjs`, `design-fidelity --compare`) trên nhánh chính;
 lỗi thì giao lại job sửa (cùng id, `--start` dùng lại worktree) chứ không tự sửa vụn.
 
