@@ -58,6 +58,7 @@ function setup(rows, serverItems, { giftBar = false, renders = { count: 0 } } = 
     console,
     CustomEvent: class {},
     setTimeout,
+    clearTimeout,
   });
   return window.FOX.cart;
 }
@@ -92,7 +93,7 @@ function setupAttributes(initial = {}) {
     dispatchEvent: () => {},
   };
   const window = { FOX: { http }, ShopMoney: (cents) => String(cents) };
-  vm.runInNewContext(CART_SOURCE, { window, document, fetch, console, CustomEvent: class {}, setTimeout });
+  vm.runInNewContext(CART_SOURCE, { window, document, fetch, console, CustomEvent: class {}, setTimeout, clearTimeout });
   return { cart: window.FOX.cart, server };
 }
 
@@ -117,7 +118,7 @@ function setupCheckout() {
     ShopMoney: (cents) => String(cents),
     location: { assign: (url) => steps.push(`go:${url}`) },
   };
-  vm.runInNewContext(CART_SOURCE, { window, document, fetch: async () => ({ ok: true, json: async () => ({}) }), console: { warn: () => {} }, CustomEvent: class {}, setTimeout });
+  vm.runInNewContext(CART_SOURCE, { window, document, fetch: async () => ({ ok: true, json: async () => ({}) }), console: { warn: () => {} }, CustomEvent: class {}, setTimeout, clearTimeout });
   return { FOX: window.FOX, steps };
 }
 
