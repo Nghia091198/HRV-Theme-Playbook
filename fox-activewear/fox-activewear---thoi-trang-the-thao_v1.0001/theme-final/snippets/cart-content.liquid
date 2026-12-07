@@ -23,6 +23,8 @@
     <div class="fox-mini-cart__shipping-track"><span data-role="free-shipping-progress" style="width: {{ cart_shipping_percent }}%;"></span></div>
   </div>
  
+  {%- if cart.items.size > 0 -%}{%- include 'gift-milestones-bar' -%}{%- endif -%}
+
   <div class="fox-mini-cart__list" data-role="list" aria-live="polite">
     {%- if cart.items.size > 0 -%}
       {%- for item in cart.items -%}

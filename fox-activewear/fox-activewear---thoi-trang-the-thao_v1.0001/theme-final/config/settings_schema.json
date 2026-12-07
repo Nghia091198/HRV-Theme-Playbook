@@ -7964,6 +7964,152 @@
     ]
   },
   {
+    "name": "12.1. Quà tặng theo mốc",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Thanh tiến trình quà tặng ở giỏ hàng và minicart. Khách đạt mốc được chọn 01 quà miễn phí ở mốc cao nhất đã đạt. Quà là sản phẩm giá 0đ, mỗi mốc là 1 nhóm sản phẩm quà riêng (không bán lẫn với hàng thường)."
+      },
+      {
+        "type": "header",
+        "content": "Cài đặt chung"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_milestone_enable",
+        "label": "Bật quà tặng theo mốc?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "gift_milestone_title",
+        "label": "Tiêu đề popup",
+        "default": "Chọn quà tặng"
+      },
+      {
+        "type": "text",
+        "id": "gift_milestone_note",
+        "label": "Ghi chú popup",
+        "default": "Mỗi đơn hàng được chọn 01 quà tặng ở mốc cao nhất đã đạt."
+      },
+      {
+        "type": "header",
+        "content": "1. Mốc 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_ms_1_enable",
+        "label": "Bật mốc 1?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "gift_ms_1_price",
+        "label": "Giá trị mốc 1 (VND)",
+        "info": "(ví dụ: 500000; chỉ tính tiền hàng, không tính quà)",
+        "default": "500000"
+      },
+      {
+        "type": "collection",
+        "id": "gift_ms_1_collection",
+        "label": "Nhóm quà mốc 1",
+        "info": "(sản phẩm giá 0đ, tối đa 24 sản phẩm)"
+      },
+      {
+        "type": "header",
+        "content": "2. Mốc 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_ms_2_enable",
+        "label": "Bật mốc 2?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "gift_ms_2_price",
+        "label": "Giá trị mốc 2 (VND)",
+        "info": "(ví dụ: 1000000; chỉ tính tiền hàng, không tính quà)",
+        "default": "1000000"
+      },
+      {
+        "type": "collection",
+        "id": "gift_ms_2_collection",
+        "label": "Nhóm quà mốc 2",
+        "info": "(sản phẩm giá 0đ, tối đa 24 sản phẩm)"
+      },
+      {
+        "type": "header",
+        "content": "3. Mốc 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_ms_3_enable",
+        "label": "Bật mốc 3?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "gift_ms_3_price",
+        "label": "Giá trị mốc 3 (VND)",
+        "info": "(ví dụ: 1500000; chỉ tính tiền hàng, không tính quà)",
+        "default": "1500000"
+      },
+      {
+        "type": "collection",
+        "id": "gift_ms_3_collection",
+        "label": "Nhóm quà mốc 3",
+        "info": "(sản phẩm giá 0đ, tối đa 24 sản phẩm)"
+      },
+      {
+        "type": "header",
+        "content": "4. Mốc 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_ms_4_enable",
+        "label": "Bật mốc 4?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "gift_ms_4_price",
+        "label": "Giá trị mốc 4 (VND)",
+        "info": "(ví dụ: 2000000; chỉ tính tiền hàng, không tính quà)",
+        "default": "2000000"
+      },
+      {
+        "type": "collection",
+        "id": "gift_ms_4_collection",
+        "label": "Nhóm quà mốc 4",
+        "info": "(sản phẩm giá 0đ, tối đa 24 sản phẩm)"
+      },
+      {
+        "type": "header",
+        "content": "5. Mốc 5"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_ms_5_enable",
+        "label": "Bật mốc 5?",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "gift_ms_5_price",
+        "label": "Giá trị mốc 5 (VND)",
+        "info": "(ví dụ: 3000000; chỉ tính tiền hàng, không tính quà)",
+        "default": "3000000"
+      },
+      {
+        "type": "collection",
+        "id": "gift_ms_5_collection",
+        "label": "Nhóm quà mốc 5",
+        "info": "(sản phẩm giá 0đ, tối đa 24 sản phẩm)"
+      }
+    ]
+  },
+  {
     "name": "13. Trang Tìm kiếm & Dropdown Search",
     "settings": [
       {

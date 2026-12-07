@@ -16,6 +16,7 @@
     };
 
     const VIEW = '[data-role="cart-view"]';
+    const SERVER_RENDERED = '[data-gift-ms]';
     const NOTE_INPUT = '[data-role="note-input"]';
     const CART_COUNT = '.fox-header-action__badge:not(.fox-header-action__badge--wishlist), [data-role="cart-count"]';
     const NOTE_SAVE_DELAY = 600;
@@ -65,6 +66,41 @@
             old.replaceWith(fresh);
             host?.afterRender?.(fresh);
         });
+        return next;
+    }
+
+    const checkoutHooks = (FOX.cartCheckoutHooks = FOX.cartCheckoutHooks || []);
+
+    async function runBeforeCheckout() {
+        for (const hook of checkoutHooks) {
+            try {
+                await hook();
+            } catch (error) {
+                console.warn('[FOX.cart] Bước kiểm tra trước thanh toán lỗi.', error?.message);
+            }
+        }
+    }
+
+    let attributesQueue = Promise.resolve();
+
+    function writeAttributes(changes) {
+        const run = async () => {
+            const response = await fetch('/cart.js', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error('Không tải được giỏ hàng. Vui lòng thử lại.');
+            const current = await response.json();
+            const merged = { ...(current.attributes || {}), ...changes };
+            const body = {};
+            Object.entries(merged).forEach(([key, value]) => {
+                const text = String(value ?? '');
+                if (text) body[`attributes[${key}]`] = text;
+            });
+            if (!Object.keys(body).length) {
+                Object.keys(changes).forEach((key) => { body[`attributes[${key}]`] = ''; });
+            }
+            return http.json(CART_ROUTES.update, { method: 'POST', body });
+        };
+        const next = attributesQueue.then(run, run);
+        attributesQueue = next.catch(() => {});
         return next;
     }
 
@@ -177,6 +213,8 @@
             !Number.isFinite(Number(response.item_count)) ||
             typeof window.ShopMoney !== 'function') return null;
 
+        if (views.some((view) => view.querySelector(SERVER_RENDERED))) return null;
+
         const rowsByView = views.map((view) => Array.from(view.querySelectorAll('[data-role="item"]')));
         if (rowsByView.some((rows) => rows.length !== items.length || rows.some((row, index) =>
             Number(row.dataset.variantId) !== Number(items[index].variant_id ?? items[index].id) ||
@@ -257,6 +295,7 @@
             busy(1);
             try {
                 await rawAdd(variantId, quantity, properties);
+                await runBeforeCheckout();
                 window.location.assign(CART_ROUTES.checkout);
             } finally {
                 busy(-1);
@@ -279,13 +318,9 @@
         setNote: (note) =>
             http.json(CART_ROUTES.update, { method: 'POST', body: { note: String(note || '') } }),
 
-        setAttributes: (attributes) =>
-            http.json(CART_ROUTES.update, {
-                method: 'POST',
-                body: Object.fromEntries(
-                    Object.entries(attributes).map(([key, value]) => [`attributes[${key}]`, String(value ?? '')])
-                ),
-            }),
+        setAttributes: writeAttributes,
+
+        runBeforeCheckout,
 
         formatMoney,
     };

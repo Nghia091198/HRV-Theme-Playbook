@@ -36,6 +36,7 @@
   {%- endunless -%}
 {%- endif -%}
 <script defer type="{{ fox_script_type }}" src="{{ 'cpn-popover.js' | asset_url }}"></script>
+{%- if settings.shop_buying and settings.gift_milestone_enable -%}<script defer type="{{ fox_script_type }}" src="{{ 'gift-milestones.js' | asset_url }}"></script>{%- endif -%}
 <script defer type="text/javascript" src="{{ 'cpn-header.js' | asset_url }}"></script>
 <script defer type="text/javascript" src="{{ 'cpn-slider.js' | asset_url }}"></script>
 <script defer type="text/javascript" src="{{ 'cpn-slider-media.js' | asset_url }}"></script>
