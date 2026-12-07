@@ -1,0 +1,5 @@
+{% layout none %}
+{%- include 'collection-page-size' -%}
+{%- paginate collection.products by fox_collection_limit -%}
+  {%- include 'collection-results' -%}
+{%- endpaginate -%} 

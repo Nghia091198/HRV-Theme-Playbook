@@ -1,0 +1,123 @@
+{%- if settings.product_tabs_show -%}
+  {%- assign limit = settings.product_tabs_limit | default: 8 | plus: 0 -%}
+  {%- if limit < 1 -%}{%- assign limit = 1 -%}{%- endif -%}
+  {%- if limit > 12 -%}{%- assign limit = 12 -%}{%- endif -%}
+
+  {%- assign count = 0 -%}
+  {%- assign buttons_html = '' -%}
+  {%- assign panels_html = '' -%}
+  {%- assign first_collection = blank -%}
+
+  {%- for i in (1..5) -%}
+    {%- capture show_key -%}product_tabs_{{ i }}_show{%- endcapture -%}
+    {%- capture label_key -%}product_tabs_{{ i }}_label{%- endcapture -%}
+    {%- capture image_key -%}product_tabs_{{ i }}_image{%- endcapture -%}
+    {%- capture collection_key -%}product_tabs_{{ i }}_collection{%- endcapture -%}
+    {%- assign tab_collection_handle = settings[collection_key] | default: 'all' -%}
+
+    {%- if settings[show_key] -%}
+      {%- assign count = count | plus: 1 -%}
+      {%- assign tab_label = settings[label_key] -%}
+      {%- assign tab_collection = collections[tab_collection_handle] -%}
+      {%- assign is_first_tab = false -%}
+      {%- if count == 1 -%}
+        {%- assign is_first_tab = true -%}
+        {%- assign first_collection = tab_collection -%}
+        {%- assign first_tab_label = tab_label | strip_html -%}
+      {%- endif -%}
+
+      {%- capture tab_button -%}
+        <button type="button" role="tab" class="btn{% if is_first_tab %} btn-primary{% else %} btn-secondary{% endif %}" button-effect
+                id="fpt-tab-{{ i }}"
+                data-target="fpt-panel-{{ i }}"
+                data-collection="{{ tab_collection_handle }}"
+                data-url="{{ tab_collection.url | default: '/collections/all' }}"
+                data-title="{{ tab_label | strip_html | escape }}"
+                {%- if is_first_tab %} aria-selected="true"{%- else %} aria-selected="false" tabindex="-1"{%- endif -%}>
+          {%- if settings.product_tabs_show_icon -%}
+          {%- include 'render-img' with src: image_key, class: 'fox-product-tabs__tab-image', decorative: true, w: '38', h: '38' -%}
+          {%- endif -%}
+          <span class="btn__label" setting-id="{{ label_key }}" setting-type="text">{{ tab_label }}</span>
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </button>
+      {%- endcapture -%}
+      {%- assign buttons_html = buttons_html | append: tab_button -%}
+
+      {%- capture tab_panel -%}
+      <div id="fpt-panel-{{ i }}"
+           role="tabpanel"
+           aria-labelledby="fpt-tab-{{ i }}"
+           class="fox-product-tabs__panel"
+           data-fox-product-tabs-panel
+           {%- if is_first_tab %} data-loaded="true"{%- else %} data-loaded="false" hidden{%- endif -%}>
+
+        <div class="fox-product-tabs__viewport" data-role="viewport">
+          <div class="fox-product-tabs__track" data-role="track">
+            {%- if is_first_tab -%}
+              {%- for product in tab_collection.products limit: limit -%}
+              <div class="fox-product-tabs__slide">
+                {%- assign product_card_context = 'product-tabs' -%}
+                {%- include 'product-loop' with grid: '' -%}
+                {%- assign product_card_context = blank -%}
+              </div>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for n in (1..limit) -%}
+              <div class="fox-product-tabs__slide">
+                {%- include 'product-loop-no' -%}
+              </div>
+              {%- endfor -%}
+              <template data-role="fallback"><div class="fox-product-tabs__fallback"><p>Không thể tải sản phẩm. <a href="/collections/{{ tab_collection_handle }}">Xem collection</a></p></div></template>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+      {%- endcapture -%}
+      {%- assign panels_html = panels_html | append: tab_panel -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if count > 0 and first_collection and first_collection.products.size > 0 -%}
+<section class="fox-product-tabs" aria-labelledby="fox-product-tabs-heading">
+  <div class="container">
+    <header class="fox-home-head fox-home-head--center">
+      {%- if settings.product_tabs_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="product_tabs_eyebrow" setting-type="text">{{ settings.product_tabs_eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="fox-product-tabs-heading" class="fox-home-title" setting-id="product_tabs_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.product_tabs_title -%}</h2>
+      {%- if settings.product_tabs_desc != blank -%}
+      <p class="fox-home-desc" setting-id="product_tabs_desc" setting-type="textarea">{{ settings.product_tabs_desc | escape }}</p>
+      {%- endif -%}
+    </header>
+    {%- assign product_tabs_cta_template = settings.product_tabs_cta_label | default: 'Xem thêm quà tặng {title}' -%}
+    {%- assign product_tabs_cta_label = product_tabs_cta_template | replace: '{title}', first_tab_label -%}
+    {%- assign product_tabs_cta_url = first_collection.url | default: '/collections/all' -%}
+
+    <tabs-component id="fox-product-tabs" class="fox-product-tabs__tabs" data-state="idle">
+      {%- if count > 1 -%}<div class="fox-product-tabs__tab-bar" data-role="tab-bar">
+        <button type="button" class="fox-product-tabs__nav fox-product-tabs__nav--prev btn btn-secondary" button-effect data-action="previous" aria-label="Sản phẩm trước">
+          <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-chevron"></use></svg>
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </button>
+        <div class="fox-product-tabs__tablist" role="tablist" aria-label="Product categories">
+          {{ buttons_html }}
+        </div>
+        <button type="button" class="fox-product-tabs__nav fox-product-tabs__nav--next btn btn-secondary" button-effect data-action="next" aria-label="Sản phẩm tiếp theo">
+          <svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-chevron"></use></svg>
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </button>
+      </div>{%- endif -%}
+      {{ panels_html }}
+    </tabs-component>
+    {%- if settings.product_tabs_cta_show != false -%}
+    <div class="fox-home-cta">
+      <a href="{{ product_tabs_cta_url }}" class="btn btn-secondary btn-effect--out fox-product-tabs__cta" button-effect data-role="tabs-cta" data-template="{{ product_tabs_cta_template | escape }}">
+        <span class="btn__label" data-role="tabs-cta-label">{{ product_tabs_cta_label | escape }}</span>
+        <svg class="icon-svg fox-product-tabs__cta-icon" aria-hidden="true" focusable="false"><use xlink:href="#ic-arrow-right"></use></svg>
+        <span data-btn-effect-span aria-hidden="true"></span>
+      </a>
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+  {%- endif -%}
+{%- endif -%}
+

@@ -1,0 +1,15 @@
+{%- assign fox_product_context = 'page' -%}
+<section class="product-wrapper fox-product-page">
+  <div class="container">
+    {%- include 'component-breadcrumb' with container: false -%}
+    {%- include 'product-main' -%}
+  </div>
+</section>
+{%- include 'product-info-tabs' -%}
+{%- include 'product-gift-set' -%}
+{%- include 'product-related' -%}
+{%- include 'recently-viewed' -%}
+<div class="container fox-product-policy">
+  {%- include 'collection-policy' -%}
+</div>
+

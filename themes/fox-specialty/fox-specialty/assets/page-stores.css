@@ -1,0 +1,772 @@
+.fox-stores {
+  --stores-ink: #1b2631;
+  --stores-muted: #4a5663;
+  --stores-line: #e4ded6;
+  --stores-paper: #f5f2ee;
+  --stores-accent: #1b2631;
+  --stores-accent-soft: #ffe7dc;
+  --stores-accent-ink: #7e3112;
+  --stores-count-active-text: #ffffff;
+  padding-bottom: 56px;
+  color: var(--stores-ink);
+}
+
+.fox-stores__hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0 24px;
+}
+
+.fox-stores__title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.fox-stores__desc {
+  max-width: 640px;
+  margin: 8px 0 0;
+  color: var(--stores-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.fox-stores__stats {
+  display: flex;
+  gap: 12px;
+}
+
+.fox-stores__stats[hidden],
+.fox-stores__stat[hidden] {
+  display: none;
+}
+
+.fox-stores__stat {
+  display: grid;
+  min-width: 120px;
+  margin: 0;
+  padding: 14px 18px;
+  background: #fff;
+  border: 1px solid var(--stores-line);
+  border-radius: 18px;
+}
+.fox-stores__store.is-active .fox-stores__index {
+  color: var(--stores-count-active-text);
+}
+.fox-stores__stat strong {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.fox-stores__stat span {
+  color: var(--stores-muted);
+  font-size: 13px;
+}
+
+.fox-stores__locator {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 20px;
+  height: 760px;
+}
+
+.fox-stores__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--stores-line);
+  border-radius: 24px;
+}
+
+.fox-stores__panel > :not(.fox-stores__list) {
+  flex-shrink: 0;
+}
+
+.fox-stores__panel > .fox-stores__list {
+  flex: 1 1 auto;
+}
+
+.fox-stores__search {
+  position: relative;
+  height: 52px;
+  background: var(--stores-paper);
+  border: 1px solid var(--stores-line);
+  border-radius: 999px;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.fox-stores__search:focus-within {
+  background: #fff;
+  border-color: var(--stores-ink);
+}
+
+.fox-stores__search svg,
+.fox-stores__near-button svg,
+.fox-stores__line svg {
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.fox-stores__search svg {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--stores-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.fox-stores__search input[type="search"] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 20px 0 56px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  outline: 0;
+  font: inherit;
+  font-size: 15px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fox-stores__search input[type="search"]:focus,
+.fox-stores__search input[type="search"]:focus-visible {
+  border: 0;
+  box-shadow: none;
+  outline: 0;
+}
+
+.fox-stores__search input[type="search"]::-webkit-search-cancel-button,
+.fox-stores__search input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fox-stores__chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fox-stores__chips {
+    cursor: grab;
+  }
+
+  .fox-stores__chips .fox-stores__chip {
+    cursor: inherit;
+  }
+}
+
+.fox-stores__chips.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.fox-stores__chips[hidden] {
+  display: none;
+}
+
+.fox-stores__chip {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 16px;
+  color: var(--stores-ink);
+  background: #fff;
+  border: 1px solid var(--stores-line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fox-stores__chip span {
+  margin-left: 8px;
+  font-weight: 500;
+  opacity: .7;
+}
+
+.fox-stores__chip.is-active {
+  color: #fff;
+  background: var(--stores-ink);
+  border-color: var(--stores-ink);
+}
+
+.fox-stores__near {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--stores-muted);
+  font-size: 13px;
+}
+
+.fox-stores__near-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--stores-accent-ink);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fox-stores__near-button:disabled {
+  opacity: .6;
+  cursor: progress;
+}
+
+.fox-stores__near-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fox-stores__status {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--stores-muted);
+  background: var(--stores-paper);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fox-stores__status[hidden] {
+  display: none;
+}
+
+.fox-stores__list {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 4px 0 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.fox-stores__store {
+  position: relative;
+  padding: 16px;
+  border: 1px solid var(--stores-line);
+  border-radius: 18px;
+}
+
+.fox-stores__store.is-active {
+  background: #fbfaf8;
+  border-color: var(--stores-ink);
+  box-shadow: inset 0 0 0 1px var(--stores-ink);
+}
+
+.fox-stores__select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 0 0 0 20px;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fox-stores__index {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  place-items: center;
+  background: var(--stores-paper);
+  border-radius: 17px 0 12px 0;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.fox-stores__store.is-active .fox-stores__index {
+  background: var(--stores-accent);
+}
+
+.fox-stores__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.fox-stores__name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fox-stores__badge {
+  padding: 4px 10px;
+  color: var(--stores-accent-ink);
+  background: var(--stores-accent-soft);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fox-stores__distance {
+  margin-left: auto;
+  color: var(--stores-accent-ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fox-stores__badge[hidden],
+.fox-stores__distance[hidden],
+.fox-stores__line[hidden],
+.fox-stores__action[hidden] {
+  display: none;
+}
+
+.fox-stores__info {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.fox-stores__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--stores-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fox-stores__line svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+}
+
+.fox-stores__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.fox-stores__actions:empty {
+  display: none;
+}
+
+.fox-stores__action-icon {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+.fox-stores__action.btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.fox-stores__map {
+  position: relative;
+  overflow: hidden;
+  background: var(--stores-paper);
+  border: 1px solid var(--stores-line);
+  border-radius: 24px;
+}
+
+.fox-stores__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.fox-stores__map iframe[hidden],
+.fox-stores__map-empty[hidden] {
+  display: none;
+}
+
+.fox-stores__map-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 240px;
+  padding: 24px;
+  color: var(--stores-muted);
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 30%, rgb(255 122 69 / 8%), transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgb(27 38 49 / 5%) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgb(27 38 49 / 5%) 47px 48px),
+    var(--stores-paper);
+}
+
+.fox-stores__map-empty svg {
+  width: 44px;
+  height: 44px;
+  padding: 14px;
+  box-sizing: content-box;
+  color: var(--stores-accent-ink);
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgb(27 38 49 / 10%);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.fox-stores__map-empty p {
+  max-width: 280px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+  .fox-stores__locator {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .fox-stores__map {
+    order: -1;
+    height: 320px;
+  }
+
+  .fox-stores__list {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 767px) {
+  .fox-stores__title {
+    font-size: 28px;
+  }
+
+  .fox-stores__desc {
+    font-size: 14px;
+  }
+
+  .fox-stores__stats {
+    width: 100%;
+  }
+
+  .fox-stores__stat {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+  }
+
+  .fox-stores__stat strong {
+    font-size: 22px;
+  }
+
+  .fox-stores__panel {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .fox-stores__map {
+    height: 280px;
+    border-radius: 20px;
+  }
+
+  .fox-stores__info,
+  .fox-stores__select {
+    padding-left: 18px;
+  }
+
+  .fox-stores__action.btn {
+    flex: 1;
+  }
+}
+
+.fox-stores.fox-stores {
+  --stores-ink: var(--color-text-theme, #34352F);
+  --stores-muted: rgb(52 53 47 / 68%);
+  --stores-line: var(--color-border, #DED8CA);
+  --stores-paper: #F7F4EC;
+  --stores-accent: var(--color-btn-bg-primary, #8C343B);
+  --stores-accent-soft: rgb(140 52 59 / 8%);
+  --stores-accent-ink: var(--color-btn-bg-primary, #8C343B);
+  padding-bottom: 72px;
+}
+
+.fox-stores .fox-stores__hero {
+  display: block;
+  padding: 8px 0 28px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.fox-stores .fox-stores__hero :is(h1, p) {
+  color: inherit;
+}
+
+.fox-stores .fox-stores__title {
+  font-size: clamp(3.4rem, 4.6vw, 5.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.fox-stores .fox-stores__title em {
+  color: var(--stores-accent);
+}
+
+.fox-stores .fox-stores__desc {
+  margin-top: 10px;
+  color: var(--stores-muted);
+  font-size: 15px;
+}
+
+.fox-stores .fox-stores__stats {
+  display: none;
+}
+
+.fox-stores .fox-stores__map {
+  background: #EDE6D6;
+  border: 0;
+}
+
+.fox-stores .fox-stores__map-empty {
+  color: var(--stores-muted);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 39px, rgb(180 138 75 / 14%) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgb(180 138 75 / 14%) 39px 40px),
+    #EDE6D6;
+}
+
+.fox-stores .fox-stores__map-empty svg {
+  color: var(--stores-accent);
+}
+
+.fox-stores .fox-stores__panel {
+  gap: 12px;
+  padding: 22px;
+  background: rgb(251 249 244 / 94%);
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgb(52 53 47 / 14%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.fox-stores .fox-stores__search {
+  height: 46px;
+}
+
+.fox-stores .fox-stores__search input[type="search"] {
+  background: #fff;
+  border-color: var(--stores-line);
+  font-size: 14px;
+}
+
+.fox-stores .fox-stores__chip {
+  height: 40px;
+  padding: 0 18px;
+  color: var(--stores-ink);
+  background: #fff;
+  border-color: var(--stores-line);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fox-stores .fox-stores__chip:hover {
+  border-color: var(--stores-accent);
+}
+
+.fox-stores .fox-stores__chip.is-active {
+  color: #fff;
+  background: var(--stores-accent);
+  border-color: var(--stores-accent);
+  font-weight: 600;
+}
+
+.fox-stores .fox-stores__near {
+  font-size: 12.5px;
+}
+
+.fox-stores .fox-stores__status {
+  background: #fff;
+}
+
+.fox-stores .fox-stores__store {
+  padding: 16px 18px;
+  color: var(--stores-ink);
+  background: #fff;
+  border: 1px solid var(--stores-line);
+  border-radius: 16px;
+  box-shadow: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.fox-stores .fox-stores__store:hover {
+  border-color: rgb(140 52 59 / 45%);
+}
+
+.fox-stores .fox-stores__store.is-active {
+  background: #F6EFEA;
+  border-color: var(--stores-accent);
+  box-shadow: none;
+}
+
+.fox-stores .fox-stores__index {
+  display: none;
+}
+
+.fox-stores .fox-stores__select,
+.fox-stores .fox-stores__info {
+  padding-left: 0;
+}
+
+.fox-stores .fox-stores__name {
+  font-family: var(--base-font-title);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fox-stores .fox-stores__badge {
+  color: var(--stores-accent);
+  background: var(--stores-accent-soft);
+  border: 0;
+  font-size: 11px;
+}
+
+.fox-stores .fox-stores__info {
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.fox-stores .fox-stores__line {
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.fox-stores .fox-stores__line svg {
+  width: 14px;
+  height: 14px;
+  color: var(--fox-color-gold, #B48A4B);
+}
+
+.fox-stores .fox-stores__actions {
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.fox-stores .fox-stores__action.btn {
+  min-height: 0;
+  padding: 0;
+  color: var(--stores-accent);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.fox-stores .fox-stores__action.btn [data-btn-effect-span] {
+  display: none;
+}
+
+.fox-stores .fox-stores__action.btn:is(:hover, :focus-visible) {
+  color: var(--fox-color-pine, #244B3C);
+  background: none;
+}
+
+.fox-stores .fox-stores__action-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+}
+
+@media (min-width: 992px) {
+  .fox-stores .fox-stores__locator {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: 24px;
+    height: 680px;
+  }
+
+  .fox-stores .fox-stores__map {
+    border-radius: 28px;
+  }
+
+  .fox-stores .fox-stores__panel {
+    background: #FBF9F4;
+    border-color: var(--stores-line);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .fox-stores .fox-stores__map {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .fox-stores .fox-stores__panel {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .fox-stores .fox-stores__store {
+    padding: 14px;
+  }
+}

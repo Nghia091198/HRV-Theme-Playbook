@@ -1,0 +1,25 @@
+{%- assign topic_names = blank -%}
+{%- if settings.blog_topics != blank -%}{%- assign topic_names = settings.blog_topics | split: ',' -%}{%- elsif blog.all_tags.size > 0 -%}{%- assign topic_names = blog.all_tags -%}{%- endif -%}
+{%- if topic_names == blank -%}
+  {%- assign topic_collected = ',' -%}
+  {%- for topic_article in blog.articles -%}
+    {%- for topic_tag in topic_article.tags -%}
+      {%- capture topic_token -%},{{ topic_tag }},{%- endcapture -%}
+      {%- unless topic_collected contains topic_token -%}{%- assign topic_collected = topic_collected | append: topic_tag | append: ',' -%}{%- endunless -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign topic_names = topic_collected | split: ',' -%}
+{%- endif -%}
+{%- assign topic_limit = settings.blog_topics_limit | default: 6 | plus: 0 -%}
+{%- assign topic_count = 0 -%}
+{%- for topic_raw in topic_names -%}
+  {%- assign topic_name = topic_raw | strip -%}
+  {%- assign topic_prefix = topic_name | slice: 0, 3 -%}
+  {%- if topic_name != blank and topic_prefix != 'sp:' and topic_count < topic_limit -%}
+    {%- assign topic_count = topic_count | plus: 1 -%}
+    {%- assign topic_handle = topic_name | handleize -%}
+    {%- assign topic_active = false -%}
+    {%- if blog.current_tag == topic_handle or current_tags contains topic_name -%}{%- assign topic_active = true -%}{%- endif -%}
+    <a class="{{ topic_class }}{% if topic_active %} is-active{% endif %}" href="{{ blog.url | escape }}/tagged/{{ topic_handle }}"{% if topic_active %} aria-current="page"{% endif %}>{{ topic_name | escape }}</a>
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,197 @@
+{%- assign fox_base_font = settings.base_font | default: 'Be Vietnam Pro' -%}
+{%- assign fox_base_font_title = settings.base_font_title | default: 'Playfair Display' -%}
+{%- assign fox_base_font_query = fox_base_font | replace: ' ', '+' -%}
+{%- assign fox_base_font_title_query = fox_base_font_title | replace: ' ', '+' -%}
+{%- if fox_base_font contains 'Arial' and fox_base_font_title contains 'Arial' -%}
+  {%- assign fox_font_families = '' -%}
+{%- elsif fox_base_font contains 'Arial' -%}
+  {%- assign fox_font_families = 'family=' | append: fox_base_font_title_query | append: ':wght@400;500;600;700;800' -%}
+{%- elsif fox_base_font_title contains 'Arial' -%}
+  {%- assign fox_font_families = 'family=' | append: fox_base_font_query | append: ':wght@400;500;600;700;800' -%}
+{%- elsif fox_base_font == fox_base_font_title -%}
+  {%- assign fox_font_families = 'family=' | append: fox_base_font_query | append: ':wght@400;500;600;700;800' -%}
+{%- else -%}
+  {%- assign fox_font_families = 'family=' | append: fox_base_font_query | append: ':wght@400;500;600;700;800&family=' | append: fox_base_font_title_query | append: ':wght@400;500;600;700;800' -%}
+{%- endif -%}
+{%- if fox_font_families != '' -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?{{fox_font_families}}&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{fox_font_families}}&display=swap"></noscript>
+{%- endif -%} 
+ 
+<style> 
+{%- assign fox_title_fallback = 'system-ui, -apple-system, sans-serif' -%}
+{%- if fox_base_font_title == 'Playfair Display' or fox_base_font_title == 'Tinos' or fox_base_font_title == 'Noticia Text' or fox_base_font_title == 'Spectral' or fox_base_font_title == 'Roboto Slab' -%}{%- assign fox_title_fallback = 'Georgia, "Times New Roman", serif' -%}{%- endif %}
+:root {
+	--base-font: "{{fox_base_font}}", system-ui, -apple-system, sans-serif;
+	--base-font-title: "{{fox_base_font_title}}", {{ fox_title_fallback }};
+  --color-bg-theme: {{settings.theme_bg_color | default: '#F7F4EC'}};
+  --color-text-theme: {{settings.theme_text_color | default: '#34352F'}};
+	--color-border: #DED8CA;
+	--fox-color-sand: #EDE6D6;
+	--fox-color-gold: #B48A4B;
+	--fox-color-pine: {{ settings.theme_color | default: '#244B3C' }};
+  --radius-sm: 6px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+	--stroke-width: 1px;
+	--icon-width: 24px;
+	--icon-height: 24px;
+}
+[swiper-config] {
+	--swiper-theme-color: #121212;
+	--swiper-navigation-size: 24px;
+	--swiper-pagination-bullet-inactive-color: {{settings.theme_color | default: '#244B3C'}};
+	--swiper-pagination-color: {{settings.theme_color | default: '#244B3C'}};
+	--swiper-pagination-bullet-inactive-opacity: .4;
+	--swiper-pagination-bullet-horizontal-gap: 4px;
+	--swiper-pagination-bullet-width: 10px;
+	--swiper-pagination-bullet-height: 10px;
+}
+[button-color] {
+	--color-btn-bg-primary: {{settings.theme_btn_bgcolor | default: '#8C343B'}};
+	--color-btn-text-primary: {{settings.theme_btn_textcolor | default: '#FFFFFF'}};
+	--color-btn-bg-primary-hover: {{settings.theme_btn_bgcolor_hover | default: '#244B3C'}};
+	--color-btn-text-primary-hover: {{settings.theme_btn_textcolor_hover | default: '#FFFFFF'}};
+	--color-btn-bg-secondary: {{settings.theme_btn_bgcolor_2 | default: '#B48A4B'}};
+	--color-btn-text-secondary: {{settings.theme_btn_textcolor_2 | default: '#FFFFFF'}};
+	--color-btn-bg-secondary-hover: {{settings.theme_btn_bgcolor_2_hover | default: '#244B3C'}};
+	--color-btn-text-secondary-hover: {{settings.theme_btn_textcolor_2_hover | default: '#FFFFFF'}};
+	--color-btn-bg-transparent: transparent;
+	--color-btn-text-transparent: var(--color-text-theme);
+	--color-btn-bg-transparent-hover: var(--color-btn-bg-primary);
+	--color-btn-text-transparent-hover: var(--color-text-bg-primary);
+}
+</style>
+{%- assign fox_defer_css_template = template | split: '.' | first -%}
+{%- if fox_defer_css_template == 'index' or fox_defer_css_template == 'product' -%}
+<script>(function(){var loaded=false;function loadDeferredCss(){if(loaded)return;loaded=true;document.querySelectorAll('link[data-defer-href]').forEach(function(link){link.href=link.getAttribute('data-defer-href');link.removeAttribute('data-defer-href');});}['scroll','pointerdown','touchstart','keydown','mousemove'].forEach(function(type){window.addEventListener(type,loadDeferredCss,{once:true,passive:true});});window.addEventListener('load',function(){setTimeout(function(){if('requestIdleCallback' in window){requestIdleCallback(loadDeferredCss,{timeout:2000});}else{loadDeferredCss();}},1500);},{once:true});})();</script>
+{%- endif -%}
+{%- assign fox_atf_template = template | split: '.' | first -%}
+{%- assign fox_atf = false -%}
+{%- if fox_atf_template == 'index' or fox_atf_template == 'collection' or fox_atf_template == 'product' -%}{%- assign fox_atf = true -%}{%- endif -%}
+{%- assign fox_atf_blocking = true -%}{%- if fox_atf -%}{%- assign fox_atf_blocking = false -%}{%- endif -%}
+{%- if fox_atf -%}
+<link rel="stylesheet" href="{{ 'critical.css' | asset_url }}" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="{{ 'critical.css' | asset_url }}"></noscript>
+{%- if fox_atf_template == 'index' -%}{%- include 'critical-index-atf' -%}{%- elsif fox_atf_template == 'collection' -%}{%- include 'critical-collection-atf' -%}{%- else -%}{%- include 'critical-product-atf' -%}{%- endif -%}
+{%- else -%}
+{%- include 'link-css-preload' with css_file: 'critical.css', blocking: true -%}
+{%- endif -%}
+{%- if template == 'page.wishlist' -%}{%- include 'link-css-preload' with css_file: 'page-wishlist.css', blocking: true -%}{%- endif -%}
+{%- include 'link-css-preload' with css_file: 'link-effect.css', blocking: false -%}
+
+{%- include 'link-css-preload' with css_file: 'cpn-overlay.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'cpn-modal.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'cpn-popover.css', blocking: false -%}
+{%- if template contains 'product' -%}
+{%- include 'link-css-preload' with css_file: 'product.css', blocking: fox_atf_blocking -%}
+{%- else -%}
+{%- include 'link-css-preload' with css_file: 'product.css', blocking: false -%}
+{%- endif -%}
+{%- include 'swatch-colors-style' -%}
+{%- if settings.float_contact_show or settings.float_btt_show -%}
+{%- include 'link-css-preload' with css_file: 'floating-contact.css', blocking: false -%} 
+{%- endif -%}
+{%- include 'link-css-preload' with css_file: 'quick-view.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'effect-cursor.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'cpn-offcanvas.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'mini-account.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'footer.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'tabs.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'accordion.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'menu-accordion.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'expand-content.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'search-panel.css', blocking: false -%}
+{%- if settings.translate_show -%}
+{%- include 'link-css-preload' with css_file: 'translate-switcher.css', blocking: false -%}
+{%- endif -%}
+{%- if template == '404' -%}
+{%- include 'link-css-preload' with css_file: 'page-404.css', blocking: true -%}
+{%- endif -%}
+{%- if template contains 'cart' -%}
+{%- include 'link-css-preload' with css_file: 'cart-content.css', blocking: true -%}
+{%- else -%}
+{%- include 'link-css-preload' with css_file: 'cart-content.css', blocking: false -%}
+{%- endif -%}
+{%- if settings.promotion_app_show and settings.promotion_app != blank and settings.promotion_app != 'none' -%}
+{%- include 'link-css-preload' with css_file: 'promotion.css', blocking: false -%}
+{%- endif -%}
+{%- include 'link-css-preload' with css_file: 'mini-cart.css', blocking: false -%}
+{%- if settings.newsletter_popup_show and template == 'index' -%}
+  {%- include 'link-css-preload' with css_file: 'newsletter-popup.css', blocking: false -%}
+{%- endif -%}
+{%- if settings.recent_orders_show -%}
+  {%- unless template contains 'cart' or template contains 'customers' -%}
+    {%- include 'link-css-preload' with css_file: 'recent-orders.css', blocking: false -%}
+  {%- endunless -%}
+{%- endif -%}
+{%- if template contains 'index' -%}
+{%- include 'critical-index-style' -%}
+{%- include 'link-css-preload' with css_file: 'featured-product.css', blocking: false -%}
+{%- if settings.x1_featured_product_show and settings.product_show_share != false -%}
+{%- include 'link-css-preload' with css_file: 'share-links.css', blocking: false -%}
+{%- endif -%}
+{%- include 'link-css-preload' with css_file: 'component-skeleton.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'product-tabs.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'lookbook.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'product-story.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'testimonial-product.css', blocking: false -%}
+
+{%- elsif template contains 'collection' -%}
+{%- include 'link-css-preload' with css_file: 'collection.css', blocking: fox_atf_blocking -%}
+{%- include 'link-css-preload' with css_file: 'component-skeleton.css', blocking: fox_atf_blocking -%}
+{%- include 'link-css-preload' with css_file: 'product-carousel.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'policy.css', blocking: false -%}
+{%- elsif template contains 'product' -%}
+{%- include 'link-css-preload' with css_file: 'style-product.css', blocking: fox_atf_blocking -%}
+{%- include 'link-css-preload' with css_file: 'product-carousel.css', blocking: false -%}
+{%- include 'link-css-preload' with css_file: 'policy.css', blocking: false -%}
+{%- if settings.sticky_buy_show -%}
+{%- include 'link-css-preload' with css_file: 'product-sticky-buy.css', blocking: false -%}
+{%- endif -%}
+{%- include 'link-css-preload' with css_file: 'share-links.css', blocking: false -%}
+{%- if settings.store_stock_show != false -%}
+{%- include 'link-css-preload' with css_file: 'product-store-stock.css', blocking: fox_atf_blocking -%}
+{%- endif -%}
+{%- elsif template contains 'blog' -%}
+{%- include 'link-css-preload' with css_file: 'blog.css', blocking: true -%}
+{%- elsif template contains 'article' -%}
+{%- include 'link-css-preload' with css_file: 'blog.css', blocking: true -%}
+{%- include 'link-css-preload' with css_file: 'share-links.css', blocking: false -%}
+{%- if settings.article_show_toc != false -%}{%- include 'link-css-preload' with css_file: 'cpn-toc.css', blocking: true -%}{%- endif -%}
+{%- elsif template contains 'search' -%}
+{%- include 'link-css-preload' with css_file: 'collection.css', blocking: true -%}
+{%- include 'link-css-preload' with css_file: 'component-skeleton.css', blocking: true -%}
+{%- include 'link-css-preload' with css_file: 'search-page.css', blocking: true -%}
+{%- elsif template contains 'page' -%}
+{%- if template == 'page.about-us' -%}
+{%- include 'link-css-preload' with css_file: 'page-about.css', blocking: true -%}
+{%- elsif template == 'page.contact' -%}
+{%- include 'link-css-preload' with css_file: 'page-contact.css', blocking: true -%}
+{%- elsif template == 'page.faq' -%}
+{%- include 'link-css-preload' with css_file: 'page-faq.css', blocking: true -%}
+{%- elsif template == 'page.fabric-lab' -%}
+{%- include 'link-css-preload' with css_file: 'page-fabric-lab.css', blocking: true -%}
+{%- elsif template == 'page.stores' -%}
+{%- include 'link-css-preload' with css_file: 'page-stores.css', blocking: true -%}
+{%- elsif template == 'page.wishlist' -%}
+{%- else -%}
+{%- include 'link-css-preload' with css_file: 'style-page.css', blocking: true -%}
+{%- include 'link-css-preload' with css_file: 'blog.css', blocking: true -%}
+{%- if template == 'page.soan-gio-qua' -%}{%- include 'link-css-preload' with css_file: 'mix-gift.css', blocking: true -%}{%- endif -%}
+{%- if settings.page_policy_show -%}{%- include 'link-css-preload' with css_file: 'policy.css', blocking: true -%}{%- endif -%}
+{%- endif -%}
+{%- elsif template contains 'cart' -%}
+{%- include 'link-css-preload' with css_file: 'cart-page.css', blocking: true -%}
+{%- if settings.cart_page_recommend_show -%}{%- include 'link-css-preload' with css_file: 'product-carousel.css', blocking: true -%}{%- endif -%}
+{%- if settings.cart_page_policy_show -%}{%- include 'link-css-preload' with css_file: 'policy.css', blocking: true -%}{%- endif -%}
+{%- elsif template contains 'customers' -%}
+{%- if template contains 'login' or template contains 'register' or template contains 'reset_password' or template contains 'activate_account' -%}{%- include 'link-css-preload' with css_file: 'customer.css', blocking: true -%}{%- endif -%}
+{%- if template contains 'register' -%}{%- include 'link-css-preload' with css_file: 'flatpickr.min.css', blocking: true -%}{%- endif -%}
+{%- if template contains 'customers[account]' or template contains 'customers[addresses]' or template contains 'customers[order]' -%}{%- include 'link-css-preload' with css_file: 'account.css', blocking: true -%}{%- endif -%}
+{%- if template contains 'customers[account]' -%}{%- include 'link-css-preload' with css_file: 'flatpickr.min.css', blocking: true -%}{%- endif -%}
+{%- endif -%}
+{%- if template contains 'blog' or template contains 'article' or template contains 'page' or template contains 'cart' or template contains 'search' or template == '404' -%}
+{%- include 'link-css-preload' with css_file: 'specialty-pages.css', blocking: true -%}
+{%- endif -%}

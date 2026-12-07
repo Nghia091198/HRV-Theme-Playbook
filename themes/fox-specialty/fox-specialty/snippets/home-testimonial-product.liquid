@@ -1,0 +1,35 @@
+{%- if settings.fox_testimonial_product_show -%}
+  
+    <section class="fox-testimonial-product" style="--fox-testimonial-bg: {{ settings.fox_testimonial_product_bg }}; --fox-testimonial-color: {{ settings.fox_testimonial_product_text }}; --fox-testimonial-rating: {{ settings.fox_testimonial_product_rating }}; --fox-testimonial-delay: {{ settings.fox_testimonial_product_autoplay_delay }}ms; --fox-testimonial-pt: {{ settings.fox_testimonial_product_padding_top }}px; --fox-testimonial-pb: {{ settings.fox_testimonial_product_padding_bottom }}px;">
+      <fox-testimonial-product>
+      <div class="container">
+        <header class="fox-home-head fox-home-head--center">
+          {%- if settings.fox_testimonial_product_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="fox_testimonial_product_eyebrow" setting-type="text">{{ settings.fox_testimonial_product_eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="fox-home-title" setting-id="fox_testimonial_product_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.fox_testimonial_product_title -%}</h2>
+          {%- if settings.fox_testimonial_product_desc != blank -%}<p class="fox-home-desc" setting-id="fox_testimonial_product_desc" setting-type="textarea">{{ settings.fox_testimonial_product_desc | escape }}</p>{%- endif -%}
+        </header>
+        <slider-component class="fox-testimonial-product__slider" data-preset="product" data-state="idle" data-autoplay="{% if settings.fox_testimonial_product_autoplay == false %}false{% else %}true{% endif %}" data-autoplay-delay="{{ settings.fox_testimonial_product_autoplay_delay | default: 5000 }}" data-pause-on-hover="true" data-loop="{% if settings.fox_testimonial_product_loop == false %}false{% else %}true{% endif %}" data-navigation="false" data-pagination="true" data-slides-mobile="1" data-slides-tablet="2" data-slides-desktop="{{ settings.fox_testimonial_product_slides_desktop | default: 3 }}" data-space-mobile="16" data-space-tablet="24" data-space-desktop="32">
+          <div class="swiper" data-role="viewport"><div class="swiper-wrapper">
+            {%- for testimonial_index in (1..6) -%}
+              {%- capture show_key -%}fox_testimonial_product_{{ testimonial_index }}_show{%- endcapture -%}
+              {%- if settings[show_key] -%}
+                {%- capture title_key -%}fox_testimonial_product_{{ testimonial_index }}_title{%- endcapture -%}
+                {%- capture quote_key -%}fox_testimonial_product_{{ testimonial_index }}_quote{%- endcapture -%}
+                {%- capture name_key -%}fox_testimonial_product_{{ testimonial_index }}_name{%- endcapture -%}
+                <div class="swiper-slide"><article class="fox-testimonial-product__card fox-note-card">
+                  <span class="fox-note-card__stamp" aria-hidden="true">✦</span>
+                  <p class="fox-note-card__quote" setting-id="{{ quote_key }}" setting-type="textarea">“{{ settings[quote_key] | escape }}”</p>
+                  <p class="fox-note-card__name" setting-id="{{ name_key }}" setting-type="text">{{ settings[name_key] | escape }}</p>
+                  <p class="fox-note-card__meta"><span setting-id="{{ title_key }}" setting-type="text">{{ settings[title_key] | escape }}</span> <span class="fox-note-card__stars" role="img" aria-label="5 trên 5 sao">★★★★★</span></p>
+                </article></div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div></div>
+          <div class="swiper-pagination" data-role="pagination" role="group" aria-label="Chọn đánh giá"></div>
+        </slider-component>
+        {%- if settings.fox_testimonial_product_score != blank -%}<p class="fox-testimonial-product__score" setting-id="fox_testimonial_product_score" setting-type="text">{{ settings.fox_testimonial_product_score | escape }}</p>{%- endif -%}
+      </div>
+      </fox-testimonial-product>
+    </section>
+  
+{%- endif -%}

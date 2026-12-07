@@ -1,0 +1,48 @@
+{%- if settings.product_gift_options_show and settings.shop_buying and settings.shop_price_show -%}
+{%- unless product.tags contains 'vo-qua' -%}
+{%- assign gift_wrap_values = settings.product_gift_wrap_values | default: '' | split: ';' -%}
+{%- assign gift_field_id = fox_product_context | append: '-' | append: product.id -%}
+<style>
+  .fox-gift-options { display: grid; gap: 10px; margin: 18px 0 6px; padding: 0; border: 0; }
+  .fox-gift-options__legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 600; }
+  .fox-gift-options__wraps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; clear: both; }
+  .fox-gift-options__wrap { position: relative; cursor: pointer; }
+  .fox-gift-options__wrap input { position: absolute; opacity: 0; pointer-events: none; }
+  .fox-gift-options__wrap > span { display: grid; height: 100%; padding: 8px 8px 10px; gap: 8px; place-items: center; background: #fff; border: 1px solid var(--color-border, #DED8CA); border-radius: 14px; font-size: 13px; line-height: 1.3; text-align: center; transition: border-color .2s ease, box-shadow .2s ease; }
+  .fox-gift-options__swatch { display: block; width: 100%; height: 46px; border-radius: 8px; background: radial-gradient(120% 90% at 30% 20%, #D8B892 0%, #8A6142 100%); }
+  .fox-gift-options__wrap:nth-child(2) .fox-gift-options__swatch { background: radial-gradient(120% 90% at 30% 20%, #A84A51 0%, #5A1F25 100%); }
+  .fox-gift-options__wrap:nth-child(3) .fox-gift-options__swatch { background: radial-gradient(120% 90% at 30% 20%, #F1E8D6 0%, #CDBB98 100%); }
+  .fox-gift-options__wrap input:checked + span { border-color: var(--fox-color-pine, #244B3C); box-shadow: 0 0 0 1px var(--fox-color-pine, #244B3C); }
+  .fox-gift-options__wrap input:focus-visible + span { outline: 2px solid var(--color-btn-bg-primary, #8C343B); outline-offset: 2px; }
+  .fox-gift-options__note { border: 1px solid var(--color-border, #DED8CA); border-radius: 12px; background: #fff; }
+  .fox-gift-options__note > summary { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 13px; cursor: pointer; list-style: none; }
+  .fox-gift-options__note > summary::-webkit-details-marker { display: none; }
+  .fox-gift-options__note > summary::before { content: "✎"; color: var(--color-btn-bg-primary, #8C343B); }
+  .fox-gift-options__note[open] > summary { border-bottom: 1px solid var(--color-border, #DED8CA); }
+  .fox-gift-options__message { display: block; width: 100%; min-height: 64px; padding: 10px 14px; background: transparent; border: 0; border-radius: 0 0 12px 12px; font: inherit; font-size: 16px; resize: vertical; }
+  .fox-gift-options__message:focus { outline: 0; box-shadow: inset 0 0 0 2px rgb(180 138 75 / 35%); }
+</style>
+<fieldset class="fox-gift-options">
+  {%- if gift_wrap_values.size > 0 -%}
+  <legend class="fox-gift-options__legend" setting-id="product_gift_wrap_label" setting-type="text">{{ settings.product_gift_wrap_label | default: 'Kiểu gói quà' | escape }}</legend>
+  <div class="fox-gift-options__wraps" role="radiogroup">
+    {%- for gift_wrap in gift_wrap_values -%}
+      {%- assign gift_wrap_label = gift_wrap | strip -%}
+      {%- if gift_wrap_label != blank -%}
+      <label class="fox-gift-options__wrap">
+        <input type="radio" name="gift-wrap-{{ gift_field_id }}" value="{{ gift_wrap_label | escape }}" data-line-property="{{ settings.product_gift_wrap_label | default: 'Kiểu gói quà' | escape }}"{% if forloop.first %} checked{% endif %}>
+        <span><i class="fox-gift-options__swatch" aria-hidden="true"></i>{{ gift_wrap_label | escape }}</span>
+      </label>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
+  <details class="fox-gift-options__note">
+    <summary setting-id="product_gift_message_label" setting-type="text">{{ settings.product_gift_message_label | default: 'Thêm lời nhắn thiệp viết tay (miễn phí)' | escape }}</summary>
+    <label class="visually-hidden" for="gift-message-{{ gift_field_id }}">Lời nhắn thiệp</label>
+    <textarea id="gift-message-{{ gift_field_id }}" class="fox-gift-options__message" rows="2" maxlength="200" placeholder="Ví dụ: Chúc bố mẹ năm mới an khang" data-line-property="Lời nhắn thiệp"></textarea>
+  </details>
+</fieldset>
+{%- endunless -%}
+{%- endif -%}
+

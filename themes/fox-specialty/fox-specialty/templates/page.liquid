@@ -1,0 +1,24 @@
+{%- assign page_has_sidebar = true -%}
+{%- if settings.page_show_sidebar == false -%}{%- assign page_has_sidebar = false -%}{%- endif -%}
+<div class="fox-blog fox-journal fox-page{% if page_has_sidebar %} fox-journal--sidebar{% else %} fox-page--full{% endif %}">
+  <header class="fox-journal__hero fox-page__hero">
+    <div class="container">
+      {%- if settings.page_eyebrow != blank -%}<p class="fox-journal__eyebrow" setting-id="page_eyebrow" setting-type="text">{{ settings.page_eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="fox-journal__title fox-page__title">{{ page.title | escape }}</h1>
+    </div>
+  </header>
+
+  <div class="container fox-story__layout fox-journal__layout fox-page__layout">
+    <main class="fox-page__main">
+      {%- include 'component-breadcrumb' with container: false, bgColor: 'transparent' -%}
+      <div class="rte fox-story__content fox-page__content">{{ page.content }}</div>
+    </main>
+    {%- if page_has_sidebar -%}
+      {%- include 'blog-sidebar' -%}
+    {%- endif -%}
+  </div>
+
+  <div class="container">
+    {%- include 'collection-policy' with policy_context: 'page' -%}
+  </div>
+</div>

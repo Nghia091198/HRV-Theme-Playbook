@@ -168,6 +168,15 @@ hiệu năng ở `performance.md`.
   `open(path, newline='')` và thay theo kiểu xuống dòng đang có.
 - **Đồng bộ code không đổi cài đặt đã lưu trên store**: font, màu, topbar… vẫn là giá trị cũ cho tới khi đẩy
   `settings_data.json` hoặc chỉnh trong editor. Đo màu / font trên store chỉ có nghĩa sau bước đó.
+- **Ảnh review theme khi đăng bán trên Haravan** (2 ảnh, phần đầu trang chủ): desktop **772×1500**, mobile
+  **469×1200** (JPG). Cách chụp nhanh, làm một lần, không chụp từng khối:
+  1. Trước khi chụp kiểm dữ liệu demo trên shop: logo header / footer đúng theme (không còn ảnh store khác),
+     sản phẩm ở hero và khối đầu có giá thật (giá 0đ sẽ hiện "Liên hệ").
+  2. Desktop: giả lập viewport 1280 rồi `html { transform: scale(...) }` để cả trang lọt khung chụp; mobile: viewport
+     375×812. Ẩn nút nổi, popup đơn hàng, cursor; header bám đầu trang đổi sang `position: absolute` để không lặp.
+  3. Cuộn hết một lượt cho ảnh lazy tải xong, rồi chụp từng màn hình chồng mép nhau và ghép (dò độ lệch bằng so
+     khớp điểm ảnh, không tin `scrollY`).
+  4. Cắt về đúng 772×1500 / 469×1200 tính từ đầu trang. Không cần cả nửa trang — user cắt lại 3 lần mới chốt cỡ này.
 
 ## 9. Tích hợp app bên ngoài (Embedify)
 

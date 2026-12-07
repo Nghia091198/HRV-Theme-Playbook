@@ -1,0 +1,63 @@
+{%- assign img_url = settings[src] -%}
+{%- if img_url != blank -%}
+  {%- if decorative -%}
+    {%- assign alt = '' -%}
+  {%- else -%}
+    {%- assign alt = alt | default: shop.name -%}
+  {%- endif -%}
+  {%- assign w = w | default: "" -%}
+  {%- assign h = h | default: "" -%}
+  {%- assign w_mb = w_mobile | default: w -%}
+  {%- assign h_mb = h_mobile | default: h -%}
+  {%- assign loading = loading | default: "lazy" -%}
+  {%- assign decoding = decoding | default: "async" -%}
+  {%- assign fetchpriority = fetchpriority | default: "auto" -%}
+  {%- assign className = class | default: "" -%}
+  {%- assign img_mobile_url = '' -%}
+  {%- if src_mobile != blank -%}{%- assign img_mobile_url = settings[src_mobile] -%}{%- endif -%}
+  {%- assign img_sizes = sizes | default: '' -%}
+  {%- assign img_srcset = '' -%}
+  {%- assign img_mobile_srcset = '' -%}
+  {%- if img_sizes != '' -%}
+    {%- capture img_srcset -%}{%- include 'img-srcset' with srcset_url: img_url -%}{%- endcapture -%}
+    {%- if img_mobile_url != blank -%}{%- capture img_mobile_srcset -%}{%- include 'img-srcset' with srcset_url: img_mobile_url -%}{%- endcapture -%}{%- endif -%}
+  {%- endif -%}
+
+  {%- if type == "tiny" -%}
+    <img
+      {%- if className != "" %} class="{{ className }}"{% endif %}
+      src="{{ img_url }}"
+      alt="{{ alt }}"
+      width="{{ w }}"
+      height="{{ h }}"
+      loading="{{ loading }}"
+      decoding="{{ decoding }}"
+      fetchpriority="{{ fetchpriority }}"
+      setting-id="{{ src }}"
+      setting-type="image">
+  {%- else -%}
+    <picture>
+      {%- if img_mobile_url != blank -%}
+        <source
+          media="(max-width: 767px)"
+          srcset="{% if img_mobile_srcset != '' %}{{ img_mobile_srcset | strip }}{% else %}{{ img_mobile_url }}{% endif %}"
+          {%- if img_sizes != '' %} sizes="{{ img_sizes }}"{% endif %}
+          width="{{ w_mb }}"
+          height="{{ h_mb }}">
+      {%- endif -%}
+      <img
+        src="{{ img_url }}"
+        {%- if img_srcset != '' %} srcset="{{ img_srcset | strip }}" sizes="{{ img_sizes }}"{% endif %}
+        alt="{{ alt }}"
+        loading="{{ loading }}"
+        decoding="{{ decoding }}"
+        fetchpriority="{{ fetchpriority }}"
+        width="{{ w }}"
+        height="{{ h }}"
+        {%- if className != "" %} class="{{ className }}"{% endif %}
+        setting-id="{{ src }}"
+        setting-type="image">
+    </picture>
+  {%- endif -%}
+{%- endif -%}
+{%- assign sizes = '' -%}{%- assign loading = '' -%}{%- assign decoding = '' -%}{%- assign fetchpriority = '' -%}{%- assign class = '' -%}{%- assign src_mobile = nil -%}{%- assign w_mobile = '' -%}{%- assign h_mobile = '' -%}{%- assign w = '' -%}{%- assign h = '' -%}{%- assign alt = '' -%}{%- assign decorative = false -%}{%- assign type = '' -%}

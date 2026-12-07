@@ -1,0 +1,45 @@
+{%- if settings.scroll_media_text_show -%}
+  {%- assign process_step_count = 0 -%}
+  {%- for process_index in (1..4) -%}
+    {%- capture process_title_key -%}process_{{ process_index }}_title{%- endcapture -%}
+    {%- if settings[process_title_key] != blank -%}{%- assign process_step_count = process_step_count | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if process_step_count > 0 -%}
+  <section class="fox-hed fox-process" aria-labelledby="fox-process-title">
+    <div class="container">
+      <header class="fox-home-head fox-home-head--center">
+        {%- if settings.process_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="process_eyebrow" setting-type="text">{{ settings.process_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-process-title" class="fox-home-title" setting-id="scroll_media_text_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.scroll_media_text_title -%}</h2>
+        {%- if settings.scroll_media_text_desc != blank -%}<p class="fox-home-desc" setting-id="scroll_media_text_desc" setting-type="textarea">{{ settings.scroll_media_text_desc | escape }}</p>{%- endif -%}
+      </header>
+      <ol class="fox-process__steps" role="list" style="--fox-process-count: {{ process_step_count }}">
+        {%- assign process_number = 0 -%}
+        {%- for process_index in (1..4) -%}
+          {%- capture process_title_key -%}process_{{ process_index }}_title{%- endcapture -%}
+          {%- capture process_desc_key -%}process_{{ process_index }}_desc{%- endcapture -%}
+          {%- capture process_image_key -%}process_{{ process_index }}_image{%- endcapture -%}
+          {%- if settings[process_title_key] != blank -%}
+          {%- assign process_number = process_number | plus: 1 -%}
+          <li class="fox-process__step">
+            <span class="fox-process__media">
+              {%- include 'render-img' with src: process_image_key, class: 'fox-process__image', alt: settings[process_title_key], w: '400', h: '400', sizes: '200px' -%}
+            </span>
+            <span class="fox-process__number" aria-hidden="true">{% if process_number < 10 %}0{% endif %}{{ process_number }}</span>
+            <b class="fox-process__title" setting-id="{{ process_title_key }}" setting-type="text">{{ settings[process_title_key] | escape }}</b>
+            {%- if settings[process_desc_key] != blank -%}<p class="fox-process__desc" setting-id="{{ process_desc_key }}" setting-type="textarea">{{ settings[process_desc_key] | escape }}</p>{%- endif -%}
+          </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+      {%- if settings.scroll_media_text_btn_title != blank and settings.scroll_media_text_btn_url != blank -%}
+      <div class="fox-home-cta">
+        <a button-effect class="btn btn-secondary btn-effect--out" href="{{ settings.scroll_media_text_btn_url | escape }}">
+          <span class="btn__label" setting-id="scroll_media_text_btn_title" setting-type="text">{{ settings.scroll_media_text_btn_title | escape }}</span>
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </a>
+      </div>
+      {%- endif -%}
+    </div>
+  </section>
+  {%- endif -%}
+{%- endif -%}

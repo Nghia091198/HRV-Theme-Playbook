@@ -1,0 +1,34 @@
+{%- if settings.hmb_show -%}
+  {%- assign hmb_title = settings.hmb_title -%}
+  {%- assign hmb_btn_title = settings.hmb_btn_title -%}
+  {%- assign hmb_ticks = settings.hmb_ticks | newline_to_br | split: '<br />' -%}
+  <section class="fox-hmb fox-hmb--split">
+    <div class="container fox-hmb__split">
+      <div class="fox-hmb__frame">
+        {%- include 'render-img' with src: 'hmb_d_image', src_mobile: 'hmb_m_image', class: 'fox-hmb__image', alt: settings.hmb_alt, w: '1200', h: '900', w_mobile: '720', h_mobile: '900', sizes: '(min-width: 992px) 62vw, 100vw', loading: 'lazy' -%}
+        {%- if settings.hmb_media_type != 'type_image' and settings.hmb_mp4_url != blank -%}
+        <media-progress class="fox-hmb__player" data-autoplay="true" data-loop data-scroll-pause="true" data-state="idle">
+          <video class="fox-hmb__video" muted playsinline preload="none" data-defer-src="{{ settings.hmb_mp4_url | escape }}" aria-label="{{ settings.hmb_alt | default: hmb_title | escape }}"></video>
+          {%- include 'component-media-progress-control' with media_play_label: 'Phát video', media_pause_label: 'Tạm dừng video' -%}
+        </media-progress>
+        {%- endif -%}
+      </div>
+      <div class="fox-hmb__card">
+        {%- if settings.hmb_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="hmb_eyebrow" setting-type="text">{{ settings.hmb_eyebrow | escape }}</p>{%- endif -%}
+        {%- if hmb_title != blank -%}<h2 class="fox-home-title" setting-id="hmb_title" setting-type="text">{%- include 'home-title-text' with title_text: hmb_title -%}</h2>{%- endif -%}
+        {%- if settings.hmb_desc != blank -%}<p class="fox-home-desc" setting-id="hmb_desc" setting-type="textarea">{{ settings.hmb_desc | escape }}</p>{%- endif -%}
+        {%- if settings.hmb_ticks != blank -%}
+        <ul class="fox-hmb__ticks" setting-id="hmb_ticks" setting-type="textarea">
+          {%- for hmb_tick in hmb_ticks -%}{%- assign hmb_tick_text = hmb_tick | strip -%}{%- if hmb_tick_text != blank -%}<li>{{ hmb_tick_text | escape }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+        {%- endif -%}
+        {%- if hmb_btn_title != blank and settings.hmb_btn_url != blank -%}
+        <a button-effect class="btn btn-secondary btn-effect--out" href="{{ settings.hmb_btn_url | escape }}">
+          <span class="btn__label" setting-id="hmb_btn_title" setting-type="text">{{ hmb_btn_title | escape }}</span>
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}

@@ -1,0 +1,247 @@
+<div class="fox-season">
+  {%- if settings.season_hero_show != false -%}
+  <section class="fox-season-hero" aria-labelledby="fox-season-title">
+    <div class="container fox-season-hero__inner">
+      {%- if settings.season_hero_eyebrow != blank -%}<p class="fox-season__eyebrow" setting-id="season_hero_eyebrow" setting-type="text">{{ settings.season_hero_eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="fox-season-title" class="fox-season-hero__title" setting-id="season_hero_title" setting-type="text">{%- assign season_title_text = settings.season_hero_title | default: page.title -%}{%- include 'home-title-text' with title_text: season_title_text -%}</h1>
+      {%- if settings.season_hero_desc != blank -%}<p class="fox-season-hero__desc" setting-id="season_hero_desc" setting-type="textarea">{{ settings.season_hero_desc | escape }}</p>{%- endif -%}
+      <div class="fox-season-hero__tabs">
+        {%- for tab_index in (1..2) -%}
+          {%- capture tab_label_key -%}season_hero_tab_{{ tab_index }}_label{%- endcapture -%}
+          {%- capture tab_url_key -%}season_hero_tab_{{ tab_index }}_url{%- endcapture -%}
+          {%- if settings[tab_label_key] != blank -%}
+          <a class="fox-season-hero__tab{% if tab_index == 1 %} is-active{% endif %}" href="{{ settings[tab_url_key] | default: '#' | escape }}" setting-id="{{ tab_label_key }}" setting-type="text">{{ settings[tab_label_key] | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- else -%}
+  <h1 class="fox-season__sr-only">{{ page.title | escape }}</h1>
+  {%- endif -%}
+
+  {%- if settings.season_split_show != false -%}
+  <section class="fox-season-split" aria-label="Hai mùa quà">
+    {%- for split_index in (1..2) -%}
+      {%- capture split_show_key -%}season_split_{{ split_index }}_show{%- endcapture -%}
+      {%- capture split_eyebrow_key -%}season_split_{{ split_index }}_eyebrow{%- endcapture -%}
+      {%- capture split_title_key -%}season_split_{{ split_index }}_title{%- endcapture -%}
+      {%- capture split_desc_key -%}season_split_{{ split_index }}_desc{%- endcapture -%}
+      {%- capture split_button_key -%}season_split_{{ split_index }}_button{%- endcapture -%}
+      {%- capture split_url_key -%}season_split_{{ split_index }}_url{%- endcapture -%}
+      {%- capture split_image_key -%}season_split_{{ split_index }}_image{%- endcapture -%}
+      {%- capture split_bg_key -%}season_split_{{ split_index }}_bg{%- endcapture -%}
+      {%- if settings[split_show_key] != false and settings[split_title_key] != blank -%}
+      <article id="season-split-{{ split_index }}" class="fox-season-split__panel" style="--fox-season-split-bg: {{ settings[split_bg_key] | default: '#8C343B' | escape }};">
+        {%- if settings[split_image_key] != blank -%}<div class="fox-season-split__media">{%- include 'render-img' with src: split_image_key, decorative: true, w: '960', h: '720', sizes: '(min-width: 768px) 50vw, 100vw' -%}</div>{%- endif -%}
+        <div class="fox-season-split__body">
+          {%- if settings[split_eyebrow_key] != blank -%}<p class="fox-season__eyebrow" setting-id="{{ split_eyebrow_key }}" setting-type="text">{{ settings[split_eyebrow_key] | escape }}</p>{%- endif -%}
+          <h2 class="fox-season-split__title" setting-id="{{ split_title_key }}" setting-type="text">{%- assign season_title_text = settings[split_title_key] -%}{%- include 'home-title-text' with title_text: season_title_text -%}</h2>
+          {%- if settings[split_desc_key] != blank -%}<p class="fox-season-split__desc" setting-id="{{ split_desc_key }}" setting-type="text">{{ settings[split_desc_key] | escape }}</p>{%- endif -%}
+          {%- if settings[split_button_key] != blank -%}<a class="fox-season__pill" href="{{ settings[split_url_key] | default: '/collections/all' | escape }}" setting-id="{{ split_button_key }}" setting-type="text">{{ settings[split_button_key] | escape }}</a>{%- endif -%}
+        </div>
+      </article>
+      {%- endif -%}
+    {%- endfor -%}
+  </section>
+  {%- endif -%}
+
+  <div class="container">
+    {%- if settings.season_moment_show != false -%}
+    {%- capture moment_items -%}
+      {%- for moment_index in (1..3) -%}
+        {%- capture moment_show_key -%}season_moment_{{ moment_index }}_show{%- endcapture -%}
+        {%- capture moment_image_key -%}season_moment_{{ moment_index }}_image{%- endcapture -%}
+        {%- capture moment_title_key -%}season_moment_{{ moment_index }}_title{%- endcapture -%}
+        {%- capture moment_url_key -%}season_moment_{{ moment_index }}_url{%- endcapture -%}
+        {%- if settings[moment_show_key] != false and settings[moment_title_key] != blank -%}
+        <a class="fox-season-moment__card" href="{{ settings[moment_url_key] | default: '/collections/all' | escape }}">
+          <span class="fox-season-moment__media">{%- include 'render-img' with src: moment_image_key, decorative: true, w: '720', h: '900', sizes: '(min-width: 768px) 33vw, 80vw' -%}</span>
+          <span class="fox-season-moment__title" setting-id="{{ moment_title_key }}" setting-type="text">{{ settings[moment_title_key] | escape }}</span>
+        </a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if moment_items != blank -%}
+    <section class="fox-season-section" aria-labelledby="fox-season-moment">
+      <header class="fox-season-section__head">
+        {%- if settings.season_moment_eyebrow != blank -%}<p class="fox-season__eyebrow" setting-id="season_moment_eyebrow" setting-type="text">{{ settings.season_moment_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-season-moment" class="fox-season__title" setting-id="season_moment_title" setting-type="text">{%- assign season_title_text = settings.season_moment_title -%}{%- include 'home-title-text' with title_text: season_title_text -%}</h2>
+      </header>
+      <div class="fox-season-moment">{{ moment_items }}</div>
+    </section>
+    {%- endif -%}
+    {%- endif -%}
+
+    {%- if settings.season_compare_show != false -%}
+    {%- include 'find-product' with find_handle: settings.season_compare_product -%}
+    {%- if found_product -%}
+    {%- assign compare_product = found_product -%}
+    {%- assign compare_highlight = settings.season_compare_highlight | default: 2 | plus: 0 -%}
+    <section class="fox-season-section" aria-labelledby="fox-season-compare">
+      <header class="fox-season-section__head">
+        {%- if settings.season_compare_eyebrow != blank -%}<p class="fox-season__eyebrow" setting-id="season_compare_eyebrow" setting-type="text">{{ settings.season_compare_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-season-compare" class="fox-season__title" setting-id="season_compare_title" setting-type="text">{%- assign season_title_text = settings.season_compare_title -%}{%- include 'home-title-text' with title_text: season_title_text -%}</h2>
+      </header>
+      <div class="fox-season-compare" style="--fox-season-cols: {{ compare_product.variants.size | at_most: 4 }};">
+        <div class="fox-season-compare__row fox-season-compare__row--head">
+          <span></span>
+          {%- for compare_variant in compare_product.variants limit: 4 -%}
+          <span class="fox-season-compare__cell{% if forloop.index == compare_highlight %} is-highlight{% endif %}">{{ compare_variant.title | remove: 'Hộp ' | escape }}</span>
+          {%- endfor -%}
+        </div>
+        {%- if settings.shop_price_show -%}
+        <div class="fox-season-compare__row">
+          <span class="fox-season-compare__label">Giá</span>
+          {%- for compare_variant in compare_product.variants limit: 4 -%}
+          <span class="fox-season-compare__cell fox-season-compare__price{% if forloop.index == compare_highlight %} is-highlight{% endif %}">{%- if compare_variant.price > 0 -%}{{ compare_variant.price | money }}{%- else -%}{%- include 'product-price-contact' -%}{%- endif -%}</span>
+          {%- endfor -%}
+        </div>
+        {%- endif -%}
+        {%- for row_index in (1..4) -%}
+          {%- capture row_label_key -%}season_compare_row_{{ row_index }}_label{%- endcapture -%}
+          {%- if settings[row_label_key] != blank -%}
+          <div class="fox-season-compare__row">
+            <span class="fox-season-compare__label" setting-id="{{ row_label_key }}" setting-type="text">{{ settings[row_label_key] | escape }}</span>
+            {%- for compare_variant in compare_product.variants limit: 4 -%}
+              {%- capture row_value_key -%}season_compare_row_{{ row_index }}_col_{{ forloop.index }}{%- endcapture -%}
+              <span class="fox-season-compare__cell{% if forloop.index == compare_highlight %} is-highlight{% endif %}" setting-id="{{ row_value_key }}" setting-type="text">{{ settings[row_value_key] | default: '—' | escape }}</span>
+            {%- endfor -%}
+          </div>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if settings.shop_buying and settings.shop_price_show -%}
+        <div class="fox-season-compare__row fox-season-compare__row--action">
+          <span></span>
+          {%- for compare_variant in compare_product.variants limit: 4 -%}
+          <span class="fox-season-compare__cell{% if forloop.index == compare_highlight %} is-highlight{% endif %}">
+            {%- if compare_variant.available and compare_variant.price > 0 -%}
+            <add-to-cart data-variant-id="{{ compare_variant.id }}">
+              <button type="button" class="fox-season-compare__choose{% if forloop.index == compare_highlight %} is-highlight{% endif %}" data-role="trigger" aria-label="Thêm {{ compare_product.title | escape }} – {{ compare_variant.title | escape }} vào giỏ">{{ settings.season_compare_button | default: 'Chọn' | escape }}</button>
+            </add-to-cart>
+            {%- else -%}
+            <span class="fox-season-compare__soldout">Hết hàng</span>
+            {%- endif -%}
+          </span>
+          {%- endfor -%}
+        </div>
+        {%- endif -%}
+      </div>
+    </section>
+    {%- endif -%}
+    {%- endif -%}
+
+    {%- if settings.season_set_show != false -%}
+    {%- capture set_cards -%}
+      {%- for set_index in (1..2) -%}
+        {%- capture set_show_key -%}season_set_{{ set_index }}_show{%- endcapture -%}
+        {%- capture set_image_key -%}season_set_{{ set_index }}_image{%- endcapture -%}
+        {%- capture set_eyebrow_key -%}season_set_{{ set_index }}_eyebrow{%- endcapture -%}
+        {%- capture set_title_key -%}season_set_{{ set_index }}_title{%- endcapture -%}
+        {%- capture set_products_key -%}season_set_{{ set_index }}_products{%- endcapture -%}
+        {%- capture set_button_key -%}season_set_{{ set_index }}_button{%- endcapture -%}
+        {%- if settings[set_show_key] != false and settings[set_title_key] != blank -%}
+          {%- assign set_total = 0 -%}
+          {%- assign set_variant_ids = '' -%}
+          {%- assign set_handles = settings[set_products_key] | split: ',' -%}
+          {%- capture set_thumbs -%}
+            {%- for set_handle in set_handles limit: 4 -%}
+              {%- include 'find-product' with find_handle: set_handle -%}
+              {%- if found_product and found_product.available -%}
+                {%- assign set_variant = found_product.variants.first -%}
+                {%- for variant in found_product.variants -%}{%- if variant.available -%}{%- assign set_variant = variant -%}{%- break -%}{%- endif -%}{%- endfor -%}
+                {%- assign set_total = set_total | plus: set_variant.price -%}
+                {%- assign set_variant_ids = set_variant_ids | append: set_variant.id | append: ',' -%}
+                <a class="fox-season-set__thumb" href="{{ found_product.url }}" title="{{ found_product.title | escape }}"><img src="{{ found_product.featured_image | product_img_url: 'small' }}" alt="{{ found_product.title | escape }}" width="100" height="100" loading="lazy" decoding="async"></a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          <article class="fox-season-set">
+            <div class="fox-season-set__media">{%- include 'render-img' with src: set_image_key, decorative: true, w: '1200', h: '520', sizes: '(min-width: 768px) 50vw, 100vw' -%}</div>
+            <div class="fox-season-set__body">
+              {%- if settings[set_eyebrow_key] != blank -%}<p class="fox-season__eyebrow" setting-id="{{ set_eyebrow_key }}" setting-type="text">{{ settings[set_eyebrow_key] | escape }}</p>{%- endif -%}
+              <h3 class="fox-season-set__title" setting-id="{{ set_title_key }}" setting-type="text">{{ settings[set_title_key] | escape }}</h3>
+              {%- if set_thumbs != blank -%}<div class="fox-season-set__thumbs">{{ set_thumbs }}</div>{%- endif -%}
+              {%- if settings.shop_price_show and set_total > 0 -%}
+              <div class="fox-season-set__foot">
+                <strong class="fox-season-set__total">{{ set_total | money }}</strong>
+                {%- if settings.shop_buying -%}
+                <button type="button" class="fox-season-set__add" data-bundle-variants="{{ set_variant_ids }}" setting-id="{{ set_button_key }}" setting-type="text">{{ settings[set_button_key] | default: 'Thêm cả set' | escape }}</button>
+                {%- endif -%}
+              </div>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if set_cards != blank -%}
+    <section class="fox-season-section fox-season-sets" aria-label="Set quà gợi ý">{{ set_cards }}</section>
+    {%- endif -%}
+    {%- endif -%}
+
+    {%- if settings.season_products_show != false -%}
+    {%- assign season_collection = collections[settings.season_products_collection] -%}
+    {%- if season_collection.products.size > 0 -%}
+    {%- assign season_limit = settings.season_products_limit | default: 4 | plus: 0 -%}
+    <section class="fox-season-section" aria-labelledby="fox-season-products">
+      <header class="fox-season-section__head fox-season-section__head--split">
+        <h2 id="fox-season-products" class="fox-season__title" setting-id="season_products_title" setting-type="text">{%- assign season_title_text = settings.season_products_title -%}{%- include 'home-title-text' with title_text: season_title_text -%}</h2>
+        {%- if settings.season_products_link_label != blank -%}<a class="fox-season__more" href="{{ season_collection.url }}" setting-id="season_products_link_label" setting-type="text">{{ settings.season_products_link_label | escape }}</a>{%- endif -%}
+      </header>
+      <div class="fox-collection__grid fox-season__grid">
+        {%- for product in season_collection.products limit: season_limit -%}
+          {%- include 'product-loop' with grid: '' -%}
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif -%}
+    {%- endif -%}
+
+    {%- if settings.season_story_show != false and settings.season_story_title != blank -%}
+    <section class="fox-season-section fox-season-story" aria-labelledby="fox-season-story">
+      <div class="fox-season-story__media">{%- include 'render-img' with src: 'season_story_image', decorative: true, w: '960', h: '720', sizes: '(min-width: 768px) 50vw, 100vw' -%}</div>
+      <div class="fox-season-story__body">
+        {%- if settings.season_story_eyebrow != blank -%}<p class="fox-season__eyebrow" setting-id="season_story_eyebrow" setting-type="text">{{ settings.season_story_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-season-story" class="fox-season__title" setting-id="season_story_title" setting-type="text">{%- assign season_title_text = settings.season_story_title -%}{%- include 'home-title-text' with title_text: season_title_text -%}</h2>
+        {%- if settings.season_story_desc != blank -%}<p class="fox-season-story__desc" setting-id="season_story_desc" setting-type="textarea">{{ settings.season_story_desc | escape }}</p>{%- endif -%}
+        {%- if settings.season_story_button != blank -%}<a class="fox-season__more" href="{{ settings.season_story_url | default: '/blogs/news' | escape }}" setting-id="season_story_button" setting-type="text">{{ settings.season_story_button | escape }}</a>{%- endif -%}
+      </div>
+    </section>
+    {%- endif -%}
+
+    {%- if settings.season_care_show != false -%}
+    {%- capture care_items -%}
+      {%- for care_index in (1..4) -%}
+        {%- capture care_show_key -%}season_care_{{ care_index }}_show{%- endcapture -%}
+        {%- capture care_icon_key -%}season_care_{{ care_index }}_icon{%- endcapture -%}
+        {%- capture care_title_key -%}season_care_{{ care_index }}_title{%- endcapture -%}
+        {%- capture care_desc_key -%}season_care_{{ care_index }}_desc{%- endcapture -%}
+        {%- if settings[care_show_key] != false and settings[care_title_key] != blank -%}
+        <li class="fox-season-care__item">
+          <span class="fox-season-care__icon" aria-hidden="true">
+            {%- case settings[care_icon_key] -%}
+              {%- when 'seal' -%}<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>
+              {%- when 'cool' -%}<svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>
+              {%- when 'time' -%}<svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/></svg>
+              {%- else -%}<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            {%- endcase -%}
+          </span>
+          <strong setting-id="{{ care_title_key }}" setting-type="text">{{ settings[care_title_key] | escape }}</strong>
+          {%- if settings[care_desc_key] != blank -%}<p setting-id="{{ care_desc_key }}" setting-type="text">{{ settings[care_desc_key] | escape }}</p>{%- endif -%}
+        </li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if care_items != blank -%}
+    <section class="fox-season-section" aria-labelledby="fox-season-care">
+      <header class="fox-season-section__head">
+        {%- if settings.season_care_eyebrow != blank -%}<p class="fox-season__eyebrow" setting-id="season_care_eyebrow" setting-type="text">{{ settings.season_care_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-season-care" class="fox-season__title" setting-id="season_care_title" setting-type="text">{%- assign season_title_text = settings.season_care_title -%}{%- include 'home-title-text' with title_text: season_title_text -%}</h2>
+      </header>
+      <ul class="fox-season-care">{{ care_items }}</ul>
+    </section>
+    {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>

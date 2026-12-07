@@ -1,0 +1,108 @@
+{%- assign builder_title = settings.gift_builder_title | default: 'Tự tay *soạn giỏ quà*' -%}
+<div class="fox-gift-builder">
+  <div class="container">
+    {%- include 'component-breadcrumb' with container: false, bgColor: 'transparent' -%}
+    <header class="fox-gift-builder__header">
+      <div>
+        {%- if settings.gift_builder_eyebrow != blank -%}<p class="fox-mix__eyebrow" setting-id="gift_builder_eyebrow" setting-type="text">{{ settings.gift_builder_eyebrow | escape }}</p>{%- endif -%}
+        <h1 id="fox-mix-title" class="fox-gift-builder__title" setting-id="gift_builder_title" setting-type="text">{%- include 'home-title-text' with title_text: builder_title -%}</h1>
+      </div>
+      {%- if settings.gift_builder_note != blank -%}<p class="fox-gift-builder__note" setting-id="gift_builder_note" setting-type="text">{{ settings.gift_builder_note | escape }}</p>{%- endif -%}
+    </header>
+  </div>
+
+  {%- assign mix_gift_page = true -%}
+  {%- include 'home-mix-gift' -%}
+  {%- assign mix_gift_page = false -%}
+
+  {%- unless settings.shop_buying and settings.shop_price_show -%}
+  <div class="container"><p class="fox-gift-builder__closed">Tính năng soạn giỏ quà đang tạm đóng. Vui lòng liên hệ hotline để được tư vấn.</p></div>
+  {%- endunless -%}
+
+  <div class="container">
+    {%- if settings.gift_builder_presets_show != false and settings.shop_buying and settings.shop_price_show -%}
+    {%- capture builder_presets_html -%}
+      {%- for preset_index in (1..3) -%}
+        {%- capture preset_show_key -%}gift_builder_preset_{{ preset_index }}_show{%- endcapture -%}
+        {%- capture preset_title_key -%}gift_builder_preset_{{ preset_index }}_title{%- endcapture -%}
+        {%- capture preset_desc_key -%}gift_builder_preset_{{ preset_index }}_desc{%- endcapture -%}
+        {%- capture preset_products_key -%}gift_builder_preset_{{ preset_index }}_products{%- endcapture -%}
+        {%- capture preset_container_key -%}gift_builder_preset_{{ preset_index }}_container{%- endcapture -%}
+        {%- capture preset_image_key -%}gift_builder_preset_{{ preset_index }}_image{%- endcapture -%}
+        {%- if settings[preset_show_key] != false and settings[preset_title_key] != blank and settings[preset_products_key] != blank -%}
+          {%- assign preset_container_index = settings[preset_container_key] | default: 1 | plus: 0 -%}
+          {%- capture preset_container_type_key -%}mix_gift_container_{{ preset_container_index }}_type{%- endcapture -%}
+          {%- capture preset_container_handle_key -%}mix_gift_container_{{ preset_container_index }}_product{%- endcapture -%}
+          {%- assign preset_total = 0 -%}
+          {%- unless settings[preset_container_type_key] == 'free' -%}
+            {%- assign preset_container_handle = settings[preset_container_handle_key] | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
+            {%- include 'find-product' with find_handle: preset_container_handle -%}
+            {%- if found_product -%}{%- assign preset_total = found_product.variants.first.price -%}{%- endif -%}
+          {%- endunless -%}
+          {%- assign preset_handles = settings[preset_products_key] | split: ',' -%}
+          {%- assign preset_first = true -%}
+          {%- capture preset_items_json -%}
+            {%- for preset_handle in preset_handles -%}
+              {%- include 'find-product' with find_handle: preset_handle -%}
+              {%- if found_product and found_product.available -%}
+                {%- assign preset_total = preset_total | plus: found_product.variants.first.price -%}
+                {%- unless preset_first -%},{%- endunless -%}{%- assign preset_first = false -%}
+                {"id": {{ found_product.variants.first.id }}, "title": {{ found_product.title | json }}, "price": {{ found_product.variants.first.price }}, "image": {{ found_product.featured_image | product_img_url: 'large' | default: '' | json }}}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- unless preset_first -%}
+          <article class="fox-gift-builder__preset">
+            <div class="fox-gift-builder__preset-media">{%- include 'render-img' with src: preset_image_key, decorative: true, w: '640', h: '320' -%}</div>
+            <div class="fox-gift-builder__preset-body">
+              <h3 class="fox-gift-builder__preset-title" setting-id="{{ preset_title_key }}" setting-type="text">{{ settings[preset_title_key] | escape }}</h3>
+              {%- if settings[preset_desc_key] != blank -%}<p class="fox-gift-builder__preset-desc" setting-id="{{ preset_desc_key }}" setting-type="text">{{ settings[preset_desc_key] | escape }}</p>{%- endif -%}
+              <div class="fox-gift-builder__preset-foot">
+                <b>{{ preset_total | money }}</b>
+                <button type="button" class="btn btn-secondary fox-gift-builder__preset-btn" button-effect data-mix-preset>
+                  <script type="application/json">{"container": {{ preset_container_index }}, "items": [{{ preset_items_json | strip }}]}</script>
+                  <span class="btn__label" setting-id="gift_builder_preset_button" setting-type="text">{{ settings.gift_builder_preset_button | default: 'Dùng giỏ này' | escape }}</span>
+                  <span data-btn-effect-span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </article>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if builder_presets_html != blank -%}
+    <section class="fox-gift-builder__section" aria-labelledby="fox-gift-builder-presets">
+      <header class="fox-gift-builder__section-head">
+        <div>
+          {%- if settings.gift_builder_presets_eyebrow != blank -%}<p class="fox-mix__eyebrow" setting-id="gift_builder_presets_eyebrow" setting-type="text">{{ settings.gift_builder_presets_eyebrow | escape }}</p>{%- endif -%}
+          <h2 id="fox-gift-builder-presets" class="fox-gift-builder__section-title" setting-id="gift_builder_presets_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.gift_builder_presets_title -%}</h2>
+        </div>
+        {%- if settings.gift_builder_presets_note != blank -%}<p class="fox-gift-builder__note" setting-id="gift_builder_presets_note" setting-type="text">{{ settings.gift_builder_presets_note | escape }}</p>{%- endif -%}
+      </header>
+      <div class="fox-gift-builder__presets">{{ builder_presets_html }}</div>
+    </section>
+    {%- endif -%}
+    {%- endif -%}
+
+    {%- if settings.gift_builder_howto_show != false -%}
+    {%- assign howto_count = 0 -%}
+    {%- capture howto_items -%}
+      {%- for howto_index in (1..4) -%}
+        {%- capture howto_show_key -%}gift_builder_howto_{{ howto_index }}_show{%- endcapture -%}
+        {%- capture howto_title_key -%}gift_builder_howto_{{ howto_index }}_title{%- endcapture -%}
+        {%- capture howto_desc_key -%}gift_builder_howto_{{ howto_index }}_desc{%- endcapture -%}
+        {%- if settings[howto_show_key] != false and settings[howto_title_key] != blank -%}
+        {%- assign howto_count = howto_count | plus: 1 -%}
+        <li class="fox-gift-builder__howto-item">
+          <span class="fox-gift-builder__howto-index" aria-hidden="true">{{ howto_count }}</span>
+          <strong setting-id="{{ howto_title_key }}" setting-type="text">{{ settings[howto_title_key] | escape }}</strong>
+          {%- if settings[howto_desc_key] != blank -%}<p setting-id="{{ howto_desc_key }}" setting-type="textarea">{{ settings[howto_desc_key] | escape }}</p>{%- endif -%}
+        </li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if howto_count > 0 -%}<ol class="fox-gift-builder__howto" role="list" style="--fox-howto-cols: {{ howto_count }};">{{ howto_items }}</ol>{%- endif -%}
+    {%- endif -%}
+  </div>
+</div>

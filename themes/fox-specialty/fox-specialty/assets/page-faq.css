@@ -1,0 +1,354 @@
+.fox-faq {
+  --fox-faq-ink: var(--color-text-theme, #34352F);
+  --fox-faq-muted: rgb(52 53 47 / 70%);
+  --fox-faq-line: var(--color-border, #DED8CA);
+  --fox-faq-sand: #EDE6D6;
+  --fox-faq-accent: var(--color-btn-bg-primary, #8C343B);
+  --fox-faq-gold: var(--fox-color-gold, #B48A4B);
+  display: block;
+  padding-bottom: clamp(5.6rem, 7vw, 8rem);
+  color: var(--fox-faq-ink);
+}
+
+.fox-faq [hidden] {
+  display: none !important;
+}
+
+.fox-faq .fox-faq__hero {
+  padding: clamp(4.8rem, 6vw, 6.4rem) 0;
+  border-radius: 0;
+  text-align: center;
+}
+
+.fox-faq__hero-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+}
+
+.fox-faq .fox-faq__eyebrow {
+  margin: 0;
+  color: #E0BF86;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+.fox-faq .fox-faq__title {
+  margin: 0;
+  color: #F7F4EC;
+  font-size: clamp(3.6rem, 5.4vw, 6.4rem);
+  line-height: 1.1;
+}
+
+.fox-faq .fox-faq__title em {
+  color: #E0BF86;
+}
+
+.fox-faq .fox-faq__desc {
+  max-width: 60rem;
+  margin: 0;
+  color: rgb(247 244 236 / 78%);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+.fox-faq__container {
+  padding-top: clamp(3.2rem, 4vw, 4.8rem);
+}
+
+.fox-faq__body {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.fox-faq__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 2.4rem;
+}
+
+.fox-faq .fox-faq__group {
+  padding: 3.2rem 2.8rem 3.6rem;
+  color: var(--fox-faq-ink);
+  background: #FBF9F4;
+  border: 0;
+  border-radius: 2.8rem;
+  box-shadow: 0 1.6rem 4rem rgb(52 53 47 / 8%);
+  scroll-margin-top: calc(var(--fox-header-height, 64px) + 2rem);
+}
+
+.fox-faq .fox-faq__group-title {
+  margin: 0 0 2.2rem;
+  font-size: clamp(2.4rem, 2.2vw, 2.8rem);
+  line-height: 1.25;
+}
+
+.fox-faq__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.fox-faq__list .fox-accordion__item {
+  background: #fff;
+  border: 1px solid var(--fox-faq-line);
+  border-radius: 1.4rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.fox-faq__list .fox-accordion__item:hover {
+  border-color: rgb(180 138 75 / 60%);
+}
+
+.fox-faq__list .fox-accordion__item:has(> button[aria-expanded="true"]) {
+  border-color: var(--fox-faq-gold);
+}
+
+.fox-faq__list .fox-accordion__item > button {
+  gap: 1.6rem;
+  padding: 2rem 2.2rem;
+  color: var(--fox-faq-ink);
+  font-family: var(--base-font);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.fox-faq__list .fox-accordion__item > button::after {
+  --fox-faq-icon: var(--fox-faq-accent);
+  width: 3rem;
+  height: 3rem;
+  margin-left: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--fox-faq-icon), var(--fox-faq-icon)) center / 1rem .16rem no-repeat,
+    linear-gradient(var(--fox-faq-icon), var(--fox-faq-icon)) center / .16rem 1rem no-repeat,
+    var(--fox-faq-sand);
+  transform: none;
+  transition: background-color .2s ease, transform .25s ease;
+}
+
+.fox-faq__list .fox-accordion__item > button[aria-expanded="true"]::after {
+  --fox-faq-icon: #fff;
+  background:
+    linear-gradient(var(--fox-faq-icon), var(--fox-faq-icon)) center / 1rem .16rem no-repeat,
+    var(--fox-faq-accent);
+  transform: rotate(180deg);
+}
+
+.fox-faq__list .fox-accordion__item > button:focus-visible {
+  outline: 2px solid var(--fox-faq-gold);
+  outline-offset: 2px;
+  border-radius: 1.4rem;
+}
+
+.fox-faq .fox-faq__answer {
+  padding: 0 2.2rem 2rem;
+  color: var(--fox-faq-muted);
+  font-size: 1.45rem;
+  line-height: 1.7;
+}
+
+.fox-faq__answer p {
+  margin: 0;
+}
+
+.fox-faq__answer table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+}
+
+.fox-faq__answer :is(th, td) {
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--fox-faq-line);
+  text-align: left;
+}
+
+.fox-faq__answer th {
+  color: var(--fox-faq-ink);
+  background: var(--fox-faq-sand);
+}
+
+.fox-faq .fox-faq__contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 2.4rem;
+  padding: 3.2rem;
+  color: #F7F4EC;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(224 191 134 / 12%) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(160deg, #2A5444 0%, #244B3C 50%, #1A382D 100%);
+  border: 0;
+  border-radius: 2.8rem;
+}
+
+.fox-faq .fox-faq__contact-title {
+  margin: 0;
+  color: inherit;
+  font-size: 2.6rem;
+  line-height: 1.25;
+}
+
+.fox-faq .fox-faq__contact-desc {
+  color: rgb(247 244 236 / 75%);
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.fox-faq__contact > :not(.fox-faq__channels) {
+  grid-column: 1;
+}
+
+.fox-faq__channels {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fox-faq__channel {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  height: 100%;
+  padding: 1.4rem 1.6rem;
+  color: #F7F4EC;
+  background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(224 191 134 / 28%);
+  border-radius: 1.6rem;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.fox-faq__channel:hover {
+  background: rgb(255 255 255 / 12%);
+  border-color: #E0BF86;
+}
+
+.fox-faq__channel-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 3.8rem;
+  height: 3.8rem;
+  color: #244B3C;
+  background: #E0BF86;
+  border-radius: 50%;
+  place-items: center;
+}
+
+.fox-faq__channel-icon svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.fox-faq__channel-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: .2rem;
+}
+
+.fox-faq__channel-text strong {
+  font-size: 1.45rem;
+}
+
+.fox-faq__channel-text span {
+  color: rgb(247 244 236 / 65%);
+  font-size: 1.25rem;
+}
+
+.fox-faq__channel-arrow {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: none;
+  stroke: #E0BF86;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s ease;
+}
+
+.fox-faq__channel:hover .fox-faq__channel-arrow {
+  transform: translateX(2px);
+}
+
+.fox-faq a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.fox-faq__empty {
+  margin: 0;
+  padding: 3.2rem;
+  color: var(--fox-faq-muted);
+  background: #FBF9F4;
+  border-radius: 2.4rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 991px) {
+  .fox-faq__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fox-faq .fox-faq__contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fox-faq__channels {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .fox-faq__groups,
+  .fox-faq__body {
+    gap: 1.6rem;
+  }
+
+  .fox-faq .fox-faq__group {
+    padding: 2.4rem 1.6rem 2.4rem;
+    border-radius: 2.2rem;
+  }
+
+  .fox-faq .fox-faq__group-title {
+    margin-bottom: 1.6rem;
+  }
+
+  .fox-faq__list .fox-accordion__item > button {
+    padding: 1.6rem;
+    font-size: 1.45rem;
+  }
+
+  .fox-faq .fox-faq__answer {
+    padding: 0 1.6rem 1.6rem;
+  }
+
+  .fox-faq .fox-faq__contact {
+    padding: 2.4rem 1.6rem;
+    border-radius: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fox-faq__list .fox-accordion__item,
+  .fox-faq__list .fox-accordion__item > button::after,
+  .fox-faq__channel-arrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,44 @@
+{%- assign blog_handle = settings.latest_stories_blog_handle | default: 'news' | strip -%}
+{%- assign blog = blogs[blog_handle] -%}
+{%- if settings.latest_stories_show and blog != blank and blog.articles != blank -%}
+<section class="fox-latest-stories fox-journal" aria-labelledby="fox-journal-heading">
+  <div class="container">
+    <header class="fox-home-head fox-home-head--split">
+      <div>
+        {%- if settings.latest_stories_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="latest_stories_eyebrow" setting-type="text">{{ settings.latest_stories_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-journal-heading" class="fox-home-title" setting-id="latest_stories_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.latest_stories_title -%}</h2>
+      </div>
+      {%- if settings.latest_stories_cta_label != blank -%}<a class="fox-home-link" href="{{ blog.url | escape }}"><span setting-id="latest_stories_cta_label" setting-type="text">{{ settings.latest_stories_cta_label | escape }}</span> <span aria-hidden="true">→</span></a>{%- endif -%}
+    </header>
+    <div class="fox-journal__grid">
+      {%- for article in blog.articles limit: 4 -%}
+        {%- assign journal_meta = article.tags.first | default: blog.title -%}
+        {%- if forloop.first -%}
+        <article class="fox-journal__lead">
+          <a class="fox-journal__lead-media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+            {%- if article.image -%}<img src="{{ article.image.src | img_url: '1024x1024' }}" alt="" width="1024" height="640" loading="lazy" decoding="async">{%- endif -%}
+          </a>
+          <div class="fox-journal__lead-caption">
+            <p class="fox-journal__meta">{{ journal_meta | escape }} · {{ article.published_at | date: '%d/%m/%Y' }}</p>
+            <h3 class="fox-journal__lead-title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+            <a class="fox-home-link" href="{{ article.url }}">Đọc bài <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        {%- if forloop.length > 1 -%}<div class="fox-journal__side">{%- endif -%}
+        {%- else -%}
+        <article class="fox-journal__item">
+          <a class="fox-journal__item-media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+            {%- if article.image -%}<img src="{{ article.image.src | img_url: 'medium' }}" alt="" width="240" height="180" loading="lazy" decoding="async">{%- endif -%}
+          </a>
+          <div>
+            <p class="fox-journal__meta">{{ journal_meta | escape }}</p>
+            <h3 class="fox-journal__item-title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+          </div>
+        </article>
+        {%- endif -%}
+        {%- if forloop.last and forloop.length > 1 -%}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}

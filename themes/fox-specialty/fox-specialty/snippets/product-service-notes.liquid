@@ -1,0 +1,19 @@
+{%- assign service_notes = 0 -%}
+{%- for i in (1..2) -%}
+  {%- capture service_title_key -%}product_service_{{ i }}_title{%- endcapture -%}
+  {%- if settings[service_title_key] != blank -%}{%- assign service_notes = service_notes | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- if service_notes > 0 -%}
+<ul class="fox-product__services" role="list">
+  {%- for i in (1..2) -%}
+    {%- capture service_title_key -%}product_service_{{ i }}_title{%- endcapture -%}
+    {%- capture service_desc_key -%}product_service_{{ i }}_desc{%- endcapture -%}
+    {%- if settings[service_title_key] != blank -%}
+    <li class="fox-product__service">
+      <b setting-id="{{ service_title_key }}" setting-type="text">{{ settings[service_title_key] | escape }}</b>
+      {%- if settings[service_desc_key] != blank -%}<span setting-id="{{ service_desc_key }}" setting-type="text">{{ settings[service_desc_key] | escape }}</span>{%- endif -%}
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+{%- endif -%}

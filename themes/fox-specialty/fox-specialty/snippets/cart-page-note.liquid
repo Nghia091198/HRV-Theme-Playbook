@@ -1,0 +1,65 @@
+{%- assign invoice_saved = false -%}
+{%- if cart.attributes.invoice == 'yes' and cart.attributes.bill_order_company != blank -%}{%- assign invoice_saved = true -%}{%- endif -%}
+<div class="fox-cart-note">
+  <label class="fox-mini-cart__sr" for="fox-cart-page-note" setting-id="cart_page_note_title" setting-type="text">{{ settings.cart_page_note_title | default: 'Ghi chú đơn hàng' | escape }}</label>
+  <textarea id="fox-cart-page-note" class="fox-cart-field__control fox-cart-note__input" data-role="note-input" rows="2" maxlength="500" placeholder="{{ settings.cart_page_note_placeholder | default: 'Ví dụ: giao giờ hành chính, gói quà…' | escape }}">{{ cart.note }}</textarea>
+
+  {%- if settings.cart_page_invoice_show -%}
+  <cart-invoice class="fox-cart-invoice" data-saved="{{ invoice_saved }}">
+    <div class="fox-cart-invoice__row">
+      <label class="fox-cart-check">
+        <input type="checkbox" data-role="invoice-toggle" aria-haspopup="dialog" aria-controls="fox-cart-invoice-modal"{% if invoice_saved %} checked{% endif %}>
+        <span class="fox-cart-check__mark" aria-hidden="true"></span>
+        <span class="fox-cart-check__label">Xuất hoá đơn VAT</span>
+      </label>
+      <button type="button" class="fox-cart-invoice__edit" data-role="invoice-edit"{% unless invoice_saved %} hidden{% endunless %}>Sửa thông tin</button>
+    </div>
+    <p class="fox-cart-invoice__summary" data-role="invoice-summary"{% unless invoice_saved %} hidden{% endunless %}>
+      {%- if invoice_saved -%}{{ cart.attributes.bill_order_company | escape }} · MST {{ cart.attributes.bill_order_tax_code | escape }}{%- endif -%}
+    </p>
+    <p class="fox-cart-invoice__status" data-role="invoice-status" aria-live="polite"></p>
+
+    <modal-component id="fox-cart-invoice-modal" class="fox-cart-invoice__modal" data-state="closed">
+      <dialog data-role="dialog" aria-labelledby="fox-cart-invoice-title">
+        <div class="fox-cart-invoice__dialog">
+          <header class="fox-cart-invoice__dialog-head">
+            <div>
+              <p class="fox-cart-invoice__eyebrow">Hoá đơn VAT</p>
+              <h3 id="fox-cart-invoice-title">Thông tin xuất hoá đơn</h3>
+              <p class="fox-cart-invoice__dialog-desc">Hoá đơn điện tử được gửi qua email sau khi đơn hàng hoàn tất.</p>
+            </div>
+            <button type="button" class="fox-cart-invoice__close" data-action="close" aria-label="Đóng">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </header>
+          <div class="fox-cart-invoice__form">
+            <label class="fox-cart-field fox-cart-field--wide">
+              <span class="fox-cart-field__label">Tên công ty</span>
+              <input type="text" class="fox-cart-field__control" data-invoice="bill_order_company" placeholder="Tên công ty…" autocomplete="organization" value="{{ cart.attributes.bill_order_company | escape }}" required>
+            </label>
+            <label class="fox-cart-field">
+              <span class="fox-cart-field__label">Mã số thuế</span>
+              <input type="text" class="fox-cart-field__control" data-invoice="bill_order_tax_code" placeholder="Mã số thuế…" inputmode="numeric" pattern="[0-9]{10}([0-9]{3})?|[0-9]{10}-[0-9]{3}" title="Mã số thuế gồm 10 hoặc 13 chữ số" value="{{ cart.attributes.bill_order_tax_code | escape }}" required>
+            </label>
+            <label class="fox-cart-field">
+              <span class="fox-cart-field__label">Email nhận hoá đơn</span>
+              <input type="email" class="fox-cart-field__control" data-invoice="bill_email" placeholder="Email…" autocomplete="email" value="{{ cart.attributes.bill_email | escape }}" required>
+            </label>
+            <label class="fox-cart-field fox-cart-field--wide">
+              <span class="fox-cart-field__label">Địa chỉ công ty</span>
+              <input type="text" class="fox-cart-field__control" data-invoice="bill_order_address" placeholder="Địa chỉ công ty…" autocomplete="street-address" value="{{ cart.attributes.bill_order_address | escape }}" required>
+            </label>
+          </div>
+          <div class="fox-cart-invoice__dialog-actions">
+            <button type="button" class="btn btn-secondary" data-action="close">Huỷ</button>
+            <button type="button" class="btn btn-primary" data-role="invoice-confirm" button-effect>
+              <span class="btn__label">Xác nhận</span>
+              <span data-btn-effect-span aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </dialog>
+    </modal-component>
+  </cart-invoice>
+  {%- endif -%}
+</div>

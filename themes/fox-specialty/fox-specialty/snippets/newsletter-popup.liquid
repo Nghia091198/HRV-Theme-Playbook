@@ -1,0 +1,79 @@
+{%- assign np_visible = false -%}
+{%- if settings.newsletter_popup_show and template == 'index' -%}{%- assign np_visible = true -%}{%- endif -%}
+{%- if np_visible -%}
+{%- assign np_mode = settings.newsletter_popup_mode | default: 'form' -%}
+<newsletter-popup
+  class="fox-np fox-np--{{ np_mode }}"
+  data-mode="{{ np_mode }}"
+  data-delay="{{ settings.newsletter_popup_delay | default: 5 }}"
+  data-days="{{ settings.newsletter_popup_days | default: 3 }}"
+  data-state="idle">
+  <modal-component id="fox-newsletter-popup" class="fox-np__modal" data-state="closed">
+    <dialog data-role="dialog" class="fox-np__dialog" aria-labelledby="fox-np-title">
+      {%- capture np_close -%}
+      <button type="button" class="fox-np__close" data-action="close" aria-label="Đóng">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      {%- endcapture -%}
+
+      {%- if np_mode == 'banner' -%}
+      <div class="fox-np__banner">
+        {{ np_close }}
+        <h2 id="fox-np-title" class="fox-np__sr" setting-id="newsletter_popup_banner_alt" setting-type="text">{{ settings.newsletter_popup_banner_alt | default: shop.name | escape }}</h2>
+        <a class="fox-np__banner-link" href="{{ settings.newsletter_popup_banner_url | default: '/collections/all' | escape }}" data-np-banner>
+          {%- include 'render-img' with src: 'newsletter_popup_banner', src_mobile: 'newsletter_popup_banner_mobile', class: 'fox-np__banner-img', alt: settings.newsletter_popup_banner_alt, w: '800', h: '1200', w_mobile: '720', h_mobile: '1080', sizes: '(min-width: 768px) 460px, 92vw', loading: 'lazy' -%}
+        </a>
+      </div>
+      {%- else -%}
+      <div class="fox-np__panel">
+        <div class="fox-np__media">
+          {%- include 'render-img' with src: 'newsletter_popup_form_image', class: 'fox-np__media-img', decorative: true, w: '800', h: '1000', sizes: '(min-width: 768px) 400px, 100vw', loading: 'lazy' -%}
+        </div>
+        <div class="fox-np__body">
+          {{ np_close }}
+          <div class="fox-np__view" data-np-view="form">
+            {%- if settings.newsletter_popup_badge != blank -%}<span class="fox-np__badge" setting-id="newsletter_popup_badge" setting-type="text">{{ settings.newsletter_popup_badge | escape }}</span>{%- endif -%}
+            {%- if settings.newsletter_popup_eyebrow != blank -%}<p class="fox-np__eyebrow" setting-id="newsletter_popup_eyebrow" setting-type="text">{{ settings.newsletter_popup_eyebrow | escape }}</p>{%- endif -%}
+            <h2 id="fox-np-title" class="fox-np__title" setting-id="newsletter_popup_title" setting-type="text">{{ settings.newsletter_popup_title | default: 'Đăng ký nhận tin' | escape }}</h2>
+            {%- if settings.newsletter_popup_desc != blank -%}<p class="fox-np__desc" setting-id="newsletter_popup_desc" setting-type="textarea">{{ settings.newsletter_popup_desc | escape }}</p>{%- endif -%}
+  {%- capture recaptcha_form_html -%}
+          {%- form 'customer', class: 'fox-np__form' -%}
+              <input type="hidden" name="contact[tags]" value="Đăng ký nhận bản tin, Popup nhận tin">
+              {%- if form.posted_successfully? -%}<span data-np-posted hidden></span>{%- endif -%}
+              <div class="fox-np__field">
+                <label class="fox-np__sr" for="FoxNewsletterPopupEmail">Email</label>
+                <input id="FoxNewsletterPopupEmail" class="fox-np__input" type="email" name="contact[email]" placeholder="{{ settings.newsletter_popup_placeholder | default: 'Email của bạn…' | escape }}" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+                <button class="btn btn-secondary btn-effect--out fox-np__submit" type="submit" button-effect data-np-submit>
+                  <span class="btn__label" data-np-submit-label setting-id="newsletter_popup_button" setting-type="text">{{ settings.newsletter_popup_button | default: 'Nhận mã' | escape }}</span>
+                  <span data-btn-effect-span aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="fox-np__error" data-np-error role="alert" hidden>Không thể đăng ký. Vui lòng kiểm tra lại email.</p>
+            {%- endform -%}
+            {%- if settings.newsletter_popup_notes != blank -%}
+            {%- assign np_notes = settings.newsletter_popup_notes | split: ',' -%}
+            <ul class="fox-np__notes" role="list" setting-id="newsletter_popup_notes" setting-type="text">
+              {%- for np_note in np_notes -%}{%- assign np_note_text = np_note | strip -%}{%- if np_note_text != blank -%}<li>✓ {{ np_note_text | escape }}</li>{%- endif -%}{%- endfor -%}
+            </ul>
+            {%- endif -%}
+{%- endcapture -%}
+{%- include 'recaptcha-defer' -%}
+          </div>
+
+          <div class="fox-np__view fox-np__view--success" data-np-view="success" hidden>
+            <span class="fox-np__success-mark" aria-hidden="true"></span>
+            <h2 class="fox-np__title" tabindex="-1" data-np-success-title setting-id="newsletter_popup_success_title" setting-type="text">{{ settings.newsletter_popup_success_title | default: 'Cảm ơn bạn đã đăng ký!' | escape }}</h2>
+            {%- if settings.newsletter_popup_success_desc != blank -%}<p class="fox-np__desc" setting-id="newsletter_popup_success_desc" setting-type="text">{{ settings.newsletter_popup_success_desc | escape }}</p>{%- endif -%}
+            <button type="button" class="btn btn-secondary btn-effect--out fox-np__done" button-effect data-action="close">
+              <span class="btn__label">Mua sắm ngay</span>
+              <span data-btn-effect-span aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      {%- endif -%}
+    </dialog>
+  </modal-component>
+</newsletter-popup>
+{%- endif -%}
+

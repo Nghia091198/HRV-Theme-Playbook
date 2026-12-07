@@ -1,0 +1,8 @@
+{%- comment -%}all_products không trả sản phẩm trên storefront Haravan — tra theo handle trong collections.all (tối đa 50 sản phẩm đầu).{%- endcomment -%}
+{%- assign found_product = nil -%}
+{%- assign find_handle_clean = find_handle | strip | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
+{%- if find_handle_clean != blank -%}
+  {%- for find_candidate in collections.all.products -%}
+    {%- if find_candidate.handle == find_handle_clean -%}{%- assign found_product = find_candidate -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

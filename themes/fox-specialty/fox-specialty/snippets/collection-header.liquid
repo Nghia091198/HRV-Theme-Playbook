@@ -1,0 +1,12 @@
+{%- if fox_collection_banner != blank -%}
+    <img class="fox-collection__hero-image" src="{{ fox_collection_banner | escape }}" width="1920" height="500" loading="eager" decoding="async" fetchpriority="high" alt="">
+{%- endif -%}
+<div class="container fox-collection__hero-content">
+    {%- include 'component-breadcrumb' with bgColor: 'transparent', textColor: '#ffffff' -%}
+    <div class="fox-collection__hero-heading">
+      <p class="fox-collection__eyebrow" setting-id="collection_eyebrow" setting-type="text">{{ settings.collection_eyebrow | default: 'Bộ sưu tập' | escape }}</p>
+      <h1 class="fox-section__title">{{ collection.title | default: 'Sản phẩm' | escape }}</h1>
+      {%- assign fox_collection_lead = collection.description | strip_html | strip_newlines | strip | truncate: 170 -%}
+      {%- if fox_collection_lead != blank -%}<p class="fox-collection__lead">{{ fox_collection_lead | escape }}</p>{%- endif -%}
+    </div>
+</div>

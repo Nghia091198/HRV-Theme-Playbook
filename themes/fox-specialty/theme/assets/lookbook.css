@@ -193,6 +193,7 @@
   .fox-lookbook__tab { width: 56px; height: 56px; padding: 3px; }
   .fox-lookbook__tab::after { inset: -3px; }
   .fox-lookbook__media { order: 3; }
+  .fox-lookbook__set { order: 4; margin-top: 18px; }
   .fox-lookbook__products {
     position: relative;
     z-index: 3;

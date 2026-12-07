@@ -1,0 +1,196 @@
+{%- assign mix_gift_visible = settings.mix_gift_show -%}
+{%- if mix_gift_page -%}{%- assign mix_gift_visible = true -%}{%- endif -%}
+{%- if mix_gift_visible and settings.shop_buying and settings.shop_price_show -%}
+{%- assign mix_collection_handle = settings.mix_gift_collection -%}
+{%- if mix_gift_page and settings.gift_builder_collection != blank -%}{%- assign mix_collection_handle = settings.gift_builder_collection -%}{%- endif -%}
+{%- assign mix_collection = collections[mix_collection_handle] -%}
+{%- assign mix_limit = settings.mix_gift_limit | default: 12 | plus: 0 -%}
+{%- assign mix_min = 3 -%}
+{%- if mix_collection.products.size > 0 -%}
+{%- include 'link-css-preload' with css_file: 'mix-gift.css', blocking: false -%}
+{%- capture mix_containers_json -%}
+  {%- assign mix_container_first = true -%}
+  {%- for mix_container_index in (1..3) -%}
+    {%- capture mix_container_show_key -%}mix_gift_container_{{ mix_container_index }}_show{%- endcapture -%}
+    {%- capture mix_container_type_key -%}mix_gift_container_{{ mix_container_index }}_type{%- endcapture -%}
+    {%- capture mix_container_product_key -%}mix_gift_container_{{ mix_container_index }}_product{%- endcapture -%}
+    {%- capture mix_container_label_key -%}mix_gift_container_{{ mix_container_index }}_label{%- endcapture -%}
+    {%- capture mix_container_max_key -%}mix_gift_container_{{ mix_container_index }}_max{%- endcapture -%}
+    {%- capture mix_container_image_key -%}mix_gift_container_{{ mix_container_index }}_image{%- endcapture -%}
+    {%- assign mix_container_max = settings[mix_container_max_key] | default: 6 | plus: 0 -%}
+    {%- if mix_container_max < 3 -%}{%- assign mix_container_max = 3 -%}{%- endif -%}
+    {%- assign mix_container_label = settings[mix_container_label_key] | strip -%}
+    {%- assign mix_container_image = settings[mix_container_image_key] -%}
+    {%- assign mix_container_thumb = '' -%}
+    {%- if mix_container_image != blank -%}
+      {%- assign mix_container_thumb = mix_container_image | product_img_url: 'compact' -%}
+    {%- endif -%}
+    {%- assign mix_container_ready = false -%}
+    {%- assign mix_container_variant = 'null' -%}
+    {%- assign mix_container_price = 0 -%}
+    {%- if settings[mix_container_show_key] != false -%}
+      {%- if settings[mix_container_type_key] == 'free' -%}
+        {%- if mix_container_label != blank -%}{%- assign mix_container_ready = true -%}{%- endif -%}
+      {%- else -%}
+        {%- assign mix_container_clean = settings[mix_container_product_key] | split: '/products/' | last | split: '?' | first | split: '#' | first | remove: '/' | strip -%}
+        {%- include 'find-product' with find_handle: mix_container_clean -%}
+        {%- if found_product and found_product.available -%}
+          {%- assign mix_container_ready = true -%}
+          {%- assign mix_container_variant = found_product.variants.first.id -%}
+          {%- assign mix_container_price = found_product.variants.first.price -%}
+          {%- if mix_container_label == blank -%}{%- assign mix_container_label = found_product.title -%}{%- endif -%}
+          {%- if found_product.featured_image -%}
+            {%- assign mix_container_thumb = found_product.featured_image | product_img_url: 'small' -%}
+            {%- if mix_container_image == blank -%}{%- assign mix_container_image = found_product.featured_image | product_img_url: 'large' -%}{%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if mix_container_ready -%}
+      {%- unless mix_container_first -%},{%- endunless -%}
+      {%- assign mix_container_first = false -%}
+      {"index": {{ mix_container_index }}, "variant": {{ mix_container_variant }}, "price": {{ mix_container_price }}, "free": {% if mix_container_variant == 'null' %}true{% else %}false{% endif %}, "label": {{ mix_container_label | json }}, "max": {{ mix_container_max }}, "image": {{ mix_container_image | default: '' | json }}, "thumb": {{ mix_container_thumb | default: '' | json }}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="fox-mix{% if mix_gift_page %} fox-mix--page{% endif %}" aria-labelledby="fox-mix-title">
+  <mix-gift class="fox-mix__inner container" data-state="idle" data-min="{{ mix_min }}" data-page-size="6">
+    <script type="application/json" data-role="containers">[{{ mix_containers_json | strip }}]</script>
+    {%- unless mix_gift_page -%}
+    <header class="fox-mix__head">
+      {%- if settings.mix_gift_eyebrow != blank -%}<p class="fox-mix__eyebrow" setting-id="mix_gift_eyebrow" setting-type="text">{{ settings.mix_gift_eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="fox-mix-title" class="fox-mix__title" setting-id="mix_gift_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.mix_gift_title -%}</h2>
+      {%- if settings.mix_gift_desc != blank -%}<p class="fox-mix__desc" setting-id="mix_gift_desc" setting-type="textarea">{{ settings.mix_gift_desc | escape }}</p>{%- endif -%}
+    </header>
+    {%- else -%}
+    <ol class="fox-mix__steps" role="list">
+      <li class="fox-mix__step" data-step="1">
+        <span class="fox-mix__step-index" aria-hidden="true">1</span>
+        <span class="fox-mix__step-text"><strong setting-id="gift_builder_step_1" setting-type="text">{{ settings.gift_builder_step_1 | default: 'Chọn vỏ quà' | escape }}</strong><span data-role="step-1-note"></span></span>
+      </li>
+      <li class="fox-mix__step" data-step="2">
+        <span class="fox-mix__step-index" aria-hidden="true">2</span>
+        <span class="fox-mix__step-text"><strong setting-id="gift_builder_step_2" setting-type="text">{{ settings.gift_builder_step_2 | default: 'Chọn món' | escape }}</strong><span data-role="step-2-note"></span></span>
+      </li>
+      <li class="fox-mix__step" data-step="3">
+        <span class="fox-mix__step-index" aria-hidden="true">3</span>
+        <span class="fox-mix__step-text"><strong setting-id="gift_builder_step_3" setting-type="text">{{ settings.gift_builder_step_3 | default: 'Tên giỏ & thiệp' | escape }}</strong><span setting-id="gift_builder_step_3_note" setting-type="text">{{ settings.gift_builder_step_3_note | default: 'Đặt tên để phân biệt trong giỏ hàng' | escape }}</span></span>
+      </li>
+    </ol>
+    {%- endunless -%}
+    <div class="fox-mix__layout">
+      <div class="fox-mix__catalog">
+        {%- if mix_gift_page -%}
+        <div class="fox-mix__toolbar">
+          <div class="fox-mix__filters" role="group" aria-label="Lọc theo giá">
+            <button type="button" class="fox-mix__chip" data-mix-filter="price" data-value="0-20000000" aria-pressed="false">Dưới 200.000₫</button>
+            <button type="button" class="fox-mix__chip" data-mix-filter="price" data-value="20000000-50000000" aria-pressed="false">200–500.000₫</button>
+          </div>
+          <label class="fox-mix__sort"><span class="fox-mix__sr-only">Sắp xếp</span>
+            <select data-role="sort">
+              <option value="">Sắp xếp: Gợi ý</option>
+              <option value="price-asc">Giá tăng dần</option>
+              <option value="price-desc">Giá giảm dần</option>
+            </select>
+          </label>
+        </div>
+        {%- endif -%}
+        <ul class="fox-mix__products" role="list" data-role="products">
+          {%- assign mix_count = 0 -%}
+          {%- for product in mix_collection.products -%}
+            {%- if mix_count < mix_limit and product.available -%}
+            {%- assign mix_count = mix_count | plus: 1 -%}
+            <li data-mix-card data-type="{{ product.type | escape }}" data-price="{{ product.variants.first.price }}" data-order="{{ mix_count }}">
+              {%- if product.variants.first.price == 0 -%}
+              <div class="fox-mix__item fox-mix__item--contact">
+                <span class="fox-mix__item-media">{%- if product.featured_image -%}<img src="{{ product.featured_image | product_img_url: 'medium' }}" width="300" height="300" loading="lazy" decoding="async" alt="">{%- endif -%}</span>
+                <span class="fox-mix__item-title">{{ product.title }}</span>
+                <span class="fox-mix__item-price">{%- include 'product-price-contact' -%}</span>
+              </div>
+              {%- else -%}
+                <button type="button" class="fox-mix__item" data-mix-item data-variant-id="{{ product.variants.first.id }}" data-price="{{ product.variants.first.price }}" data-title="{{ product.title | escape }}" aria-pressed="false">
+                  <span class="fox-mix__item-media">{%- if product.featured_image -%}<img src="{{ product.featured_image | product_img_url: 'medium' }}" width="300" height="300" loading="lazy" decoding="async" alt="" data-mix-image>{%- endif -%}</span>
+                  <span class="fox-mix__item-badge" aria-hidden="true">✓ Trong giỏ</span>
+                  <span class="fox-mix__item-title">{{ product.title }}</span>
+                  <span class="fox-mix__item-price">{{ product.variants.first.price | money }}</span>
+                  <span class="fox-mix__item-add" aria-hidden="true"></span>
+                </button>
+              {%- endif -%}
+              <button type="button" class="fox-mix__quick fox-underline-effect" data-action="quickview" data-product-handle="{{ product.handle }}" aria-controls="fox-quick-view-modal" aria-haspopup="dialog" aria-label="Xem nhanh {{ product.title | strip | escape }}">Xem nhanh</button>
+            </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        <p class="fox-mix__empty" data-role="empty" hidden>Chưa có món phù hợp bộ lọc.</p>
+        <nav class="fox-pagination fox-mix__pagination" data-role="pagination" aria-label="Phân trang món quà" hidden></nav>
+      </div>
+
+      <aside class="fox-mix__stage" aria-label="Giỏ quà của bạn">
+        <header class="fox-mix__stage-head">
+          <h3 class="fox-mix__stage-title">Giỏ quà của bạn</h3>
+          <span class="fox-mix__stage-count" data-role="counter"></span>
+        </header>
+        <p class="fox-mix__container-line"><span data-role="container-summary"></span><button type="button" class="fox-mix__link" data-mix-toggle-containers aria-expanded="false" hidden>Đổi vỏ</button></p>
+        <div class="fox-mix__basket" data-role="basket">
+          <img class="fox-mix__basket-back" data-role="stage-image" alt="" width="640" height="560" loading="lazy" decoding="async" hidden>
+          <div class="fox-mix__basket-items" data-role="basket-items"></div>
+          <span class="fox-mix__basket-count" data-role="count" aria-hidden="true">0</span>
+        </div>
+        <div class="fox-mix__progress" data-role="progress" aria-hidden="true"></div>
+        <p class="fox-mix__status" data-role="status" aria-live="polite"></p>
+        <ul class="fox-mix__list" data-role="list" role="list"></ul>
+        <div class="fox-mix__containers" data-role="containers-picker"{% if mix_gift_page %} hidden{% endif %}>
+          <p class="fox-mix__label">Chọn kiểu giỏ</p>
+          <div class="fox-mix__container-options" data-role="container-options"></div>
+        </div>
+        <div class="fox-mix__total"><span data-role="total-label">Tổng (gồm vỏ)</span><b data-role="total">{{ 0 | money }}</b></div>
+        <p class="fox-mix__error" data-role="error" role="alert" hidden></p>
+        <button type="button" class="btn btn-primary fox-mix__submit" button-effect data-role="next" disabled>
+          {%- if mix_gift_page -%}
+          <span class="btn__label" setting-id="gift_builder_next_label" setting-type="text">{{ settings.gift_builder_next_label | default: 'Tiếp tục: Tên giỏ & thiệp →' | escape }}</span>
+          {%- else -%}
+          <span class="btn__label" setting-id="mix_gift_button" setting-type="text">{{ settings.mix_gift_button | default: 'Đặt tên & thêm vào giỏ hàng' | escape }}</span>
+          {%- endif -%}
+          <span data-btn-effect-span aria-hidden="true"></span>
+        </button>
+      </aside>
+    </div>
+
+    <modal-component class="fox-mix-modal" data-role="name-modal" data-state="closed">
+      <dialog data-role="dialog" aria-labelledby="FoxMixModalTitle">
+        <div class="fox-mix-modal__dialog">
+          <button type="button" class="fox-mix-modal__close" data-action="close" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <p class="fox-mix__eyebrow">Bước cuối</p>
+          <h3 id="FoxMixModalTitle" class="fox-mix-modal__title">Đặt tên cho giỏ quà</h3>
+          <p class="fox-mix-modal__desc" setting-id="mix_gift_name_note" setting-type="text">{{ settings.mix_gift_name_note | default: 'Tên giúp phân biệt khi đặt nhiều giỏ quà trong một đơn. Tên sẽ in trên phiếu giao và đơn hàng.' | escape }}</p>
+          <label class="fox-mix__label" for="FoxMixName{% if mix_gift_page %}Page{% endif %}"><span setting-id="mix_gift_name_label" setting-type="text">{{ settings.mix_gift_name_label | default: 'Tên giỏ quà' | escape }}</span> <span class="fox-mix__required" aria-hidden="true">*</span></label>
+          <input id="FoxMixName{% if mix_gift_page %}Page{% endif %}" class="fox-mix__input" type="text" maxlength="30" data-role="name" placeholder="Ví dụ: Quà bố mẹ" autocomplete="off" required aria-required="true">
+          <p class="fox-mix-modal__counter"><span data-role="name-count">0</span>/30 ký tự</p>
+          {%- assign mix_suggestions = settings.mix_gift_name_suggestions | default: 'Quà bố mẹ, Quà sếp, Quà đối tác, Quà bạn thân' | split: ',' -%}
+          <div class="fox-mix-modal__suggest"><span>Gợi ý:</span>
+            {%- for mix_suggestion in mix_suggestions -%}{%- assign mix_suggestion_text = mix_suggestion | strip -%}{%- if mix_suggestion_text != blank -%}<button type="button" class="fox-mix__chip" data-mix-suggest="{{ mix_suggestion_text | escape }}">{{ mix_suggestion_text | escape }}</button>{%- endif -%}{%- endfor -%}
+          </div>
+          <label class="fox-mix__label" for="FoxMixCard{% if mix_gift_page %}Page{% endif %}" setting-id="mix_gift_card_label" setting-type="text">{{ settings.mix_gift_card_label | default: 'Lời nhắn trên thiệp (không bắt buộc)' | escape }}</label>
+          <textarea id="FoxMixCard{% if mix_gift_page %}Page{% endif %}" class="fox-mix__input fox-mix__input--area" maxlength="200" rows="3" data-role="card" placeholder="Chúc bố mẹ năm mới an khang..."></textarea>
+          <div class="fox-mix-modal__summary">
+            <span class="fox-mix-modal__thumb" data-role="summary-thumb"></span>
+            <span class="fox-mix-modal__summary-text"><strong data-role="summary-title"></strong><span data-role="summary-items"></span></span>
+            <b data-role="summary-total"></b>
+          </div>
+          <p class="fox-mix__error" data-role="modal-error" role="alert" hidden></p>
+          <button type="button" class="btn btn-primary fox-mix__submit" button-effect data-role="submit">
+            <span class="btn__label">Thêm giỏ quà vào giỏ hàng</span>
+            <span data-btn-effect-span aria-hidden="true"></span>
+          </button>
+        </div>
+      </dialog>
+    </modal-component>
+  </mix-gift>
+</section>
+{% assign fox_section_script_base = template | split: '.' | first %}<script {% if fox_section_script_base == 'index' or fox_section_script_base == 'product' or fox_section_script_base == 'collection' %}type="fox/deferred" {% endif %}defer src="{{ 'mix-gift.js' | asset_url }}"></script>
+{%- elsif mix_gift_page -%}
+<div class="container"><p class="fox-gift-builder__closed">Chưa có món nào để soạn giỏ. Vui lòng quay lại sau hoặc liên hệ hotline để được tư vấn.</p></div>
+{%- endif -%}
+{%- endif -%}

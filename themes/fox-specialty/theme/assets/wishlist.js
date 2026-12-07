@@ -348,12 +348,13 @@
     // Same rule as the card add-to-cart button: every in-stock product, first available variant.
     #summaryData() {
       const available = this.#products.filter((product) => product.available);
-      const onSale = this.#products.filter((product) => Number(product.compare_at_price) > Number(product.price));
+      const priced = (product) => Number(product.price) > 0;
+      const onSale = this.#products.filter((product) => priced(product) && Number(product.compare_at_price) > Number(product.price));
       const addable = available
-        .map((product) => ({ product, variant: (product.variants || []).find((variant) => variant.available !== false) }))
+        .map((product) => ({ product, variant: (product.variants || []).find((variant) => variant.available !== false && Number(variant.price) > 0) }))
         .filter((entry) => entry.variant);
       const value = this.#products.reduce((sum, product) => sum + Number(product.price || 0), 0);
-      const savings = this.#products.reduce((sum, product) => {
+      const savings = this.#products.filter(priced).reduce((sum, product) => {
         const compare = Number(product.compare_at_price || 0);
         const price = Number(product.price || 0);
         return compare > price ? sum + compare - price : sum;

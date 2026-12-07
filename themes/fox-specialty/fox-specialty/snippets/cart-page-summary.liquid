@@ -1,0 +1,58 @@
+{%- assign delivery_value = cart.attributes['Delivery Time'] -%}
+<section class="fox-cart-summary" aria-labelledby="fox-cart-summary-title">
+  <h2 id="fox-cart-summary-title" class="fox-cart-summary__title" setting-id="cart_page_summary_title" setting-type="text">{{ settings.cart_page_summary_title | default: 'Tổng đơn' | escape }}</h2>
+  <dl class="fox-cart-summary__rows">
+    <div class="fox-cart-summary__row"><dt>Tạm tính</dt><dd data-role="side-total">{{ cart.total_price | money }}</dd></div>
+    {%- assign cart_wrap_label = settings.cart_page_wrap_label | default: 'Gói quà & thiệp' -%}
+    <div class="fox-cart-summary__row"><dt setting-id="cart_page_wrap_label" setting-type="text">{{ cart_wrap_label | escape }}</dt><dd setting-id="cart_page_wrap_value" setting-type="text">{{ settings.cart_page_wrap_value | default: 'Miễn phí' | escape }}</dd></div>
+  </dl>
+
+  {%- if settings.cart_page_delivery_show -%}
+  <cart-delivery class="fox-cart-delivery"
+    data-start="{{ settings.cart_page_delivery_start | default: 8 }}"
+    data-end="{{ settings.cart_page_delivery_end | default: 21 }}"
+    data-value="{{ delivery_value | escape }}">
+    <fieldset class="fox-cart-delivery__modes">
+      <legend class="fox-cart-delivery__label" setting-id="cart_page_delivery_title" setting-type="text">{{ settings.cart_page_delivery_title | default: 'Thời gian giao hàng' | escape }}</legend>
+      <label class="fox-cart-radio">
+        <input type="radio" name="fox-cart-delivery-mode" value="asap" data-role="mode">
+        <span class="fox-cart-radio__mark" aria-hidden="true"></span>
+        <span>Giao khi có hàng</span>
+      </label>
+      <label class="fox-cart-radio">
+        <input type="radio" name="fox-cart-delivery-mode" value="schedule" data-role="mode">
+        <span class="fox-cart-radio__mark" aria-hidden="true"></span>
+        <span>Chọn thời gian</span>
+      </label>
+    </fieldset>
+    <div class="fox-cart-delivery__schedule" data-role="schedule" hidden>
+      <label class="fox-cart-field">
+        <span class="fox-cart-field__label">Ngày giao</span>
+        <input type="date" class="fox-cart-field__control" data-role="date" required>
+      </label>
+      <label class="fox-cart-field">
+        <span class="fox-cart-field__label">Khung giờ</span>
+        <select class="fox-cart-field__control" data-role="slot" required></select>
+      </label>
+      {%- if settings.cart_page_delivery_tip != blank -%}
+      <p class="fox-cart-delivery__tip" role="note">
+        <span class="fox-cart-delivery__tip-icon" aria-hidden="true">!</span>
+        <span setting-id="cart_page_delivery_tip" setting-type="text">{{ settings.cart_page_delivery_tip | escape }}</span>
+      </p>
+      {%- endif -%}
+    </div>
+    <p class="fox-cart-delivery__status" data-role="status" aria-live="polite"></p>
+  </cart-delivery>
+  {%- endif -%}
+
+  <div class="fox-cart-summary__total">
+    <span>Tổng</span>
+    <strong data-role="side-total">{{ cart.total_price | money }}</strong>
+  </div>
+  <p class="fox-cart-summary__notes">Phí vận chuyển được tính ở bước thanh toán.</p>
+  <a href="/checkout" class="btn btn-primary fox-cart-summary__checkout" button-effect>
+    <span class="btn__label">Thanh toán</span>
+    <svg class="btn--icon icon-svg" aria-hidden="true"><use xlink:href="#ic-arrow-right"></use></svg>
+    <span data-btn-effect-span aria-hidden="true"></span>
+  </a>
+</section>

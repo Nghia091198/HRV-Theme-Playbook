@@ -1,0 +1,33 @@
+{%- assign card_article = blog_card_article -%}
+{%- assign card_title = card_article.title | strip -%}
+{%- assign card_summary = card_article.excerpt | strip_html | strip -%}
+{%- if card_summary == blank -%}{%- assign card_summary = card_article.content | strip_html | strip -%}{%- endif -%}
+{%- assign card_summary = card_summary | strip_newlines | truncate: 150 -%}
+{%- assign card_topic = blank -%}
+{%- for card_tag in card_article.tags -%}
+  {%- assign card_tag_prefix = card_tag | slice: 0, 3 -%}
+  {%- if card_tag_prefix != 'sp:' -%}{%- assign card_topic = card_tag -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+<article class="fox-blog-card">
+  <div class="fox-blog-card__media-wrap">
+  <a class="fox-blog-card__media" href="{{ card_article.url | escape }}" tabindex="-1" aria-hidden="true">
+    {%- if card_article.image -%}
+    <img
+      src="{{ card_article.image.src | product_img_url: 'grande' }}"
+      srcset="{{ card_article.image.src | product_img_url: 'grande' }} 600w, {{ card_article.image.src | product_img_url: '1024x1024' }} 1024w"
+      sizes="(min-width: 992px) 30vw, (min-width: 576px) 50vw, 100vw"
+      width="900"
+      height="560"
+      alt="{{ card_article.image.alt | default: card_title | escape }}"
+      loading="lazy"
+      decoding="async">
+    {%- else -%}
+    <span class="fox-blog-card__placeholder"></span>
+    {%- endif -%}
+  </a>
+  <time class="fox-blog-card__date" datetime="{{ card_article.published_at | date: '%Y-%m-%d' }}">{{ card_article.published_at | date: '%d/%m/%Y' }}</time>
+  </div>
+  {%- if card_topic != blank -%}<p class="fox-blog-card__meta">{{ card_topic | escape }}</p>{%- endif -%}
+  <h3 class="fox-blog-card__title"><a href="{{ card_article.url | escape }}">{{ card_title | escape }}</a></h3>
+  {%- if card_summary != blank -%}<p class="fox-blog-card__summary">{{ card_summary | escape }}</p>{%- endif -%}
+</article>

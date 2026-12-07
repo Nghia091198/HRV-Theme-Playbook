@@ -1,0 +1,118 @@
+{%- capture article_full_url -%}{{ shop.url }}{{ article.url }}{%- endcapture -%}
+{%- assign article_has_sidebar = true -%}
+{%- if settings.article_show_sidebar == false -%}{%- assign article_has_sidebar = false -%}{%- endif -%}
+{%- assign article_topic = blank -%}
+{%- assign article_product_handles = '' -%}
+{%- for article_tag in article.tags -%}
+  {%- assign article_tag_prefix = article_tag | slice: 0, 3 -%}
+  {%- if article_tag_prefix == 'sp:' -%}
+    {%- assign article_product_handle = article_tag | remove_first: 'sp:' | strip -%}
+    {%- assign article_product_handles = article_product_handles | append: article_product_handle | append: ',' -%}
+  {%- elsif article_topic == blank -%}
+    {%- assign article_topic = article_tag -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign article_overlay = settings.article_banner_overlay_opacity | default: 42 | plus: 0 -%}
+
+<div class="fox-blog fox-story{% unless article_has_sidebar %} fox-story--no-sidebar{% endunless %}">
+  <header class="fox-story__hero" style="--fox-story-overlay: {{ article_overlay }}%;">
+    <div class="fox-story__cover">
+      {%- if article.image -%}
+      <img
+        src="{{ article.image.src | product_img_url: '1024x1024' }}"
+        srcset="{{ article.image.src | product_img_url: '1024x1024' }} 1024w, {{ article.image.src | product_img_url: '2048x2048' }} 2048w"
+        sizes="100vw"
+        width="1920"
+        height="900"
+        alt="{{ article.image.alt | default: article.title | escape }}"
+        fetchpriority="high"
+        decoding="async">
+      {%- elsif settings.article_banner_desktop != blank -%}
+      <picture>
+        {%- if settings.article_banner_mobile != blank -%}<source media="(max-width: 767px)" srcset="{{ settings.article_banner_mobile | img_url: '1024x1024' }}">{%- endif -%}
+        <img src="{{ settings.article_banner_desktop | img_url: '2048x2048' }}" alt="" width="1920" height="900" fetchpriority="high" decoding="async">
+      </picture>
+      {%- endif -%}
+    </div>
+    <div class="container fox-story__hero-inner">
+      <p class="fox-story__meta">
+        {%- if article_topic != blank -%}<a href="{{ blog.url | escape }}/tagged/{{ article_topic | handleize }}">{{ article_topic | escape }}</a>{%- endif -%}
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time>
+      </p>
+      <h1 class="fox-story__title">{{ article.title | escape }}</h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="fox-story__layout">
+      <main class="fox-story__main">
+        {%- if settings.article_show_toc != false -%}
+        <div id="tableofcontent" tableofcontent-target="#fox-article-content" tableofcontent-title="{{ settings.article_toc_title | default: 'Mục lục' | escape }}" tableofcontent-count-label="mục" hidden></div>
+        {%- endif -%}
+        <div id="fox-article-content" class="rte fox-story__content">{{ article.content }}</div>
+
+        {%- if settings.article_show_share != false -%}
+        <div class="fox-story__share">
+          {%- assign share_url = article_full_url -%}
+          {%- assign share_title = article.title -%}
+          {%- assign share_label = 'Chia sẻ' -%}
+          {%- include 'component-share' -%}
+        </div>
+        {%- endif -%}
+      </main>
+
+      {%- if article_has_sidebar -%}
+      {%- assign sidebar_product_handles = article_product_handles -%}
+      {%- include 'blog-sidebar' -%}
+      {%- endif -%}
+    </div>
+
+    {%- if settings.article_show_related != false -%}
+      {%- assign related_limit = settings.article_related_limit | default: 6 | plus: 0 -%}
+      {%- if related_limit < 1 -%}{%- assign related_limit = 6 -%}{%- endif -%}
+      {%- assign related_count = 0 -%}
+      {%- capture related_html -%}
+        {%- for related_article in blog.articles -%}
+          {%- if related_article.id != article.id and related_count < related_limit -%}
+            {%- assign related_count = related_count | plus: 1 -%}
+            {%- assign blog_card_article = related_article -%}
+            <div class="swiper-slide fox-story__related-slide">
+            {%- include 'blog-article-card' -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign related_title = settings.article_related_title | default: 'Bài viết *liên quan*' -%}
+      {%- if related_count > 0 -%}
+      <section class="fox-story__related" aria-labelledby="fox-article-related-title">
+        <slider-component
+          class="fox-story__related-slider"
+          data-state="idle"
+          data-preset="product"
+          data-autoplay="false"
+          data-loop="false"
+          data-pagination="false"
+          data-navigation="true"
+          data-slides-mobile="auto"
+          data-slides-tablet="auto"
+          data-slides-desktop="auto"
+          data-space-mobile="14"
+          data-space-tablet="20"
+          data-space-desktop="28">
+          <header class="fox-story__related-header">
+            <h2 id="fox-article-related-title" class="fox-section__title fox-section__title--related" setting-id="article_related_title" setting-type="text">{%- include 'home-title-text' with title_text: related_title -%}</h2>
+            {%- assign slider_controls_vertical = false -%}
+            {%- assign slider_controls_floating = false -%}
+            {%- assign slider_controls_label = 'Điều hướng bài viết liên quan' -%}
+            {%- assign slider_controls_item_count = related_count -%}
+            {%- include 'component-slider-controls' -%}
+          </header>
+          <div class="swiper fox-story__related-viewport" data-role="viewport" role="region" aria-label="{{ related_title | remove: '*' | escape }}">
+            <div class="swiper-wrapper">{{ related_html }}</div>
+          </div>
+        </slider-component>
+      </section>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>

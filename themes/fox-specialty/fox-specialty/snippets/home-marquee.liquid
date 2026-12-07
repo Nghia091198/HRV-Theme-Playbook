@@ -1,0 +1,41 @@
+{%- capture fox_marquee_content -%}
+  {%- for i in (1..5) -%}
+    {%- capture fox_marquee_text_key -%}home_marquee_text_{{ i }}{%- endcapture -%}
+    {%- if settings[fox_marquee_text_key] != blank -%}
+      <span class="fox-marquee__text" setting-id="{{ fox_marquee_text_key }}" setting-type="text">{{ settings[fox_marquee_text_key] | escape }}</span>
+      <span class="fox-marquee__star" aria-hidden="true">✦</span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture fox_marquee_sub_content -%}
+  {%- assign fox_marquee_sub_items = settings.home_marquee_sub | newline_to_br | split: '<br />' -%}
+  {%- for fox_marquee_sub_item in fox_marquee_sub_items -%}
+    {%- assign fox_marquee_sub_label = fox_marquee_sub_item | strip -%}
+    {%- if fox_marquee_sub_label != blank -%}
+      <span class="fox-marquee__text">{{ fox_marquee_sub_label | escape }}</span>
+      <span class="fox-marquee__star" aria-hidden="true">✦</span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if settings.home_marquee_show and fox_marquee_content != blank -%}
+<section class="fox-home-marquee" aria-label="{{ settings.home_marquee_label | default: shop.name | escape }}" style="--fox-marquee-background: {{ settings.home_marquee_background | default: '#F7F4EC' | escape }}; --fox-marquee-color: {{ settings.home_marquee_color | default: '#8C343B' | escape }}; --fox-marquee-sub-color: {{ settings.home_marquee_sub_color | default: '#244B3C' | escape }};">
+  <div class="no-container">
+    <fox-marquee class="fox-marquee" direction="{{ settings.home_marquee_direction | default: 'ltr' | escape }}" speed-factor="{{ settings.home_marquee_speed | default: 0.2 | escape }}"{% if settings.home_marquee_pausable %} pausable{% endif %} data-state="idle">
+      <div class="fox-marquee__inner">
+        <div class="fox-marquee__item">
+          {{ fox_marquee_content }}
+        </div>
+      </div>
+    </fox-marquee>
+    {%- if fox_marquee_sub_content != blank -%}
+    <fox-marquee class="fox-marquee fox-marquee--sub" direction="{% if settings.home_marquee_direction == 'rtl' %}ltr{% else %}rtl{% endif %}" speed-factor="{{ settings.home_marquee_speed | default: 0.2 | escape }}"{% if settings.home_marquee_pausable %} pausable{% endif %} data-state="idle" aria-hidden="true" setting-id="home_marquee_sub" setting-type="textarea">
+      <div class="fox-marquee__inner">
+        <div class="fox-marquee__item">
+          {{ fox_marquee_sub_content }}
+        </div>
+      </div>
+    </fox-marquee>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}

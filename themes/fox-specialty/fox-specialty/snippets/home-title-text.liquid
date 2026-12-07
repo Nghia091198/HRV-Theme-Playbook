@@ -1,0 +1,13 @@
+{%- assign home_title_escaped = title_text | escape -%}
+{%- assign home_title_probe = home_title_escaped | append: '#' -%}
+{%- assign home_title_closed_at_end = false -%}
+{%- if home_title_probe contains '*#' -%}{%- assign home_title_closed_at_end = true -%}{%- endif -%}
+{%- assign home_title_parts = home_title_escaped | split: '*' -%}
+{%- for home_title_part in home_title_parts -%}
+  {%- assign home_title_index = forloop.index0 | modulo: 2 -%}
+  {%- assign home_title_accent = false -%}
+  {%- if home_title_index == 1 -%}
+    {%- if forloop.last == false or home_title_closed_at_end -%}{%- assign home_title_accent = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- if home_title_accent -%}<em>{{ home_title_part }}</em>{%- else -%}{{ home_title_part }}{%- endif -%}
+{%- endfor -%}

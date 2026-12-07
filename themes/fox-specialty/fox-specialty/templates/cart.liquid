@@ -1,0 +1,28 @@
+{%- unless settings.shop_buying -%}<script>window.location = '/';</script>{%- endunless -%}
+<main class="fox-cart-page" data-template="cart">
+  <div class="container">
+    {%- include 'component-breadcrumb' with container: false -%}
+    <header class="fox-cart-page__header">
+      {%- assign cart_page_heading = settings.cart_page_heading | default: 'Túi quà *của bạn*' -%}
+      <h1 setting-id="cart_page_heading" setting-type="text">{%- include 'home-title-text' with title_text: cart_page_heading -%}</h1>
+    </header>
+
+    <cart-total class="fox-cart-page__layout" data-item-count="{{ cart.item_count }}">
+      <div class="fox-cart-page__main-col">
+        <cart-root class="fox-cart-page__main fox-mini-cart">
+          {% include 'cart-content' %}
+        </cart-root>
+        <div class="fox-cart-page__note" data-role="cart-side-note"{% if cart.item_count == 0 %} hidden{% endif %}>
+          {%- include 'cart-page-note' -%}
+        </div>
+      </div>
+      <aside class="fox-cart-page__side" data-role="cart-side" aria-label="Thông tin đơn hàng"{% if cart.item_count == 0 %} hidden{% endif %}>
+        {%- include 'cart-page-summary' -%}
+        {%- include 'cart-page-promotions' -%}
+      </aside>
+    </cart-total>
+
+    {%- include 'cart-page-recommend' -%}
+    {%- include 'collection-policy' with policy_context: 'cart' -%}
+  </div>
+</main>

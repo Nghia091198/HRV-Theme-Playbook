@@ -1,0 +1,48 @@
+{%- if settings.hcs_show -%}
+{%- assign hcs_count = 0 -%}
+{%- for i in (1..6) -%}
+  {%- capture k -%}hcs_{{ i }}_show{%- endcapture -%}
+  {%- if settings[k] -%}{%- assign hcs_count = hcs_count | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- if hcs_count > 0 -%}
+<section class="fox-shelf" aria-labelledby="fox-shelf-title">
+  <fox-scroll-row class="fox-shelf__inner container">
+    <header class="fox-shelf__head">
+      <div>
+        {%- if settings.hcs_eyebrow != blank -%}<p class="fox-home-eyebrow" setting-id="hcs_eyebrow" setting-type="text">{{ settings.hcs_eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="fox-shelf-title" class="fox-home-title" setting-id="hcs_title" setting-type="text">{%- include 'home-title-text' with title_text: settings.hcs_title -%}</h2>
+      </div>
+      {%- if hcs_count > 6 -%}
+      <div class="fox-shelf__nav">
+        <button type="button" class="fox-shelf__arrow" data-action="previous" aria-label="Danh mục trước">←</button>
+        <button type="button" class="fox-shelf__arrow fox-shelf__arrow--next" data-action="next" aria-label="Danh mục tiếp theo">→</button>
+      </div>
+      {%- endif -%}
+    </header>
+    <ul class="fox-shelf__list" role="list" data-role="track" style="--fox-shelf-count: {{ hcs_count }}">
+      {%- for i in (1..6) -%}
+        {%- capture k_show -%}hcs_{{ i }}_show{%- endcapture -%}
+        {%- capture k_image -%}hcs_{{ i }}_image{%- endcapture -%}
+        {%- capture k_url -%}hcs_{{ i }}_url{%- endcapture -%}
+        {%- capture k_label -%}hcs_{{ i }}_label{%- endcapture -%}
+        {%- if settings[k_show] -%}
+          {%- assign hcs_label = settings[k_label] | strip -%}
+      <li class="fox-shelf__item">
+        <a class="fox-shelf__link" href="{{ settings[k_url] | default: '/collections/all' | escape }}">
+          <span class="fox-shelf__hook" aria-hidden="true"></span>
+          <span class="fox-shelf__media">
+            {%- include 'render-img' with src: k_image, class: 'fox-shelf__img', decorative: true, w: '400', h: '560', sizes: '(min-width: 992px) 16vw, 45vw' -%}
+          </span>
+          <span class="fox-shelf__cap">
+            <b setting-id="{{ k_label }}" setting-type="text">{{ hcs_label | escape }}</b>
+          </span>
+        </a>
+      </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </fox-scroll-row>
+</section>
+{%- if hcs_count > 6 -%}<script defer src="{{ 'home-scroll-row.js' | asset_url }}"></script>{%- endif -%}
+{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,49 @@
+{%- assign fox_header_menu = settings.header_main_menu | default: 'main-menu' -%}
+{%- assign fox_header_sticky = false -%}
+{%- if settings.header_sticky_enabled -%}{%- assign fox_header_sticky = true -%}{%- endif -%}
+{%- assign fox_header_search = false -%}
+{%- if settings.header_search_show -%}{%- assign fox_header_search = true -%}{%- endif -%}
+{%- assign fox_header_account = false -%}
+{%- if settings.header_account_show -%}{%- assign fox_header_account = true -%}{%- endif -%}
+{%- assign fox_header_cart = false -%}
+{%- if settings.header_cart_show and settings.shop_buying -%}{%- assign fox_header_cart = true -%}{%- endif -%}
+{%- assign fox_header_wishlist = false -%}
+{%- if settings.wishlist_show and settings.header_wishlist_show -%}{%- assign fox_header_wishlist = true -%}{%- endif -%}
+{%- assign fox_menu_left = settings.header_menu_left -%}
+{%- assign fox_menu_right = settings.header_menu_right -%}
+{%- assign fox_nav_split = false -%}
+{%- if settings.header_menu_layout == 'split' -%}
+  {%- if linklists[fox_menu_left].links.size > 0 or linklists[fox_menu_right].links.size > 0 -%}{%- assign fox_nav_split = true -%}{%- endif -%}
+{%- endif -%}
+<a class="fox-skip-link" href="#MainContent">Bỏ qua đến nội dung chính</a>
+<header-component class="fox-header{% if fox_nav_split %} fox-header--split{% endif %}" data-state="ready" data-template-home="false" data-sticky="{{ fox_header_sticky }}" data-nav-split="{{ fox_nav_split }}" data-mega-url="/?view=header-mega">
+  <header class="fox-header__bar" data-role="header">
+    <div class="fox-header__inner container-fluid">
+      {%- if fox_nav_split -%}
+      <nav class="fox-header__nav fox-header__nav--start" aria-label="Điều hướng chính">{%- if linklists[fox_menu_left].links.size > 0 -%}{%- include 'menu' with menuHandle: fox_menu_left -%}{%- endif -%}</nav>
+      {%- endif -%}
+      <div class="fox-header__brand">
+        <button type="button" class="fox-header-action fox-header__menu-toggle js-open-menu-mobile" data-action="open-menu" aria-controls="fox-menu-mobile" aria-expanded="false" aria-label="Mở menu"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></button>
+        <a class="fox-header__logo" href="/" aria-label="{{ shop.name | escape }}">{% if settings.use_logo and settings.logo != blank %}<img src="{{ settings.logo | product_img_url: 'large' }}" width="444" height="184" alt="{{ shop.name | escape }}" setting-id="logo" setting-type="image">{% else %}<span class="fox-header__logo-text" setting-id="logo" setting-type="image">{{ shop.name }}</span>{% endif %}</a>
+      </div>
+      {%- if fox_nav_split -%}
+      <div class="fox-header__end">
+        <nav class="fox-header__nav fox-header__nav--end" aria-label="Điều hướng phụ">{%- if linklists[fox_menu_right].links.size > 0 -%}{%- include 'menu' with menuHandle: fox_menu_right -%}{%- endif -%}</nav>
+      {%- else -%}
+      <nav class="fox-header__nav" aria-label="Điều hướng chính">{%- include 'menu' with menuHandle: fox_header_menu -%}</nav>
+      {%- endif -%}
+      <div class="fox-header__actions">
+        {% if fox_header_search %}<button type="button" class="fox-header-action js-open-search" aria-label="Tìm kiếm" aria-controls="block-search-modal" aria-haspopup="dialog" aria-expanded="false"><svg class="icon-svg" aria-hidden="true"><use xlink:href="#ic-search"></use></svg></button>{% endif %}
+        {% if fox_header_wishlist %}<a class="fox-header-action fox-header-action--wishlist" href="{{ settings.wishlist_page_url | default: '/pages/yeu-thich' | escape }}" aria-label="Danh sách yêu thích"><svg class="icon-svg" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-heart"></use></svg><wishlist-count class="fox-header-action__badge fox-header-action__badge--wishlist" data-label-template="Danh sách yêu thích có {count} sản phẩm" hidden>0</wishlist-count></a>{% endif %}
+        {% if fox_header_account %}{% include 'mini-account' %}{% endif %}
+        {% if fox_header_cart %}<button type="button" class="fox-header-action fox-header-action--cart js-open-cart" data-action="open-cart" aria-label="Giỏ hàng có {{ cart.item_count }} sản phẩm"{% unless template contains 'cart' %} aria-controls="block-cart-modal"{% endunless %}><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#ic-fox-cart"></use></svg><span class="fox-header-action__label">Giỏ</span><span class="fox-header-action__badge">{{ cart.item_count }}</span></button>{% endif %}
+      </div>
+      {%- if fox_nav_split -%}
+      </div>
+      {%- endif -%}
+    </div>
+  </header>
+</header-component>
+<div class="fox-header-spacer" aria-hidden="true"></div>
+
+

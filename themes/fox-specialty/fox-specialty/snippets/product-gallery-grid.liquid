@@ -1,0 +1,20 @@
+{%- if fox_product_context == 'page' and product.images.size > 1 -%}
+{%- assign gallery_grid_limit = 5 -%}
+{%- assign gallery_grid_extra = product.images.size | minus: 4 -%}
+{%- include 'link-css-preload' with css_file: 'product-gallery-viewer.css', blocking: true -%}
+<product-gallery-viewer class="fox-gallery-grid" data-state="idle" data-count="{{ product.images.size }}">
+  <ul class="fox-gallery-grid__list" role="list">
+    {%- for image in product.images limit: gallery_grid_limit -%}
+    <li class="fox-gallery-grid__item{% if forloop.first %} fox-gallery-grid__item--main{% endif %}">
+      <button type="button" class="fox-gallery-grid__tile" data-gallery-open="{{ forloop.index0 }}" aria-label="{% if forloop.last and product.images.size > gallery_grid_limit %}Xem tất cả {{ product.images.size }} ảnh{% else %}Phóng to ảnh {{ forloop.index }}{% endif %}">
+        <img src="{{ image.src | product_img_url: '1024x1024' }}" srcset="{{ image.src | product_img_url: 'grande' }} 600w, {{ image.src | product_img_url: '1024x1024' }} 1024w" sizes="{% if forloop.first %}(min-width: 1200px) 30vw, 50vw{% else %}(min-width: 1200px) 15vw, 25vw{% endif %}" alt="{{ image.alt | default: product.title | strip | escape }}" width="900" height="1125" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async"{% if forloop.first %} data-role="grid-main-image"{% endif %}>
+        {%- if forloop.last and product.images.size > gallery_grid_limit -%}<span class="fox-gallery-grid__more" aria-hidden="true">+{{ gallery_grid_extra }} ảnh</span>{%- endif -%}
+      </button>
+    </li>
+    {%- endfor -%}
+  </ul>
+  <script type="application/json" data-role="gallery-images">[{%- for image in product.images -%}{"src":{{ image.src | product_img_url: 'master' | json }},"thumb":{{ image.src | product_img_url: 'compact' | json }},"alt":{{ image.alt | default: product.title | strip | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+</product-gallery-viewer>
+<script defer src="{{ 'product-gallery-viewer.js' | asset_url }}"></script>
+{%- endif -%}
+

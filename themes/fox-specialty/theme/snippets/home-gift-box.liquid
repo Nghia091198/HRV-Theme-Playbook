@@ -66,8 +66,8 @@
       {%- if settings.shop_price_show -%}
       <p class="fox-gift-box__price">
         <b data-role="price">{%- if gift_box_variant.price > 0 -%}{{ gift_box_variant.price | money }}{%- else -%}{{ settings.product_contact_title | default: 'Liên hệ' | escape }}{%- endif -%}</b>
-        <s data-role="compare"{% unless gift_box_variant.compare_at_price > gift_box_variant.price %} hidden{% endunless %}>{{ gift_box_variant.compare_at_price | money }}</s>
-        {%- if gift_box_variant.compare_at_price > gift_box_variant.price -%}
+        <s data-role="compare"{% unless gift_box_variant.price > 0 and gift_box_variant.compare_at_price > gift_box_variant.price %} hidden{% endunless %}>{{ gift_box_variant.compare_at_price | money }}</s>
+        {%- if gift_box_variant.price > 0 and gift_box_variant.compare_at_price > gift_box_variant.price -%}
           {%- assign gift_box_saving = gift_box_variant.compare_at_price | minus: gift_box_variant.price | times: 100 | divided_by: gift_box_variant.compare_at_price | round -%}
           <span class="fox-gift-box__badge" data-role="badge">-{{ gift_box_saving }}%</span>
         {%- else -%}
@@ -90,7 +90,7 @@
       <div class="fox-gift-box__options" role="radiogroup" aria-label="{{ gift_box.options.first | default: 'Phân loại' | escape }}">
         {%- for gift_box_option in gift_box.variants -%}
         <label class="fox-gift-box__option">
-          <input type="radio" name="fox-gift-box-variant" value="{{ gift_box_option.id }}" data-price="{% if gift_box_option.price > 0 %}{{ gift_box_option.price | money | escape }}{% else %}{{ settings.product_contact_title | default: 'Liên hệ' | escape }}{% endif %}" data-buyable="{% if gift_box_option.price > 0 %}true{% else %}false{% endif %}" data-title="{{ gift_box_option.title | strip | downcase | escape }}" data-compare="{% if gift_box_option.compare_at_price > gift_box_option.price %}{{ gift_box_option.compare_at_price | money | escape }}{% endif %}" data-saving="{% if gift_box_option.compare_at_price > gift_box_option.price %}{{ gift_box_option.compare_at_price | minus: gift_box_option.price | times: 100 | divided_by: gift_box_option.compare_at_price | round }}{% endif %}" data-available="{{ gift_box_option.available }}"{% if gift_box_option.id == gift_box_variant.id %} checked{% endif %}{% unless gift_box_option.available %} disabled{% endunless %}>
+          <input type="radio" name="fox-gift-box-variant" value="{{ gift_box_option.id }}" data-price="{% if gift_box_option.price > 0 %}{{ gift_box_option.price | money | escape }}{% else %}{{ settings.product_contact_title | default: 'Liên hệ' | escape }}{% endif %}" data-buyable="{% if gift_box_option.price > 0 %}true{% else %}false{% endif %}" data-title="{{ gift_box_option.title | strip | downcase | escape }}" data-compare="{% if gift_box_option.price > 0 and gift_box_option.compare_at_price > gift_box_option.price %}{{ gift_box_option.compare_at_price | money | escape }}{% endif %}" data-saving="{% if gift_box_option.price > 0 and gift_box_option.compare_at_price > gift_box_option.price %}{{ gift_box_option.compare_at_price | minus: gift_box_option.price | times: 100 | divided_by: gift_box_option.compare_at_price | round }}{% endif %}" data-available="{{ gift_box_option.available }}"{% if gift_box_option.id == gift_box_variant.id %} checked{% endif %}{% unless gift_box_option.available %} disabled{% endunless %}>
           <span>{{ gift_box_option.title | escape }}</span>
         </label>
         {%- endfor -%}

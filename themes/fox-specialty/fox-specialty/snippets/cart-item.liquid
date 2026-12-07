@@ -1,0 +1,133 @@
+{%- assign cart_item_variant = item.variant -%}
+{%- assign cart_item_max = '' -%}
+{%- if cart_item_variant.inventory_management != blank and cart_item_variant.inventory_policy != 'continue' -%}
+  {%- assign cart_item_max = cart_item_variant.inventory_quantity -%}
+{%- endif -%}
+{%- assign cart_item_combo = item.properties.Combo | append: '' -%}
+{%- assign cart_item_combo_name = '' -%}
+{%- if cart_item_combo != '' -%}
+  {%- assign cart_item_combo_id = cart_item_combo | split: '-' | first -%}
+  {%- assign cart_item_combo_name = cart_item_combo | remove_first: cart_item_combo_id | remove_first: '-' | strip -%}
+{%- endif -%}
+{%- assign cart_item_buyxgety = item.properties.BuyXGetY | append: '' -%}
+{%- assign cart_item_locked = false -%}
+{%- if settings.promotion_app_show and settings.promotion_app != 'none' and settings.promotion_app != blank -%}
+  {%- if item.price == 0 -%}{%- assign cart_item_locked = true -%}{%- endif -%}
+{%- endif -%}
+{%- capture cart_item_gift_token -%}|{{ item.variant_id }}|{%- endcapture -%}
+{%- assign cart_item_gift = false -%}
+{%- if gift_ms_ids contains cart_item_gift_token and item.price == 0 -%}{%- assign cart_item_gift = true -%}{%- assign cart_item_locked = true -%}{%- endif -%}
+
+<div class="fox-mini-cart__item{% if cart_item_combo != '' %} is-combo{% endif %}{% if cart_item_locked %} is-locked{% endif %}{% if cart_item_gift %} is-gift{% endif %}" data-role="item"
+  data-line="{{ cart_item_line }}"
+  data-variant-id="{{ item.variant_id }}"
+  data-quantity="{{ cart_item_quantity }}"
+  data-line-quantity="{{ item.quantity }}"
+  data-basket="{{ cart_item_basket | escape }}"
+  data-unit-price="{{ item.price }}"
+  data-line-price="{{ item.line_price }}"
+  data-compare-at-price="{{ cart_item_variant.compare_at_price | default: 0 }}"
+  data-product-id="{{ item.product_id }}"
+  data-product-handle="{{ item.product.handle | escape }}"
+  {% if cart_item_max != blank %}data-max="{{ cart_item_max }}"{% endif %}
+  data-state="idle">
+
+  <a class="fox-mini-cart__item-image" href="{{ item.product.url }}" data-role="link" title="{{ item.product.title | escape }}">
+    <img data-role="image" src="{{ item.image | img_url: 'small' }}" alt="{{ item.product.title | escape }}" width="88" height="117" loading="lazy" decoding="async">
+  </a>
+
+  <div class="fox-mini-cart__item-main">
+    <a class="fox-mini-cart__item-title" href="{{ item.product.url }}" data-role="link"><span data-role="title">{{ item.product.title | escape }}</span></a>
+
+    <button type="button" class="fox-mini-cart__remove" data-action="remove" aria-label="Xóa {{ item.product.title | escape }}">
+      <svg class="icon-svg" aria-hidden="true"><use xlink:href="#ic-trash"></use></svg>
+    </button>
+
+    {%- if cart_item_gift -%}
+      {%- assign cart_item_gift_label = '' -%}
+      {%- for cart_item_property in item.properties -%}
+        {%- assign cart_item_property_key = cart_item_property.first | append: '' | strip -%}
+        {%- if cart_item_property_key == 'Quà tặng' -%}{%- assign cart_item_gift_label = cart_item_property.last -%}{%- endif -%}
+      {%- endfor -%}
+      <p class="fox-mini-cart__item-promo fox-mini-cart__item-promo--gift"><span>Quà tặng</span> {{ cart_item_gift_label | escape }}</p>
+    {%- endif -%}
+
+    {%- if cart_item_combo_name != '' -%}
+      <p class="fox-mini-cart__item-promo"><span>Combo</span> {{ cart_item_combo_name | escape }}</p>
+    {%- endif -%}
+
+    {%- if item.properties != blank -%}
+      {%- capture cart_item_properties -%}
+        {%- for property in item.properties -%}
+          {%- assign cart_property_key = property.first | append: '' -%}
+          {%- assign cart_property_hidden = false -%}
+          {%- if cart_property_key == 'Combo' or cart_property_key == 'BuyXGetY' or cart_property_key == 'Quà tặng' -%}{%- assign cart_property_hidden = true -%}{%- endif -%}
+          {%- assign cart_property_first = cart_property_key | slice: 0 -%}
+          {%- if cart_property_first == '_' -%}{%- assign cart_property_hidden = true -%}{%- endif -%}
+          {%- if property.last != blank and cart_property_hidden == false -%}<span>{{ property.first | escape }}: {{ property.last | escape }}</span>{%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if cart_item_properties != blank -%}
+      <div class="fox-mini-cart__item-properties">{{ cart_item_properties }}</div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if cart_item_locked == false and cart_item_combo == '' and cart_item_buyxgety == '' and item.product.options != blank and item.product.variants != blank -%}
+      <div class="fox-mini-cart__item-meta" data-role="variants">
+        {%- for option_name in item.product.options -%}
+          {%- assign option_index = forloop.index0 -%}
+          {%- assign option_key = 'option' | append: forloop.index -%}
+          {%- assign cart_selected_option = cart_item_variant.options[option_index] -%}
+          {%- if cart_selected_option == blank -%}{%- assign cart_selected_option = cart_item_variant[option_key] -%}{%- endif -%}
+          {%- capture cart_available_values -%}
+            {%- for variant in item.product.variants -%}
+              {%- if variant.available -%}
+                {%- assign option_value = variant.options[option_index] -%}
+                {%- if option_value == blank -%}{%- assign option_value = variant[option_key] -%}{%- endif -%}
+                {%- unless option_value == blank -%}{{- option_value | url_encode -}}|{%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- assign cart_available_list = cart_available_values | split: '|' -%}
+          {%- assign cart_seen_options = '|' -%}
+          <label class="fox-mini-cart__variant-field">
+            <span class="fox-mini-cart__variant-label visually-hidden">{{ option_name | escape }}</span>
+            <select data-role="variant-option" data-option-index="{{ option_index }}" data-selected-value="{{ cart_selected_option | escape }}" aria-label="{{ option_name | escape }}">
+              {%- for variant in item.product.variants -%}
+                {%- assign option_value = variant.options[option_index] -%}
+                {%- if option_value == blank -%}{%- assign option_value = variant[option_key] -%}{%- endif -%}
+                {%- unless option_value == blank -%}
+                  {%- assign cart_encoded_option = option_value | url_encode -%}
+                  {%- assign cart_option_token = cart_encoded_option | prepend: '|' | append: '|' -%}
+                  {%- unless cart_seen_options contains cart_option_token -%}
+                    {%- assign cart_seen_options = cart_seen_options | append: cart_encoded_option | append: '|' -%}
+                    <option value="{{ option_value | escape }}"{% if cart_selected_option == option_value %} selected{% endif %}{% unless cart_available_list contains cart_encoded_option %} disabled{% endunless %}>{{ option_value | escape }}</option>
+                  {%- endunless -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            </select>
+          </label>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="fox-mini-cart__item-purchase">
+      <div class="fox-mini-cart__item-price" data-role="price">
+        <div class="fox-mini-cart__item-price-values">
+          {%- if cart_item_variant.compare_at_price > item.price -%}
+            <del class="fox-mini-cart__price-original">{{ cart_item_variant.compare_at_price | money }}</del>
+          {%- endif -%}
+          <strong class="fox-mini-cart__price-sale">{{ item.price | money }}</strong>
+        </div>
+      </div>
+
+      {%- for cart_item_property in item.properties -%}<input type="hidden" data-role="line-property" data-key="{{ cart_item_property.first | escape }}" value="{{ cart_item_property.last | escape }}">{%- endfor -%}
+      <div class="core-quantity fox-mini-cart__quantity{% if cart_item_locked %} is-locked{% endif %}">
+        {%- unless cart_item_locked -%}<button type="button" data-action="decrease" aria-label="Giảm số lượng"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 8h9"/></svg></button>{%- endunless -%}
+        <input type="number" data-role="quantity" min="1"{% if cart_item_max != blank %} max="{{ cart_item_max }}"{% endif %} inputmode="numeric" aria-label="Số lượng" value="{{ cart_item_quantity }}"{% if cart_item_locked %} readonly tabindex="-1"{% endif %}>
+        {%- unless cart_item_locked -%}<button type="button" data-action="increase" aria-label="Tăng số lượng"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 8h9M8 3.5v9"/></svg></button>{%- endunless -%}
+      </div>
+    </div>
+  </div>
+</div>
+
