@@ -1,0 +1,42 @@
+{%- layout none -%}
+{
+{%- for product in search.results -%}
+  {%- if product.id -%}
+  "{{ product.id }}": {
+    "id": {{ product.id }},
+    "url": {{ product.url | json }},
+    "handle": {{ product.handle | json }},
+    "title": {{ product.title | json }},
+    "available": {{ product.available }},
+    "image": {{ product.featured_image | product_img_url: 'compact' | json }},
+    "price": {% if product.first_available_variant %}{{ product.first_available_variant.price }}{% else %}{{ product.variants.first.price }}{% endif %},
+    "compare_at_price": {% if product.first_available_variant %}{{ product.first_available_variant.compare_at_price | default: 0 }}{% else %}{{ product.variants.first.compare_at_price | default: 0 }}{% endif %},
+    "first_available": {% if product.first_available_variant %}{{ product.first_available_variant.id }}{% else %}null{% endif %},
+    "options": [
+      {%- for option in product.options -%}
+        {%- assign option_index = forloop.index0 -%}
+        {%- assign option_values = '' -%}
+        {%- for variant in product.variants -%}
+          {%- assign option_values = option_values | append: '|~|' | append: variant.options[option_index] -%}
+        {%- endfor -%}
+        {%- assign option_values = option_values | remove_first: '|~|' | split: '|~|' | uniq -%}
+        { "name": {{ option | append: '' | json }}, "values": [{%- for value in option_values -%}{{ value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}] }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ],
+    "variants": [
+      {%- for variant in product.variants -%}
+      {
+        "id": {{ variant.id }},
+        "title": {{ variant.title | json }},
+        "available": {{ variant.available }},
+        "price": {{ variant.price }},
+        "compare_at_price": {{ variant.compare_at_price | default: 0 }},
+        "image": {% if variant.image %}{{ variant.image | product_img_url: 'compact' | json }}{% else %}null{% endif %},
+        "options": [{%- for value in variant.options -%}{{ value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+      }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  }{%- unless forloop.last -%},{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+}

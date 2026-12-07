@@ -1,0 +1,10 @@
+{% layout none %}
+{%- assign rail_items = collection.products -%}
+{%- assign rail_limit = settings.smartsearch_product_limit | default: 10 | plus: 0 -%}
+{%- assign rail_title = settings.smartsearch_product_title | default: 'Sản phẩm đề xuất' -%}
+{%- capture rail_link_url -%}/collections/{{ collection.handle }}{%- endcapture -%}
+{%- assign rail_link_label = 'Xem tất cả' -%}
+{%- assign rail_id = 'fox-search-recommend' -%}
+<div data-role="search-rail-fragment">
+{%- include 'search-product-rail' -%}
+</div>

@@ -1,0 +1,125 @@
+{% assign on_sale = false %}
+{%- assign price_contact = false -%}
+{%- if product.variants[0].price == 0 -%}{%- assign price_contact = true -%}{%- endif -%}
+{%- unless settings.shop_price_show -%}{%- assign price_contact = true -%}{%- endunless -%}
+
+{% if price_contact == false and product.available and product.variants.first.compare_at_price > product.variants.first.price %}
+{% assign on_sale = true %}
+{% endif %}
+
+{% if product.variants.first.compare_at_price > product.variants.first.price %}
+{% assign price_sale = 0 %} 
+{% assign price_sale = product.variants.first.compare_at_price | minus: product.variants.first.price | divided_by:product.variants.first.compare_at_price | times : 100 | round : 0 %}
+{% endif %}
+
+{% assign sold_out = true %}
+{% if product.available %}
+{% assign sold_out = false %}
+{% endif %}
+
+{%- assign label_prefix_1 = settings.product_label_prefix_1 | default: 'label1_' -%}
+{%- assign label_prefix_2 = settings.product_label_prefix_2 | default: 'label2_' -%}
+{%- assign label1 = '' -%}
+{%- assign label2 = '' -%}
+{%- assign variant_in_detail = false -%}
+{%- if product_card_context == 'product-tabs' or product_card_context == 'lookbook' or product_card_context == 'product-story' or product_card_context == 'header-mega' or product_card_context == 'collection' or product_card_context == 'search' -%}
+  {%- assign variant_in_detail = true -%}
+{%- endif -%}
+{%- for tag in product.tags -%}
+{%- if tag contains label_prefix_1 -%}{%- assign label1 = tag | split: label_prefix_1 | last -%}{%- endif -%}
+{%- if tag contains label_prefix_2 -%}{%- assign label2 = tag | split: label_prefix_2 | last -%}{%- endif -%}
+{%- endfor -%}
+<product-card class="product-card {{grid}}{% if variant_in_detail %} product-card--detail-variants{% endif %}{% if product_card_context == 'product-tabs' %} product-card--tabs{% elsif product_card_context == 'lookbook' %} product-card--lookbook{% elsif product_card_context == 'product-story' %} product-card--story{% elsif product_card_context == 'header-mega' %} product-card--header-mega{% elsif product_card_context == 'collection' %} product-card--collection{% endif %}">
+  <div class="product-loop">
+	<div class="product-inner">
+		<div class="proloop--image">
+			<a href="{{ product.url }}" class="ratio-image" title="{{ product.title | strip }}" aria-label="{{ product.title | strip }}">
+				<img class="proloop--image-front lazyload" loading="lazy" decoding="async"
+						 src="{% if product.images.size > 0 %}{{ product.featured_image.src | product_img_url: 'grande' }}{% elsif product_card_context == 'header-mega' and product_fallback_image != blank and settings[product_fallback_image] != blank %}{{ settings[product_fallback_image] }}{% else %}{{ 'no_image.jpg' | asset_url }}{% endif %}"
+						 {% if product.images.size > 0 %}srcset="{{ product.featured_image.src | product_img_url: 'compact' }} 160w, {{ product.featured_image.src | product_img_url: 'grande' }} 600w, {{ product.featured_image.src | product_img_url: '1024x1024' }} 1024w" sizes="(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw"{% endif %}
+						 width="300" height="300" alt="{{product.title}}">
+				{%- if product.images.size > 1 -%}
+				<img class="proloop--image-back lazyload" loading="lazy" decoding="async"
+						 src="{{ product.images[1].src | product_img_url: 'grande' }}"
+						 srcset="{{ product.images[1].src | product_img_url: 'compact' }} 160w, {{ product.images[1].src | product_img_url: 'grande' }} 600w, {{ product.images[1].src | product_img_url: '1024x1024' }} 1024w"
+						 sizes="(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw"
+						 width="300" height="300" alt="" aria-hidden="true">
+				{%- endif -%}
+			</a>
+			{%- if on_sale -%}<span class="pro--price-percent">-{{price_sale}}%</span>{%- endif -%}
+			{%- if settings.promotion_app_show and settings.promotion_app != 'none' and settings.promotion_app != blank -%}
+			<span class="pro--promo-gift" data-promo-product="{{ product.id }}" hidden>
+				{%- if settings.promotion_gift != blank -%}<img src="{{ settings.promotion_gift }}" width="35" height="35" alt="" loading="lazy" decoding="async">{%- endif -%}
+				<span class="pro--promo-gift-text">Có chương trình khuyến mãi</span>
+			</span>
+			{%- endif -%}
+			{%- if label1 != '' or label2 != '' or sold_out -%}
+			<div class="pro--list-tags">
+				{%- if label1 != '' -%}<span class="tag-item" style="--proloop-label-bg: {{settings.label1_bg_color}};--proloop-label-text: {{settings.label1_text_color}};">{{label1}}</span>{%- endif -%}
+				{%- if label2 != '' -%}<span class="tag-item" style="--proloop-label-bg: {{settings.label2_bg_color}};--proloop-label-text: {{settings.label2_text_color}};">{{label2}}</span>{%- endif -%}
+				{%- if sold_out -%}<span class="tag-item soldout" setting-id="product_soldout" setting-type="text">{{settings.product_soldout}}</span>{%- endif -%}
+			</div>
+			{%- endif -%}
+			<div class="proloop--actions">
+			{%- if settings.wishlist_show != false -%}
+			<div class="proloop--wishlist">
+				{%- assign wishlist_handle = product.handle -%}
+				{%- assign wishlist_product_id = product.id -%}
+				{%- assign wishlist_title = product.title -%}
+				{%- assign wishlist_style = 'card' -%}
+				{%- include 'wishlist-button' -%}
+			</div>
+			{%- endif -%}
+			{%- unless price_contact -%}
+			<div class="proloop--action">
+				<add-to-cart data-variant-id="{{ product.variants.first.id }}" data-product-id="{{ product.id }}"
+										 data-handle="{{ product.handle }}" data-quantity="1" data-mode="cart" data-state="idle"
+										 {% if sold_out %}data-disabled="true"{% endif %}>
+					<button type="button" class="btn-addtocart btn btn-secondary" button-effect data-role="trigger" aria-label="Thêm {{ product.title | strip }} vào giỏ" {% if sold_out %}disabled{% endif %}>
+						<svg class="icon-svg" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-card-cart"></use></svg>
+						<span data-btn-effect-span aria-hidden="true"></span>
+					</button>
+				</add-to-cart>
+			</div>
+			{%- endunless -%}
+			<div class="proloop--quickview">
+				<button type="button" class="js-open-quickview btn-quickview btn btn-secondary" button-effect data-action="quickview" data-product-handle="{{ product.handle }}" aria-controls="fox-quick-view-modal" aria-haspopup="dialog" aria-label="Xem nhanh {{ product.title | strip }}">
+					<svg class="icon-svg" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use xlink:href="#ic-fox-card-quickview"></use></svg>
+					<span data-btn-effect-span aria-hidden="true"></span>
+				</button>
+			</div>
+			</div>
+			{%- if product.available and product.variants.size > 1 and variant_in_detail == false -%}
+			<div class="proloop--variant">
+				{%- include 'product-loop-swatch' -%} 
+			</div>
+			{%- endif -%}
+		</div>
+		<div class="proloop--detail">
+			{%- if settings.product_show_type and product.type != '' -%}
+			<p class="pro--type">{{ product.type }}</p>
+			{%- endif -%}
+			<h3 class="pro--title">
+				<a href="{{ product.url }}" title="{{ product.title | strip }}">{{ product.title }}</a>
+			</h3>
+			{%- include 'product-review-badge' -%}
+			<div class="block-proloop-price {%if price_sale%}highlight{%endif%}">
+				<span class="pro--price">
+					{%- if price_contact -%}
+					{%- include 'product-price-contact' -%}
+					{%- else -%}
+					{{product.variants[0].price | money}}
+					{%- endif -%}
+				</span>
+				{%- if on_sale -%}<span class="pro--price-original"><del>{{product.variants[0].compare_at_price | money}}</del></span>{%- endif -%}
+				{%- if on_sale and product_card_context == 'lookbook' -%}<span class="pro--price-badge" aria-hidden="true">-{{price_sale}}%</span>{%- endif -%}
+			</div>
+			{%- if product.available and product.variants.size > 1 and variant_in_detail -%}
+			<div class="proloop--variant proloop--variant-detail">
+				{%- include 'product-loop-swatch' -%} 
+			</div>
+			{%- endif -%}
+		</div>
+	</div>
+</div>
+</product-card>

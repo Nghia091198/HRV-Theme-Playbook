@@ -1,0 +1,13 @@
+{%- assign recaptcha_script_open = "<script src='https://www.google.com/recaptcha/" -%}
+{%- if recaptcha_form_html contains recaptcha_script_open -%}
+  {%- assign recaptcha_parts = recaptcha_form_html | split: recaptcha_script_open -%}
+  {%- assign recaptcha_tail_parts = recaptcha_parts.last | split: "'></script>" -%}
+  {%- capture recaptcha_form_html -%}{{ recaptcha_parts.first }}<noscript src='https://www.google.com/recaptcha/{%- for recaptcha_part in recaptcha_tail_parts -%}{{ recaptcha_part }}{%- if forloop.first -%}'></noscript>{%- elsif forloop.last == false -%}'></script>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- endif -%}
+{%- assign recaptcha_inline_open = "<script>let recaptchaElm=" -%}
+{%- if recaptcha_form_html contains recaptcha_inline_open -%}
+  {%- assign recaptcha_inline_parts = recaptcha_form_html | split: recaptcha_inline_open -%}
+  {%- assign recaptcha_inline_tail = recaptcha_inline_parts.last | split: "</script>" -%}
+  {%- capture recaptcha_form_html -%}{{ recaptcha_inline_parts.first }}<script>{let recaptchaElm={%- for recaptcha_part in recaptcha_inline_tail -%}{{ recaptcha_part }}{%- if forloop.first -%}}</script>{%- elsif forloop.last == false -%}</script>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- endif -%}
+{{- recaptcha_form_html -}}
