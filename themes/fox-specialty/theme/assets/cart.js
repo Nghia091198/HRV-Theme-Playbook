@@ -69,12 +69,26 @@
         return next;
     }
 
-    const checkoutHooks = (FOX.cartCheckoutHooks = FOX.cartCheckoutHooks || []);
+    const CHECKOUT_HOOK_TIMEOUT = 5000;
+    const checkoutHooks = (FOX.cartCheckoutHooks = Array.isArray(FOX.cartCheckoutHooks) ? FOX.cartCheckoutHooks : []);
+
+    const runCheckoutHook = (hook) =>
+        new Promise((resolve, reject) => {
+            const timer = setTimeout(() => {
+                console.warn('[FOX.cart] Bước kiểm tra trước thanh toán quá lâu, bỏ qua.');
+                resolve();
+            }, CHECKOUT_HOOK_TIMEOUT);
+            Promise.resolve()
+                .then(hook)
+                .then(resolve, reject)
+                .finally(() => clearTimeout(timer));
+        });
 
     async function runBeforeCheckout() {
-        for (const hook of checkoutHooks) {
+        for (const hook of [...checkoutHooks]) {
+            if (typeof hook !== 'function') continue;
             try {
-                await hook();
+                await runCheckoutHook(hook);
             } catch (error) {
                 console.warn('[FOX.cart] Bước kiểm tra trước thanh toán lỗi.', error?.message);
             }

@@ -1,5 +1,5 @@
 {
   "js": [],
   "critical": false,
-  "commit": "fox-specialty: settings_data header logo back to the Fox Specialty logo (last push restored the ActiveWear one)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
+  "commit": "fox-specialty: a hanging or broken app checkout hook no longer blocks buy now / checkout (5 s timeout per hook, non-functions skipped, wrong-typed cartCheckoutHooks replaced); Embedify failure tests ported from ActiveWear\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01NkavaJBGKSZ7cDy9jhZ4MM"
 }

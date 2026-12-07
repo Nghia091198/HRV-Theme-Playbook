@@ -197,8 +197,8 @@ chính thẻ `product-loop` của theme và app ghi lượt xem chi tiết, thê
   sai dữ liệu → theme vẫn thêm giỏ, mở giỏ nhanh, sang thanh toán bình thường; không phát `cart:added` khi thêm thất bại.
   Bước kiểm tra trước thanh toán (`FOX.cartCheckoutHooks`) **treo** thì "Mua ngay" / nút Thanh toán treo theo: theme
   chờ mỗi bước tối đa `CHECKOUT_HOOK_TIMEOUT` (5 s), bỏ qua phần tử không phải hàm, thay `cartCheckoutHooks` sai kiểu
-  bằng mảng. Đã có ở ActiveWear (`tests/fox-activewear/embedify-failure.test.mjs`, 13 ca); **fox-specialty chưa có**
-  — `cart.js` của Specialty vẫn `await hook()` không giới hạn, cần mang sang.
+  bằng mảng. Đã có ở cả hai theme: `tests/fox-activewear/embedify-failure.test.mjs` và
+  `tests/fox-specialty/embedify-failure.test.mjs` (13 ca mỗi bên).
   Khoá bằng `tests/fox-specialty/embedify-contract.test.mjs` (17 ca, `npm test`) — sửa `cart.js`, `cart-add.js`,
   `product-loop`, `footer-scripts`, `shop-config` hay `layout/theme.liquid` thì chạy lại.
 - **Tự kiểm trên store**: `/search?q=filter=(((id:product in <id1>,<id2>)))&view=embedify-loop&themeid=-1` trả đủ thẻ

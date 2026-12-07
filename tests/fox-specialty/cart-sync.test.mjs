@@ -49,7 +49,7 @@ function setup(rows, serverItems, { giftBar = false, giftBaskets = false, render
     },
   };
   const window = { FOX: { http }, ShopMoney: (cents) => String(cents) };
-  vm.runInNewContext(CART_SOURCE, { window, document, fetch: async () => ({ ok: true, json: async () => ({ items: [], attributes: {} }) }), console, CustomEvent: class {}, setTimeout });
+  vm.runInNewContext(CART_SOURCE, { window, document, fetch: async () => ({ ok: true, json: async () => ({ items: [], attributes: {} }) }), console, CustomEvent: class {}, setTimeout, clearTimeout });
   return window.FOX.cart;
 }
 
