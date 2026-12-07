@@ -6,6 +6,8 @@ ActiveWear). Đợt chỉnh FOX ActiveWear: đi lần lượt từng mục, đ�
 
 Mục mới phát sinh khi làm theme khác cũng ghi tiếp vào đây.
 
+Đợt PageSpeed / UI 05–07/12/2026 (fox-specialty): xem `guides/handoff-fox-activewear.md` — đọc trước khi bắt đầu.
+
 ## A. Lỗi gốc dùng chung — bắt buộc sửa
 
 | # | Vấn đề | Cách sửa | File | Commit |
