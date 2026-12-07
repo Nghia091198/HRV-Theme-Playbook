@@ -38,7 +38,10 @@ Tạo mã khuyến mãi thật trên store, nhập vào settings khuyến mãi c
 
 ### 06.6 Upload ảnh setting và gán template trang
 
-Theo `design/images/README.md`: upload từng ảnh vào đúng ô `image_picker` trên editor (logo, favicon, banner…), bấm Lưu.
+Chạy `node scripts/setting-images-pack.mjs --name=<slug> --write`, đưa user thư mục `themes/<slug>/upload-settings/`
+(mỗi thư mục con = một group trong editor, tên file = id ô) kèm `DANH-SACH-UP.md`. User up từng ảnh vào đúng ô
+`image_picker`, bấm Lưu (watch không đẩy ảnh setting). Kéo settings về rồi chạy lại script: cột trạng thái phải hết
+`chưa up`, `missingSource` chỉ còn ô cố ý để trống.
 Kiểm tra trang template riêng đã gán đúng template (`tools/content-manager/scripts/check-live-theme-templates.mjs`).
 Bằng chứng: danh sách ô đã upload + kết quả kiểm tra template.
 

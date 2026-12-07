@@ -19,6 +19,11 @@ phong cách brief và token màu; ảnh minh hoạ trong mẫu tuân `guides/ima
 (`DELIVERY.md` mục 6). Có thể duyệt theo đợt (trình bày
 một nhóm trang, user chọn, rồi nhóm tiếp) nhưng phải đủ danh sách 02.1 trước khi sang 02.4. Bằng chứng: danh sách file.
 
+**Gắn `data-ref` ngay trong HTML mẫu** — đây là nguồn số đo cho giai đoạn 05, code không ước lượng từ ảnh JPG. Mỗi phần tử
+có ý nghĩa thiết kế một `data-ref` duy nhất trong file, tên `<khối>-<phần>` (`hero`, `hero-title`, `hero-cta`,
+`card-title`, `card-price`, `grid`): khung section, lưới / hàng, tiêu đề, mô tả, giá, nút, nhãn, ảnh, thẻ đầu tiên của
+mỗi loại thẻ. Mẫu trình bày nhiều khối trên một trang thì tiền tố theo khối để không trùng.
+
 ### 02.3 Dựng bộ mẫu bắt buộc: popup, sales pop
 
 Theo `guides/core-features.md` mục 1–2, dựng theo phong cách theme mới:
@@ -44,7 +49,11 @@ user (có thể gộp nhiều đợt, trích đủ).
      `confirmed.json`, `src/`, `images/`.
 3. Chạy lại được nhiều lần: ảnh đã chuyển thì bỏ qua; mẫu chốt lại (v2, v3…) thì sửa `files` rồi chạy lại.
 
-Từ đây mọi giai đoạn sau (03 init, 05 build, 07 QA) mở mẫu ở `design-confirmed/`, không tìm trong `design/`.
+4. Xuất spec số đo của mẫu đã chốt: `node scripts/design-fidelity.mjs --name=<slug> --spec --src=design/src/<mẫu>.html
+   --write` → `design/spec/<mẫu>.json` (box + computed style của từng `data-ref`). `duplicates` phải rỗng.
+
+Từ đây mọi giai đoạn sau (03 init, 05 build, 07 QA) mở mẫu ở `design-confirmed/` và số đo ở `design/spec/`, không tìm
+trong `design/`.
 Bằng chứng: `design-confirmed/README.md`.
 
 ### 02.5 Chốt danh sách section trang chủ / landing (design/sections.md)

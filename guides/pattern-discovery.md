@@ -170,6 +170,22 @@ Reference map
 
 Có thể ghi `new by requirement` nếu một chiều thực sự mới và user đã yêu cầu.
 
+### Visual lấy từ spec, không từ ảnh
+
+Visual của reference map ghi **số** từ `design/spec/<mẫu>.json` (giai đoạn 02 xuất từ `data-ref` trong HTML mẫu), rồi
+đối chiếu bằng `scripts/design-fidelity.mjs --compare` sau khi code. Những chỗ hay lệch nhất (theo phản hồi "chưa giống
+design" ở các theme trước), soát trước khi báo xong:
+
+| Hạng mục | Soát |
+|---|---|
+| Khung | độ rộng container, số cột lưới / `grid-template-columns`, gap hàng / cột, padding trên dưới section |
+| Chữ | font family (font của mẫu có nạp trên store không — `font-loaded`), cỡ, weight, line-height, letter-spacing, viết hoa |
+| Màu | chữ, nền, viền, nút ở cả trạng thái thường / hover / đang chọn |
+| Hình khối | radius, viền, bóng, tỷ lệ khung ảnh + `object-fit` (crop đúng như mẫu) |
+| Căn chỉnh | phần cuối thẻ (giá, nút) ghim đáy cho đều hàng; căn trái / giữa đúng mẫu; icon cùng cỡ với chữ đi kèm |
+| Thành phần | đủ nhãn, badge, dòng phụ, CTA như mẫu; không thêm phần tử mẫu không có |
+| Mobile | thứ tự khối, số cột, cỡ chữ theo mẫu mobile (spec mobile riêng nếu có), không tràn ngang |
+
 ## Ví dụ: thêm modal newsletter
 
 Agent nên tìm trước:

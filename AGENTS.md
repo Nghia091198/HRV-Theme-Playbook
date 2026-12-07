@@ -84,5 +84,7 @@ thay đổi, file đã sửa, đối chiếu file dự kiến / thực tế, ki�
 | `frontend-implementer` | implement phạm vi rõ |
 | `haravan-reviewer` | review tương thích Haravan, regression |
 | `ui-qc` | QA giao diện, responsive, accessibility, runtime |
+| Kiro CLI (worker) | code unit theo gói job, chạy trong git worktree riêng (`playbook/AGENT-JOBS.md`) |
+| Codex CLI (worker) | ảnh / sản phẩm / bài viết demo theo `content-prompts/` |
 
 Không giao việc vụn chỉ để tạo nghi thức.

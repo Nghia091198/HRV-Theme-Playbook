@@ -36,6 +36,9 @@ Mọi lệnh nhận `--theme=<thư mục theme>` (mặc định `base-theme`; th
 | `settings-replace-group.mjs --group=<slug> [--write]` | Viết lại một group settings |
 | `build-critical-css.mjs [--write]` | Gói critical CSS từ nguồn, kiểm tra cascade, purge, phát hiện lệch |
 | `check-liquid-blocks.mjs`, `qc-theme-audit.mjs`, `audit-*.mjs` | Kiểm tra tĩnh |
+| `design-fidelity.mjs --spec / --compare` | Số đo `data-ref` từ mẫu HTML; so computed style trang store với mẫu, ảnh ghép mẫu \| store |
+| `setting-images-pack.mjs --name=<slug> [--write]` | Gom ảnh setting theo group vào `upload-settings/` + `DANH-SACH-UP.md` |
+| `agent-job.mjs`, `agent-cli-check.mjs` | Chạy job Kiro / Codex trong git worktree, guard phạm vi file, merge (`playbook/AGENT-JOBS.md`) |
 | `cleanup-theme-final.mjs`, `strip-*-comments.mjs`, `inspect-commented-libs.mjs` | Dọn trước khi phát hành |
 
 QA trên store và đăng nội dung: `tools/content-manager/` (`npm install` trong thư mục đó; token Haravan chỉ lưu ở biến

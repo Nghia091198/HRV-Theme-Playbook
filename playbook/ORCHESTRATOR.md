@@ -50,6 +50,13 @@ Mỗi lần giao **một giai đoạn** (hoặc phần còn lại của giai đo
 Delivery trả về khi: hết bước của giai đoạn, gặp bước cần user duyệt, cần xin bỏ bước, hoặc bị chặn. Orchestrator đọc
 báo cáo (`themes/<slug>/reports/<phase>.md`) và chạy lại `playbook-check`.
 
+### Chia việc cho Kiro / Codex
+
+Code unit giao **Kiro**, nội dung demo (ảnh, sản phẩm, bài viết) giao **Codex**; orchestrator viết gói job, chạy, kiểm,
+merge theo `playbook/AGENT-JOBS.md`. Mỗi job một git worktree + nhánh, danh sách file được phép, file dùng chung chỉ
+orchestrator sửa. Job song song chỉ khi `agent-job --plan` không báo `overlaps`. Gate, ghi progress, file dùng chung,
+spec thiết kế và trình bày cho user luôn do orchestrator làm.
+
 ### Định tuyến agent / skill trong giai đoạn
 
 | Việc | Agent | Skill dự án | Guide chính |
@@ -58,9 +65,9 @@ báo cáo (`themes/<slug>/reports/<phase>.md`) và chạy lại `playbook-check`
 | Mẫu thiết kế A / B / C | Delivery | `frontend-ui-engineering` | `pattern-discovery.md`, `image-guide.md` |
 | Khởi tạo theme, token thương hiệu | `code_mapper` → `frontend_implementer` | `haravan-theme` | `architecture.md`, `haravan-guidelines.md` |
 | Settings | `frontend_implementer` → `haravan_reviewer` | `haravan-theme-settings` | `settings-v2-guide.md`, `core-features.md` |
-| Section / trang mới (unit) | `code_mapper` → pattern discovery → `frontend_implementer` → `ui_qc` → `haravan_reviewer` | `frontend-ui-engineering`, `frontend-component`, `haravan-theme` | `pattern-discovery.md`, `component-library.md`, `coding-standard.md` |
+| Section / trang mới (unit) | orchestrator (spec + gói job) → **Kiro** (code) → orchestrator (guard, merge, `design-fidelity`) → `ui_qc` → `haravan_reviewer` | `frontend-ui-engineering`, `frontend-component`, `haravan-theme` | `pattern-discovery.md`, `component-library.md`, `coding-standard.md` |
 | Icon | `frontend_implementer` | `haravan-icons` | `icon-guide.md` |
-| Nội dung demo | Delivery + MCP `tools/content-manager` | `create-product`, `create-article` | `image-guide.md` |
+| Nội dung demo | **Codex** (gói `content-prompts/`) + Delivery kiểm + MCP `tools/content-manager` | `create-product`, `create-article` | `image-guide.md` |
 | QA, hiệu năng | `ui_qc` | `ui-qc` | `performance.md`, `lessons-learned.md` |
 | Review cuối | `haravan_reviewer` | `haravan-theme` | chỉ guide liên quan |
 

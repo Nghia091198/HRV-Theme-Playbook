@@ -46,3 +46,8 @@ tham chiếu (ảnh sản phẩm đã duyệt từ `01-san-pham.md` nếu cảnh
 (PNG trong suốt, ví dụ giỏ quà tách vành trước) ghi rõ cách tách. Codex trả ảnh vào `design/images/` đúng tên id;
 agent kiểm tra kích thước, dung lượng, định dạng (`image-guide.md` mục 7) trước khi dùng. Bằng chứng: đường dẫn file +
 commit.
+
+Ảnh Codex trả về và ảnh có sẵn (`brand/`, cột trạng thái trong `design/images/README.md` ghi upload kèm đường dẫn trong backtick) được gom cho user up
+bằng `node scripts/setting-images-pack.mjs --name=<slug> --write` → `themes/<slug>/upload-settings/<NN-group>/<id>.<đuôi>`
++ `DANH-SACH-UP.md` (ô, file, kích thước, KB, đã up / chưa up / thiếu file). Chạy lại mỗi khi thêm ảnh; ảnh sản phẩm /
+bài viết không thuộc thư mục này.

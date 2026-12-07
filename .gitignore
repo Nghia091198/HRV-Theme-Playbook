@@ -11,3 +11,6 @@ themes/*/output/
 themes/smoke-test/
 .env*
 themes/.preview/
+
+.worktrees/
+.job/

@@ -1,0 +1,15 @@
+{
+ "id": "{slug}-{unit}",
+ "agent": "kiro",
+ "model": "claude-sonnet-5.5",
+ "effort": "medium",
+ "prompt": "JOB.md",
+ "allowed": [
+  "themes/{slug}/theme/snippets/{unit}.liquid",
+  "themes/{slug}/theme/assets/{unit}.*",
+  "themes/{slug}/groups/{group}.json",
+  "themes/{slug}/design/spec/{unit}.map.json",
+  "themes/{slug}/jobs/{id}/out/**"
+ ],
+ "commit": "{slug}: {unit}\n\nCo-Authored-By: …"
+}

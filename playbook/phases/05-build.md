@@ -38,8 +38,11 @@ Mỗi unit đi qua **đủ 7 bước**, theo thứ tự.
 ### U.1 Pattern discovery + reference map
 
 Theo `guides/pattern-discovery.md`: tìm pattern có sẵn trong theme (base đã có khối tương tự?), lập reference map
-structure / visual / behavior / motion từ mẫu đã duyệt. Còn nhiều lựa chọn hợp lý thì hỏi user với phương án cụ thể;
-không hỏi điều contract đã quyết. Bằng chứng: reference map (ghi trong `reports/units/<unit>.md`).
+structure / visual / behavior / motion từ mẫu đã duyệt. **Visual lấy số từ `design/spec/<mẫu>.json`** (các ref của unit:
+font, cỡ, line-height, màu, padding / gap, radius, kích thước box), không ước lượng từ ảnh. Mẫu chưa có `data-ref` thì gắn
+vào `design/src/` rồi chạy `design-fidelity --spec --write` trước. Còn nhiều lựa chọn hợp lý thì hỏi user với phương án cụ
+thể; không hỏi điều contract đã quyết. Unit giao cho Kiro: viết gói job theo `playbook/AGENT-JOBS.md` ở bước này.
+Bằng chứng: reference map (ghi trong `reports/units/<unit>.md`) + đường dẫn spec.
 
 ### U.2 Code theo mẫu đã duyệt
 
@@ -52,6 +55,8 @@ không hỏi điều contract đã quyết. Bằng chứng: reference map (ghi t
 - **PageSpeed ngay lúc code** (`performance.md`): ảnh setting lớn truyền `sizes` vào `render-img`; khối ở màn hình đầu thì
   rà `head_preload` (preload đúng ảnh LCP, gỡ preload của khối bị thay); CSS chỉ một trang dùng không đưa vào nguồn
   critical; popup / thông báo nổi chỉ mở sau tương tác.
+
+- Ghi `design/spec/<unit>.map.json`: mỗi ref của unit → selector duy nhất trên trang store.
 
 Bằng chứng: danh sách file tạo / sửa.
 
@@ -85,7 +90,18 @@ kết quả từng lệnh.
 
 ### U.6 Kiểm tra trên trình duyệt
 
-Desktop + mobile; trạng thái rỗng / một item / nhiều item; ảnh tải đúng cỡ (`currentSrc` không phải bản gốc cho ô nhỏ); bàn phím và ARIA với UI tương tác; bấm thử từng chữ / ảnh trên
+**So khớp design trước tiên** (khi theme đã đồng bộ lên store):
+
+```bash
+node scripts/design-fidelity.mjs --name=<slug> --compare --spec=design/spec/<mẫu>.json --map=design/spec/<unit>.map.json \
+  --url=<trang store> --root=<ref khung unit> --shot=reports/units/<unit>-fidelity.jpg
+```
+
+`mismatchCount` = 0 và `unmapped` rỗng mới được đưa user xem; lệch có chủ đích (user đã đồng ý, giới hạn Haravan) ghi vào
+báo cáo unit kèm lý do. `font-loaded: false` nghĩa là font của mẫu chưa nạp trên store. Ảnh ghép mẫu | store dùng khi
+trình user. Mẫu mobile có spec riêng thì chạy thêm với spec đó.
+
+Sau đó: desktop + mobile; trạng thái rỗng / một item / nhiều item; ảnh tải đúng cỡ (`currentSrc` không phải bản gốc cho ô nhỏ); bàn phím và ARIA với UI tương tác; bấm thử từng chữ / ảnh trên
 preview editor (`setting-id`). Đo trên store bằng `tools/content-manager/scripts/shot-page.mjs` / `debug-*` khi đã đồng
 bộ theme. Phần chưa đo được ghi rõ "chưa kiểm tra" kèm lý do. Bằng chứng: ảnh chụp / kết quả script / ghi chú phần chưa đo.
 
