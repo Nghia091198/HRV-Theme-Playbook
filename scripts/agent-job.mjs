@@ -15,6 +15,9 @@ const print = (value) => console.log(JSON.stringify(value, null, 1));
 
 
 
+// Biến user lưu sau khi app Claude mở (vd khoá API của Codex) chỉ tới tiến trình con nếu đọc lại từ Windows; chỉ thêm biến còn thiếu để không ghi đè TEMP / PSModulePath.
+const REFRESH_SAVED_ENVIRONMENT = "$saved = [Environment]::GetEnvironmentVariables('User'); foreach ($name in $saved.Keys) { if (-not [Environment]::GetEnvironmentVariable($name, 'Process')) { [Environment]::SetEnvironmentVariable($name, [Environment]::ExpandEnvironmentVariables($saved[$name]), 'Process') } }";
+
 function launch(job, files) {
   const command = agentCommand(job, { windows });
   const stdinFile = path.join(files.jobDir, "kickoff.txt");
@@ -23,6 +26,7 @@ function launch(job, files) {
     const psQuote = (value) => `'${String(value).replaceAll("'", "''")}'`;
     const argumentList = command.args.map((value) => (/[\s"]/.test(value) ? `"${value.replaceAll('"', '\\"')}"` : value)).join(" ");
     const script = [
+      REFRESH_SAVED_ENVIRONMENT,
       `$p = Start-Process -FilePath ${psQuote(command.program)} -ArgumentList ${psQuote(argumentList)} -WorkingDirectory ${psQuote(files.worktree)} -RedirectStandardInput ${psQuote(stdinFile)} -RedirectStandardOutput ${psQuote(files.log)} -RedirectStandardError ${psQuote(`${files.log}.err`)} -WindowStyle Hidden -PassThru`,
       `Set-Content -Path ${psQuote(files.pidFile)} -Value $p.Id`,
       "Write-Output $p.Id",

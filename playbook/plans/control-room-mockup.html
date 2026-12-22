@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Room · mockup</title>
+<style>
+  :root {
+    --bg: #f4f2ee; --panel: #ffffff; --ink: #1f2421; --muted: #6b716c; --line: #e2ded6; --soft: #f7f6f3;
+    --queued: #8a8f8b; --running: #2f6fd6; --machine: #5b6bbf; --wait-claude: #b85c38; --wait-user: #c47a12;
+    --blocked: #d08a1e; --redo: #d0584a; --failed: #c0392b; --done: #2e7d4f; --merged: #1f5e3a;
+    --claude: #b85c38; --kiro: #6b46c1; --codex: #1d7a74; --machine-c: #5b6bbf; --user: #c47a12;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  button { font: inherit; cursor: pointer; }
+  .mono { font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .bar-top { display: flex; align-items: center; gap: 18px; padding: 12px 24px; flex-wrap: wrap; }
+  .bar-top h1 { font-size: 17px; margin: 0; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--done); display: inline-block; margin-right: 6px; animation: blink 2s infinite; }
+  .spacer { flex: 1; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 6px; background: var(--soft); }
+  .switch .knob { width: 34px; height: 20px; border-radius: 999px; background: var(--done); position: relative; }
+  .switch .knob::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .switch.off .knob { background: var(--queued); }
+  .switch.off .knob::after { right: auto; left: 3px; }
+  .budget { min-width: 190px; font-size: 12px; }
+  .meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 3px; }
+  .meter span { display: block; height: 100%; background: var(--running); }
+  .meter.warn span { background: var(--wait-user); }
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; }
+  .btn.danger { border-color: var(--failed); color: var(--failed); font-weight: 600; }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  nav { display: flex; gap: 4px; padding: 0 24px; }
+  nav button { border: 0; background: none; padding: 10px 14px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 600; }
+  nav button.on { color: var(--ink); border-color: var(--ink); }
+  nav .count { background: var(--wait-user); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 11px; margin-left: 4px; }
+
+  main { padding: 18px 24px 48px; }
+  .view { display: none; gap: 18px; }
+  .view.on { display: grid; }
+  h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .kpi b { display: block; font-size: 24px; line-height: 1.2; }
+  .kpi small { color: var(--muted); }
+  .kpi.alert { border-color: var(--wait-user); box-shadow: inset 4px 0 0 var(--wait-user); }
+
+  .need { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .need .item { border: 1px solid var(--line); border-left: 4px solid var(--wait-user); border-radius: 10px; padding: 10px 12px; background: #fffaf2; }
+  .need .item strong { display: block; }
+  .need .item .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+
+  .lanes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .lane { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .lane-head { padding: 10px 12px; border-top: 4px solid var(--c); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+  .lane-body { padding: 8px; display: grid; gap: 8px; }
+  .card { border: 1px solid var(--line); border-left: 4px solid var(--tone); border-radius: 8px; padding: 8px 10px; }
+  .card .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card .id { font-weight: 600; font-size: 12px; }
+  .card .what { margin: 2px 0 4px; }
+  .card .facts { color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+  .badge { font-size: 11px; padding: 1px 8px; border-radius: 999px; color: #fff; background: var(--tone); white-space: nowrap; }
+  .live .badge::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #fff; margin-right: 5px; animation: blink 1.2s infinite; }
+  .stages { display: flex; gap: 3px; margin: 6px 0 2px; }
+  .stages i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+  .stages i.done { background: var(--done); }
+  .stages i.now { background: var(--running); animation: blink 1.2s infinite; }
+  .s-queued { --tone: var(--queued); } .s-running { --tone: var(--running); } .s-machine { --tone: var(--machine); }
+  .s-wait-claude { --tone: var(--wait-claude); } .s-wait-user { --tone: var(--wait-user); } .s-blocked { --tone: var(--blocked); }
+  .s-redo { --tone: var(--redo); } .s-failed { --tone: var(--failed); } .s-done { --tone: var(--done); } .s-merged { --tone: var(--merged); }
+
+  .timeline { position: relative; }
+  .tl-scale { display: grid; grid-template-columns: 90px 1fr; font-size: 11px; color: var(--muted); }
+  .tl-ticks { position: relative; height: 18px; }
+  .tl-ticks span { position: absolute; transform: translateX(-50%); }
+  .tl-body { position: relative; }
+  .tl-row { display: grid; grid-template-columns: 90px 1fr; align-items: center; border-top: 1px dashed var(--line); }
+  .tl-row b { font-size: 12.5px; color: var(--c); }
+  .tl-track { position: relative; }
+  .tl-bar { position: absolute; height: 18px; border-radius: 5px; background: var(--tone); color: #fff; font-size: 11px; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 18px; }
+  .tl-bar.live { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 6px, transparent 6px 12px); background-size: 17px 17px; animation: stripe 1s linear infinite; }
+  .tl-now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--failed); }
+  .tl-now::before { content: "bây giờ"; position: absolute; top: -16px; right: 4px; font-size: 10.5px; color: var(--failed); white-space: nowrap; }
+
+  .phase-strip { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+  .phase { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 12px; background: var(--panel); }
+  .phase.cur { border-color: var(--running); box-shadow: 0 0 0 2px rgba(47,111,214,.15); }
+  .phase .meter span { background: var(--done); }
+  .phase.cur .meter span { background: var(--running); }
+
+  table.flow { width: 100%; border-collapse: collapse; }
+  table.flow th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  table.flow td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .chain { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px 2px 4px; font-size: 12px; background: var(--soft); }
+  .chip .dot { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: #fff; background: var(--tone); }
+  .chip.pending { opacity: .5; }
+  .chip.now { border-color: var(--tone); background: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone) 20%, transparent); }
+  .chip.now .dot { animation: blink 1.2s infinite; }
+  .arrow { color: var(--muted); font-size: 12px; }
+  .score { font-weight: 700; font-size: 12px; }
+  .score.ok { color: var(--done); } .score.low { color: var(--redo); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--tone); margin-right: 5px; vertical-align: -1px; }
+
+  .split { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+  .list { display: grid; gap: 6px; }
+  .list .card { cursor: pointer; background: var(--panel); }
+  .list .card.sel { outline: 2px solid var(--ink); }
+  .detail-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .detail-head h3 { margin: 0 0 2px; font-size: 16px; }
+  .facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .fact { background: var(--soft); border-radius: 8px; padding: 8px 10px; }
+  .fact small { display: block; color: var(--muted); font-size: 11.5px; }
+  .fact b { font-size: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 4px 0 14px; }
+  .step { border-top: 4px solid var(--line); padding-top: 6px; font-size: 12px; color: var(--muted); }
+  .step.done { border-color: var(--done); color: var(--ink); }
+  .step.now { border-color: var(--running); color: var(--ink); font-weight: 600; }
+  .step em { display: block; font-style: normal; font-size: 11px; color: var(--muted); font-weight: 400; }
+  .log { background: #171a18; color: #d7dcd8; border-radius: 10px; padding: 10px 12px; height: 230px; overflow: auto; font-size: 12px; }
+  .log div { white-space: pre-wrap; word-break: break-word; }
+  .log .t { color: #7d877f; margin-right: 8px; }
+  .log .l-cmd { color: #8ab4ff; } .log .l-file { color: #7fd1a8; } .log .l-msg { color: #f0c987; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .cmdbox { background: var(--soft); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+  ul.plain { margin: 6px 0 0; padding-left: 18px; }
+
+  .room { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+  .thread { padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+  .thread.unread b { font-weight: 800; }
+  .thread.sel { background: var(--soft); }
+  .msgs { display: grid; gap: 10px; max-height: 470px; overflow: auto; padding-right: 4px; }
+  .msg { display: grid; grid-template-columns: 32px 1fr; gap: 8px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+  .bubble { background: var(--soft); border-radius: 10px; padding: 8px 10px; }
+  .bubble .who { font-size: 12px; font-weight: 700; color: var(--c); }
+  .handoff { text-align: center; font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
+  .compose { display: flex; gap: 8px; margin-top: 12px; }
+  .compose input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; }
+
+  .blind { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .shot { height: 180px; border-radius: 10px; border: 1px solid var(--line); background: repeating-linear-gradient(0deg, #efe9e0 0 22px, #f7f3ec 22px 44px); display: grid; place-items: center; font-weight: 800; font-size: 28px; color: #b9ae9c; }
+  .rate { display: flex; justify-content: space-between; font-size: 12.5px; margin-top: 6px; }
+  .rate span { display: inline-flex; gap: 3px; }
+  .rate i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); display: inline-block; }
+  .rate i.on { background: var(--ink); border-color: var(--ink); }
+
+  .note { font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
+  @keyframes blink { 50% { opacity: .25; } }
+  @keyframes stripe { to { background-position: 17px 0; } }
+  @media (max-width: 1100px) { .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .split, .room { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar-top">
+    <h1>Control Room</h1>
+    <span class="muted"><span class="pulse"></span>Cập nhật <span id="ago">2</span> giây trước</span>
+    <span class="spacer"></span>
+    <span class="switch" id="auto"><span class="knob"></span><span>Tự động: <b id="autoLabel">BẬT</b></span></span>
+    <div class="budget">Credit Kiro theme <b>126</b> / 400 <span class="muted">· hôm nay 41 / 150</span><div class="meter"><span style="width:31.5%"></span></div></div>
+    <span class="muted" style="font-size:12.5px">Claude: <b>08:52</b> · tới ~09:07</span>
+    <button class="btn danger">Dừng khẩn</button>
+  </div>
+  <nav id="tabs">
+    <span class="muted" style="align-self:center;margin-right:10px;font-size:13px">Theme <b style="color:var(--ink)">fox-tea</b> · 02 Thiết kế</span>
+    <button data-v="overview" class="on">Tổng quan <span class="count">3</span></button>
+    <button data-v="pipeline">Pipeline</button>
+    <button data-v="jobs">Jobs</button>
+    <button data-v="room">Room <span class="count">2</span></button>
+    <button data-v="training">Training</button>
+  </nav>
+</header>
+
+<main>
+  <section class="view on" id="overview">
+    <div class="kpis">
+      <div class="kpi"><small>Task giai đoạn 02</small><b>18 / 46</b><div class="meter"><span style="width:39%"></span></div></div>
+      <div class="kpi"><small>Đang chạy</small><b id="kRunning">4</b><small>2 Codex · 1 Kiro · 1 máy chấm</small></div>
+      <div class="kpi alert"><small>Đang chờ bạn</small><b>3</b><small>lâu nhất 1 giờ 12 phút</small></div>
+      <div class="kpi"><small>Chờ Claude</small><b>2</b><small>phiên hẹn giờ tới ~09:07</small></div>
+      <div class="kpi"><small>Ước tính xong giai đoạn</small><b>~2 giờ 40</b><small>chưa tính thời gian bạn duyệt</small></div>
+    </div>
+
+    <div>
+      <h2>Cần bạn</h2>
+      <div class="need">
+        <div class="item"><strong>Chọn mẫu · đợt 1 (5 trang)</strong><span class="muted">Giới thiệu, Liên hệ, FAQ, 404, Cửa hàng · máy chấm 90–100 · Claude đã review</span><div class="row"><span class="muted">chờ 1 giờ 12 phút</span><button class="btn primary">Mở để chọn</button></div></div>
+        <div class="item"><strong>Câu hỏi Kiro chuyển lên bạn</strong><span class="muted">Trang sản phẩm: hiện “Giới hạn” là thuộc tính hay nhãn? Kiro đề xuất 2 phương án.</span><div class="row"><span class="muted">chờ 18 phút</span><button class="btn primary">Trả lời</button></div></div>
+        <div class="item"><strong>Chấm phiếu người · training codex3</strong><span class="muted">4 mẫu chấm mù, 5 mục mỗi mẫu</span><div class="row"><span class="muted">chờ 1 ngày</span><button class="btn">Chấm</button></div></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Ai đang làm gì</h2>
+      <div class="lanes">
+        <div class="lane" style="--c:var(--claude)"><div class="lane-head"><strong>Claude</strong><small>điều phối</small></div><div class="lane-body">
+          <div class="card s-wait-claude"><div class="top"><span class="id mono">gate 02.2</span><span class="badge">chờ review</span></div><div class="what">Review 3 mẫu Kiro trang Giỏ hàng</div><div class="facts"><span>máy chấm 94 / 91 / 88</span><span>chờ 9 phút</span></div></div>
+          <div class="card s-wait-claude"><div class="top"><span class="id mono">job kiro-san-pham</span><span class="badge">trả lời</span></div><div class="what">Câu hỏi “bố cục ảnh 4 hay 6”</div><div class="facts"><span>chờ 4 phút</span></div></div>
+        </div></div>
+        <div class="lane" style="--c:var(--codex)"><div class="lane-head"><strong>Codex</strong><small>2 / 3 luồng</small></div><div class="lane-body">
+          <div class="card s-running live"><div class="top"><span class="id mono">codex-blog-mau-B</span><span class="badge">đang vẽ</span></div><div class="what">Trang Blog · mẫu B</div><div class="stages"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div><div class="facts"><span>bước 3/5 · viết file</span><span class="mono" data-timer="161">2:41</span><span>lần 1</span></div></div>
+          <div class="card s-running live"><div class="top"><span class="id mono">codex-faq-mau-C</span><span class="badge">đang vẽ</span></div><div class="what">Trang FAQ · mẫu C</div><div class="stages"><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div><div class="facts"><span>bước 2/5 · đọc đề</span><span class="mono" data-timer="48">0:48</span><span>lần 2 · sửa lỗi lint</span></div></div>
+        </div></div>
+        <div class="lane" style="--c:var(--kiro)"><div class="lane-head"><strong>Kiro</strong><small>1 / 3 luồng</small></div><div class="lane-body">
+          <div class="card s-running live"><div class="top"><span class="id mono">kiro-mix-qua-mau-A</span><span class="badge">đang vẽ</span></div><div class="what">Mix quà · mẫu A</div><div class="stages"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i></div><div class="facts"><span>bước 4/5 · tự kiểm</span><span class="mono" data-timer="402">6:42</span><span>sonnet · ~8 credit</span></div></div>
+          <div class="card s-blocked"><div class="top"><span class="id mono">kiro-san-pham-mau-B</span><span class="badge">chờ trả lời</span></div><div class="what">Hỏi: “Giới hạn” là thuộc tính hay nhãn?</div><div class="facts"><span>đã chuyển bạn</span><span>blocked 1/3</span></div></div>
+        </div></div>
+        <div class="lane" style="--c:var(--machine-c)"><div class="lane-head"><strong>Máy</strong><small>chấm · guard · test</small></div><div class="lane-body">
+          <div class="card s-machine live"><div class="top"><span class="id mono">design-lint</span><span class="badge">đang chấm</span></div><div class="what">Cửa hàng · mẫu C</div><div class="facts"><span class="mono" data-timer="3">0:03</span></div></div>
+          <div class="card s-redo"><div class="top"><span class="id mono">design-lint</span><span class="badge">76 · giao lại</span></div><div class="what">FAQ · mẫu C</div><div class="facts"><span>thiếu section · 9 kiểu nút</span><span>lần 1/2</span></div></div>
+        </div></div>
+        <div class="lane" style="--c:var(--user)"><div class="lane-head"><strong>Bạn</strong><small>duyệt · chọn</small></div><div class="lane-body">
+          <div class="card s-wait-user"><div class="top"><span class="id mono">02.4 đợt 1</span><span class="badge">chờ chọn</span></div><div class="what">5 trang × 3 mẫu</div><div class="facts"><span>1 giờ 12 phút</span></div></div>
+          <div class="card s-wait-user"><div class="top"><span class="id mono">câu hỏi</span><span class="badge">chờ trả lời</span></div><div class="what">Sản phẩm · “Giới hạn”</div><div class="facts"><span>18 phút</span></div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="panel timeline">
+      <h2>Dòng thời gian · 3 giờ qua</h2>
+      <div class="tl-scale"><span></span><div class="tl-ticks" id="ticks"></div></div>
+      <div class="tl-body"><div id="tlRows"></div><div style="position:absolute;inset:0 0 0 90px;pointer-events:none"><div class="tl-now" style="left:calc(100% - 2px)"></div></div></div>
+      <p class="note">Mỗi thanh là một job / lượt chấm / lượt chờ. Thanh sọc đang chạy. Khoảng trống dài ở làn “Bạn” hoặc “Claude” là chỗ nghẽn.</p>
+    </div>
+  </section>
+
+  <section class="view" id="pipeline">
+    <div class="panel">
+      <h2>fox-tea · tiến độ giai đoạn</h2>
+      <div class="phase-strip" id="phases"></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0">02.2 Dựng mẫu · 46 task (15 trang × 3 mẫu + popup)</h2>
+        <div class="legend">
+          <span class="s-queued">chờ tới lượt</span><span class="s-running">đang chạy</span><span class="s-machine">máy chấm</span><span class="s-wait-claude">chờ Claude</span><span class="s-wait-user">chờ bạn</span><span class="s-blocked">worker hỏi</span><span class="s-redo">giao lại</span><span class="s-done">đạt</span>
+        </div>
+      </div>
+      <table class="flow" style="margin-top:10px">
+        <thead><tr><th>Trang · mẫu</th><th>Người làm</th><th>Dòng chảy qua các gate</th><th>Điểm máy</th><th>Thời gian</th><th>Đợt</th></tr></thead>
+        <tbody id="flowRows"></tbody>
+      </table>
+      <p class="note">Gate đang xử lý nhấp nháy. Gate chưa tới mờ. Bấm một dòng để mở thread của task (handoff, câu hỏi, quyết định).</p>
+    </div>
+  </section>
+
+  <section class="view" id="jobs">
+    <div class="split">
+      <div class="list" id="jobList"></div>
+      <div class="panel" id="jobDetail">
+        <div class="detail-head">
+          <div><h3 class="mono">codex-blog-mau-B</h3><span class="muted">Trang Blog · mẫu B · task t_0219 · fox-tea</span></div>
+          <span class="card s-running live" style="border:0;padding:0"><span class="badge">đang vẽ · lần 1</span></span>
+        </div>
+        <div class="facts-grid">
+          <div class="fact"><small>Đã chạy</small><b class="mono" data-timer="161">2:41</b></div>
+          <div class="fact"><small>Worker · model</small><b>Codex · mặc định</b></div>
+          <div class="fact"><small>File đã đổi</small><b id="filesCount">1</b> <span class="muted">/ được phép 2 glob</span></div>
+          <div class="fact"><small>Guard</small><b style="color:var(--done)">trong phạm vi</b></div>
+        </div>
+        <div class="steps">
+          <div class="step done">1 · Tạo worktree<em>0:06</em></div>
+          <div class="step done">2 · Đọc đề + brief<em>0:52</em></div>
+          <div class="step now">3 · Viết file<em class="mono" data-timer="103">1:43</em></div>
+          <div class="step">4 · Tự kiểm<em>—</em></div>
+          <div class="step">5 · Ghi result<em>—</em></div>
+          <div class="step">6 · Máy chấm<em>runner</em></div>
+        </div>
+        <h2>Log trực tiếp</h2>
+        <div class="log mono" id="log"></div>
+        <div class="cols2">
+          <div><h2>File đã đổi</h2><ul class="plain mono" id="files"><li>themes/fox-tea/design/src/blog-mau-B.html</li></ul></div>
+          <div><h2>Lệnh (Claude chạy)</h2><div class="cmdbox mono">node scripts/agent-job.mjs --job=themes/fox-tea/jobs/codex-blog-mau-B/job.json --status --tail=15</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="room">
+    <div class="room">
+      <div class="panel" style="padding:8px">
+        <div class="thread unread sel"><b>gate:fox-tea:02.2</b><div class="muted" style="font-size:12px">máy · FAQ mẫu C 76 điểm → giao lại</div></div>
+        <div class="thread unread"><b>job:kiro-san-pham-mau-B</b><div class="muted" style="font-size:12px">Kiro hỏi về “Giới hạn”</div></div>
+        <div class="thread"><b>theme:fox-tea</b><div class="muted" style="font-size:12px">Claude · chia đợt 2</div></div>
+        <div class="thread"><b>training:codex3</b><div class="muted" style="font-size:12px">chờ chấm phiếu người</div></div>
+        <div class="thread"><b>general</b></div>
+      </div>
+      <div class="panel">
+        <h2>gate:fox-tea:02.2</h2>
+        <div class="msgs">
+          <div class="msg" style="--c:var(--codex)"><div class="avatar">Cx</div><div class="bubble"><div class="who">Codex · job codex-faq-mau-C</div>Xong mẫu FAQ C: 5 section, accordion 2 cột, form hỏi nhanh cuối trang.</div></div>
+          <div class="handoff">08:41 · máy chấm design-lint: 76 · thiếu section (5/6), 9 kiểu nút → giao lại Codex, lần 1/2</div>
+          <div class="msg" style="--c:var(--machine-c)"><div class="avatar">M</div><div class="bubble"><div class="who">Máy</div>Lỗi cần sửa: “Đủ số section: 5 (cần ≥ 6)”, “Nút một hệ thống: 9 kiểu nút có nền (tối đa 4)”.</div></div>
+          <div class="msg" style="--c:var(--codex)"><div class="avatar">Cx</div><div class="bubble"><div class="who">Codex</div>Đang sửa: gộp nút về 3 kiểu, thêm section “Vẫn cần hỗ trợ?”.</div></div>
+          <div class="handoff">08:52 · Claude review 3 mẫu Giới thiệu: pass · đưa vào đợt 1 chờ bạn chọn</div>
+          <div class="msg" style="--c:var(--claude)"><div class="avatar">Cl</div><div class="bubble"><div class="who">Claude</div>Đợt 1 đủ 5 trang. Mẫu Liên hệ B lặp bố cục theme Specialty nên tôi ghi chú để bạn cân nhắc.</div></div>
+        </div>
+        <div class="compose"><input placeholder="Nhắn trong thread… dùng @claude @kiro @codex"><button class="btn primary">Gửi</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="training">
+    <div class="panel">
+      <h2>Lịch sử điểm</h2>
+      <table class="flow">
+        <thead><tr><th>Run</th><th>Agent · model</th><th>Điểm máy TB</th><th>Từng bài</th><th>Phiếu người</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">codex2</td><td>Codex</td><td class="score ok">100</td><td class="muted">giới thiệu 100</td><td class="muted">chưa chấm</td></tr>
+          <tr><td class="mono">codex3</td><td>Codex</td><td class="score ok">92</td><td class="muted">liên hệ 90 · sản phẩm 86 · trang chủ 100</td><td class="muted">chưa chấm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Chấm mù · tên worker / run ẩn tới khi nộp</h2>
+      <div class="blind">
+        <div><div class="shot">A</div><div class="rate">Mới so với theme trước <span><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="rate">Tầm brand global <span><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div class="rate">Ảnh thật <span><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        <div><div class="shot">B</div><div class="rate">Mới so với theme trước <span><i></i><i></i><i></i><i></i><i></i></span></div><div class="rate">Tầm brand global <span><i></i><i></i><i></i><i></i><i></i></span></div><div class="rate">Ảnh thật <span><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        <div><div class="shot">C</div><div class="rate">Mới so với theme trước <span><i></i><i></i><i></i><i></i><i></i></span></div><div class="rate">Tầm brand global <span><i></i><i></i><i></i><i></i><i></i></span></div><div class="rate">Ảnh thật <span><i></i><i></i><i></i><i></i><i></i></span></div></div>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn primary">Nộp phiếu</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const ACTORS = [
+  { id: "claude", label: "Claude", color: "var(--claude)" },
+  { id: "codex", label: "Codex", color: "var(--codex)" },
+  { id: "kiro", label: "Kiro", color: "var(--kiro)" },
+  { id: "machine", label: "Máy", color: "var(--machine-c)" },
+  { id: "user", label: "Bạn", color: "var(--user)" },
+];
+const WINDOW_MINUTES = 180;
+const TIMELINE = [
+  ["claude", 0, 14, "done", "chia trang 02.1"], ["claude", 70, 8, "done", "review đợt 1"], ["claude", 150, 9, "wait-claude", "review giỏ hàng", true],
+  ["codex", 15, 22, "done", "gioi-thieu A"], ["codex", 16, 25, "done", "gioi-thieu B"], ["codex", 40, 20, "done", "lien-he A"], ["codex", 62, 18, "done", "faq A"],
+  ["codex", 120, 21, "done", "faq C"], ["codex", 157, 23, "running", "blog B", true], ["codex", 175, 5, "running", "faq C lần 2", true],
+  ["kiro", 18, 34, "done", "san-pham A"], ["kiro", 55, 40, "done", "gio-hang A/B/C"], ["kiro", 100, 30, "blocked", "san-pham B hỏi"], ["kiro", 173, 7, "running", "mix-qua A", true],
+  ["machine", 38, 2, "done", "lint"], ["machine", 61, 2, "done", "lint"], ["machine", 96, 3, "done", "lint"], ["machine", 141, 2, "redo", "faq C 76"], ["machine", 179, 1, "machine", "lint", true],
+  ["user", 108, 72, "wait-user", "chờ chọn đợt 1", true], ["user", 162, 18, "wait-user", "câu hỏi Kiro", true],
+];
+const FLOW = [
+  ["Giới thiệu · A", "codex", [["Codex vẽ", "done"], ["Máy chấm", "done"], ["Claude review", "done"], ["Bạn chọn", "now-user"]], 100, "24:10", 1],
+  ["Liên hệ · B", "codex", [["Codex vẽ", "done"], ["Máy chấm", "done"], ["Claude review", "done"], ["Bạn chọn", "now-user"]], 92, "31:05", 1],
+  ["FAQ · C", "codex", [["Codex vẽ", "done"], ["Máy chấm 76", "redo"], ["Codex sửa · lần 2", "now-running"], ["Máy chấm", "pending"], ["Claude review", "pending"], ["Bạn chọn", "pending"]], 76, "41:30", 1],
+  ["Giỏ hàng · A", "kiro", [["Kiro vẽ", "done"], ["Máy chấm", "done"], ["Claude review", "now-claude"], ["Bạn chọn", "pending"]], 94, "48:12", 2],
+  ["Sản phẩm · B", "kiro", [["Kiro vẽ", "now-blocked"], ["Máy chấm", "pending"], ["Claude review", "pending"], ["Bạn chọn", "pending"]], null, "30:44", 2],
+  ["Mix quà · A", "kiro", [["Kiro vẽ", "now-running"], ["Máy chấm", "pending"], ["Claude review", "pending"], ["Bạn chọn", "pending"]], null, "6:42", 2],
+  ["Blog · B", "codex", [["Codex vẽ", "now-running"], ["Máy chấm", "pending"], ["Claude review", "pending"], ["Bạn chọn", "pending"]], null, "2:41", 2],
+  ["Cửa hàng · C", "codex", [["Codex vẽ", "done"], ["Máy chấm", "now-machine"], ["Claude review", "pending"], ["Bạn chọn", "pending"]], null, "19:20", 2],
+  ["Tài khoản · A", "codex", [["Chờ tới lượt", "now-queued"], ["Máy chấm", "pending"], ["Claude review", "pending"], ["Bạn chọn", "pending"]], null, "—", 3],
+];
+const CHIP_STATE = { done: "s-done", redo: "s-redo", pending: "s-queued", "now-running": "s-running", "now-machine": "s-machine", "now-claude": "s-wait-claude", "now-user": "s-wait-user", "now-blocked": "s-blocked", "now-queued": "s-queued" };
+const CHIP_ICON = { done: "✓", redo: "↺", pending: "", "now-running": "●", "now-machine": "●", "now-claude": "●", "now-user": "!", "now-blocked": "?", "now-queued": "…" };
+const PHASES = [["00 Brief", 100, false], ["01 Brand", 100, false], ["02 Thiết kế", 39, true], ["03 Khởi tạo", 0, false], ["04 Settings", 0, false], ["05 Dựng", 0, false], ["06 Demo", 0, false], ["07 QA", 0, false], ["08 Bàn giao", 0, false]];
+const JOBS = [
+  ["codex-blog-mau-B", "running", "đang vẽ", "Blog · mẫu B", "2:41"], ["codex-faq-mau-C", "running", "sửa lần 2", "FAQ · mẫu C", "0:48"],
+  ["kiro-mix-qua-mau-A", "running", "tự kiểm", "Mix quà · mẫu A", "6:42"], ["kiro-san-pham-mau-B", "blocked", "chờ trả lời", "Sản phẩm · mẫu B", "30:44"],
+  ["kiro-gio-hang-mau-A", "wait-claude", "chờ review", "Giỏ hàng · mẫu A", "48:12"], ["codex-gioi-thieu-mau-A", "done", "đạt · chờ bạn", "Giới thiệu · mẫu A", "24:10"],
+];
+const LOG_LINES = [
+  ["msg", "thread.started · codex exec"], ["cmd", "$ Get-Content themes/fox-tea/brief.md -TotalCount 120"], ["cmd", "$ Get-Content playbook/jobs/JOB.md"],
+  ["msg", "Đề: trang Blog, mẫu B — bố cục tạp chí, bài nổi bật lớn + lưới 3 cột"], ["file", "+ themes/fox-tea/design/src/blog-mau-B.html (khung)"],
+  ["msg", "Đã dựng hero bài nổi bật, đang làm lưới bài viết"], ["file", "~ themes/fox-tea/design/src/blog-mau-B.html (+214 dòng)"],
+  ["msg", "Thêm thanh danh mục và phân trang"], ["file", "~ themes/fox-tea/design/src/blog-mau-B.html (+96 dòng)"],
+  ["cmd", "$ room post --type=progress \"Xong lưới bài, còn sidebar và newsletter\""], ["msg", "Đang làm sidebar"],
+];
+
+const $ = (selector) => document.querySelector(selector);
+const pad = (value) => String(value).padStart(2, "0");
+const clock = (seconds) => seconds >= 3600 ? `${Math.floor(seconds / 3600)}:${pad(Math.floor(seconds % 3600 / 60))}:${pad(seconds % 60)}` : `${Math.floor(seconds / 60)}:${pad(seconds % 60)}`;
+
+function renderTimeline() {
+  const ticks = $("#ticks");
+  for (let minute = 0; minute < WINDOW_MINUTES; minute += 30) {
+    const at = new Date(Date.now() - (WINDOW_MINUTES - minute) * 60000);
+    ticks.insertAdjacentHTML("beforeend", `<span style="left:${minute / WINDOW_MINUTES * 100}%">${pad(at.getHours())}:${pad(at.getMinutes())}</span>`);
+  }
+  const TRACK_HEIGHT = 24;
+  $("#tlRows").innerHTML = ACTORS.map((actor) => {
+    const trackEnds = [];
+    const bars = TIMELINE.filter(([who]) => who === actor.id).sort((a, b) => a[1] - b[1]).map(([, start, length, state, label, live]) => {
+      let track = trackEnds.findIndex((end) => end <= start);
+      if (track === -1) { track = trackEnds.length; trackEnds.push(0); }
+      trackEnds[track] = start + Math.max(length, 6);
+      return `<div class="tl-bar s-${state}${live ? " live" : ""}" style="top:${track * TRACK_HEIGHT + 4}px;left:${start / WINDOW_MINUTES * 100}%;width:${Math.max(length / WINDOW_MINUTES * 100, .8)}%" title="${label}">${label}</div>`;
+    }).join("");
+    return `<div class="tl-row"><b style="--c:${actor.color}">${actor.label}</b><div class="tl-track" style="height:${Math.max(trackEnds.length, 1) * TRACK_HEIGHT + 6}px">${bars}</div></div>`;
+  }).join("");
+}
+
+function renderPipeline() {
+  $("#phases").innerHTML = PHASES.map(([label, percent, current]) => `<div class="phase${current ? " cur" : ""}"><b>${label}</b><div class="meter"><span style="width:${percent}%"></span></div><span class="muted">${percent}%</span></div>`).join("");
+  $("#flowRows").innerHTML = FLOW.map(([page, worker, chain, score, elapsed, batch]) => {
+    const chips = chain.map(([label, state]) => `<span class="chip ${CHIP_STATE[state]}${state.startsWith("now") ? " now" : ""}${state === "pending" ? " pending" : ""}"><span class="dot">${CHIP_ICON[state]}</span>${label}</span>`).join('<span class="arrow">→</span>');
+    const scoreCell = score === null ? '<span class="muted">—</span>' : `<span class="score ${score >= 90 ? "ok" : "low"}">${score}</span>`;
+    return `<tr><td><b>${page}</b></td><td style="color:var(--${worker})">${worker === "kiro" ? "Kiro" : "Codex"}</td><td><div class="chain">${chips}</div></td><td>${scoreCell}</td><td class="mono">${elapsed}</td><td>đợt ${batch}</td></tr>`;
+  }).join("");
+}
+
+function renderJobs() {
+  $("#jobList").innerHTML = JOBS.map(([id, state, badge, what, elapsed], index) =>
+    `<div class="card s-${state}${state === "running" ? " live" : ""}${index === 0 ? " sel" : ""}"><div class="top"><span class="id mono">${id}</span><span class="badge">${badge}</span></div><div class="what">${what}</div><div class="facts"><span class="mono">${elapsed}</span></div></div>`).join("");
+}
+
+let logIndex = 0;
+function streamLog() {
+  const [kind, text] = LOG_LINES[logIndex % LOG_LINES.length];
+  const now = new Date();
+  const log = $("#log");
+  log.insertAdjacentHTML("beforeend", `<div><span class="t">${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}</span><span class="l-${kind}">${text}</span></div>`);
+  log.scrollTop = log.scrollHeight;
+  logIndex += 1;
+}
+
+function tickTimers() {
+  document.querySelectorAll("[data-timer]").forEach((element) => {
+    const seconds = Number(element.dataset.timer) + 1;
+    element.dataset.timer = seconds;
+    element.textContent = clock(seconds);
+  });
+}
+
+let secondsSinceUpdate = 0;
+function tickAgo() {
+  secondsSinceUpdate = (secondsSinceUpdate + 1) % 5;
+  $("#ago").textContent = secondsSinceUpdate;
+}
+
+$("#tabs").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  document.querySelectorAll("#tabs button").forEach((tab) => tab.classList.toggle("on", tab === button));
+  document.querySelectorAll(".view").forEach((view) => view.classList.toggle("on", view.id === button.dataset.v));
+});
+$("#auto").addEventListener("click", () => {
+  const off = $("#auto").classList.toggle("off");
+  $("#autoLabel").textContent = off ? "TẠM DỪNG" : "BẬT";
+});
+
+renderTimeline();
+renderPipeline();
+renderJobs();
+for (let line = 0; line < 6; line += 1) streamLog();
+setInterval(tickTimers, 1000);
+setInterval(tickAgo, 1000);
+setInterval(streamLog, 2500);
+</script>
+</body>
+</html>

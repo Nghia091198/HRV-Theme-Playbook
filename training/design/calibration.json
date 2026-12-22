@@ -1,0 +1,49 @@
+{
+ "note": "Phán quyết thật của user ở giai đoạn 02. Bộ chấm phải xếp mẫu được chốt cao hơn mẫu bị chê trong từng nhóm.",
+ "groups": [
+  {
+   "id": "specialty-gioi-thieu",
+   "quote": "trang giới thiệu: đang bị đơn giản, quá ít section",
+   "expect": { "pageType": "about", "paletteFrom": "../../themes/fox-specialty/brief.md", "fonts": ["Be Vietnam Pro", "Playfair Display"] },
+   "items": [
+    { "html": "themes/fox-specialty/design/src/dot5-trang-rieng.html", "only": "gioi-thieu-mau-A", "verdict": "rejected" },
+    { "html": "themes/fox-specialty/design/src/dot5-trang-rieng.html", "only": "gioi-thieu-mau-B", "verdict": "rejected" },
+    { "html": "themes/fox-specialty/design/src/dot5-trang-rieng.html", "only": "gioi-thieu-mau-C", "verdict": "rejected" },
+    { "html": "themes/fox-specialty/design/src/dot6-bo-sung.html", "only": "gioi-thieu-v2-mau-A", "verdict": "accepted" }
+   ]
+  },
+  {
+   "id": "specialty-lien-he",
+   "quote": "trang liên hệ design chưa đạt",
+   "expect": { "pageType": "contact", "paletteFrom": "../../themes/fox-specialty/brief.md", "fonts": ["Be Vietnam Pro", "Playfair Display"] },
+   "items": [
+    { "html": "themes/fox-specialty/design/src/dot5-trang-rieng.html", "only": "lien-he-mau-A", "verdict": "rejected" },
+    { "html": "themes/fox-specialty/design/src/dot5-trang-rieng.html", "only": "lien-he-mau-B", "verdict": "rejected" },
+    { "html": "themes/fox-specialty/design/src/dot5-trang-rieng.html", "only": "lien-he-mau-C", "verdict": "rejected" },
+    { "html": "themes/fox-specialty/design/src/dot6-bo-sung.html", "only": "lien-he-v2-mau-A", "verdict": "accepted" }
+   ]
+  },
+  {
+   "id": "perfume-gioi-thieu",
+   "quote": "trang về chúng tôi đang ít section quá, design lại",
+   "expect": { "pageType": "about", "paletteFrom": "../../themes/fox-perfume/brief.md", "fonts": ["Be Vietnam Pro", "Cormorant Garamond"] },
+   "items": [
+    { "html": "themes/fox-perfume/design/src/dot5-gioi-thieu.html", "only": "mau-A", "verdict": "rejected" },
+    { "html": "themes/fox-perfume/design/src/dot5-gioi-thieu.html", "only": "mau-B", "verdict": "rejected" },
+    { "html": "themes/fox-perfume/design/src/dot5-gioi-thieu.html", "only": "mau-C", "verdict": "rejected" },
+    { "html": "themes/fox-perfume/design/src/dot5-gioi-thieu-chot.html", "only": "chot-D", "verdict": "accepted" }
+   ]
+  },
+  {
+   "id": "perfume-trang-chu",
+   "auto": false,
+   "quote": "tôi vẫn chưa hài lòng, bạn nên đi xem các brand lớn global",
+   "why": "Chê về thẩm mỹ / ý tưởng, máy không chấm được; chấm bằng phiếu người (human-review.md) và bước nghiên cứu tham khảo.",
+   "expect": { "pageType": "home", "paletteFrom": "../../themes/fox-perfume/brief.md", "fonts": ["Be Vietnam Pro", "Cormorant Garamond"] },
+   "items": [
+    { "html": "themes/fox-perfume/design/src/trang-chu-b2.html", "only": "B2", "verdict": "rejected" },
+    { "html": "themes/fox-perfume/design/src/trang-chu-d.html", "only": "mau-D", "verdict": "accepted" }
+   ]
+  }
+ ]
+}

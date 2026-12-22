@@ -29,6 +29,17 @@ có ý nghĩa thiết kế một `data-ref` duy nhất trong file, tên `<khối
 `card-title`, `card-price`, `grid`): khung section, lưới / hàng, tiêu đề, mô tả, giá, nút, nhãn, ảnh, thẻ đầu tiên của
 mỗi loại thẻ. Mẫu trình bày nhiều khối trên một trang thì tiền tố theo khối để không trùng.
 
+**Tự chấm trước khi trình user** — mỗi section gắn `data-section="<loại>"` (không lặp loại), lưới thẻ `data-grid`, phần
+tử minh hoạ trạng thái `data-state="<tên>"`, rồi chạy:
+
+```
+node scripts/design-lint.mjs --html=themes/<slug>/design/src/<file>.html --expect=<expect.json>
+```
+
+`expect.json`: `{"pageType":"about","paletteFrom":"../../brief.md","fonts":[...],"requiredSections":[...],"requiredStates":[...]}`.
+Mẫu dưới 90 điểm sửa xong mới trình; các luật và lời chê gốc ở `training/design/rules-for-worker.md`. Máy không chấm
+được độ mới / thẩm mỹ: tự soát theo `training/design/human-review.md` (nhất là "khác theme trước", "tầm brand global").
+
 Theme onepage: mỗi tính năng đặc trưng thêm storyboard 3 khung trong mẫu trang chủ và prototype chạy được
 `design/src/proto-<tính-năng>.html` để user bấm thử (`onepage-guide.md` mục 3).
 

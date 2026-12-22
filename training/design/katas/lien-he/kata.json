@@ -1,0 +1,13 @@
+{
+ "id": "lien-he",
+ "title": "Trang Liên hệ dạng landing — FOX Specialty",
+ "theme": "fox-specialty",
+ "expect": {
+  "pageType": "contact",
+  "paletteFrom": "../../../../themes/fox-specialty/brief.md",
+  "fonts": ["Be Vietnam Pro", "Playfair Display"],
+  "requiredSections": ["hero", "channels", "form", "stores", "faq"]
+ },
+ "golden": { "html": "themes/fox-specialty/design/src/dot6-bo-sung.html", "only": "lien-he-v2-mau-A", "image": "themes/fox-specialty/design-confirmed/15-lien-he.jpg" },
+ "history": "Vòng 1 (3 mẫu) bị chê: \"trang liên hệ design chưa đạt\"."
+}

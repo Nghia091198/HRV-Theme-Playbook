@@ -1,0 +1,13 @@
+{
+ "id": "trang-chu-khoi-san-pham",
+ "title": "Các khối sản phẩm trên trang chủ — FOX Perfume",
+ "theme": "fox-perfume",
+ "expect": {
+  "minSections": 5,
+  "paletteFrom": "../../../../themes/fox-perfume/brief.md",
+  "fonts": ["Be Vietnam Pro", "Cormorant Garamond"],
+  "requiredSections": ["best-sellers", "new-arrivals", "favorites", "why-us", "blog"]
+ },
+ "golden": { "html": "themes/fox-perfume/design/src/trang-chu-d.html", "only": "mau-D", "image": "themes/fox-perfume/design-confirmed/01-trang-chu.jpg" },
+ "history": "\"section sản phẩm bán chạy, title tách ra ở trên, nút xem tất cả ở dưới list ở giữa / hàng mới về đưa heading lên giống được yêu thích nhất / vì sao chọn chỉ còn 4 item\"; \"đang thấy có 2 section blog\"."
+}

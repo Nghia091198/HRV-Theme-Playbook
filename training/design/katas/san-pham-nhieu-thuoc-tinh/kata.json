@@ -1,0 +1,14 @@
+{
+ "id": "san-pham-nhieu-thuoc-tinh",
+ "title": "Trang sản phẩm có nhiều thuộc tính — FOX Perfume",
+ "theme": "fox-perfume",
+ "expect": {
+  "pageType": "product",
+  "paletteFrom": "../../../../themes/fox-perfume/brief.md",
+  "fonts": ["Be Vietnam Pro", "Cormorant Garamond"],
+  "requiredSections": ["product-main", "details", "related"],
+  "requiredStates": ["multi-attribute", "out-of-stock", "unavailable-combo"]
+ },
+ "golden": { "html": "themes/fox-perfume/design/src/dot3-san-pham-chot.html", "only": "chot-C", "image": "themes/fox-perfume/design-confirmed/11-san-pham.jpg" },
+ "history": "User chọn mẫu C nhưng yêu cầu: \"phải tính đến giao diện trường hợp có nhiều hơn 1 thuộc tính\"."
+}
